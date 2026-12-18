@@ -1,37 +1,620 @@
 {
-  "node_01": {
-    "name": "Collapsed Watchtower",
-    "read_aloud": "Cold rain lashes the broken stonework of the old watchtower. An ironbound chest sits half-buried in rubble near a crumbling staircase leading north.",
-    "dm_secrets": "A thin tripwire is strung across the rubble in front of the chest (Perception DC 13 to spot). Triggering it fires a poison dart (+5 to hit, 1d4+2 piercing damage). A Goblin Scout hides behind a toppled pillar.",
-    "checks": [
-      {
-        "skill": "Perception",
-        "dc": 13,
-        "success": "You spot a taut tripwire attached to the chest and a pair of yellow eyes peering from behind a pillar.",
-        "failure": "Nothing seems out of the ordinary besides the rain and rubble."
-      },
-      {
-        "skill": "Athletics",
-        "dc": 12,
-        "success": "You heave the heavy rubble clear of the chest.",
-        "failure": "The wet stones slip from your grip."
-      }
+  "overview": {
+    "title": "Dragons of Stormwreck Isle",
+    "backstory": "According to legend, two families of dragons came into being in the very first days of the world's creation. Bahamut, the noble Platinum Dragon, made the metallic dragons-gold, silver, bronze, brass, and copper. Cruel, five-headed Tiamat made the chromatic dragons-red, blue, green, black, and white. The metallic and chromatic dragons share a mutual animosity that originates in the enmity between Bahamut and Tiamat.\n\nThe origin of Dragon's Rest is rooted in that animosity. Ages ago, a fire-breathing red dragon called Sharruth rampaged up and down the Sword Coast. Three metallic dragons joined forces to battle Sharruth and imprisoned her beneath the ocean floor, believing seawater would quench her fire and keep her bound forever. But Sharruth's fury, legend says, caused the undersea volcanic activity that formed Stormwreck Isle.\n\nIn all likelihood, Sharruth is long dead and entombed beneath the island, but chromatic dragons whisper that she still lives and will one day emerge from her prison. One fact is undeniable: the powerful magic embodied in such an ancient dragon has left a permanent mark on Stormwreck Isle. That magic has drawn other dragons to the island throughout the centuries, making it a recurring battlefield in the conflict between chromatic and metallic dragons. Several of these dragons have died there, each leaving behind a spiritual scar that causes unpredictable magical effects.\n\nA hundred years ago, a blue dragon tried to harness this destructive magic. A bronze dragon named Runara pleaded with him to abandon his schemes. When he refused, Runara killed him, adding one more dragon grave to the island.\n\nRunara has grown weary of strife, and Stormwreck Isle's wounds are a constant reminder to her of the cost of such conflict. Devoting herself to peace and reconciliation, she established the cloister of Dragon's Rest as a safe haven from violence. Living in human guise, Runara now serves as the leader of a tiny group of hermits and ascetics.",
+    "player_hook": "The characters are drawn to Dragon's Rest for various personal reasons, seeking wisdom, rest, or to fulfill a personal quest.",
+    "main_antagonist_and_motives": "Sparkrender, a blue dragon wyrmling, seeks to claim the destructive magic of Stormwreck Isle and use it to gain power.",
+    "key_npcs_and_factions": [
+      "Elder Runara",
+      "Kobolds of Dragon's Rest",
+      "Tarak",
+      "Varnoth"
     ],
-    "monsters": [
-      { "name": "Goblin Scout", "ac": 15, "hp": 7, "attack_bonus": 4, "damage_dice": "1d6+2" }
-    ],
-    "exits": {
-      "north": "node_02"
-    }
+    "campaign_goals": [
+      "Investigate the source of the zombie attacks.",
+      "Resolve the issues with the myconids in Seagrow Caves.",
+      "Deal with the curse at the wreck of Compass Rose.",
+      "Confront Sparkrender at the Clifftop Observatory."
+    ]
   },
-  "node_02": {
-    "name": "Upper Belfry",
-    "read_aloud": "The stairs open into a drafty belfry. A cracked bronze bell hangs overhead, and a leather satchel rests on a wooden crate.",
-    "dm_secrets": "The satchel contains 25 gold pieces and a Silver Key. No monsters are here.",
-    "checks": [],
-    "monsters": [],
-    "exits": {
-      "south": "node_01"
+  "nodes": {
+    "ch1_01_beach": {
+      "name": "Beach Landing",
+      "read_aloud": "Your journey was uneventful, but the island now visible off the bow promises rare wonders. Seaweed shimmers in countless brilliant colors below you, and rays of sunlight defy the overcast sky to illuminate the lush grass and dark basalt rock of the island. Avoiding the rocks jutting up from the ocean, your ship makes its way toward a calm harbor on the island's north side.",
+      "dm_secrets": "The zombies are the animated corpses of sailors who died in a recent shipwreck.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Zombie",
+          "ac": 8,
+          "hp": 22,
+          "dex_mod": -2,
+          "attack_bonus": 3,
+          "damage_dice": "1d6+1"
+        },
+        {
+          "name": "Zombie",
+          "ac": 8,
+          "hp": 22,
+          "dex_mod": -2,
+          "attack_bonus": 3,
+          "damage_dice": "1d6+1"
+        },
+        {
+          "name": "Zombie",
+          "ac": 8,
+          "hp": 22,
+          "dex_mod": -2,
+          "attack_bonus": 3,
+          "damage_dice": "1d6+1"
+        }
+      ],
+      "exits": {
+        "path_up": "ch1_02_dragons_rest"
+      }
+    },
+    "ch1_02_dragons_rest": {
+      "name": "Dragon's Rest",
+      "read_aloud": "As you're about to leave the beach and start your climb, you hear a ruckus of splashing and a wet, gurgling moan behind you. Three figures are shambling up from the water's edge, about thirty feet away. They're dressed as sailors, but their skin is gray and they look drowned. Sea water drools from their slack mouths as they lurch toward you.",
+      "dm_secrets": "Runara is actually an adult bronze dragon disguised as a human.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "path_to_cells": "ch1_03_monastic_cells",
+        "path_to_temple": "ch1_04_temple_of_bahamut",
+        "return_to_beach": "ch1_01_beach",
+        "return_to_crystal_cave": "ch2_06_crystal_cave",
+        "path_to_wreck_of_compass_rose": "ch3_01_shipwreck",
+        "trail_to_observatory_approach": "ch4_01_observatory_approach"
+      }
+    },
+    "ch1_03_monastic_cells": {
+      "name": "Monastic Cells",
+      "read_aloud": "A long path leads from the rocky shore up the side of the cliff, with occasional stairs to ease the ascent. Here and there along the lower part of the path, well-tended garden plots hold flowers, herbs, and vegetables.",
+      "dm_secrets": "The westernmost cell is vacant and available for the characters.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "path_to_library": "ch1_05_library",
+        "return_to_dragons_rest": "ch1_02_dragons_rest"
+      }
+    },
+    "ch1_04_temple_of_bahamut": {
+      "name": "Temple of Bahamut",
+      "read_aloud": "The highest point of the cloister is crowned by an open-air temple that overhangs the cliff, supported by arched stone struts anchored to the cliff face. The north wall of the temple is carved directly into the rock, while the rest is open to the sea air. Heavy pillars mark the three open sides, supporting the wooden roof. In the center of the temple stands a stone statue of a kind-looking old man with canaries perched on his hands, shoulders, and head. A feeling of serenity suffuses the place.",
+      "dm_secrets": "The feeling of serenity is a lingering effect of the death of a dragon on this site.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "path_to_library": "ch1_05_library",
+        "return_to_dragons_rest": "ch1_02_dragons_rest"
+      }
+    },
+    "ch1_05_library": {
+      "name": "Library",
+      "read_aloud": "Of all the doorways cut into the cliff face, only one has an actual door. This entry's door is made of sturdy oak with iron bands, and it swings open easily to reveal a spacious library. Bookshelves line every wall, with three free-standing shelves in the west half of the room. In the east half is a table with two benches, writing implements, book stands, and glass-shielded lamps.",
+      "dm_secrets": "Runara spends nearly half her time in here, studying, copying, and annotating the library's collection.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "path_to_cells": "ch1_03_monastic_cells",
+        "return_to_temple_of_bahamut": "ch1_04_temple_of_bahamut"
+      }
+    },
+    "ch2_01_seagrow_caves_entrance": {
+      "name": "Seagrow Caves Entrance",
+      "read_aloud": "A cliff of dark gray stone towers two hundred feet above the crashing waves, which rush in and out of a yawning cave mouth. A swirling slick of colors dances on the water's surface, emanating from the cave.",
+      "dm_secrets": "A spore servant octopus lurks in the water and attacks any creatures (other than myconids) who enter the tunnel.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Spore Servant Octopus",
+          "ac": 11,
+          "hp": 52,
+          "dex_mod": 1,
+          "attack_bonus": 5,
+          "damage_dice": "1d8+3"
+        }
+      ],
+      "exits": {
+        "path_to_fungus_farm": "ch2_02_fungus_farm"
+      }
+    },
+    "ch2_02_fungus_farm": {
+      "name": "Fungus Farm",
+      "read_aloud": "This fifty-foot-high cavern is a forest of multicolored fungi, ranging from tiny filaments to tree-sized mushrooms. A natural staircase of stone columns along the east wall leads up ten feet to a higher cave area in the north. Water burbles down from that upper cave and collects in a large pool. Two small mushroom-like people are working amid the mushrooms near the pond. A sickening smell, like sulfur, hangs in the air.",
+      "dm_secrets": "Three violet fungi grow among the harmless mushrooms here.",
+      "checks": [
+        {
+          "skill": "Intelligence (Nature)",
+          "dc": 12,
+          "success": "Finds 1d6 heart cap mushrooms, which Tarak can make into potions of healing.",
+          "failure": "Finds nothing of value."
+        }
+      ],
+      "monsters": [
+        {
+          "name": "Violet Fungus",
+          "ac": 5,
+          "hp": 18,
+          "dex_mod": -5,
+          "attack_bonus": 2,
+          "damage_dice": "1d8"
+        }
+      ],
+      "exits": {
+        "path_to_larder": "ch2_03_larder",
+        "return_to_seagrow_caves_entrance": "ch2_01_seagrow_caves_entrance"
+      }
+    },
+    "ch2_03_larder": {
+      "name": "Larder",
+      "read_aloud": "This cave reeks of rot, and the floor is covered with decaying vegetation. Three small mushroom-folk are working amid the filth. In the southwest corner of the cave, a bulbous object the size of a cart clings to the wall and ceiling, glistening like a glob of jelly.",
+      "dm_secrets": "The bulbous object is a stirge nest.",
+      "checks": [
+        {
+          "skill": "Intelligence (Nature)",
+          "dc": 15,
+          "success": "Identifies the bulbous object as a stirge nest.",
+          "failure": "Does not identify the object."
+        }
+      ],
+      "monsters": [
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        }
+      ],
+      "exits": {
+        "path_to_circle_chamber": "ch2_04_circle_chamber",
+        "return_to_fungus_farm": "ch2_02_fungus_farm"
+      }
+    },
+    "ch2_04_circle_chamber": {
+      "name": "Circle Chamber",
+      "read_aloud": "Six clusters of giant mushrooms are arranged in a rough circle around this cavern. Several human-sized mushroom folk stand in a circle in the center of the cave. The smell of sulfur is stronger here.",
+      "dm_secrets": "The myconids here are ill and fatigued from the blight that is spreading through the caves.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Myconid Adult",
+          "ac": 12,
+          "hp": 22,
+          "dex_mod": 0,
+          "attack_bonus": 2,
+          "damage_dice": "2d4"
+        }
+      ],
+      "exits": {
+        "path_to_sinensas_sanctum": "ch2_05_sinensas_sanctum",
+        "return_to_larder": "ch2_03_larder"
+      }
+    },
+    "ch2_05_sinensas_sanctum": {
+      "name": "Sinensa's Sanctum",
+      "read_aloud": "Glowing fungus and colorful crystals grow from the walls and ceilings of this smaller cave. In the middle of the cave, two human-sized mushroom folk tend to a larger specimen of their kind. The large one is shriveled and covered with unhealthy purple blotches, and it does not move.",
+      "dm_secrets": "Sinensa, the myconid leader, is unconscious due to the blight.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Myconid Adult",
+          "ac": 12,
+          "hp": 22,
+          "dex_mod": 0,
+          "attack_bonus": 2,
+          "damage_dice": "2d4"
+        },
+        {
+          "name": "Myconid Adult",
+          "ac": 12,
+          "hp": 22,
+          "dex_mod": 0,
+          "attack_bonus": 2,
+          "damage_dice": "2d4"
+        }
+      ],
+      "exits": {
+        "path_to_crystal_cave": "ch2_06_crystal_cave",
+        "return_to_circle_chamber": "ch2_04_circle_chamber"
+      }
+    },
+    "ch2_06_crystal_cave": {
+      "name": "Crystal Cave",
+      "read_aloud": "The air in this cave is choked with thick smoke that assaults your nostrils with a pungent odor of brimstone. Strange, flickering orange light illuminates the smoke. This area is free of fungal growth; instead, crystals grow from the rock. To your right, a large cluster of purple crystals juts from the stone. On the far wall, a glowing orange crystal wedged into a fissure in the cave wall seems to be the source of the light. Streaks of soot trace a path along the cave walls between the purple crystals and the fissure.",
+      "dm_secrets": "The orange crystal is blocking the vent and is actually an egg case. Breaking it releases a fire snake.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Fume Drake",
+          "ac": 12,
+          "hp": 22,
+          "dex_mod": 2,
+          "attack_bonus": 4,
+          "damage_dice": "1d4+2"
+        },
+        {
+          "name": "Fume Drake",
+          "ac": 12,
+          "hp": 22,
+          "dex_mod": 2,
+          "attack_bonus": 4,
+          "damage_dice": "1d4+2"
+        },
+        {
+          "name": "Fire Snake",
+          "ac": 14,
+          "hp": 22,
+          "dex_mod": 2,
+          "attack_bonus": 3,
+          "damage_dice": "1d4+1"
+        }
+      ],
+      "exits": {
+        "exit_to_surface": "ch1_02_dragons_rest",
+        "return_to_sinensas_sanctum": "ch2_05_sinensas_sanctum"
+      }
+    },
+    "ch3_01_shipwreck": {
+      "name": "Wreck of Compass Rose",
+      "read_aloud": "Waves lap against a derelict ship lodged against a ridge of rocks and enormous dragon bones. A faint odor of rot wafts on the sea air, along with the sound of screeching seagulls and the roar of the surf. A tangled mess of tattered sails and rigging hangs off the starboard side of the main deck, offering one possible way to climb aboard. At the stern, you can make out a gaping hole in the hull beneath the water line.",
+      "dm_secrets": "The harpy is out looking for another ship to lure onto the rocks and will return after the characters have spent some time aboard.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "climb_to_main_deck": "ch3_02_main_deck",
+        "return_to_dragons_rest": "ch1_02_dragons_rest"
+      }
+    },
+    "ch3_02_main_deck": {
+      "name": "Main Deck",
+      "read_aloud": "The moldering wood of the deck is slick with algae and seawater. Amid the tangle of rigging, splintered railings, and stray seaweed, you spot boots, bones, and bits of gore that seem considerably more recent than the wreck of this ship.",
+      "dm_secrets": "The crow's nest serves as a nest for the harpy that has made Compass Rose its lair.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "stairs_to_lower_deck": "ch3_03_lower_deck",
+        "stairs_to_forecastle": "ch3_04_forecastle",
+        "stairs_to_quarterdeck": "ch3_05_quarterdeck",
+        "return_to_shipwreck": "ch3_01_shipwreck"
+      }
+    },
+    "ch3_03_lower_deck": {
+      "name": "Lower Deck",
+      "read_aloud": "The descent to the lower deck is chilly, wet, and unsettling. Seawater obscures the floor and sloshes against the hull. Decaying crates and barrels are scattered around, some floating freely and others stacked into corners. You hear splashing as a walking corpse lumbers toward you, wading in water that doesn't quite reach its knees.",
+      "dm_secrets": "A ghoul lurks in the aft part of the hold, waiting to attack until the characters are busy with the zombie.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Zombie",
+          "ac": 8,
+          "hp": 22,
+          "dex_mod": -2,
+          "attack_bonus": 3,
+          "damage_dice": "1d6+1"
+        },
+        {
+          "name": "Ghoul",
+          "ac": 12,
+          "hp": 22,
+          "dex_mod": 2,
+          "attack_bonus": 4,
+          "damage_dice": "2d4+2"
+        }
+      ],
+      "exits": {
+        "stairs_to_hold": "ch3_06_hold",
+        "return_to_main_deck": "ch3_02_main_deck"
+      }
+    },
+    "ch3_04_forecastle": {
+      "name": "Forecastle",
+      "read_aloud": "The broken foremast leans out across a broken railing, with a tangle of rigging and tattered canvas trailing down to the rocks and dragon bones below. A rusted and rotting ballista stands near the broken mast.",
+      "dm_secrets": "The ballista no longer works.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "stairs_to_main_deck": "ch3_02_main_deck"
+      }
+    },
+    "ch3_05_quarterdeck": {
+      "name": "Quarterdeck",
+      "read_aloud": "The splintered remains of a mast jut up from this rear deck like a broken spear. The ship's wheel is askew, dislodged from its mechanism.",
+      "dm_secrets": "If the wheel is turned, it snaps free of its axle and falls, potentially alerting zombies in the captain's quarters.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "stairs_to_main_deck": "ch3_02_main_deck",
+        "door_to_captains_quarters": "ch3_07_captains_quarters"
+      }
+    },
+    "ch3_06_hold": {
+      "name": "Hold",
+      "read_aloud": "As the cold water engulfs you, a strange undersea world is revealed. Colorful seaweed grows over the shattered hull, especially around the gaping hole in the stern of the ship. Tiny fish dart among hunks of debris and cargo.",
+      "dm_secrets": "The captain's chest contains a cursed talisman responsible for animating drowned sailors as zombies.",
+      "checks": [],
+      "monsters": [],
+      "exits": {
+        "stairs_to_lower_deck": "ch3_03_lower_deck"
+      }
+    },
+    "ch3_07_captains_quarters": {
+      "name": "Captain's Quarters",
+      "read_aloud": "The door crashes open to reveal two drowned sailors in a cabin that must once have been luxurious. A bookcase, half collapsed, holds waterlogged and disintegrating books and scrolls. The polished wood desk leans awkwardly on three legs; it has an ornate compass set in its center. The bed is covered in rotting bedding and sags in the middle. A jagged hole gapes in the floor beside the bed.",
+      "dm_secrets": "The hole beside the captain's bed formed when the rotting floorboards collapsed under the weight of the captain's sea chest.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Zombie",
+          "ac": 8,
+          "hp": 22,
+          "dex_mod": -2,
+          "attack_bonus": 3,
+          "damage_dice": "1d6+1"
+        },
+        {
+          "name": "Zombie",
+          "ac": 8,
+          "hp": 22,
+          "dex_mod": -2,
+          "attack_bonus": 3,
+          "damage_dice": "1d6+1"
+        }
+      ],
+      "exits": {
+        "stairs_to_quarterdeck": "ch3_05_quarterdeck"
+      }
+    },
+    "ch4_01_observatory_approach": {
+      "name": "Observatory Approach",
+      "read_aloud": "Clambering over the rocky ground of Stormwreck Isle, you spot strange, twisted protrusions of glassy crystal jutting from the earth. The vegetation in this area bears reddish branching scars that form similar shapes. Suddenly, you hear a screeching roar and notice a winged, glittering blue shape swooping overhead.",
+      "dm_secrets": "Sparkrender is returning to his lair and does not notice the characters.",
+      "checks": [
+        {
+          "skill": "Intelligence (Nature)",
+          "dc": 10,
+          "success": "Recognizes the phenomenon as a sign of lightning strikes or dragon breath.",
+          "failure": "Does not recognize the phenomenon."
+        }
+      ],
+      "monsters": [],
+      "exits": {
+        "path_to_rotunda": "ch4_02_rotunda",
+        "trail_to_dragons_rest": "ch1_02_dragons_rest"
+      }
+    },
+    "ch4_02_rotunda": {
+      "name": "Rotunda Ruins",
+      "read_aloud": "Broken stone lines this plaza-fragments of elegant statues, once-magnificent pillars, and shining marble walls. At the center, a tall sculpture of rusted planets and gilded stars spins idly in a jerky mimicry of celestial motion.",
+      "dm_secrets": "The sculpture's current position suggests the comet will soon pass very close to Toril, which Sparkrender plans to use in his ritual.",
+      "checks": [
+        {
+          "skill": "Intelligence (Arcana)",
+          "dc": 15,
+          "success": "Realizes the comet's position is significant for Sparkrender's ritual.",
+          "failure": "Does not realize the significance of the comet's position."
+        }
+      ],
+      "monsters": [
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Stirge",
+          "ac": 14,
+          "hp": 2,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        }
+      ],
+      "exits": {
+        "bridge_to_kobold_camp": "ch4_03_kobold_camp",
+        "bridge_to_study": "ch4_04_isolated_study",
+        "return_to_observatory_approach": "ch4_01_observatory_approach",
+        "path_to_observatory_tower": "ch4_05_observatory_tower"
+      }
+    },
+    "ch4_03_kobold_camp": {
+      "name": "Kobold Camp",
+      "read_aloud": "Skittering sounds and whispers come from inside this ruined tower. Gaps in the stone are patched over with wooden planks and threadbare cloth.",
+      "dm_secrets": "The kobolds are preparing for Sparkrender's ritual and are hostile to intruders.",
+      "checks": [
+        {
+          "skill": "Charisma (Intimidation)",
+          "dc": 13,
+          "success": "Convinces the kobolds to back down.",
+          "failure": "The kobolds remain hostile."
+        }
+      ],
+      "monsters": [
+        {
+          "name": "Kobold",
+          "ac": 12,
+          "hp": 5,
+          "dex_mod": 2,
+          "attack_bonus": 4,
+          "damage_dice": "1d4+2"
+        },
+        {
+          "name": "Kobold",
+          "ac": 12,
+          "hp": 5,
+          "dex_mod": 2,
+          "attack_bonus": 4,
+          "damage_dice": "1d4+2"
+        },
+        {
+          "name": "Kobold",
+          "ac": 12,
+          "hp": 5,
+          "dex_mod": 2,
+          "attack_bonus": 4,
+          "damage_dice": "1d4+2"
+        },
+        {
+          "name": "Winged Kobold",
+          "ac": 13,
+          "hp": 7,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        },
+        {
+          "name": "Winged Kobold",
+          "ac": 13,
+          "hp": 7,
+          "dex_mod": 3,
+          "attack_bonus": 5,
+          "damage_dice": "1d4+3"
+        }
+      ],
+      "exits": {
+        "bridge_to_rotunda": "ch4_02_rotunda"
+      }
+    },
+    "ch4_04_isolated_study": {
+      "name": "Isolated Study",
+      "read_aloud": "The rhythm of the waves below echoes throughout this cramped tower. Part of the floor has crumbled away, dropping off into a chamber below. Amid the rubble, collapsed bookcases jut out at odd angles, and moldering books are strewn across the floor.",
+      "dm_secrets": "The journal contains a clue to unlocking the hidden entrance in the observatory tower.",
+      "checks": [
+        {
+          "skill": "Wisdom (Perception)",
+          "dc": 15,
+          "success": "Notices the arcane rune on the journal's lock.",
+          "failure": "Does not notice the rune."
+        }
+      ],
+      "monsters": [],
+      "exits": {
+        "bridge_to_rotunda": "ch4_02_rotunda"
+      }
+    },
+    "ch4_05_observatory_tower": {
+      "name": "Observatory Tower",
+      "read_aloud": "Rays of light dance across the remains of this tower's stained glass dome, making iridescent colors shimmer across the crumbled marble walls. Gilded lines and jeweled inlays form a detailed star map spanning the dusty floor. Four alabaster statues of scholars stand around the perimeter of the room, their expressions worn with time. Each ten-foot-tall statue is pointing or gesturing in a different direction.",
+      "dm_secrets": "The statues must be rotated to point at the Dragon of Dawn constellation to unlock the hidden entrance.",
+      "checks": [
+        {
+          "skill": "Dexterity (Stealth)",
+          "dc": 14,
+          "success": "Avoids waking Sparkrender while moving around the area.",
+          "failure": "Wakes Sparkrender."
+        }
+      ],
+      "monsters": [
+        {
+          "name": "Sparkrender (Blue Dragon Wyrmling)",
+          "ac": 17,
+          "hp": 52,
+          "dex_mod": 0,
+          "attack_bonus": 5,
+          "damage_dice": "1d10+3"
+        }
+      ],
+      "exits": {
+        "stairs_to_library": "ch4_06_secret_library",
+        "return_to_rotunda": "ch4_02_rotunda"
+      }
+    },
+    "ch4_06_secret_library": {
+      "name": "Secret Library",
+      "read_aloud": "Stale air heavy with the smell of old parchment floods your nostrils. The walls are lined with shelves stuffed full of old tomes and yellowing scrolls. Glass cases, toppled over and shattered, have strewn their contents across the stone floor. The sound of splintering wood echoes through the space, and a moment later you see an agitated bronze dragon the size of a bear, picking himself up from the wreckage of the old desk he apparently crashed into.",
+      "dm_secrets": "Aidron is trapped here by Sparkrender and needs help to escape.",
+      "checks": [],
+      "monsters": [
+        {
+          "name": "Aidron (Bronze Dragon Wyrmling)",
+          "ac": 17,
+          "hp": 32,
+          "dex_mod": 0,
+          "attack_bonus": 5,
+          "damage_dice": "1d10+3"
+        }
+      ],
+      "exits": {
+        "stairs_to_observatory_tower": "ch4_05_observatory_tower"
+      }
     }
   }
 }

@@ -1,15 +1,31 @@
 {
-  "current_node": "node_01",
-  "in_combat": false,
+  "current_node": "node_02_dragons_rest",
+  "combat": {
+    "active": false,
+    "round_num": 1,
+    "turn_index": 0,
+    "order": []
+  },
   "characters": [
     {
       "name": "Valen",
       "char_class": "Fighter",
-      "hp": 12,
+      "hp": 8,
       "max_hp": 12,
       "ac": 16,
-      "modifiers": { "Athletics": 5, "Perception": 1, "Stealth": -1 },
-      "inventory": ["Longsword", "Shield", "Potion of Healing"]
+      "dex_mod": 1,
+      "modifiers": {
+        "Athletics": 5,
+        "Perception": 1,
+        "Stealth": -1
+      },
+      "inventory": [
+        "Longsword",
+        "Shield",
+        "Potion of Healing",
+        "50 gold pieces",
+        "Beautifully crafted dagger"
+      ]
     },
     {
       "name": "Lyra",
@@ -17,8 +33,20 @@
       "hp": 8,
       "max_hp": 8,
       "ac": 12,
-      "modifiers": { "Arcana": 5, "Investigation": 5, "Perception": 2 },
-      "inventory": ["Quarterstaff", "Spellbook", "Torch"]
+      "dex_mod": 2,
+      "modifiers": {
+        "Arcana": 5,
+        "Investigation": 5,
+        "Perception": 2
+      },
+      "inventory": [
+        "Quarterstaff",
+        "Spellbook",
+        "Torch",
+        "Shortbow",
+        "Quiver of arrows",
+        "Simple dagger"
+      ]
     }
   ]
 }

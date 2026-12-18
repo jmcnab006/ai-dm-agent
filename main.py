@@ -1,29 +1,49 @@
+import argparse
 import json
 import os
+import shutil
 from dotenv import load_dotenv
 from openai import OpenAI
-from rich.console import Console
-from rich.panel import Panel
+from rich.columns import Columns
 from rich.table import Table
+from textual import work
+from textual.app import App, ComposeResult
+from textual.containers import Vertical, VerticalScroll
+from textual.widgets import Footer, Header, Input, Static
 
-from state_manager import GameState
+from state_manager import DATA_DIR, PARTY_FILE, SESSION_FILE, GameState
 from tools import TOOL_DEFINITIONS, execute_tool
 
 load_dotenv()
-console = Console()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
 def build_system_prompt(state: GameState) -> str:
     return f"""You are an expert D&D 5e Dungeon Master running a structured adventure.
 
-CRITICAL RULES:
-1. Never roll dice on behalf of the players. When an action requires an ability check, saving throw, or player attack roll, state the exact character, skill/roll type, and DC (e.g., "Valen, roll a DC 13 Perception check"), then STOP generating immediately and wait for the player's response.
-2. Never reveal `dm_secrets` unless the players uncover them through successful checks or actions.
-3. Always use your provided tools (`update_hp`, `modify_inventory`, `move_to_node`, `roll_monster_attack`) to change game state or resolve enemy attacks. Never track HP or items purely in text.
-4. Keep narration atmospheric, concise, and focused on prompting the players' next choice.
+ADVENTURE OVERVIEW & STORY ARC (DM EYES ONLY — DO NOT DUMP ALL AT ONCE):
+{json.dumps(state.module.overview.model_dump(), indent=2)}
 
-CURRENT PARTY STATE:
+CRITICAL RULES:
+1. STORY & BACKSTORY INTEGRATION:
+   - Use the Adventure Overview to ground NPC motivations, foreshadow the main antagonist, and steer the party toward the `campaign_goals`.
+   - Never dump the entire backstory in a monologue; reveal lore organically through NPC conversations, clues, and successful checks.
+   - If players wander off-track, have NPCs or environmental clues nudge them back toward active campaign goals.
+2. DICE & PAUSE-FOR-ROLL:
+   - Never roll dice for players. When an action requires an ability check, saving throw, attack roll, or initiative roll, prompt the player(s) clearly with the exact skill and DC, then STOP generating immediately.
+3. COMBAT FLOW:
+   - When hostilities begin, ask all players to roll Initiative, then STOP.
+   - Once players provide their initiative rolls, call `start_combat`.
+   - Follow `combat.order` strictly using `combat.turn_index`:
+     * If the active combatant is a MONSTER (`is_player: false`), immediately resolve its turn using `roll_monster_attack` (and `update_hp` if it hits), then call `next_turn` until it reaches a living PLAYER's turn.
+     * If the active combatant is a PLAYER (`is_player: true`), prompt that specific player for their action and STOP.
+   - When a player hits a monster, ask for damage (if not yet rolled), call `damage_monster`, and then call `next_turn`.
+   - Once all monsters reach 0 HP, call `end_combat`.
+4. SECRETS & IMMERSION:
+   - Never reveal `dm_secrets` unless uncovered through checks or actions.
+   - Never mention JSON keys, node IDs (e.g., `node_01`, `ch1_02`), or raw exit keys (e.g., `path_up`, `north_door`) in your narration. Describe exits naturally in plain English and reserve exact IDs strictly for `move_to_node` tool calls.
+
+CURRENT PARTY & COMBAT STATE:
 {json.dumps(state.party.model_dump(), indent=2)}
 
 ACTIVE ADVENTURE NODE ({state.party.current_node}):
@@ -31,72 +51,293 @@ ACTIVE ADVENTURE NODE ({state.party.current_node}):
 """
 
 
-def render_party_hud(state: GameState) -> None:
-    table = Table(title=f"Location: {state.active_node.name}", show_header=True)
-    table.add_column("Character", style="cyan")
-    table.add_column("Class", style="magenta")
-    table.add_column("HP", style="green")
-    table.add_column("AC", style="yellow")
-    table.add_column("Inventory", style="white")
+def build_hud_renderable(state: GameState):
+    """Builds the Rich tables for Party and live Combat side-by-side at the top."""
+    party_table = Table(
+        title=f"{state.module.overview.title} — Location: {state.active_node.name}",
+        show_header=True,
+        expand=True,
+    )
+    party_table.add_column("Character", style="cyan")
+    party_table.add_column("Class", style="magenta")
+    party_table.add_column("HP", style="green")
+    party_table.add_column("AC", style="yellow")
+    party_table.add_column("Inventory", style="white")
 
     for c in state.party.characters:
-        table.add_row(c.name, c.char_class, f"{c.hp}/{c.max_hp}", str(c.ac), ", ".join(c.inventory))
-    console.print(table)
-
-
-def run_dm_turn(messages: list, state: GameState) -> str:
-    # Always refresh system prompt with latest JSON state
-    messages[0] = {"role": "system", "content": build_system_prompt(state)}
-
-    while True:
-        response = client.chat.completions.create(
-            model="gpt-4o",
-            messages=messages,
-            tools=TOOL_DEFINITIONS,
-            temperature=0.7
+        party_table.add_row(
+            c.name,
+            c.char_class,
+            f"{c.hp}/{c.max_hp}",
+            str(c.ac),
+            ", ".join(c.inventory),
         )
-        msg = response.choices[0].message
-        messages.append(msg)
 
-        if msg.tool_calls:
-            for call in msg.tool_calls:
-                args = json.loads(call.function.arguments)
-                result = execute_tool(call.function.name, args, state)
-                console.print(f"[dim][Tool: {call.function.name} -> {result}][/dim]")
-                messages.append({
-                    "role": "tool",
-                    "tool_call_id": call.id,
-                    "content": result
-                })
+    if not state.party.combat.active:
+        return party_table
+
+    combat_table = Table(
+        title=f"⚔️ COMBAT — Round {state.party.combat.round_num}",
+        border_style="red",
+        expand=True,
+    )
+    combat_table.add_column("Turn", style="bold yellow", width=4)
+    combat_table.add_column("Init", style="cyan", width=4)
+    combat_table.add_column("Combatant", style="white")
+    combat_table.add_column("HP", style="red")
+    combat_table.add_column("AC", style="yellow", width=4)
+
+    for idx, unit in enumerate(state.party.combat.order):
+        pointer = "▶" if idx == state.party.combat.turn_index else ""
+        status = "DEAD" if unit.hp == 0 else f"{unit.hp}/{unit.max_hp}"
+        style = "dim strike" if unit.hp == 0 else ("bold" if pointer else "")
+        combat_table.add_row(
+            pointer,
+            str(unit.initiative),
+            unit.name,
+            status,
+            str(unit.ac),
+            style=style,
+        )
+
+    return Columns([party_table, combat_table], equal=True, expand=True)
+
+
+def sanitize_narration(text: str, state: GameState) -> str:
+    """Strips any accidental raw exit keys or node IDs from DM output."""
+    cleaned = text
+    for exit_key in state.active_node.exits.keys():
+        readable = exit_key.replace("_", " ")
+        cleaned = cleaned.replace(f'"{exit_key}"', readable)
+        cleaned = cleaned.replace(f"`{exit_key}`", readable)
+        cleaned = cleaned.replace(exit_key, readable)
+    for node_id in state.module.nodes.keys():
+        cleaned = cleaned.replace(f'"{node_id}"', "")
+        cleaned = cleaned.replace(f"`{node_id}`", "")
+        cleaned = cleaned.replace(node_id, "")
+    return cleaned
+
+
+class DungeonMasterApp(App):
+    TITLE = "D&D 5e AI Dungeon Master"
+    BINDINGS = [
+        ("ctrl+d", "toggle_debug", "Toggle Debug Logs"),
+    ]
+    CSS = """
+    Screen {
+        layout: vertical;
+    }
+    #hud-panel {
+        dock: top;
+        height: auto;
+        max-height: 45%;
+        padding: 0 1;
+        border-bottom: heavy $accent;
+        background: $surface;
+    }
+    #story-log {
+        height: 1fr;
+        padding: 1 2;
+        scrollbar-gutter: stable;
+    }
+    .dm-box {
+        border: round $primary;
+        padding: 1 2;
+        margin-bottom: 1;
+        background: $surface;
+    }
+    .debug-box {
+        border: dashed $warning;
+        padding: 0 1;
+        margin-bottom: 1;
+        color: $text-muted;
+        background: $boost;
+    }
+    .player-msg {
+        margin: 1 0;
+        color: $success;
+    }
+    #input-bar {
+        dock: bottom;
+        padding: 0 1;
+        height: auto;
+        background: $surface;
+        border-top: solid $primary;
+    }
+    Input {
+        width: 100%;
+    }
+    """
+
+    def __init__(self, debug: bool = False):
+        super().__init__()
+        self.debug_mode = debug
+        self.game_state = GameState()
+        self.messages = [{"role": "system", "content": build_system_prompt(self.game_state)}]
+
+    def compose(self) -> ComposeResult:
+        yield Header(show_clock=True)
+        yield Static(build_hud_renderable(self.game_state), id="hud-panel")
+        yield VerticalScroll(id="story-log")
+        with Vertical(id="input-bar"):
+            yield Input(
+                placeholder="Describe your action, enter rolls, or type /debug, /newgame, quit...",
+                id="action-input",
+            )
+        yield Footer()
+
+    def append_story_widget(self, widget: Static) -> None:
+        log = self.query_one("#story-log", VerticalScroll)
+        log.mount(widget)
+        log.scroll_end(animate=False)
+
+    def on_mount(self) -> None:
+        saved_history = self.game_state.load_history()
+
+        if saved_history:
+            self.messages.extend(saved_history)
+            for msg in saved_history:
+                role = msg.get("role")
+                content = msg.get("content")
+                if role == "user" and content:
+                    self.append_story_widget(
+                        Static(f"[bold]Party Action >[/bold] {content}", classes="player-msg")
+                    )
+                elif role == "assistant" and content:
+                    box = Static(content, classes="dm-box")
+                    box.border_title = "Dungeon Master"
+                    self.append_story_widget(box)
+            self.append_story_widget(
+                Static("[dim italic]--- Session restored from save ---[/dim italic]")
+            )
         else:
-            return msg.content or ""
+            hook = self.game_state.module.overview.player_hook.strip()
+            read_aloud = self.game_state.active_node.read_aloud.strip()
+            opening = f"{hook}\n\n{read_aloud}" if hook else read_aloud
 
+            box = Static(opening, classes="dm-box")
+            box.border_title = "Dungeon Master"
+            self.append_story_widget(box)
 
-def main():
-    state = GameState()
-    messages = [{"role": "system", "content": build_system_prompt(state)}]
+            self.messages.append({"role": "assistant", "content": opening})
+            self.game_state.save_history(self.messages)
 
-    console.print(Panel.fit("[bold gold1]D&D 5e AI Dungeon Master[/bold gold1]\nType 'quit' to exit.", border_style="gold1"))
-    render_party_hud(state)
+        self.query_one("#action-input", Input).focus()
 
-    # Opening narration
-    console.print(Panel(state.active_node.read_aloud, title="Dungeon Master", border_style="blue"))
-    messages.append({"role": "assistant", "content": state.active_node.read_aloud})
+    def refresh_hud(self) -> None:
+        hud = self.query_one("#hud-panel", Static)
+        hud.update(build_hud_renderable(self.game_state))
 
-    while True:
-        user_input = console.input("\n[bold green]Party Action > [/bold green]").strip()
-        if user_input.lower() in {"quit", "exit"}:
-            break
-        if not user_input:
-            continue
+    def action_toggle_debug(self) -> None:
+        self.debug_mode = not self.debug_mode
+        state_label = "[bold green]ON[/bold green]" if self.debug_mode else "[bold red]OFF[/bold red]"
+        self.append_story_widget(Static(f"[dim]Debug tool output is now {state_label}.[/dim]"))
 
-        messages.append({"role": "user", "content": user_input})
-        reply = run_dm_turn(messages, state)
+    async def on_input_submitted(self, event: Input.Submitted) -> None:
+        user_text = event.value.strip()
+        if not user_text:
+            return
 
-        render_party_hud(state)
-        console.print(Panel(reply, title="Dungeon Master", border_style="blue"))
+        event.input.value = ""
+        cmd = user_text.lower()
+
+        if cmd in {"quit", "exit"}:
+            self.exit()
+            return
+
+        if cmd == "/debug":
+            self.action_toggle_debug()
+            return
+
+        if cmd == "/newgame":
+            template = DATA_DIR / "party_template.json"
+            if template.exists():
+                shutil.copy(template, PARTY_FILE)
+            if SESSION_FILE.exists():
+                SESSION_FILE.unlink()
+            self.exit(message="Save cleared! Run 'python main.py' to start a new campaign.")
+            return
+
+        self.append_story_widget(
+            Static(f"[bold]Party Action >[/bold] {user_text}", classes="player-msg")
+        )
+        self.messages.append({"role": "user", "content": user_text})
+        self.game_state.save_history(self.messages)
+
+        event.input.disabled = True
+        event.input.placeholder = "Dungeon Master is thinking..."
+        self.process_dm_turn()
+
+    @work(exclusive=True, thread=True)
+    def process_dm_turn(self) -> None:
+        input_box = self.query_one("#action-input", Input)
+        self.messages[0] = {"role": "system", "content": build_system_prompt(self.game_state)}
+
+        try:
+            while True:
+                response = client.chat.completions.create(
+                    model="gpt-4o",
+                    messages=self.messages,
+                    tools=TOOL_DEFINITIONS,
+                    temperature=0.7,
+                )
+                msg = response.choices[0].message
+                self.messages.append(msg)
+                self.game_state.save_history(self.messages)
+
+                if msg.tool_calls:
+                    for call in msg.tool_calls:
+                        args = json.loads(call.function.arguments)
+                        result = execute_tool(call.function.name, args, self.game_state)
+
+                        if self.debug_mode:
+                            debug_text = (
+                                f"[bold yellow]TOOL CALL:[/bold yellow] {call.function.name}({json.dumps(args)})\n"
+                                f"[bold cyan]RESULT:[/bold cyan]    {result}"
+                            )
+
+                            def render_debug(text: str = debug_text):
+                                box = Static(text, classes="debug-box")
+                                box.border_title = "Debug"
+                                self.append_story_widget(box)
+
+                            self.call_from_thread(render_debug)
+
+                        self.call_from_thread(self.refresh_hud)
+                        self.messages.append({
+                            "role": "tool",
+                            "tool_call_id": call.id,
+                            "content": result,
+                        })
+                        self.game_state.save_history(self.messages)
+                else:
+                    raw_reply = msg.content or ""
+                    clean_reply = sanitize_narration(raw_reply, self.game_state)
+
+                    def render_dm_box(text: str = clean_reply):
+                        box = Static(text, classes="dm-box")
+                        box.border_title = "Dungeon Master"
+                        self.append_story_widget(box)
+                        self.refresh_hud()
+
+                    self.call_from_thread(render_dm_box)
+                    break
+        except Exception as e:
+            self.call_from_thread(
+                self.append_story_widget,
+                Static(f"[bold red]Error:[/bold red] {e}"),
+            )
+        finally:
+            def reenable_input():
+                input_box.disabled = False
+                input_box.placeholder = "Describe your action, enter rolls, or type /debug, /newgame, quit..."
+                input_box.focus()
+
+            self.call_from_thread(reenable_input)
 
 
 if __name__ == "__main__":
-    main()
-
+    parser = argparse.ArgumentParser(description="Run the D&D 5e AI Dungeon Master CLI")
+    parser.add_argument("--debug", action="store_true", help="Start with tool JSON debug output enabled")
+    args = parser.parse_args()
+    DungeonMasterApp(debug=args.debug).run()
