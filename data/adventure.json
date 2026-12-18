@@ -1,0 +1,37 @@
+{
+  "node_01": {
+    "name": "Collapsed Watchtower",
+    "read_aloud": "Cold rain lashes the broken stonework of the old watchtower. An ironbound chest sits half-buried in rubble near a crumbling staircase leading north.",
+    "dm_secrets": "A thin tripwire is strung across the rubble in front of the chest (Perception DC 13 to spot). Triggering it fires a poison dart (+5 to hit, 1d4+2 piercing damage). A Goblin Scout hides behind a toppled pillar.",
+    "checks": [
+      {
+        "skill": "Perception",
+        "dc": 13,
+        "success": "You spot a taut tripwire attached to the chest and a pair of yellow eyes peering from behind a pillar.",
+        "failure": "Nothing seems out of the ordinary besides the rain and rubble."
+      },
+      {
+        "skill": "Athletics",
+        "dc": 12,
+        "success": "You heave the heavy rubble clear of the chest.",
+        "failure": "The wet stones slip from your grip."
+      }
+    ],
+    "monsters": [
+      { "name": "Goblin Scout", "ac": 15, "hp": 7, "attack_bonus": 4, "damage_dice": "1d6+2" }
+    ],
+    "exits": {
+      "north": "node_02"
+    }
+  },
+  "node_02": {
+    "name": "Upper Belfry",
+    "read_aloud": "The stairs open into a drafty belfry. A cracked bronze bell hangs overhead, and a leather satchel rests on a wooden crate.",
+    "dm_secrets": "The satchel contains 25 gold pieces and a Silver Key. No monsters are here.",
+    "checks": [],
+    "monsters": [],
+    "exits": {
+      "south": "node_01"
+    }
+  }
+}

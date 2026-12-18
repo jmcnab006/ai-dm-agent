@@ -1,0 +1,24 @@
+{
+  "current_node": "node_01",
+  "in_combat": false,
+  "characters": [
+    {
+      "name": "Valen",
+      "char_class": "Fighter",
+      "hp": 12,
+      "max_hp": 12,
+      "ac": 16,
+      "modifiers": { "Athletics": 5, "Perception": 1, "Stealth": -1 },
+      "inventory": ["Longsword", "Shield", "Potion of Healing"]
+    },
+    {
+      "name": "Lyra",
+      "char_class": "Wizard",
+      "hp": 8,
+      "max_hp": 8,
+      "ac": 12,
+      "modifiers": { "Arcana": 5, "Investigation": 5, "Perception": 2 },
+      "inventory": ["Quarterstaff", "Spellbook", "Torch"]
+    }
+  ]
+}
