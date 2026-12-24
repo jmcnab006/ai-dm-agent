@@ -31,8 +31,8 @@
         "Bedroll",
         "Mess kit",
         "Tinderbox",
-        "10 Torches",
-        "10 Rations",
+        "Torches (10)",
+        "Rations (11)",
         "Waterskin",
         "50ft of Hemp Rope",
         "Carpenters Tools",
@@ -75,16 +75,16 @@
       "level": 4,
       "speed": 25,
       "inventory": [
-        "Healers Kit(3)",
-        "Potion Vials(1)",
+        "Healers Kit (3)",
+        "Potion Vials (1)",
         "Backpack",
         "Bedroll",
         "Mess kit",
         "Tinderbox",
-        "10 Torches",
-        "10 Rations",
+        "Torches (9)",
+        "Rations (8)",
         "Waterskin",
-        "50ft of Hemp Rope",
+        "Hemp Rope (50)",
         "Warhammer",
         "Smith's tools",
         "Alchemist supplies",
@@ -119,10 +119,9 @@
           "id": "battleaxe-hew",
           "name": "Battleaxe +1",
           "quantity": 1,
-          "value_gp": 120,
+          "value_gp": 120.0,
           "description": "Hew is a magical battle axe designed to be a bane of plants and deal max damage to plants."
         }
-
       ],
       "personality": "I don't want to part with my money easily and will haggle tirelessly to get the best deal possible.",
       "flaw": "I am quick to assume someone is lying to cheat me.",
@@ -148,7 +147,7 @@
       "level": 3,
       "speed": 30,
       "inventory": [
-        "Shortsword(2)",
+        "Shortsword (2)",
         "Burglar's Pack",
         "Leather Armor",
         "Thieves Tools",
@@ -156,7 +155,7 @@
         "Pet mouse",
         "Pouch",
         "Small knife",
-        "Daggers(4)",
+        "Dagger (4)",
         "Scimitar"
       ],
       "currency": {
