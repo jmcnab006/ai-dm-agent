@@ -1,3 +1,10 @@
+# Interactive terminal frontend for the D&D 5e AI Dungeon Master.
+#
+# Responsibilities: render the party/combat dashboard, capture player actions,
+# assemble the model's private adventure context, dispatch model-requested tools,
+# and persist the conversation after each meaningful message. Game rules and
+# disk serialization belong to tools.py and state_manager.py respectively.
+# The module-level OpenAI client reads OPENAI_API_KEY from the environment/.env.
 import argparse
 import json
 import os
@@ -18,6 +25,14 @@ load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
+# Construct the authoritative system instructions sent before every model turn.
+# The prompt includes the overall story arc, current player/combat snapshot and
+# active room. The overview and DM secrets are private model context, NOT a
+# player-facing transcript; their disclosure is controlled by prompt instructions.
+# Rebuilding before each request ensures tool-driven state changes are reflected
+# in the next generation, though it does not independently enforce 5e rules.
+# Args: state is the currently loaded, mutable campaign GameState.
+# Returns: a complete system-role prompt string; it does not perform an API call.
 def build_system_prompt(state: GameState) -> str:
     return f"""You are an expert D&D 5e Dungeon Master running a structured adventure.
 
@@ -51,6 +66,13 @@ ACTIVE ADVENTURE NODE ({state.party.current_node}):
 """
 
 
+# Build the Rich object displayed in the pinned status panel.
+# The default view lists every character's class, current/max HP, AC and items.
+# During combat, a second table presents round, initiative order and active turn.
+# Combatant HP is a snapshot maintained by tools.py; player HP synchronization
+# occurs through update_hp, not by recomputing it on every render.
+# Args: state provides party members, current room and optional combat ordering.
+# Returns: one Rich Table, or two Tables wrapped in Rich Columns.
 def build_hud_renderable(state: GameState):
     """Builds the Rich tables for Party and live Combat side-by-side at the top."""
     party_table = Table(
@@ -103,6 +125,12 @@ def build_hud_renderable(state: GameState):
     return Columns([party_table, combat_table], equal=True, expand=True)
 
 
+# Remove internal graph identifiers from human-readable DM narration.
+# Substitute active-room exit keys with spaced display labels, then remove every
+# adventure node ID. This is a presentation safeguard rather than a security
+# boundary: simple substring replacement may also affect coincidental prose.
+# Args: text is untrusted model narration; state supplies IDs/exit names.
+# Returns: a cleaned copy; neither the conversation history nor state is changed.
 def sanitize_narration(text: str, state: GameState) -> str:
     """Strips any accidental raw exit keys or node IDs from DM output."""
     cleaned = text
@@ -118,6 +146,12 @@ def sanitize_narration(text: str, state: GameState) -> str:
     return cleaned
 
 
+# Textual application coordinating user input, rendering, and LLM tool calls.
+# The HUD is docked at the top and the input at the bottom; the story log scrolls
+# between them. Worker-thread operations marshal widget updates back to Textual's
+# UI thread via call_from_thread, avoiding direct cross-thread UI mutation.
+# Persistent game state is loaded once on construction, with history restored
+# at mount time. A new campaign currently requires resetting fixed data paths.
 class DungeonMasterApp(App):
     TITLE = "D&D 5e AI Dungeon Master"
     BINDINGS = [
@@ -169,12 +203,21 @@ class DungeonMasterApp(App):
     }
     """
 
+    # Initialize Textual, load party/module JSON and seed the conversation.
+    # The first message is always the system prompt; load_history() later adds
+    # previously persisted user/assistant/tool exchanges after that first entry.
+    # Args: debug enables rendering of model tool arguments and tool results.
+    # Raises: file/JSON/Pydantic errors when mandatory state cannot be loaded.
     def __init__(self, debug: bool = False):
         super().__init__()
         self.debug_mode = debug
         self.game_state = GameState()
         self.messages = [{"role": "system", "content": build_system_prompt(self.game_state)}]
 
+    # Declare the fixed widget hierarchy consumed by query_one() elsewhere.
+    # Widget IDs are integration points: renaming them requires updating all
+    # selectors in the input handler, renderer and model worker.
+    # Yields: header, live HUD, scrollable transcript, action input, and footer.
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
         yield Static(build_hud_renderable(self.game_state), id="hud-panel")
@@ -186,11 +229,20 @@ class DungeonMasterApp(App):
             )
         yield Footer()
 
+    # Append one player/DM/debug widget to the scrolling transcript and follow
+    # the newest entry. This method must execute on the Textual UI thread;
+    # background tasks schedule it through self.call_from_thread().
     def append_story_widget(self, widget: Static) -> None:
         log = self.query_one("#story-log", VerticalScroll)
         log.mount(widget)
         log.scroll_end(animate=False)
 
+    # Restore a prior conversation or initialize the opening narration.
+    # User and assistant messages are re-rendered from session_history.json;
+    # non-display roles (tool exchanges) stay in messages for model continuity.
+    # With no saved session, present the story hook plus initial room read-aloud,
+    # save that opening as an assistant message, and focus the input control.
+    # Note: the opening is not an LLM response and incurs no model API request.
     def on_mount(self) -> None:
         saved_history = self.game_state.load_history()
 
@@ -224,15 +276,28 @@ class DungeonMasterApp(App):
 
         self.query_one("#action-input", Input).focus()
 
+    # Rebuild the party/combat status from the latest in-memory GameState.
+    # Call after any model tool mutates HP, inventory, location or combat order.
     def refresh_hud(self) -> None:
         hud = self.query_one("#hud-panel", Static)
         hud.update(build_hud_renderable(self.game_state))
 
+    # Toggle inspection of model tool invocations and structured tool results.
+    # This affects only future debug widgets, not persistence or combat behavior;
+    # it is reachable via Ctrl+D and the /debug input command.
     def action_toggle_debug(self) -> None:
         self.debug_mode = not self.debug_mode
         state_label = "[bold green]ON[/bold green]" if self.debug_mode else "[bold red]OFF[/bold red]"
         self.append_story_widget(Static(f"[dim]Debug tool output is now {state_label}.[/dim]"))
 
+    # Handle a submitted terminal prompt on the Textual event loop.
+    # Blank entries are ignored. quit/exit close the app, /debug changes UI
+    # verbosity, and /newgame optionally restores party_template.json before
+    # deleting saved dialogue. Other text becomes an actual player turn: display
+    # it, persist it, disable concurrent input and start the exclusive worker.
+    # Do not add new slash commands below the generic player-action branch;
+    # otherwise their text will be sent to the model as in-world narration.
+    # Args: event contains the submitted Input widget and its current value.
     async def on_input_submitted(self, event: Input.Submitted) -> None:
         user_text = event.value.strip()
         if not user_text:
@@ -268,12 +333,25 @@ class DungeonMasterApp(App):
         event.input.placeholder = "Dungeon Master is thinking..."
         self.process_dm_turn()
 
+    # Execute a complete assistant turn on a Textual background worker thread.
+    # Replace the leading system prompt with current world state, request a
+    # Chat Completions response, append/persist the assistant message, and either
+    # execute every requested tool or display its final prose. If tools were
+    # requested, repeat the API call so the model can observe tool responses.
+    # Tool calls use execute_tool() to mutate durable state and return JSON text;
+    # display updates are marshaled to the UI thread. The exclusive work decorator
+    # prevents overlapping instances of this particular worker.
+    # Exceptions render an error in the transcript; finally always re-enables
+    # input. The loop has no explicit tool-call or token budget at present.
     @work(exclusive=True, thread=True)
     def process_dm_turn(self) -> None:
         input_box = self.query_one("#action-input", Input)
         self.messages[0] = {"role": "system", "content": build_system_prompt(self.game_state)}
 
         try:
+            # An assistant response may contain tool calls rather than narration.
+            # Continue until a response arrives without tool calls, preserving
+            # assistant/tool call IDs in history for subsequent model requests.
             while True:
                 response = client.chat.completions.create(
                     model="gpt-4o",
@@ -285,6 +363,9 @@ class DungeonMasterApp(App):
                 self.messages.append(msg)
                 self.game_state.save_history(self.messages)
 
+                # Process each model-requested operation in order. The model
+                # chooses tool names/arguments; execute_tool performs mutations
+                # and reports errors as JSON rather than throwing for all cases.
                 if msg.tool_calls:
                     for call in msg.tool_calls:
                         args = json.loads(call.function.arguments)
@@ -336,6 +417,8 @@ class DungeonMasterApp(App):
             self.call_from_thread(reenable_input)
 
 
+# Entrypoint deliberately exposes only --debug. Adventure, party and session
+# filenames and the gpt-4o runtime model are still hard-coded in this version.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run the D&D 5e AI Dungeon Master CLI")
     parser.add_argument("--debug", action="store_true", help="Start with tool JSON debug output enabled")

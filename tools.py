@@ -1,9 +1,18 @@
+# Model-callable actions that enforce and persist selected game mechanics.
+# TOOL_DEFINITIONS is the OpenAI Chat Completions JSON tool schema; execute_tool
+# is the local dispatcher implementing the same names and argument contracts.
+# This separation prevents the model from editing party.json directly, but the
+# dispatcher currently trusts some model-supplied values without validation.
 import json
 import random
 import re
 from typing import Dict
 from state_manager import Combatant, CombatState, GameState
 
+# Public tool catalog exposed on every DM model request. Descriptions guide
+# model selection; parameters are JSON-schema shapes, not Python validators.
+# When adding an operation, update this catalog AND execute_tool below; keep
+# parameter names in sync or the model will request unsupported arguments.
 TOOL_DEFINITIONS = [
     {
         "type": "function",
@@ -120,6 +129,12 @@ TOOL_DEFINITIONS = [
 ]
 
 
+# Evaluate simple tabletop dice notation such as 2d6+3 or 1d8-1.
+# Strip whitespace, parse the first matching dice expression, sum uniform
+# randint rolls and apply the optional integer modifier. Unsupported notation
+# returns zero (rather than raising), and re.match does not require consuming
+# trailing text. It is not a general dice expression evaluator or parser.
+# Args: notation is a dice string; returns the rolled integer total.
 def _roll_dice(notation: str) -> int:
     match = re.match(r"(\d+)d(\d+)([+-]\d+)?", notation.replace(" ", ""))
     if not match:
@@ -128,7 +143,17 @@ def _roll_dice(notation: str) -> int:
     return sum(random.randint(1, sides) for _ in range(count)) + mod
 
 
+# Execute a single model-requested tool against the mutable campaign snapshot.
+# Dispatch is name-based; each branch returns a JSON-encoded result/error for
+# the assistant's next turn. Mutating branches call save_party() to persist HP,
+# inventory, room and initiative changes; roll_monster_attack is informational
+# and requires a separate update_hp call to apply damage to player state.
+# Args: name must match TOOL_DEFINITIONS; args contains model-supplied values;
+# state is the live GameState. Returns JSON text, not a Python result object.
+# Limitations: inputs are not universally range-checked; damage/initiative may
+# be model-controlled, and only some gameplay constraints are enforced here.
 def execute_tool(name: str, args: dict, state: GameState) -> str:
+    # Build an initiative roster from party sheets and current-room monsters. Missing player initiative totals are silently rolled here, even though the DM prompt asks players to roll. Duplicate monster names get numeric suffixes.
     if name == "start_combat":
         combatants = []
         player_inits: Dict[str, int] = args["player_initiatives"]
@@ -180,6 +205,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             }
         )
 
+    # Advance the circular initiative pointer, skip combatants at zero HP, and increment the round when wrapping. A completely defeated roster produces no_living_combatants.
     if name == "next_turn":
         combat = state.party.combat
         if not combat.active or not combat.order:
@@ -201,11 +227,13 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 )
         return json.dumps({"status": "no_living_combatants"})
 
+    # Reset combat to its initial inactive state. The model is responsible for deciding when all foes are gone; this branch does not independently verify victory.
     if name == "end_combat":
         state.party.combat = CombatState(active=False)
         state.save_party()
         return json.dumps({"status": "combat_ended"})
 
+    # Find a current non-player combatant by case-insensitive display name. Clamp its remaining HP at zero. Negative damage is not rejected here and can increase HP.
     if name == "damage_monster":
         for c in state.party.combat.order:
             if not c.is_player and c.name.lower() == args["monster_name"].lower():
@@ -221,6 +249,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 )
         return json.dumps({"error": f"Monster '{args['monster_name']}' not found in active combat"})
 
+    # Apply signed damage/healing to a party character, clamp within 0..max_hp and mirror HP into the active combat copy to keep the HUD consistent.
     if name == "update_hp":
         for char in state.party.characters:
             if char.name.lower() == args["character_name"].lower():
@@ -232,6 +261,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 return json.dumps({"status": "ok", "character": char.name, "new_hp": char.hp})
         return json.dumps({"error": "Character not found"})
 
+    # Mutate the player inventory list. Adds append items; removes delete the first exact matching item if present. No item counts, weights, or duplicate detection are implemented.
     if name == "modify_inventory":
         for char in state.party.characters:
             if char.name.lower() == args["character_name"].lower():
@@ -243,6 +273,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 return json.dumps({"status": "ok", "inventory": char.inventory})
         return json.dumps({"error": "Character not found"})
 
+    # Change location only when combat is inactive and the requested node exists. Current code does not check whether the node is reachable through an exit from the current room.
     if name == "move_to_node":
         if state.party.combat.active:
             return json.dumps(
@@ -255,6 +286,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             return json.dumps({"status": "ok", "new_node": state.active_node.model_dump()})
         return json.dumps({"error": f"Node {next_id} does not exist"})
 
+    # Roll a monster attack against supplied AC, honoring natural 1 miss and natural 20 hit. Critical hits roll damage twice; the returned damage does not itself modify target HP.
     if name == "roll_monster_attack":
         d20 = random.randint(1, 20)
         total_hit = d20 + args["attack_bonus"]

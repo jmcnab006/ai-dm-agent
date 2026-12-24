@@ -1,3 +1,8 @@
+# Integrity checker and optional graph repair tool for structured adventures.
+# Ordinary validation runs locally without an OpenAI request. --fix can modify
+# the adventure file and invoke GPT-4o to propose links for unreachable areas;
+# always review the diff, because legitimate one-way exits and deliberate
+# chapter isolation may be changed by automatic repairs.
 import argparse
 import json
 import sys
@@ -18,6 +23,8 @@ load_dotenv()
 console = Console()
 
 
+# Typed proposed edge from a currently reachable scene to a disconnected root.
+# Each proposal includes an optional reverse edge name for two-way navigation.
 class SuggestedConnection(BaseModel):
     from_node_id: str = Field(description="Existing reachable node ID (usually the central hub like ch1_02_dragons_rest)")
     exit_name: str = Field(description="Clean snake_case exit name, e.g., 'trail_to_seagrow_caves'")
@@ -25,10 +32,18 @@ class SuggestedConnection(BaseModel):
     return_exit_name: str = Field(description="Clean snake_case return exit name, e.g., 'trail_to_dragons_rest'")
 
 
+# Structured LLM response containing zero or more repair edge proposals.
 class GraphRepairPlan(BaseModel):
     connections: List[SuggestedConnection]
 
 
+# Read an adventure from a chosen path and select the graph traversal origin.
+# Accept both canonical {overview,nodes} and older flat node-map formats.
+# Start-node precedence: explicit --start, party.json current_node, then first
+# module node; invalid requested starts fall back with a console warning.
+# Args: adventure_path and party_path are filesystem paths; override_start is
+# an optional explicit node ID. Returns: (typed AdventureModule, start_node_id).
+# Raises file, JSON or validation errors for unusable adventures.
 def load_module_and_start(
     adventure_path: Path, party_path: Path, override_start: str | None
 ) -> Tuple[AdventureModule, str]:
@@ -66,6 +81,10 @@ def load_module_and_start(
     return module, start_node
 
 
+# Breadth-first traversal of directed exits starting at start_node.
+# Only existing targets are enqueued; invalid destination keys are handled
+# separately by analyze_graph. Complexity is O(nodes + exits).
+# Returns the set of node IDs a party can reach by following exit directions.
 def get_reachable_set(nodes: Dict[str, AdventureNode], start_node: str) -> Set[str]:
     visited: Set[str] = {start_node}
     queue = deque([start_node])
@@ -78,6 +97,10 @@ def get_reachable_set(nodes: Dict[str, AdventureNode], start_node: str) -> Set[s
     return visited
 
 
+# Find zero-inbound entry points within the currently unreachable subgraph.
+# Root candidates help the LLM connect entire detached sections with fewer
+# edges. If all nodes form a cycle, use the first unreachable node as fallback.
+# This is a heuristic, not a strongly-connected-component decomposition.
 def find_disconnected_roots(nodes: Dict[str, AdventureNode], unreachable: List[str]) -> List[str]:
     """Finds the entry nodes of disconnected clusters (nodes with no inbound links from other unreachable nodes)."""
     unreachable_set = set(unreachable)
@@ -92,11 +115,23 @@ def find_disconnected_roots(nodes: Dict[str, AdventureNode], unreachable: List[s
     return roots if roots else unreachable[:1]
 
 
+# Mutate the in-memory adventure graph to repair structural problems.
+# Phase 1 removes exits pointing to missing node IDs. Phase 2 optionally adds
+# return edges for every remaining one-way link. Phase 3 asks GPT-4o to connect
+# unreachable sections to a reachable parent; invalid proposals fall back to
+# a direct link from the start node. Repeat until all nodes are reachable.
+# Args: module is modified in place; start_node anchors traversal;
+# make_bidirectional controls automatic reverse-edge creation.
+# Returns: human-readable descriptions of changes for reporting.
+# Important: the caller, not this function, persists changes to disk; the
+# repair process can alter deliberately designed shortcuts or one-way routes.
 def auto_fix_module(module: AdventureModule, start_node: str, make_bidirectional: bool = True) -> List[str]:
     changes: List[str] = []
     nodes = module.nodes
 
     # 1. Prune broken links
+    # Remove dangling destinations first; subsequent traversal only follows
+    # valid graph edges, avoiding bogus destinations in LLM repair prompts.
     for nid, node in nodes.items():
         broken = [k for k, v in node.exits.items() if v not in nodes]
         for k in broken:
@@ -105,6 +140,8 @@ def auto_fix_module(module: AdventureModule, start_node: str, make_bidirectional
 
     # 2. Add missing return links so players cannot get trapped in one-way rooms
     if make_bidirectional:
+        # Iterate over a stable shallow copy of entries while adding reverse
+        # exits to destination nodes; do not replace existing named exit keys.
         for nid, node in list(nodes.items()):
             for direction, target_id in list(node.exits.items()):
                 target_node = nodes[target_id]
@@ -121,6 +158,8 @@ def auto_fix_module(module: AdventureModule, start_node: str, make_bidirectional
     reachable = get_reachable_set(nodes, start_node)
     unreachable = [nid for nid in nodes.keys() if nid not in reachable]
 
+    # Recompute reachability after every repair pass. The fallback guarantees
+    # progress when the model does not return a usable proposed connection.
     while unreachable:
         roots = find_disconnected_roots(nodes, unreachable)
         client = OpenAI()
@@ -184,6 +223,12 @@ Provide one SuggestedConnection per disconnected entry room.
     return changes
 
 
+# Produce an informational report without mutating module state.
+# Report dangling links, unreachable nodes, rooms with zero exits, one-way
+# transitions and missing major overview fields. Only broken/unreachable links
+# are fatal in main(); dead ends, one-way links and incomplete lore are warnings.
+# Args: module is a parsed adventure; start_node is the reachability origin.
+# Returns: a dictionary used by CLI Rich tables and exit-status selection.
 def analyze_graph(module: AdventureModule, start_node: str) -> dict:
     nodes = module.nodes
     broken_links: List[Tuple[str, str, str]] = []
@@ -231,6 +276,12 @@ def analyze_graph(module: AdventureModule, start_node: str) -> dict:
     }
 
 
+# CLI entrypoint for checking and optionally rewriting a module file.
+# --adventure/--party override file locations, --start overrides graph origin,
+# --fix enables mutation, and --no-bidirectional limits reverse-edge synthesis.
+# On --fix, save only if there were changes, then validate and print Rich tables.
+# Exit status 1 indicates broken links, unreachable areas or runtime failure;
+# report-only warnings do not change the exit status.
 def main():
     parser = argparse.ArgumentParser(
         description="Validate and auto-repair overview metadata, room connections, and reachability in adventure.json"
@@ -253,6 +304,8 @@ def main():
     try:
         module, start_node = load_module_and_start(args.adventure, args.party, args.start)
 
+        # Repairs are opt-in because they may change designer-intended paths;
+        # write the repaired graph before generating the final audit report.
         if args.fix:
             changes = auto_fix_module(
                 module,
@@ -333,5 +386,6 @@ def main():
         sys.exit(1)
 
 
+# Keep inspection helpers importable without executing the command-line tool.
 if __name__ == "__main__":
     main()

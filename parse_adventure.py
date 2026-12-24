@@ -1,3 +1,8 @@
+# Offline adventure importer: source prose/PDF -> structured D&D encounter graph.
+# This script uses the OpenAI API to interpret source material and Pydantic
+# Structured Outputs to constrain responses. It prepares data for main.py but
+# does not itself run a game. Review generated lore, stats and topology before
+# relying on them; model-extracted content can omit or invent details.
 import argparse
 import json
 import sys
@@ -19,6 +24,7 @@ client = OpenAI()
 
 
 # Strict Structured-Output models (OpenAI response_format forbids Dict[str, Any])
+# Temporary structured-output edge representation; direction labels and target IDs become the runtime exits dictionary after cross-reference filtering.
 class ExitEntry(BaseModel):
     direction: str = Field(
         description="Direction or door name, e.g., 'north_door', 'stairs_down', 'mountain_trail'"
@@ -26,6 +32,7 @@ class ExitEntry(BaseModel):
     target_node_id: str = Field(description="The target node_id this exit leads to")
 
 
+# Intermediate LLM response model for one scene. An exits list is used because the structured-output response requires explicit field models.
 class ParsedAdventureNode(BaseModel):
     name: str
     read_aloud: str
@@ -35,6 +42,7 @@ class ParsedAdventureNode(BaseModel):
     exits: List[ExitEntry]
 
 
+# Pairs a durable, prefixed node_id with its parsed scene, avoiding ambiguous scene names as graph identifiers.
 class ParsedNodeEntry(BaseModel):
     node_id: str = Field(
         description="Clean snake_case identifier prefixed with chapter/area, e.g., 'ch1_01_dragons_rest', 'ch2_01_fungal_grotto'"
@@ -42,11 +50,20 @@ class ParsedNodeEntry(BaseModel):
     node: ParsedAdventureNode
 
 
+# Structured response root, combining campaign overview and all generated scenes for the current input batch.
 class ParsedAdventure(BaseModel):
     overview: AdventureOverview
     nodes: List[ParsedNodeEntry]
 
 
+# Read one supported source document into plain text for the model.
+# PDF page arguments are one-based and end-inclusive from a caller perspective;
+# pypdf uses zero-based indices internally. Markdown/text are decoded as UTF-8,
+# and PDF page options are ignored for those formats. Scanned/image-only PDFs
+# may yield empty text because OCR is not performed by this function.
+# Args: file_path is .pdf/.md/.txt; start_page/end_page optionally constrain PDF.
+# Returns: concatenated text, with blank lines separating PDF pages.
+# Raises: FileNotFoundError/ValueError for invalid source or page range.
 def extract_text(
     file_path: Path,
     start_page: Optional[int] = None,
@@ -80,6 +97,16 @@ def extract_text(
         raise ValueError(f"Unsupported file format '{suffix}'. Use .pdf, .md, or .txt")
 
 
+# Ask GPT-4o to transform text into a typed overview and room graph.
+# The instructions separate player-visible descriptions from DM-only clues,
+# extract DC outcomes/creatures, and require prefixed node IDs. Previously
+# imported node IDs are supplied as potential destinations when appending.
+# Every generated exit is checked against generated OR existing IDs; broken
+# references are pruned with a warning instead of entering the output graph.
+# Args: raw_text is source material; existing_node_ids supports inter-chapter
+# links; prefix disambiguates IDs between repeated import batches.
+# Returns: (overview dictionary, {node_id: room_dictionary}).
+# Side effects: remote API usage/cost and Rich progress/warning output.
 def convert_to_adventure_module(
     raw_text: str,
     existing_node_ids: Optional[Set[str]] = None,
@@ -117,6 +144,8 @@ EXTRACTION RULES:
    - Map directional or named exits strictly using the `node_id` values defined in your output list or existing adventure IDs.
 {existing_context}"""
 
+    # Structured parsing constrains response shape but does not prove that
+    # synthesized stats, hidden clues or locations match the original module.
     with console.status("[bold cyan]Parsing adventure with GPT-4o Structured Outputs...[/bold cyan]"):
         completion = client.beta.chat.completions.parse(
             model="gpt-4o",
@@ -149,6 +178,11 @@ EXTRACTION RULES:
     return parsed.overview.model_dump(), nodes_dict
 
 
+# Combine chapter-level metadata without losing earlier campaign context.
+# Preserve already-populated scalar fields (except default title), but merge
+# list fields by insertion order with duplicates removed. Consequently later
+# chapters cannot intentionally replace an earlier nonempty storyline string.
+# Returns: a new overview dictionary; existing is not modified in place.
 def merge_overviews(existing: dict, incoming: dict) -> dict:
     """Preserves rich overview fields from earlier chapters while appending new NPCs/goals."""
     merged = dict(existing)
@@ -162,6 +196,13 @@ def merge_overviews(existing: dict, incoming: dict) -> dict:
     return merged
 
 
+# Command-line import orchestration and failure reporting.
+# --append reads any existing destination first and preserves old nodes, while
+# newly generated nodes with the same ID overwrite old definitions during merge.
+# --output only controls the converter's destination; main.py still loads the
+# fixed data/adventure.json unless code is changed or files are copied there.
+# Parsing is one API request per invocation, so large chapters may exceed model
+# context/output limits; use page ranges and separate batches where practical.
 def main():
     parser = argparse.ArgumentParser(
         description="Convert a D&D 5e Markdown or PDF adventure into data/adventure.json"
@@ -192,6 +233,8 @@ def main():
         existing_overview = AdventureOverview().model_dump()
         existing_nodes: Dict[str, dict] = {}
 
+        # Reuse existing nodes and lore only in explicit append mode. Flat
+        # legacy node dictionaries are accepted and upgraded on next write.
         if args.append and args.output.exists():
             with open(args.output, "r", encoding="utf-8") as f:
                 loaded = json.load(f)
@@ -235,5 +278,6 @@ def main():
         sys.exit(1)
 
 
+# Guard command-line execution so importers can reuse the helper functions.
 if __name__ == "__main__":
     main()
