@@ -6,3 +6,5 @@ venv/
 .DS_Store
 .idea
 data/session_history.json
+*.backup
+*.bak

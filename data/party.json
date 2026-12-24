@@ -99,12 +99,14 @@
       "flaw": "I am quick to assume someone is lying to cheat me.",
       "valuables": [
         {
+          "id": "gem-1",
           "name": "Gem",
           "quantity": 1,
           "value_gp": 10,
           "description": "Blue clear gemstone"
         },
         {
+          "id": "raw-material-bars-1",
           "name": "Raw material bars",
           "quantity": 4,
           "value_gp": 100,
