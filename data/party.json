@@ -1,10 +1,41 @@
 {
-  "current_node": "ch1_01_beach",
+  "current_node": "ch1_02_dragons_rest",
   "combat": {
     "active": false,
-    "round_num": 1,
+    "round_num": 0,
     "turn_index": 0,
-    "order": []
+    "order": [
+      {
+        "name": "Rayanna Silverthorn",
+        "initiative": 17,
+        "is_player": true,
+        "hp": 25,
+        "max_hp": 25,
+        "ac": 14,
+        "attack_bonus": null,
+        "damage_dice": null
+      },
+      {
+        "name": "Roan Silverharp",
+        "initiative": 14,
+        "is_player": true,
+        "hp": 36,
+        "max_hp": 36,
+        "ac": 20,
+        "attack_bonus": null,
+        "damage_dice": null
+      },
+      {
+        "name": "Durn Blackhammer",
+        "initiative": 12,
+        "is_player": true,
+        "hp": 40,
+        "max_hp": 40,
+        "ac": 18,
+        "attack_bonus": null,
+        "damage_dice": null
+      }
+    ]
   },
   "environment": {
     "lighting": "Normal light",
@@ -31,7 +62,7 @@
         "Bedroll",
         "Mess kit",
         "Tinderbox",
-        "Torches (10)",
+        "Torches (11)",
         "Rations (11)",
         "Waterskin",
         "50ft of Hemp Rope",
@@ -81,7 +112,7 @@
         "Bedroll",
         "Mess kit",
         "Tinderbox",
-        "Torches (9)",
+        "Torches (8)",
         "Rations (8)",
         "Waterskin",
         "Hemp Rope (50)",
