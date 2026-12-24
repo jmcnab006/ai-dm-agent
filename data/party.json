@@ -147,20 +147,7 @@
       "languages": ["Common","Elven","Draconic","Thieves Cant"],
       "personality": "I think anyone who is nice to me is hiding evil intent.",
       "flaw": "People who can't take care of themselves get what they deserve.",
-      "valuables": [
-        {
-          "name": "Gem",
-          "quantity": 1,
-          "value_gp": 10,
-          "description": "Blue clear gemstone"
-        },
-        {
-          "name": "Raw material bars",
-          "quantity": 4,
-          "value_gp": 100,
-          "description": "Materials smelted from equipment to be used for raw materials in forging."
-        }
-      ]
+      "valuables": []
     }
   ]
 }
