@@ -18,14 +18,19 @@
     {
       "name": "Valen",
       "char_class": "Fighter",
+      "level": 1,
       "hp": 8,
       "max_hp": 12,
       "ac": 16,
-      "dex_mod": 1,
-      "modifiers": {
-        "Athletics": 5,
-        "Perception": 1,
-        "Stealth": -1
+      "perception": 12,
+      "initiative": 2,
+      "speed": 30,
+      "currency": {
+        "pp": 0,
+        "gp": 20,
+        "ep": 0,
+        "sp": 10,
+        "cp": 2
       },
       "inventory": [
         "Longsword",
@@ -33,19 +38,26 @@
         "Potion of Healing",
         "50 gold pieces",
         "Beautifully crafted dagger"
-      ]
+      ],
+      "valuables": [],
+      "languages:": ["Common"]
     },
     {
       "name": "Lyra",
       "char_class": "Wizard",
+      "level": 2,
       "hp": 8,
       "max_hp": 8,
       "ac": 12,
-      "dex_mod": 2,
-      "modifiers": {
-        "Arcana": 5,
-        "Investigation": 5,
-        "Perception": 2
+      "perception": 13,
+      "initiative": 2,
+      "speed": 30,
+      "currency": {
+        "pp": 0,
+        "gp": 20,
+        "ep": 0,
+        "sp": 10,
+        "cp": 2
       },
       "inventory": [
         "Quarterstaff",
@@ -54,7 +66,9 @@
         "Shortbow",
         "Quiver of arrows",
         "Simple dagger"
-      ]
+      ],
+      "valuables:": [],
+      "languages:": ["Common"]
     }
   ]
 }
