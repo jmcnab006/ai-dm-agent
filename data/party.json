@@ -18,20 +18,11 @@
     {
       "name": "Roan Silverharp",
       "char_class": "Fighter",
-      "level": 4,
       "hp": 36,
       "max_hp": 36,
       "ac": 20,
-      "perception": 13,
-      "initiative": 2,
+      "level": 4,
       "speed": 30,
-      "currency": {
-        "pp": 0,
-        "gp": 100,
-        "ep": 3,
-        "sp": 22,
-        "cp": 464
-      },
       "inventory": [
         "Chainmail",
         "Longbow",
@@ -53,31 +44,38 @@
         "Longsword",
         "Wood carvers tools"
       ],
+      "currency": {
+        "pp": 0,
+        "gp": 100,
+        "ep": 3,
+        "sp": 22,
+        "cp": 464
+      },
+      "valuables": [],
       "personality": "When i set my mind to something, I follow through. Also, I use long words in an attempt to sound smarter.",
       "flaw": "I am convinced of the significance of my own destiny, and blind to my shortcomings and the risk of failure.",
-      "valuables": [],
-      "languages": ["Common","Elvish"]
+      "ability_scores": null,
+      "proficiency_bonus": null,
+      "saves": [],
+      "skills": [],
+      "passive_perception": null,
+      "perception": 13,
+      "initiative": 2,
+      "languages": [
+        "Common",
+        "Elvish"
+      ]
     },
     {
       "name": "Durn Blackhammer",
       "char_class": "Cleric",
-      "level": 4,
       "hp": 40,
       "max_hp": 40,
       "ac": 18,
-      "perception": 13,
-      "initiative": 0,
+      "level": 4,
       "speed": 25,
-      "currency": {
-        "pp": 0,
-        "gp": 145,
-        "ep": 3,
-        "sp": 12,
-        "cp": 0
-      },
       "inventory": [
         "Healers Kit(3)",
-        "+1 Battleaxe - Hew Max damage vs plants",
         "Potion Vials(1)",
         "Backpack",
         "Bedroll",
@@ -95,43 +93,60 @@
         "Makers mark chisel",
         "Mason's tools"
       ],
-      "personality": "I don't want to part with my money easily and will haggle tirelessly to get the best deal possible.",
-      "flaw": "I am quick to assume someone is lying to cheat me.",
+      "currency": {
+        "pp": 0,
+        "gp": 145,
+        "ep": 3,
+        "sp": 12,
+        "cp": 0
+      },
       "valuables": [
         {
           "id": "gem-1",
           "name": "Gem",
           "quantity": 1,
-          "value_gp": 10,
+          "value_gp": 10.0,
           "description": "Blue clear gemstone"
         },
         {
           "id": "raw-material-bars-1",
           "name": "Raw material bars",
           "quantity": 4,
-          "value_gp": 100,
+          "value_gp": 100.0,
           "description": "Materials smelted from equipment to be used for raw materials in forging."
-        }
-      ],
-      "languages": ["Common","Dwarven","Undercommon"]
-    },
+        },
         {
+          "id": "battleaxe-hew",
+          "name": "Battleaxe +1",
+          "quantity": 1,
+          "value_gp": 120,
+          "description": "Hew is a magical battle axe designed to be a bane of plants and deal max damage to plants."
+        }
+
+      ],
+      "personality": "I don't want to part with my money easily and will haggle tirelessly to get the best deal possible.",
+      "flaw": "I am quick to assume someone is lying to cheat me.",
+      "ability_scores": null,
+      "proficiency_bonus": null,
+      "saves": [],
+      "skills": [],
+      "passive_perception": null,
+      "perception": 13,
+      "initiative": 0,
+      "languages": [
+        "Common",
+        "Dwarven",
+        "Undercommon"
+      ]
+    },
+    {
       "name": "Rayanna Silverthorn",
       "char_class": "Rogue",
-      "level": 3,
       "hp": 25,
       "max_hp": 25,
       "ac": 14,
-      "perception": 14,
-      "initiative": 3,
+      "level": 3,
       "speed": 30,
-      "currency": {
-        "pp": 0,
-        "gp": 20,
-        "ep": 0,
-        "sp": 0,
-        "cp": 0
-      },
       "inventory": [
         "Shortsword(2)",
         "Burglar's Pack",
@@ -144,10 +159,29 @@
         "Daggers(4)",
         "Scimitar"
       ],
-      "languages": ["Common","Elven","Draconic","Thieves Cant"],
+      "currency": {
+        "pp": 0,
+        "gp": 20,
+        "ep": 0,
+        "sp": 0,
+        "cp": 0
+      },
+      "valuables": [],
       "personality": "I think anyone who is nice to me is hiding evil intent.",
       "flaw": "People who can't take care of themselves get what they deserve.",
-      "valuables": []
+      "ability_scores": null,
+      "proficiency_bonus": null,
+      "saves": [],
+      "skills": [],
+      "passive_perception": null,
+      "perception": 14,
+      "initiative": 3,
+      "languages": [
+        "Common",
+        "Elven",
+        "Draconic",
+        "Thieves Cant"
+      ]
     }
   ]
 }
