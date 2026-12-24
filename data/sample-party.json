@@ -1,0 +1,60 @@
+{
+  "current_node": "ch1_05_library",
+  "combat": {
+    "active": false,
+    "round_num": 1,
+    "turn_index": 0,
+    "order": []
+  },
+  "environment": {
+    "lighting": "Normal light",
+    "visibility": "Clear",
+    "terrain": "Normal",
+    "weather": "None",
+    "hazards": [],
+    "notes": ""
+  },
+  "characters": [
+    {
+      "name": "Valen",
+      "char_class": "Fighter",
+      "hp": 8,
+      "max_hp": 12,
+      "ac": 16,
+      "dex_mod": 1,
+      "modifiers": {
+        "Athletics": 5,
+        "Perception": 1,
+        "Stealth": -1
+      },
+      "inventory": [
+        "Longsword",
+        "Shield",
+        "Potion of Healing",
+        "50 gold pieces",
+        "Beautifully crafted dagger"
+      ]
+    },
+    {
+      "name": "Lyra",
+      "char_class": "Wizard",
+      "hp": 8,
+      "max_hp": 8,
+      "ac": 12,
+      "dex_mod": 2,
+      "modifiers": {
+        "Arcana": 5,
+        "Investigation": 5,
+        "Perception": 2
+      },
+      "inventory": [
+        "Quarterstaff",
+        "Spellbook",
+        "Torch",
+        "Shortbow",
+        "Quiver of arrows",
+        "Simple dagger"
+      ]
+    }
+  ]
+}

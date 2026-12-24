@@ -1,6 +1,14 @@
 {
   "overview": {
     "title": "Dragons of Stormwreck Isle",
+    "default_environment": {
+      "lighting": "Normal light",
+      "visibility": "Clear",
+      "terrain": "Normal",
+      "weather": "None",
+      "hazards": [],
+      "notes": ""
+    },
     "backstory": "According to legend, two families of dragons came into being in the very first days of the world's creation. Bahamut, the noble Platinum Dragon, made the metallic dragons-gold, silver, bronze, brass, and copper. Cruel, five-headed Tiamat made the chromatic dragons-red, blue, green, black, and white. The metallic and chromatic dragons share a mutual animosity that originates in the enmity between Bahamut and Tiamat.\n\nThe origin of Dragon's Rest is rooted in that animosity. Ages ago, a fire-breathing red dragon called Sharruth rampaged up and down the Sword Coast. Three metallic dragons joined forces to battle Sharruth and imprisoned her beneath the ocean floor, believing seawater would quench her fire and keep her bound forever. But Sharruth's fury, legend says, caused the undersea volcanic activity that formed Stormwreck Isle.\n\nIn all likelihood, Sharruth is long dead and entombed beneath the island, but chromatic dragons whisper that she still lives and will one day emerge from her prison. One fact is undeniable: the powerful magic embodied in such an ancient dragon has left a permanent mark on Stormwreck Isle. That magic has drawn other dragons to the island throughout the centuries, making it a recurring battlefield in the conflict between chromatic and metallic dragons. Several of these dragons have died there, each leaving behind a spiritual scar that causes unpredictable magical effects.\n\nA hundred years ago, a blue dragon tried to harness this destructive magic. A bronze dragon named Runara pleaded with him to abandon his schemes. When he refused, Runara killed him, adding one more dragon grave to the island.\n\nRunara has grown weary of strife, and Stormwreck Isle's wounds are a constant reminder to her of the cost of such conflict. Devoting herself to peace and reconciliation, she established the cloister of Dragon's Rest as a safe haven from violence. Living in human guise, Runara now serves as the leader of a tiny group of hermits and ascetics.",
     "player_hook": "The characters are drawn to Dragon's Rest for various personal reasons, seeking wisdom, rest, or to fulfill a personal quest.",
     "main_antagonist_and_motives": "Sparkrender, a blue dragon wyrmling, seeks to claim the destructive magic of Stormwreck Isle and use it to gain power.",

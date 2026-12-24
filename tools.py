@@ -126,6 +126,25 @@ TOOL_DEFINITIONS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "update_environment",
+            "description": "Record player-observable scene changes: lighting, visibility, terrain, weather, hazards, or notes. Do not disclose hidden DM secrets.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "lighting": {"type": "string"},
+                    "visibility": {"type": "string"},
+                    "terrain": {"type": "string"},
+                    "weather": {"type": "string"},
+                    "hazards": {"type": "array", "items": {"type": "string"}},
+                    "notes": {"type": "string"},
+                },
+                "additionalProperties": False,
+            },
+        },
+    },
 ]
 
 
@@ -159,7 +178,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         player_inits: Dict[str, int] = args["player_initiatives"]
 
         for char in state.party.characters:
-            init_val = player_inits.get(char.name, random.randint(1, 20) + char.dex_mod)
+            # Prefer the roll supplied by the players; only use the sheet
+            # initiative bonus for compatibility with incomplete input.
+            init_val = player_inits.get(char.name, random.randint(1, 20) + char.initiative_bonus)
             combatants.append(
                 Combatant(
                     name=char.name,
@@ -274,6 +295,24 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         return json.dumps({"error": "Character not found"})
 
     # Change location only when combat is inactive and the requested node exists. Current code does not check whether the node is reachable through an exit from the current room.
+    # Persist explicitly observed environmental changes across model turns.
+    # Missing arguments leave existing values untouched; [] clears hazards.
+    # Reject unexpected keys rather than permitting arbitrary state mutation.
+    if name == "update_environment":
+        allowed = {"lighting", "visibility", "terrain", "weather", "hazards", "notes"}
+        if not args or any(key not in allowed for key in args):
+            return json.dumps({"error": "Specify one or more supported environment fields"})
+        for key, value in args.items():
+            if key == "hazards":
+                if not isinstance(value, list) or not all(isinstance(x, str) for x in value):
+                    return json.dumps({"error": "hazards must be a list of strings"})
+            elif not isinstance(value, str):
+                return json.dumps({"error": f"{key} must be a string"})
+        for key, value in args.items():
+            setattr(state.party.environment, key, value)
+        state.save_party()
+        return json.dumps({"status": "ok", "environment": state.party.environment.model_dump()})
+
     if name == "move_to_node":
         if state.party.combat.active:
             return json.dumps(
@@ -282,6 +321,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         next_id = args["next_node_id"]
         if next_id in state.module.nodes:
             state.party.current_node = next_id
+            # Scene changes are local to the old room. Load public defaults
+            # for the destination so smoke, light and hazards do not leak.
+            state.party.environment = state.environment_for_node()
             state.save_party()
             return json.dumps({"status": "ok", "new_node": state.active_node.model_dump()})
         return json.dumps({"error": f"Node {next_id} does not exist"})

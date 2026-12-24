@@ -1,31 +1,102 @@
 {
-  "current_node": "ch1_02_dragons_rest",
+  "current_node": "ch1_05_library",
   "combat": {
     "active": false,
     "round_num": 1,
     "turn_index": 0,
     "order": []
   },
+  "environment": {
+    "lighting": "Normal light",
+    "visibility": "Clear",
+    "terrain": "Normal",
+    "weather": "None",
+    "hazards": [],
+    "notes": ""
+  },
   "characters": [
     {
-      "name": "Valen",
+      "name": "Roan Silverharp",
       "char_class": "Fighter",
-      "hp": 8,
-      "max_hp": 12,
-      "ac": 16,
-      "dex_mod": 1,
-      "modifiers": {
-        "Athletics": 5,
-        "Perception": 1,
-        "Stealth": -1
+      "level": 4
+      "hp": 36,
+      "max_hp": 36,
+      "ac": 20,
+      "perception": 13,
+      "initiative": 2,
+      "speed": 30,
+      "currency": {
+        "pp": 0,
+        "gp": 100,
+        "ep": 3,
+        "sp": 22,
+        "cp": 464
       },
       "inventory": [
+        "Chainmail",
+        "Longbow",
+        "Greatsword",
+        "Backpack",
+        "Bedroll",
+        "Mess kit",
+        "Tinderbox",
+        "10 Torches",
+        "10 Rations",
+        "Waterskin",
+        "50ft of Hemp Rope",
+        "Carpenters Tools",
+        "Shovel",
+        "Iron port",
+        "Common Clothes",
+        "Pouch",
+        "Jade frog",
         "Longsword",
-        "Shield",
-        "Potion of Healing",
-        "50 gold pieces",
-        "Beautifully crafted dagger"
-      ]
+        "Wood carvers tools"
+      ],
+      "personality": "When i set my mind to something, I follow through. Also, I use long words in an attempt to sound smarter.",
+      "flaw": "I am convinced of the significance of my own destiny, and blind to my shortcomings and the risk of failure."
+    },
+  "characters": [
+    {
+      "name": "Durn Blackhammer",
+      "char_class": "Cleric",
+      "level": 4
+      "hp": 40,
+      "max_hp": 40,
+      "ac": 18,
+      "perception": 13,
+      "initiative": 0,
+      "speed": 25,
+      "currency": {
+        "pp": 0,
+        "gp": 17,
+        "ep": 3,
+        "sp": 12,
+        "cp": 464
+      },
+      "inventory": [
+        "Chainmail",
+        "Longbow",
+        "Greatsword",
+        "Backpack",
+        "Bedroll",
+        "Mess kit",
+        "Tinderbox",
+        "10 Torches",
+        "10 Rations",
+        "Waterskin",
+        "50ft of Hemp Rope",
+        "Carpenters Tools",
+        "Shovel",
+        "Iron port",
+        "Common Clothes",
+        "Pouch",
+        "Jade frog",
+        "Longsword",
+        "Wood carvers tools"
+      ],
+      "personality": "When i set my mind to something, I follow through. Also, I use long words in an attempt to sound smarter.",
+      "flaw": "I am convinced of the significance of my own destiny, and blind to my shortcomings and the risk of failure."
     },
     {
       "name": "Lyra",

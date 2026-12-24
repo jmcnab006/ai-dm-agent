@@ -5,7 +5,8 @@
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from pydantic import BaseModel
+from pydantic import ConfigDict, field_validator
+from pydantic import BaseModel, Field
 
 DATA_DIR = Path(__file__).parent / "data"
 PARTY_FILE = DATA_DIR / "party.json"
@@ -13,18 +14,108 @@ ADVENTURE_FILE = DATA_DIR / "adventure.json"
 SESSION_FILE = DATA_DIR / "session_history.json"
 
 
-# One player character: identity/class, mutable HP, armor, initiative modifier, skill modifiers and inventory. max_hp caps healing in update_hp.
-# Pydantic validates the shape/types at construction; it does not enforce
-# campaign-rule or cross-file referential integrity.
+# A character's durable identity, combat essentials and roleplaying hooks.
+# Only name, class, HP/max HP and AC are required. The remaining data enriches
+# AI narration but need not be maintained for honor-system dice rolls.
+#
+# Optional rules data follows the proposed 5e character sheet convention:
+# ability_scores = [STR, DEX, CON, INT, WIS, CHA] (exactly six raw scores).
+# initiative is a BONUS to a d20 roll, not a previously rolled initiative total.
+# Saving throw/skill lists are proficiency names rather than numeric modifiers.
+# Passive Perception is evaluated against adventure Perception DCs, while
+# other ability checks and saving throws still require player rolls.
+#
+# extra="allow" is intentional for the transition from older party files:
+# legacy dex_mod and numeric modifiers survive load/save without silently
+# destroying existing data. New characters do not need either legacy field.
+    model_config = ConfigDict(extra="allow")
+
 class Character(BaseModel):
     name: str
     char_class: str
     hp: int
     max_hp: int
     ac: int
-    dex_mod: int = 0
-    modifiers: Dict[str, int]
-    inventory: List[str]
+    level: int = 1
+    speed: int = 30
+    inventory: List[str] = []
+    personality: str = ""
+    flaw: str = ""
+
+    # Optional detailed sheet information; omit any of these entirely.
+    ability_scores: Optional[List[int]] = None
+    proficiency_bonus: Optional[int] = None
+    saves: List[str] = []
+    skills: List[str] = []
+    passive_perception: Optional[int] = None
+    perception: Optional[int] = None  # Alternate name for passive total, not skill bonus.
+    initiative: Optional[int] = None
+
+    @field_validator("ability_scores")
+    @classmethod
+    def validate_ability_scores(cls, value: Optional[List[int]]) -> Optional[List[int]]:
+        """Require the standard six abilities when detailed scores are provided.
+
+        In order: STR, DEX, CON, INT, WIS, CHA. The optional list must be
+        complete so that a missing score cannot shift the indexing used for
+        derived bonuses such as Dexterity-based initiative.
+        """
+        if value is not None and (len(value) != 6 or any(not 1 <= score <= 30 for score in value)):
+            raise ValueError("ability_scores must contain six values between 1 and 30 (STR, DEX, CON, INT, WIS, CHA)")
+        return value
+
+    @property
+    def initiative_bonus(self) -> int:
+        """Find the automatic initiative modifier without rolling for a player.
+
+        Prefer an explicitly entered initiative bonus (e.g. a feat-adjusted
+        value), then derive DEX modifier from raw scores. Older saved sheets
+        containing dex_mod still work. With no information, use +0.
+        This property is used only as fallback when player initiative was not
+        supplied, respecting the application's player-roll-first policy.
+        """
+        if self.initiative is not None:
+            return self.initiative
+        if self.ability_scores is not None:
+            return (self.ability_scores[1] - 10) // 2
+        return int((self.model_extra or {}).get("dex_mod", 0))
+
+    @property
+    def passive_perception_score(self) -> int:
+        """Return a character's passive Wisdom (Perception) check total.
+
+        Explicit passive_perception wins; the shorter perception key is an
+        alternative for the same TOTAL score (not a modifier). Without either,
+        compute 10 + Wisdom modifier + Perception proficiency bonus if enough
+        sheet information is available. Otherwise preserve a legacy numeric
+        modifiers.Perception bonus, or use the neutral passive baseline of 10.
+
+        This property never makes an active skill roll, exposes DM-only secrets,
+        or automatically changes the character's stored data.
+        """
+        if self.passive_perception is not None:
+            return self.passive_perception
+        if self.perception is not None:
+            return self.perception
+
+        if self.ability_scores is not None:
+            wisdom_modifier = (self.ability_scores[4] - 10) // 2
+            trained = any(skill.casefold() == "perception" for skill in self.skills)
+            # Proficiency defaults to the standard 5e level progression only
+            # when it is needed; explicit bonuses can accommodate house rules.
+            proficiency = (
+                self.proficiency_bonus
+                if self.proficiency_bonus is not None
+                else min(6, 2 + (max(1, self.level) - 1) // 4)
+            )
+            return 10 + wisdom_modifier + (proficiency if trained else 0)
+
+        legacy_modifiers = (self.model_extra or {}).get("modifiers", {})
+        if isinstance(legacy_modifiers, dict):
+            for skill, bonus in legacy_modifiers.items():
+                if str(skill).casefold() == "perception" and isinstance(bonus, int):
+                    return 10 + bonus
+        return 10
 
 
 # Adventure template for an encounter creature. These are room definitions; active combat uses copied Combatant instances so damage is tracked per encounter.
@@ -66,9 +157,24 @@ class CombatState(BaseModel):
 # Mutable campaign snapshot containing the graph node ID, active combat and character sheets. current_node must match a module.nodes key at runtime.
 # Pydantic validates the shape/types at construction; it does not enforce
 # campaign-rule or cross-file referential integrity.
+# Mutable, player-visible scene conditions. Keep this separate from dm_secrets:
+# the sidebar must never expose hidden traps or unobserved plot information.
+# These are safe, neutral defaults for rooms that do not specify conditions.
+# Adventure-wide defaults and room-specific environments can override them;
+# never use these fields for undiscovered traps or other DM-only secrets.
+class EnvironmentState(BaseModel):
+    lighting: str = "Normal light"
+    visibility: str = "Clear"
+    terrain: str = "Normal"
+    weather: str = "None"
+    hazards: List[str] = Field(default_factory=list)
+    notes: str = ""
+
+
 class PartyState(BaseModel):
     current_node: str
     combat: CombatState = CombatState()
+    environment: EnvironmentState = Field(default_factory=EnvironmentState)
     characters: List[Character]
 
 
@@ -92,6 +198,10 @@ class AdventureNode(BaseModel):
     checks: List[Check]
     monsters: List[Monster]
     exits: Dict[str, str]
+    # Optional room override of the adventure-wide default environment.
+    # None inherits overview.default_environment; supplying an object sets
+    # the complete initial environment for this room when it is entered.
+    environment: Optional[EnvironmentState] = None
 
 
 # Campaign-wide lore, antagonist, hook, factions and goals supplied to the DM prompt. Defaults support legacy node-only files.
@@ -104,6 +214,9 @@ class AdventureOverview(BaseModel):
     main_antagonist_and_motives: str = ""
     key_npcs_and_factions: List[str] = []
     campaign_goals: List[str] = []
+    # Authoritative adventure-wide conditions. Edit these in adventure.json
+    # to change the default environment for rooms without an override.
+    default_environment: EnvironmentState = Field(default_factory=EnvironmentState)
 
 
 # Top-level parsed adventure containing overview metadata plus a dictionary of ID-addressable AdventureNode entries.
@@ -124,6 +237,35 @@ class GameState:
     def __init__(self):
         self.party: PartyState = self._load_party()
         self.module: AdventureModule = self._load_adventure()
+        # When loading an old party file without an environment, inherit the
+        # configured room/adventure defaults. The previous sidebar release
+        # wrote all-"Unspecified" placeholders; upgrade only that exact,
+        # untouched placeholder snapshot. Preserve real in-game overrides.
+        env = self.party.environment
+        was_placeholder = (
+            env.lighting == "Unspecified"
+            and env.visibility == "Unspecified"
+            and env.terrain == "Unspecified"
+            and env.weather == "Unspecified"
+            and not env.hazards
+            and not env.notes
+        )
+        if "environment" not in self.party.model_fields_set or was_placeholder:
+            self.party.environment = self.environment_for_node()
+            self.save_party()
+
+    def environment_for_node(self) -> EnvironmentState:
+        """Return a fresh starting environment for the current adventure node.
+
+        Room-specific data takes precedence over overview.default_environment;
+        the model's built-in defaults apply only when neither is supplied.
+        Deep-copying prevents temporary runtime updates from changing the
+        module's reusable defaults in memory or on disk.
+        """
+        configured = self.active_node.environment
+        if configured is None:
+            configured = self.module.overview.default_environment
+        return configured.model_copy(deep=True)
 
     # Deserialize the fixed party.json path into typed PartyState.
     # Raises standard filesystem/JSON errors or Pydantic validation errors.

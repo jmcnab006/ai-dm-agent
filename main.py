@@ -11,11 +11,12 @@ import os
 import shutil
 from dotenv import load_dotenv
 from openai import OpenAI
+from rich import box
 from rich.columns import Columns
 from rich.table import Table
 from textual import work
 from textual.app import App, ComposeResult
-from textual.containers import Vertical, VerticalScroll
+from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.widgets import Footer, Header, Input, Static
 
 from state_manager import DATA_DIR, PARTY_FILE, SESSION_FILE, GameState
@@ -44,6 +45,7 @@ CRITICAL RULES:
    - Use the Adventure Overview to ground NPC motivations, foreshadow the main antagonist, and steer the party toward the `campaign_goals`.
    - Never dump the entire backstory in a monologue; reveal lore organically through NPC conversations, clues, and successful checks.
    - If players wander off-track, have NPCs or environmental clues nudge them back toward active campaign goals.
+   - Never speak for players characters. If a character prompts actions, react with npc to the reaction assuming a default neutral position.
 2. DICE & PAUSE-FOR-ROLL:
    - Never roll dice for players. When an action requires an ability check, saving throw, attack roll, or initiative roll, prompt the player(s) clearly with the exact skill and DC, then STOP generating immediately.
 3. COMBAT FLOW:
@@ -55,16 +57,32 @@ CRITICAL RULES:
    - When a player hits a monster, ask for damage (if not yet rolled), call `damage_monster`, and then call `next_turn`.
    - Once all monsters reach 0 HP, call `end_combat`.
 4. SECRETS & IMMERSION:
+5. PASSIVE PERCEPTION (NO PLAYER ROLL):
+   - The PASSIVE PERCEPTION SCORES below are already computed for each character. Compare each score against the DC of relevant Perception checks in the active room or scene.
+   - A character notices an appropriate clue passively when their score is >= the DC; describe the discovery to or through that character without requesting a roll.
+   - A character below the DC does not notice it automatically. They may still attempt an active search or check when appropriate; pause for the player's roll as usual.
+   - Apply individual outcomes to the correct characters, and never reveal DM-only secrets, hidden details or traps unless actually detected. Do not apply passive scores to unrelated ability checks.
+   - The explicit character keys `passive_perception` and `perception` both denote a passive TOTAL, never a skill modifier.
    - Never reveal `dm_secrets` unless uncovered through checks or actions.
    - Never mention JSON keys, node IDs (e.g., `node_01`, `ch1_02`), or raw exit keys (e.g., `path_up`, `north_door`) in your narration. Describe exits naturally in plain English and reserve exact IDs strictly for `move_to_node` tool calls.
 
+EFFECTIVE PASSIVE PERCEPTION SCORES (by character, for automatic notice checks):
+{json.dumps({char.name: char.passive_perception_score for char in state.party.characters}, indent=2)}
+
 CURRENT PARTY & COMBAT STATE:
 {json.dumps(state.party.model_dump(), indent=2)}
+
+CURRENT OBSERVABLE ENVIRONMENT (update via update_environment when conditions change):
+{json.dumps(state.party.environment.model_dump(), indent=2)}
 
 ACTIVE ADVENTURE NODE ({state.party.current_node}):
 {json.dumps(state.active_node.model_dump(), indent=2)}
 """
 
+
+# Environment facts must describe only conditions the party can observe.
+# Call update_environment as lighting, sight lines or hazards change. On room
+# transitions defaults are loaded from the new node; do not infer secret traps.
 
 # Build the Rich object displayed in the pinned status panel.
 # The default view lists every character's class, current/max HP, AC and items.
@@ -131,6 +149,52 @@ def build_hud_renderable(state: GameState):
 # boundary: simple substring replacement may also affect coincidental prose.
 # Args: text is untrusted model narration; state supplies IDs/exit names.
 # Returns: a cleaned copy; neither the conversation history nor state is changed.
+def build_party_renderable(state: GameState):
+    """Render only the party table; initiative has a dedicated sidebar."""
+    party = Table(title=f"{state.module.overview.title} — {state.active_node.name}", expand=True)
+    for heading in ("Character", "Class", "HP", "AC", "Inventory"):
+        party.add_column(heading)
+    for character in state.party.characters:
+        party.add_row(character.name, character.char_class,
+                      f"{character.hp}/{character.max_hp}", str(character.ac),
+                      ", ".join(character.inventory))
+    return party
+
+
+def build_initiative_renderable(state: GameState):
+    """Show the active initiative pointer, round and combatant health."""
+    combat = state.party.combat
+    table = Table(title=f"Initiative — Round {combat.round_num}" if combat.active else "Initiative",
+                  box=box.SIMPLE, expand=True)
+    table.add_column("", width=2, no_wrap=True)
+    table.add_column("Init", justify="right", width=4)
+    table.add_column("Combatant", overflow="fold")
+    table.add_column("HP", justify="right")
+    if not combat.active:
+        table.add_row("", "", "No active combat", "")
+    else:
+        for index, unit in enumerate(combat.order):
+            pointer = "▶" if index == combat.turn_index else ""
+            health = "DOWN" if unit.hp <= 0 else f"{unit.hp}/{unit.max_hp}"
+            style = "dim" if unit.hp <= 0 else ("bold yellow" if pointer else "")
+            table.add_row(pointer, str(unit.initiative), unit.name, health, style=style)
+    return table
+
+
+def build_environment_renderable(state: GameState):
+    """Render persisted, player-known scene conditions without DM secrets."""
+    scene = state.party.environment
+    table = Table(title="Environment", box=box.SIMPLE, expand=True, show_header=False)
+    table.add_column("Field", style="cyan", no_wrap=True)
+    table.add_column("Condition", overflow="fold")
+    for label, value in (("Lighting", scene.lighting), ("Visibility", scene.visibility),
+                         ("Terrain", scene.terrain), ("Weather", scene.weather),
+                         ("Hazards", ", ".join(scene.hazards) or "None reported"),
+                         ("Notes", scene.notes or "None")):
+        table.add_row(label, value)
+    return table
+
+
 def sanitize_narration(text: str, state: GameState) -> str:
     """Strips any accidental raw exit keys or node IDs from DM output."""
     cleaned = text
@@ -168,6 +232,29 @@ class DungeonMasterApp(App):
         padding: 0 1;
         border-bottom: heavy $accent;
         background: $surface;
+    }
+    #workspace {
+        height: 1fr;
+        layout: horizontal;
+    }
+    #main-column {
+        width: 1fr;
+        min-width: 30;
+        height: 1fr;
+    }
+    #sidebar {
+        width: 36;
+        min-width: 28;
+        max-width: 42;
+        height: 1fr;
+        border-left: heavy $accent;
+        background: $surface;
+        padding: 1;
+        scrollbar-gutter: stable;
+    }
+    .side-section {
+        height: auto;
+        margin-bottom: 1;
     }
     #story-log {
         height: 1fr;
@@ -220,13 +307,20 @@ class DungeonMasterApp(App):
     # Yields: header, live HUD, scrollable transcript, action input, and footer.
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
-        yield Static(build_hud_renderable(self.game_state), id="hud-panel")
-        yield VerticalScroll(id="story-log")
-        with Vertical(id="input-bar"):
-            yield Input(
-                placeholder="Describe your action, enter rolls, or type /debug, /newgame, quit...",
-                id="action-input",
-            )
+        yield Static(build_party_renderable(self.game_state), id="hud-panel")
+        # The story and input share the flexible left column; the right
+        # column scrolls independently and is never part of the transcript.
+        with Horizontal(id="workspace"):
+            with Vertical(id="main-column"):
+                yield VerticalScroll(id="story-log")
+                with Vertical(id="input-bar"):
+                    yield Input(
+                        placeholder="Describe your action, enter rolls, or type /debug, /newgame, quit...",
+                        id="action-input",
+                    )
+            with VerticalScroll(id="sidebar"):
+                yield Static(build_initiative_renderable(self.game_state), id="initiative-panel", classes="side-section")
+                yield Static(build_environment_renderable(self.game_state), id="environment-panel", classes="side-section")
         yield Footer()
 
     # Append one player/DM/debug widget to the scrolling transcript and follow
@@ -280,7 +374,9 @@ class DungeonMasterApp(App):
     # Call after any model tool mutates HP, inventory, location or combat order.
     def refresh_hud(self) -> None:
         hud = self.query_one("#hud-panel", Static)
-        hud.update(build_hud_renderable(self.game_state))
+        hud.update(build_party_renderable(self.game_state))
+        self.query_one("#initiative-panel", Static).update(build_initiative_renderable(self.game_state))
+        self.query_one("#environment-panel", Static).update(build_environment_renderable(self.game_state))
 
     # Toggle inspection of model tool invocations and structured tool results.
     # This affects only future debug widgets, not persistence or combat behavior;
