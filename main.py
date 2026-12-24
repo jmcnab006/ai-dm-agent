@@ -69,6 +69,12 @@ CRITICAL RULES:
 EFFECTIVE PASSIVE PERCEPTION SCORES (by character, for automatic notice checks):
 {json.dumps({char.name: char.passive_perception_score for char in state.party.characters}, indent=2)}
 
+TREASURE BOOKKEEPING:
+   - Money is tracked only in character.currency, not free-form inventory.
+   - Gems, jewelry, and art objects go in character.valuables, each with a unique ID, quantity, and optional estimated value_gp per item.
+   - Use modify_currency for confirmed payments/rewards and modify_valuable for item changes; never silently invent an appraisal or a sale price.
+   - A sale requires removing the correct valuable ID and adding the agreed currency as separate tool calls. These operations are not atomic: verify both results before narrating completion.
+
 CURRENT PARTY & COMBAT STATE:
 {json.dumps(state.party.model_dump(), indent=2)}
 
@@ -152,12 +158,19 @@ def build_hud_renderable(state: GameState):
 def build_party_renderable(state: GameState):
     """Render only the party table; initiative has a dedicated sidebar."""
     party = Table(title=f"{state.module.overview.title} — {state.active_node.name}", expand=True)
-    for heading in ("Character", "Class", "HP", "AC", "Inventory"):
+    for heading in ("Character", "Class", "HP", "AC", "Coins (gp)", "Valuables (gp)", "Inventory"):
         party.add_column(heading)
     for character in state.party.characters:
+        # Coin totals are exact to copper; valued treasure is only an estimate.
+        # Unknown/appraisal-pending items are excluded, not treated as worthless.
+        coins = character.currency.copper_value / 100
+        known = sum(item.quantity * item.value_gp for item in character.valuables
+                    if item.value_gp is not None)
+        unknown = sum(1 for item in character.valuables if item.value_gp is None)
+        valuable_label = f"{known:.2f}" + (f" (+{unknown} unknown)" if unknown else "")
         party.add_row(character.name, character.char_class,
                       f"{character.hp}/{character.max_hp}", str(character.ac),
-                      ", ".join(character.inventory))
+                      f"{coins:.2f}", valuable_label, ", ".join(character.inventory))
     return party
 
 

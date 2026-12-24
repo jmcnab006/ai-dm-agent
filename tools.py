@@ -145,6 +145,42 @@ TOOL_DEFINITIONS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "modify_currency",
+            "description": "Adjust a character's coins for a confirmed payment, reward, or exchange. Amount is signed; the tool rejects negative balances.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "character_name": {"type": "string"},
+                    "denomination": {"type": "string", "enum": ["pp", "gp", "ep", "sp", "cp"]},
+                    "amount": {"type": "integer"},
+                },
+                "required": ["character_name", "denomination", "amount"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "modify_valuable",
+            "description": "Add, remove, or appraise a distinct gem, piece of jewelry, or art object. Use a unique valuable_id to remove or appraise existing entries. value_gp is per item; omitted values remain unknown.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "character_name": {"type": "string"},
+                    "action": {"type": "string", "enum": ["add", "remove", "appraise"]},
+                    "valuable_id": {"type": "string"},
+                    "name": {"type": "string"},
+                    "quantity": {"type": "integer", "minimum": 1},
+                    "value_gp": {"type": "number", "minimum": 0},
+                    "description": {"type": "string"},
+                },
+                "required": ["character_name", "action"],
+            },
+        },
+    },
 ]
 
 
@@ -298,6 +334,62 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
     # Persist explicitly observed environmental changes across model turns.
     # Missing arguments leave existing values untouched; [] clears hazards.
     # Reject unexpected keys rather than permitting arbitrary state mutation.
+    # Coin updates are all-or-nothing and never implicitly change denominations.
+    if name == "modify_currency":
+        character = next((c for c in state.party.characters if c.name.casefold() == str(args.get("character_name", "")).casefold()), None)
+        if character is None:
+            return json.dumps({"error": "Character not found"})
+        denomination = args.get("denomination")
+        amount = args.get("amount")
+        if denomination not in {"pp", "gp", "ep", "sp", "cp"} or type(amount) is not int:
+            return json.dumps({"error": "Expected a valid denomination and integer amount"})
+        balance = getattr(character.currency, denomination)
+        if balance + amount < 0:
+            return json.dumps({"error": "Insufficient currency", "available": balance})
+        setattr(character.currency, denomination, balance + amount)
+        state.save_party()
+        return json.dumps({"status": "ok", "character": character.name, "currency": character.currency.model_dump()})
+
+    # Treasure uses stable IDs so identical-looking objects remain independent.
+    # Adding an item with no appraisal stores an unknown value rather than zero.
+    if name == "modify_valuable":
+        from state_manager import Valuable
+        character = next((c for c in state.party.characters if c.name.casefold() == str(args.get("character_name", "")).casefold()), None)
+        if character is None:
+            return json.dumps({"error": "Character not found"})
+        action = args.get("action")
+        quantity = args.get("quantity", 1)
+        if type(quantity) is not int or quantity < 1:
+            return json.dumps({"error": "quantity must be a positive integer"})
+        if action == "add":
+            try:
+                item = Valuable(name=args.get("name", ""), quantity=quantity,
+                                value_gp=args.get("value_gp"), description=args.get("description", ""))
+            except (ValueError, TypeError) as exc:
+                return json.dumps({"error": str(exc)})
+            character.valuables.append(item)
+            state.save_party()
+            return json.dumps({"status": "ok", "valuable": item.model_dump()})
+        if action not in {"remove", "appraise"}:
+            return json.dumps({"error": "action must be add, remove, or appraise"})
+        valuable_id = args.get("valuable_id")
+        item = next((v for v in character.valuables if v.id == valuable_id), None)
+        if item is None:
+            return json.dumps({"error": "Valuable ID not found; use the ID from the character sheet"})
+        if action == "remove":
+            if quantity > item.quantity:
+                return json.dumps({"error": "Insufficient valuable quantity", "available": item.quantity})
+            item.quantity -= quantity
+            if item.quantity == 0:
+                character.valuables.remove(item)
+        else:
+            value = args.get("value_gp")
+            if type(value) not in {int, float} or value < 0:
+                return json.dumps({"error": "appraise requires a nonnegative value_gp"})
+            item.value_gp = value
+        state.save_party()
+        return json.dumps({"status": "ok", "valuable_id": valuable_id, "valuables": [v.model_dump() for v in character.valuables]})
+
     if name == "update_environment":
         allowed = {"lighting", "visibility", "terrain", "weather", "hazards", "notes"}
         if not args or any(key not in allowed for key in args):

@@ -18,7 +18,7 @@
     {
       "name": "Roan Silverharp",
       "char_class": "Fighter",
-      "level": 4
+      "level": 4,
       "hp": 36,
       "max_hp": 36,
       "ac": 20,
@@ -54,13 +54,14 @@
         "Wood carvers tools"
       ],
       "personality": "When i set my mind to something, I follow through. Also, I use long words in an attempt to sound smarter.",
-      "flaw": "I am convinced of the significance of my own destiny, and blind to my shortcomings and the risk of failure."
+      "flaw": "I am convinced of the significance of my own destiny, and blind to my shortcomings and the risk of failure.",
+      "valuables": [],
+      "languages": ["Common","Elvish"]
     },
-  "characters": [
     {
       "name": "Durn Blackhammer",
       "char_class": "Cleric",
-      "level": 4
+      "level": 4,
       "hp": 40,
       "max_hp": 40,
       "ac": 18,
@@ -69,15 +70,15 @@
       "speed": 25,
       "currency": {
         "pp": 0,
-        "gp": 17,
+        "gp": 145,
         "ep": 3,
         "sp": 12,
-        "cp": 464
+        "cp": 0
       },
       "inventory": [
-        "Chainmail",
-        "Longbow",
-        "Greatsword",
+        "Healers Kit(3)",
+        "+1 Battleaxe - Hew Max damage vs plants",
+        "Potion Vials(1)",
         "Backpack",
         "Bedroll",
         "Mess kit",
@@ -86,37 +87,77 @@
         "10 Rations",
         "Waterskin",
         "50ft of Hemp Rope",
-        "Carpenters Tools",
-        "Shovel",
-        "Iron port",
-        "Common Clothes",
+        "Warhammer",
+        "Smith's tools",
+        "Alchemist supplies",
+        "Traveler's Clothes",
         "Pouch",
-        "Jade frog",
-        "Longsword",
-        "Wood carvers tools"
+        "Makers mark chisel",
+        "Mason's tools"
       ],
-      "personality": "When i set my mind to something, I follow through. Also, I use long words in an attempt to sound smarter.",
-      "flaw": "I am convinced of the significance of my own destiny, and blind to my shortcomings and the risk of failure."
+      "personality": "I don't want to part with my money easily and will haggle tirelessly to get the best deal possible.",
+      "flaw": "I am quick to assume someone is lying to cheat me.",
+      "valuables": [
+        {
+          "name": "Gem",
+          "quantity": 1,
+          "value_gp": 10,
+          "description": "Blue clear gemstone"
+        },
+        {
+          "name": "Raw material bars",
+          "quantity": 4,
+          "value_gp": 100,
+          "description": "Materials smelted from equipment to be used for raw materials in forging."
+        }
+      ],
+      "languages": ["Common","Dwarven","Undercommon"]
     },
-    {
-      "name": "Lyra",
-      "char_class": "Wizard",
-      "hp": 8,
-      "max_hp": 8,
-      "ac": 12,
-      "dex_mod": 2,
-      "modifiers": {
-        "Arcana": 5,
-        "Investigation": 5,
-        "Perception": 2
+        {
+      "name": "Rayanna Silverthorn",
+      "char_class": "Rogue",
+      "level": 3,
+      "hp": 25,
+      "max_hp": 25,
+      "ac": 14,
+      "perception": 14,
+      "initiative": 3,
+      "speed": 30,
+      "currency": {
+        "pp": 0,
+        "gp": 20,
+        "ep": 0,
+        "sp": 0,
+        "cp": 0
       },
       "inventory": [
-        "Quarterstaff",
-        "Spellbook",
-        "Torch",
-        "Shortbow",
-        "Quiver of arrows",
-        "Simple dagger"
+        "Shortsword(2)",
+        "Burglar's Pack",
+        "Leather Armor",
+        "Thieves Tools",
+        "Map of Neverwinter",
+        "Pet mouse",
+        "Pouch",
+        "Small knife",
+        "Daggers(4)",
+        "Scimitar"
+      ],
+      "languages": ["Common","Elven","Draconic","Thieves Cant"],
+      "personality": "I think anyone who is nice to me is hiding evil intent.",
+      "flaw": "People who can't take care of themselves get what they deserve.",
+      "valuables": [
+        {
+          "name": "Gem",
+          "quantity": 1,
+          "value_gp": 10,
+          "description": "Blue clear gemstone"
+        },
+        {
+          "name": "Raw material bars",
+          "quantity": 4,
+          "value_gp": 100,
+          "description": "Materials smelted from equipment to be used for raw materials in forging."
+        }
       ]
     }
   ]

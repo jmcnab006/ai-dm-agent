@@ -4,6 +4,7 @@
 # campaigns or sessions with command-line parameters.
 import json
 from pathlib import Path
+from uuid import uuid4
 from typing import Any, Dict, List, Optional
 from pydantic import ConfigDict, field_validator
 from pydantic import BaseModel, Field
@@ -12,6 +13,31 @@ DATA_DIR = Path(__file__).parent / "data"
 PARTY_FILE = DATA_DIR / "party.json"
 ADVENTURE_FILE = DATA_DIR / "adventure.json"
 SESSION_FILE = DATA_DIR / "session_history.json"
+
+
+# Standard D&D coin denominations are tracked individually rather than being
+# hidden inside free-form inventory strings. A balance cannot become negative.
+class Currency(BaseModel):
+    pp: int = Field(default=0, ge=0)
+    gp: int = Field(default=0, ge=0)
+    ep: int = Field(default=0, ge=0)
+    sp: int = Field(default=0, ge=0)
+    cp: int = Field(default=0, ge=0)
+
+    @property
+    def copper_value(self) -> int:
+        """Return the exact combined value in copper pieces, avoiding float drift."""
+        return self.pp * 1000 + self.gp * 100 + self.ep * 50 + self.sp * 10 + self.cp
+
+
+# Distinct valuables require IDs to distinguish same-name gems and artwork.
+# value_gp is an estimated value for ONE item; None means unappraised.
+class Valuable(BaseModel):
+    id: str = Field(default_factory=lambda: uuid4().hex)
+    name: str = Field(min_length=1)
+    quantity: int = Field(default=1, ge=1)
+    value_gp: Optional[float] = Field(default=None, ge=0)
+    description: str = ""
 
 
 # A character's durable identity, combat essentials and roleplaying hooks.
@@ -28,9 +54,9 @@ SESSION_FILE = DATA_DIR / "session_history.json"
 # extra="allow" is intentional for the transition from older party files:
 # legacy dex_mod and numeric modifiers survive load/save without silently
 # destroying existing data. New characters do not need either legacy field.
+class Character(BaseModel):
     model_config = ConfigDict(extra="allow")
 
-class Character(BaseModel):
     name: str
     char_class: str
     hp: int
@@ -38,7 +64,9 @@ class Character(BaseModel):
     ac: int
     level: int = 1
     speed: int = 30
-    inventory: List[str] = []
+    inventory: List[str] = Field(default_factory=list)
+    currency: Currency = Field(default_factory=Currency)
+    valuables: List[Valuable] = Field(default_factory=list)
     personality: str = ""
     flaw: str = ""
 
