@@ -1,10 +1,262 @@
 {
-  "current_node": "ch1_02_dragons_rest",
+  "current_node": "ch1_01_beach",
   "combat": {
-    "active": false,
+    "active": true,
     "round_num": 1,
     "turn_index": 0,
-    "order": []
+    "order": [
+      {
+        "name": "Rayanna Silverthorn",
+        "initiative": 14,
+        "is_player": true,
+        "speed": 30,
+        "hp": 23,
+        "max_hp": 25,
+        "ac": 14,
+        "attack_bonus": null,
+        "damage_dice": null,
+        "saving_throws": {},
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "abilities": [],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {
+          "movement_remaining": 30
+        },
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Zombie 2",
+        "initiative": 12,
+        "is_player": false,
+        "speed": 30,
+        "hp": 0,
+        "max_hp": 22,
+        "ac": 8,
+        "attack_bonus": 3,
+        "damage_dice": "1d6+1",
+        "saving_throws": {
+          "con": 3
+        },
+        "damage_resistances": [],
+        "damage_immunities": [
+          "poison"
+        ],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [
+          "poisoned",
+          "exhaustion"
+        ],
+        "abilities": [
+          {
+            "id": "undead_fortitude",
+            "name": "Undead Fortitude",
+            "type": "passive",
+            "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP.",
+            "mechanics": {}
+          }
+        ],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {},
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Roan Silverharp",
+        "initiative": 9,
+        "is_player": true,
+        "speed": 30,
+        "hp": 29,
+        "max_hp": 36,
+        "ac": 20,
+        "attack_bonus": null,
+        "damage_dice": null,
+        "saving_throws": {},
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "abilities": [],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {},
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Zombie 1",
+        "initiative": 9,
+        "is_player": false,
+        "speed": 30,
+        "hp": 18,
+        "max_hp": 22,
+        "ac": 8,
+        "attack_bonus": 3,
+        "damage_dice": "1d6+1",
+        "saving_throws": {
+          "con": 3
+        },
+        "damage_resistances": [],
+        "damage_immunities": [
+          "poison"
+        ],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [
+          "poisoned",
+          "exhaustion"
+        ],
+        "abilities": [
+          {
+            "id": "undead_fortitude",
+            "name": "Undead Fortitude",
+            "type": "passive",
+            "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP.",
+            "mechanics": {}
+          }
+        ],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {},
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Durn Blackhammer",
+        "initiative": 8,
+        "is_player": true,
+        "speed": 25,
+        "hp": 32,
+        "max_hp": 40,
+        "ac": 18,
+        "attack_bonus": null,
+        "damage_dice": null,
+        "saving_throws": {},
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "abilities": [],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {},
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": true,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Zombie 3",
+        "initiative": 0,
+        "is_player": false,
+        "speed": 30,
+        "hp": 22,
+        "max_hp": 22,
+        "ac": 8,
+        "attack_bonus": 3,
+        "damage_dice": "1d6+1",
+        "saving_throws": {
+          "con": 3
+        },
+        "damage_resistances": [],
+        "damage_immunities": [
+          "poison"
+        ],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [
+          "poisoned",
+          "exhaustion"
+        ],
+        "abilities": [
+          {
+            "id": "undead_fortitude",
+            "name": "Undead Fortitude",
+            "type": "passive",
+            "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP.",
+            "mechanics": {}
+          }
+        ],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {},
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      }
+    ]
   },
   "environment": {
     "lighting": "Normal light",
@@ -18,71 +270,182 @@
     {
       "name": "Roan Silverharp",
       "char_class": "Fighter",
-      "hp": 36,
+      "hp": 29,
       "max_hp": 36,
       "ac": 20,
       "level": 4,
       "speed": 30,
       "inventory": [
         {
-          "name": "Chain Mail"
+          "name": "Chain Mail",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Longbow"
+          "name": "Longbow",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Greatsword"
+          "name": "Greatsword",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Backpack"
+          "name": "Backpack",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Bedroll"
+          "name": "Bedroll",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Mess kit"
+          "name": "Mess kit",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Tinderbox"
+          "name": "Tinderbox",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Torch",
-          "quantity": 11
+          "quantity": 11,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Rations",
-          "quantity": 11
+          "quantity": 11,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Waterskin"
+          "name": "Waterskin",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Rope",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
           "description": "50-foot length of hemp rope"
         },
         {
-          "name": "Carpenter's Tools"
+          "name": "Carpenter's Tools",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Shovel"
+          "name": "Shovel",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Iron port"
+          "name": "Iron port",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Common Clothes"
+          "name": "Common Clothes",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Pouch"
+          "name": "Pouch",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Jade frog"
+          "name": "Jade frog",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Longsword"
+          "name": "Longsword",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Wood carvers tools"
+          "name": "Wood carvers tools",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         }
       ],
       "currency": {
@@ -118,74 +481,180 @@
       "inventory": [
         {
           "name": "Healer's Kit",
-          "uses_remaining": 3
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": 3,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Potion Vials"
+          "name": "Potion Vials",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Backpack"
+          "name": "Backpack",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Bedroll"
+          "name": "Bedroll",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Mess kit"
+          "name": "Mess kit",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Tinderbox"
+          "name": "Tinderbox",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Torch",
-          "quantity": 8
+          "quantity": 8,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Rations",
-          "quantity": 8
+          "quantity": 8,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Waterskin"
+          "name": "Waterskin",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Rope",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
           "description": "50-foot length of hemp rope"
         },
         {
-          "name": "Warhammer"
+          "name": "Warhammer",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Smith's tools"
+          "name": "Smith's tools",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Alchemist supplies"
+          "name": "Alchemist supplies",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Traveler's Clothes"
+          "name": "Traveler's Clothes",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Pouch"
+          "name": "Pouch",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Makers mark chisel"
+          "name": "Makers mark chisel",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Mason's tools"
+          "name": "Mason's tools",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Gem",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
           "id": "gem-1",
           "value_gp": 10.0,
           "description": "Blue clear gemstone"
         },
         {
           "name": "Raw material bars",
-          "id": "raw-material-bars-1",
           "quantity": 4,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": "raw-material-bars-1",
           "value_gp": 100.0,
           "description": "Materials smelted from equipment to be used for raw materials in forging."
         },
         {
           "name": "Battleaxe +1",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
           "id": "battleaxe-hew",
           "value_gp": 120.0,
           "description": "Hew is a magical battle axe designed to be a bane of plants and deal max damage to plants."
@@ -207,6 +676,7 @@
       "passive_perception": null,
       "perception": 13,
       "initiative": 0,
+      "spell_save_dc": 14,
       "languages": [
         "Common",
         "Dwarven",
@@ -224,39 +694,102 @@
       "inventory": [
         {
           "name": "Shortsword",
-          "quantity": 2
+          "quantity": 2,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Burglar's Pack"
+          "name": "Burglar's Pack",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Leather Armor"
+          "name": "Leather Armor",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Thieves' Tools"
+          "name": "Thieves' Tools",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Map of Neverwinter"
+          "name": "Map of Neverwinter",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Pet mouse"
+          "name": "Pet mouse",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Pouch"
+          "name": "Pouch",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Small knife"
+          "name": "Small knife",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Dagger",
-          "quantity": 4
+          "quantity": 4,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
-          "name": "Scimitar"
+          "name": "Scimitar",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         },
         {
           "name": "Tarnished Silver Locket",
-          "id": "7e4c7b4f1d414a17be40aa1795aa07b7"
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": "7e4c7b4f1d414a17be40aa1795aa07b7",
+          "value_gp": null,
+          "description": ""
         }
       ],
       "currency": {
@@ -275,6 +808,7 @@
       "passive_perception": null,
       "perception": 14,
       "initiative": 3,
+      "spell_save_dc": 14,
       "languages": [
         "Common",
         "Elven",
