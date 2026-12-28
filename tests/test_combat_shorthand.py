@@ -11,7 +11,7 @@ from tools import execute_tool
 
 
 def player(**kwargs):
-    return Character(name='Lyra', char_class='Wizard', hp=20, max_hp=20, ac=12,
+    return Character(name='Lyra', **{"class": 'Wizard'}, hp=20, max_hp=20, ac=12,
                      **({'spell_save_dc': 14} | kwargs))
 
 
@@ -31,7 +31,7 @@ class ShorthandTests(unittest.TestCase):
 
     def test_spell_dc_optional_and_validated(self):
         self.assertEqual(player().spell_save_dc, 14)
-        self.assertIsNone(Character(name='Valen', char_class='Fighter', hp=10, max_hp=10, ac=18).spell_save_dc)
+        self.assertIsNone(Character(name='Valen', **{"class": 'Fighter'}, hp=10, max_hp=10, ac=18).spell_save_dc)
         with self.assertRaises(ValidationError):
             player(spell_save_dc=99)
 

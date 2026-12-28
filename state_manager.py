@@ -46,10 +46,15 @@ class Currency(BaseModel):
 # legacy dex_mod and numeric modifiers survive load/save without silently
 # destroying existing data. New characters do not need either legacy field.
 class Character(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="allow", validate_by_name=True)
 
     name: str
-    char_class: str
+    # The character sheet uses the JSON key "class"; Python uses class_name.
+    # No legacy char_class input is accepted.
+    class_name: str = Field(alias="class")
+    race: str = ""
+    sex: str = ""
+    alignment: str = ""
     hp: int
     max_hp: int
     ac: int
@@ -74,6 +79,14 @@ class Character(BaseModel):
     # Monster saving throws are rolled by the engine; player saves still require
     # their player's reported total (honor-system handling).
     spell_save_dc: Optional[int] = Field(default=None, ge=1, le=40)
+
+    @model_validator(mode="before")
+    @classmethod
+    def reject_legacy_class_field(cls, value: Any) -> Any:
+        """Require the canonical `class` key; reject obsolete class fields."""
+        if isinstance(value, dict) and "char_class" in value:
+            raise ValueError("Use the character JSON key 'class', not 'char_class'")
+        return value
 
     @field_validator("ability_scores")
     @classmethod
@@ -422,7 +435,7 @@ class GameState:
     # This directly overwrites the file; it is not an atomic rename or backup.
     def save_party(self) -> None:
         with open(PARTY_FILE, "w", encoding="utf-8") as f:
-            json.dump(self.party.model_dump(), f, indent=2)
+            json.dump(self.party.model_dump(by_alias=True), f, indent=2)
 
     # Resolve the party's current node into its AdventureNode object.
     # Invalid or deleted node IDs cause KeyError; validate data before play.

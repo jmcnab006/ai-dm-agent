@@ -11,7 +11,7 @@ from tools import execute_tool
 
 class InventoryTests(unittest.TestCase):
     def setUp(self):
-        self.hero = Character(name='Valen',char_class='Fighter',hp=8,max_hp=20,ac=16,
+        self.hero = Character(name='Valen',**{"class": 'Fighter'},hp=8,max_hp=20,ac=16,
                               ability_scores=[14,14,12,10,10,10],
                               inventory=[{'name':'Dagger'}, {'name':'Longbow','equipped':True},
                                          {'name':'Arrows','quantity':3}, {'name':'Potion of Healing','quantity':2},

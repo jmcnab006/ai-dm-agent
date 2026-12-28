@@ -110,7 +110,7 @@ class CombatEventTests(unittest.TestCase):
         t.hp = 0
         hero = unit("Hero")
         game = SimpleNamespace(party=PartyState(current_node="room", combat=CombatState(active=True, order=[hero, t]),
-            characters=[Character(name="Hero", char_class="Fighter", hp=20, max_hp=20, ac=15)]), save_party=lambda: None)
+            characters=[Character(name="Hero", **{"class": "Fighter"}, hp=20, max_hp=20, ac=15)]), save_party=lambda: None)
         result = json.loads(execute_tool("next_turn", {}, game))
         self.assertEqual(result["active_combatant"]["name"], "Troll")
         self.assertEqual(t.hp, 5)
@@ -148,7 +148,7 @@ class CombatEventTests(unittest.TestCase):
         m, p = unit("Mage", False), unit()
         combat = state(m, p)
         saves = []
-        party = SimpleNamespace(combat=combat, characters=[Character(name="Valen", char_class="Fighter", hp=20, max_hp=20, ac=15)])
+        party = SimpleNamespace(combat=combat, characters=[Character(name="Valen", **{"class": "Fighter"}, hp=20, max_hp=20, ac=15)])
         game = SimpleNamespace(party=party, save_party=lambda: saves.append(True))
         # The dispatcher requires model_copy (normal Pydantic PartyState).
         from state_manager import PartyState

@@ -20,7 +20,7 @@ class RulesCatalogTests(unittest.TestCase):
         self.zombie = Combatant(name="Zombie 1", initiative=10, is_player=False,
                                 hp=22, max_hp=22, ac=8, saving_throws={"dex":0})
         self.party = PartyState(current_node="entry", characters=[Character(
-            name="Lyra", char_class="Wizard", hp=24, max_hp=24, ac=12,
+            name="Lyra", **{"class": "Wizard"}, hp=24, max_hp=24, ac=12,
             spell_save_dc=14)],
             combat=CombatState(active=True, round_num=1, turn_index=0,
                                order=[self.player, self.zombie]))

@@ -17,7 +17,7 @@
   "characters": [
     {
       "name": "Valen",
-      "char_class": "Fighter",
+      "class": "Fighter",
       "level": 1,
       "hp": 8,
       "max_hp": 12,
@@ -53,7 +53,7 @@
     },
     {
       "name": "Lyra",
-      "char_class": "Wizard",
+      "class": "Wizard",
       "level": 2,
       "hp": 8,
       "max_hp": 8,

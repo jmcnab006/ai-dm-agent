@@ -5,7 +5,7 @@
 Add an optional integer `spell_save_dc` to a spellcaster in `data/party.json`:
 
 ```json
-{"name":"Lyra","char_class":"Wizard","level":4,"hp":24,"max_hp":24,"ac":12,"speed":30,"spell_save_dc":14,"perception":12,"inventory":[]}
+{"name":"Lyra","class":"Wizard","level":4,"hp":24,"max_hp":24,"ac":12,"speed":30,"spell_save_dc":14,"perception":12,"inventory":[]}
 ```
 
 This is the **total spell saving throw DC**; it is not an attack bonus. It is optional for noncasters. If omitted and a spell requires a save DC, the AI must ask for it. A conflicting DC supplied in an AI tool call is rejected. When a player casts a supported save-based spell against monsters, monster saves are automatically rolled by the engine. **Player saving throws remain player-reported.**

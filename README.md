@@ -157,7 +157,10 @@ The character sheet uses the Pydantic `Character` model in `state_manager.py`. F
 ```json
 {
   "name": "Valen",
-  "char_class": "Fighter",
+  "class": "Fighter",
+  "race": "Human",
+  "sex": "Female",
+  "alignment": "Lawful Neutral",
   "level": 4,
   "hp": 36,
   "max_hp": 36,
@@ -176,6 +179,8 @@ The character sheet uses the Pydantic `Character` model in `state_manager.py`. F
   "currency": {"pp": 0, "gp": 100, "ep": 0, "sp": 0, "cp": 0}
 }
 ```
+
+`race`, `sex`, and `alignment` are optional, free-text character descriptors. Character JSON must use `"class"`; Python code accesses the value via `character.class_name`. No `char_class` alias is accepted.
 
 `spell_save_dc` is optional for spellcasters, e.g., `"spell_save_dc": 14`. The engine can use that DC to roll **monster** saving throws for supported spells. The player can report a different DC when appropriate. The sheet is a record, not an ability or spell allowlist.
 

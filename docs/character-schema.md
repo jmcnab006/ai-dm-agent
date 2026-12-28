@@ -1,7 +1,7 @@
 # Character schema and automatic passive Perception
 
 The `Character` model in `state_manager.py` loads character entries from
-`data/party.json`. Only `name`, `char_class`, `hp`, `max_hp` and `ac` are required.
+`data/party.json`. Only `name`, `class`, `hp`, `max_hp` and `ac` are required.
 The application still uses the honor system for player-rolled attacks, checks,
 saves and initiative, with one deliberate exception: passive Perception.
 
@@ -10,7 +10,10 @@ saves and initiative, with one deliberate exception: passive Perception.
 ```json
 {
   "name": "Valen",
-  "char_class": "Fighter",
+  "class": "Fighter",
+  "race": "Human",
+  "sex": "Female",
+  "alignment": "Lawful Neutral",
   "level": 4,
   "hp": 36,
   "max_hp": 36,
@@ -78,3 +81,7 @@ Existing `data/party.json` is not replaced by this patch. Legacy `dex_mod`
 and `modifiers` are retained using Pydantic `extra="allow"`. Newly added
 character fields are optional. The DM's opening narration, party HUD, combat
 HP, and inventory tools continue to work as before.
+
+## Identity fields
+
+Character JSON uses `"class"` exclusively, exposed as `character.class_name` in Python. Optional `race`, `sex`, and `alignment` fields are free-text and do not gate player declarations.

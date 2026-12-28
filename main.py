@@ -22,6 +22,7 @@ from textual.widgets import Footer, Header, Input, Static
 
 from state_manager import DATA_DIR, PARTY_FILE, SESSION_FILE, GameState
 from combat_shorthand import expand_combat_shorthand
+from inline_equipment import apply_inline_equipment
 from tools import TOOL_DEFINITIONS, execute_tool
 
 load_dotenv()
@@ -84,6 +85,7 @@ UNIFIED ITEM BOOKKEEPING:
    - Confirm actual ranged shots before spending ammunition; do not invent attack rolls, hits, targets, or item effects.
    - Trust declarations: if a player produces an unlisted item, record it as owned and proceed. Unknown items can be used narratively without a catalog definition. Never invent official mechanics.
    - A bare inventory object {{"name": "Dagger"}} means 1 dagger, not equipped.
+   - Inline declarations such as "Lyra draws her dagger" or "Lyra stows her dagger" update equipped state automatically. Do not repeat that bookkeeping when the input says EQUIPMENT ALREADY UPDATED.
 
 5. COMBAT EVENT RULES (SRD 5.2.1):
    - The combat_event tool tracks actions, reactions, durations, concentration,
@@ -158,7 +160,7 @@ def build_hud_renderable(state: GameState):
     for c in state.party.characters:
         party_table.add_row(
             c.name,
-            c.char_class,
+            c.class_name,
             f"{c.hp}/{c.max_hp}",
             str(c.ac),
             ", ".join(item_display(x) for x in c.inventory),
@@ -208,7 +210,7 @@ def build_party_renderable(state: GameState):
     from inventory import item_display
     for character in state.party.characters:
         coins = character.currency.copper_value / 100
-        party.add_row(character.name, character.char_class,
+        party.add_row(character.name, character.class_name,
                       f"{character.hp}/{character.max_hp}", str(character.ac),
                       f"{coins:.2f}", ", ".join(item_display(item) for item in character.inventory))
     return party
@@ -473,6 +475,8 @@ class DungeonMasterApp(App):
                 '/init "Valen"=14 "Lyra"=18\n'
                 '/endturn\n'
                 '/cast "Lyra" "Burning Hands" "Zombie 1,Zombie 2" dex 3d6 fire [half]\n'
+                "Lyra draws her dagger (equips it)\n"
+                "Lyra stows her dagger (unequips it)\n"
                 "Names with spaces must be quoted. Critical defaults to false."
             ))
             return
@@ -493,6 +497,15 @@ class DungeonMasterApp(App):
         except ValueError as exc:
             self.append_story_widget(Static(f"[bold red]Combat shorthand:[/bold red] {exc}"))
             return
+        # The parser accepts only an explicit actor and item. Apply a draw or
+        # stow before sending the turn so the AI and HUD see authoritative
+        # equipped state; do not ask the AI to duplicate this mutation.
+        equipment_note = apply_inline_equipment(user_text, self.game_state)
+        if equipment_note:
+            # A same-sentence attack can omit its weapon and use the newly
+            # drawn, equipped item. Recompute the non-mutating shorthand.
+            model_text = expand_combat_shorthand(user_text, self.game_state)
+            model_text += "\n" + equipment_note
         self.append_story_widget(
             Static(f"[bold]Party Action >[/bold] {user_text}", classes="player-msg")
         )
