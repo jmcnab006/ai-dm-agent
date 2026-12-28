@@ -1,0 +1,13 @@
+{
+  "id": "shield",
+  "name": "Shield",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "ac_bonus": 2,
+    "category": "shield"
+  },
+  "weight_lb": 6,
+  "value_gp": 10,
+  "equip_slot": "shield"
+}

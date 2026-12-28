@@ -1,0 +1,11 @@
+{
+  "id": "alchemist_s_fire",
+  "name": "Alchemist's Fire",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 1,
+  "value_gp": 50,
+  "consumable": true,
+  "use_action": "manual",
+  "manual_effect": "DM adjudicates consumption and any relevant effect."
+}

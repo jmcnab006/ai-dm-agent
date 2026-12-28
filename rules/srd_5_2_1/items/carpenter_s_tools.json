@@ -1,0 +1,11 @@
+{
+  "id": "carpenter_s_tools",
+  "name": "Carpenter's Tools",
+  "category": "tool",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 6,
+  "value_gp": 8,
+  "aliases": [
+    "Carpenters Tools"
+  ]
+}

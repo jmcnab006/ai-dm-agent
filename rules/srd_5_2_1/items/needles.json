@@ -1,0 +1,10 @@
+{
+  "id": "needles",
+  "name": "Needles",
+  "category": "ammunition",
+  "ruleset": "srd_5_2_1",
+  "pack_quantity": 50,
+  "weight_lb": 0.02,
+  "value_gp": 0.02,
+  "consumable": true
+}

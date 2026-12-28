@@ -1,0 +1,7 @@
+{
+  "id": "ornate_golden_chalice",
+  "name": "Ornate Golden Chalice",
+  "category": "treasure",
+  "ruleset": "custom_example",
+  "notes": "Custom treasure: appraisal and actual value depend on the adventure."
+}

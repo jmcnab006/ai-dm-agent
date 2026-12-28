@@ -1,0 +1,15 @@
+{
+  "id": "hide_armor",
+  "name": "Hide Armor",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 12,
+    "category": "medium",
+    "dex_cap": 2,
+    "strength": null
+  },
+  "weight_lb": 12,
+  "value_gp": 10,
+  "equip_slot": "armor"
+}

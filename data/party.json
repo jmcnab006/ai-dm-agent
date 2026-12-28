@@ -24,25 +24,66 @@
       "level": 4,
       "speed": 30,
       "inventory": [
-        "Chainmail",
-        "Longbow",
-        "Greatsword",
-        "Backpack",
-        "Bedroll",
-        "Mess kit",
-        "Tinderbox",
-        "Torches (11)",
-        "Rations (11)",
-        "Waterskin",
-        "Hemp Rope (50)",
-        "Carpenters Tools",
-        "Shovel",
-        "Iron port",
-        "Common Clothes",
-        "Pouch",
-        "Jade frog",
-        "Longsword",
-        "Wood carvers tools"
+        {
+          "name": "Chain Mail"
+        },
+        {
+          "name": "Longbow"
+        },
+        {
+          "name": "Greatsword"
+        },
+        {
+          "name": "Backpack"
+        },
+        {
+          "name": "Bedroll"
+        },
+        {
+          "name": "Mess kit"
+        },
+        {
+          "name": "Tinderbox"
+        },
+        {
+          "name": "Torch",
+          "quantity": 11
+        },
+        {
+          "name": "Rations",
+          "quantity": 11
+        },
+        {
+          "name": "Waterskin"
+        },
+        {
+          "name": "Rope",
+          "description": "50-foot length of hemp rope"
+        },
+        {
+          "name": "Carpenter's Tools"
+        },
+        {
+          "name": "Shovel"
+        },
+        {
+          "name": "Iron port"
+        },
+        {
+          "name": "Common Clothes"
+        },
+        {
+          "name": "Pouch"
+        },
+        {
+          "name": "Jade frog"
+        },
+        {
+          "name": "Longsword"
+        },
+        {
+          "name": "Wood carvers tools"
+        }
       ],
       "currency": {
         "pp": 0,
@@ -51,7 +92,6 @@
         "sp": 37,
         "cp": 464
       },
-      "valuables": [],
       "personality": "When i set my mind to something, I follow through. Also, I use long words in an attempt to sound smarter.",
       "flaw": "I am convinced of the significance of my own destiny, and blind to my shortcomings and the risk of failure.",
       "ability_scores": null,
@@ -75,23 +115,80 @@
       "level": 4,
       "speed": 25,
       "inventory": [
-        "Healers Kit (3)",
-        "Potion Vials (1)",
-        "Backpack",
-        "Bedroll",
-        "Mess kit",
-        "Tinderbox",
-        "Torches (8)",
-        "Rations (8)",
-        "Waterskin",
-        "Hemp Rope (50)",
-        "Warhammer",
-        "Smith's tools",
-        "Alchemist supplies",
-        "Traveler's Clothes",
-        "Pouch",
-        "Makers mark chisel",
-        "Mason's tools"
+        {
+          "name": "Healer's Kit",
+          "uses_remaining": 3
+        },
+        {
+          "name": "Potion Vials"
+        },
+        {
+          "name": "Backpack"
+        },
+        {
+          "name": "Bedroll"
+        },
+        {
+          "name": "Mess kit"
+        },
+        {
+          "name": "Tinderbox"
+        },
+        {
+          "name": "Torch",
+          "quantity": 8
+        },
+        {
+          "name": "Rations",
+          "quantity": 8
+        },
+        {
+          "name": "Waterskin"
+        },
+        {
+          "name": "Rope",
+          "description": "50-foot length of hemp rope"
+        },
+        {
+          "name": "Warhammer"
+        },
+        {
+          "name": "Smith's tools"
+        },
+        {
+          "name": "Alchemist supplies"
+        },
+        {
+          "name": "Traveler's Clothes"
+        },
+        {
+          "name": "Pouch"
+        },
+        {
+          "name": "Makers mark chisel"
+        },
+        {
+          "name": "Mason's tools"
+        },
+        {
+          "name": "Gem",
+          "id": "gem-1",
+          "value_gp": 10.0,
+          "description": "Blue clear gemstone"
+        },
+        {
+          "name": "Raw material bars",
+          "id": "raw-material-bars-1",
+          "quantity": 4,
+          "value_gp": 100.0,
+          "description": "Materials smelted from equipment to be used for raw materials in forging."
+        },
+        {
+          "name": "Battleaxe +1",
+          "id": "battleaxe-hew",
+          "value_gp": 120.0,
+          "description": "Hew is a magical battle axe designed to be a bane of plants and deal max damage to plants."
+        }
       ],
       "currency": {
         "pp": 0,
@@ -100,29 +197,6 @@
         "sp": 12,
         "cp": 0
       },
-      "valuables": [
-        {
-          "id": "gem-1",
-          "name": "Gem",
-          "quantity": 1,
-          "value_gp": 10.0,
-          "description": "Blue clear gemstone"
-        },
-        {
-          "id": "raw-material-bars-1",
-          "name": "Raw material bars",
-          "quantity": 4,
-          "value_gp": 100.0,
-          "description": "Materials smelted from equipment to be used for raw materials in forging."
-        },
-        {
-          "id": "battleaxe-hew",
-          "name": "Battleaxe +1",
-          "quantity": 1,
-          "value_gp": 120.0,
-          "description": "Hew is a magical battle axe designed to be a bane of plants and deal max damage to plants."
-        }
-      ],
       "personality": "I don't want to part with my money easily and will haggle tirelessly to get the best deal possible.",
       "flaw": "I am quick to assume someone is lying to cheat me.",
       "ability_scores": null,
@@ -147,16 +221,42 @@
       "level": 3,
       "speed": 30,
       "inventory": [
-        "Shortsword (2)",
-        "Burglar's Pack",
-        "Leather Armor",
-        "Thieves Tools",
-        "Map of Neverwinter",
-        "Pet mouse",
-        "Pouch",
-        "Small knife",
-        "Dagger (4)",
-        "Scimitar"
+        {
+          "name": "Shortsword",
+          "quantity": 2
+        },
+        {
+          "name": "Burglar's Pack"
+        },
+        {
+          "name": "Leather Armor"
+        },
+        {
+          "name": "Thieves' Tools"
+        },
+        {
+          "name": "Map of Neverwinter"
+        },
+        {
+          "name": "Pet mouse"
+        },
+        {
+          "name": "Pouch"
+        },
+        {
+          "name": "Small knife"
+        },
+        {
+          "name": "Dagger",
+          "quantity": 4
+        },
+        {
+          "name": "Scimitar"
+        },
+        {
+          "name": "Tarnished Silver Locket",
+          "id": "7e4c7b4f1d414a17be40aa1795aa07b7"
+        }
       ],
       "currency": {
         "pp": 0,
@@ -165,15 +265,6 @@
         "sp": 0,
         "cp": 0
       },
-      "valuables": [
-        {
-          "id": "7e4c7b4f1d414a17be40aa1795aa07b7",
-          "name": "Tarnished Silver Locket",
-          "quantity": 1,
-          "value_gp": null,
-          "description": ""
-        }
-      ],
       "personality": "I think anyone who is nice to me is hiding evil intent.",
       "flaw": "People who can't take care of themselves get what they deserve.",
       "ability_scores": null,

@@ -1,0 +1,20 @@
+{
+  "id": "warhammer",
+  "name": "Warhammer",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d8",
+    "damage_type": "bludgeoning"
+  },
+  "properties": [
+    "versatile"
+  ],
+  "mastery": "push",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "weight_lb": 5,
+  "value_gp": 15,
+  "equip_slot": "weapon",
+  "versatile_damage_dice": "1d10"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "plate_armor",
+  "name": "Plate Armor",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 18,
+    "category": "heavy",
+    "dex_cap": 0,
+    "strength": 15
+  },
+  "weight_lb": 65,
+  "value_gp": 1500,
+  "equip_slot": "armor"
+}

@@ -9,6 +9,8 @@ def main():
     parser.add_argument("--root", type=Path, help="Catalog root containing spells/, monsters/, abilities/")
     args = parser.parse_args()
     result = validate_catalog(args.root)
+    from inventory import ItemCatalog, CATALOG
+    result["items"] = len(ItemCatalog((args.root / "items") if args.root else CATALOG).by_id)
     for category, count in result.items():
         print(f"{category}: {count} valid definitions")
 

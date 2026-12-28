@@ -1,0 +1,26 @@
+{
+  "id": "light_crossbow",
+  "name": "Light Crossbow",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d8",
+    "damage_type": "piercing"
+  },
+  "properties": [
+    "ammunition",
+    "loading",
+    "two-handed"
+  ],
+  "mastery": "slow",
+  "weapon_group": "simple",
+  "attack_kind": "ranged",
+  "weight_lb": 5,
+  "value_gp": 25,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 80,
+    "long": 320
+  },
+  "ammunition": "Bolts"
+}

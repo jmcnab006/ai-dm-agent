@@ -27,20 +27,29 @@
       "speed": 30,
       "currency": {
         "pp": 0,
-        "gp": 20,
+        "gp": 70,
         "ep": 0,
         "sp": 10,
         "cp": 2
       },
       "inventory": [
-        "Longsword",
-        "Shield",
-        "Potion of Healing",
-        "50 gold pieces",
-        "Beautifully crafted dagger"
+        {
+          "name": "Longsword"
+        },
+        {
+          "name": "Shield"
+        },
+        {
+          "name": "Potion of Healing"
+        },
+        {
+          "name": "Dagger",
+          "description": "Beautifully crafted"
+        }
       ],
-      "valuables": [],
-      "languages:": ["Common"]
+      "languages:": [
+        "Common"
+      ]
     },
     {
       "name": "Lyra",
@@ -60,15 +69,31 @@
         "cp": 2
       },
       "inventory": [
-        "Quarterstaff",
-        "Spellbook",
-        "Torch",
-        "Shortbow",
-        "Quiver of arrows",
-        "Simple dagger"
+        {
+          "name": "Quarterstaff"
+        },
+        {
+          "name": "Spellbook"
+        },
+        {
+          "name": "Torch"
+        },
+        {
+          "name": "Shortbow"
+        },
+        {
+          "name": "Arrows",
+          "quantity": 20,
+          "description": "Stored in a quiver"
+        },
+        {
+          "name": "Dagger"
+        }
       ],
       "valuables:": [],
-      "languages:": ["Common"]
+      "languages:": [
+        "Common"
+      ]
     }
   ]
 }

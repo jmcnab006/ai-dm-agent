@@ -1,0 +1,15 @@
+{
+  "id": "studded_leather_armor",
+  "name": "Studded Leather Armor",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 12,
+    "category": "light",
+    "dex_cap": null,
+    "strength": null
+  },
+  "weight_lb": 13,
+  "value_gp": 45,
+  "equip_slot": "armor"
+}

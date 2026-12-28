@@ -1,0 +1,22 @@
+{
+  "id": "glaive",
+  "name": "Glaive",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d10",
+    "damage_type": "slashing"
+  },
+  "properties": [
+    "heavy",
+    "reach",
+    "two-handed"
+  ],
+  "mastery": "graze",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "weight_lb": 6,
+  "value_gp": 20,
+  "equip_slot": "weapon",
+  "reach_ft": 10
+}

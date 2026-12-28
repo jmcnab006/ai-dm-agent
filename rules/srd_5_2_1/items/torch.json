@@ -1,0 +1,14 @@
+{
+  "id": "torch",
+  "name": "Torch",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 1,
+  "value_gp": 0.01,
+  "consumable": true,
+  "use_action": "manual",
+  "manual_effect": "DM adjudicates consumption and any relevant effect.",
+  "aliases": [
+    "Torches"
+  ]
+}

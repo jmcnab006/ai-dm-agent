@@ -1,0 +1,14 @@
+{
+  "id": "healer_s_kit",
+  "name": "Healer's Kit",
+  "category": "tool",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 3,
+  "value_gp": 5,
+  "max_uses": 10,
+  "use_action": "utilize",
+  "manual_effect": "Stabilize an Unconscious creature at 0 HP; requires eligible target.",
+  "aliases": [
+    "Healers Kit"
+  ]
+}

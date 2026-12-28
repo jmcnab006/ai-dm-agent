@@ -1,0 +1,20 @@
+{
+  "id": "battleaxe",
+  "name": "Battleaxe",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d8",
+    "damage_type": "slashing"
+  },
+  "properties": [
+    "versatile"
+  ],
+  "mastery": "topple",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "weight_lb": 4,
+  "value_gp": 10,
+  "equip_slot": "weapon",
+  "versatile_damage_dice": "1d10"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "light_hammer",
+  "name": "Light Hammer",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d4",
+    "damage_type": "bludgeoning"
+  },
+  "properties": [
+    "light",
+    "thrown"
+  ],
+  "mastery": "nick",
+  "weapon_group": "simple",
+  "attack_kind": "melee",
+  "weight_lb": 2,
+  "value_gp": 2,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 20,
+    "long": 60
+  }
+}

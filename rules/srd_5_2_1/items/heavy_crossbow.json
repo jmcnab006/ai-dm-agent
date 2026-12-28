@@ -1,0 +1,27 @@
+{
+  "id": "heavy_crossbow",
+  "name": "Heavy Crossbow",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d10",
+    "damage_type": "piercing"
+  },
+  "properties": [
+    "ammunition",
+    "heavy",
+    "loading",
+    "two-handed"
+  ],
+  "mastery": "push",
+  "weapon_group": "martial",
+  "attack_kind": "ranged",
+  "weight_lb": 18,
+  "value_gp": 50,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 100,
+    "long": 400
+  },
+  "ammunition": "Bolts"
+}

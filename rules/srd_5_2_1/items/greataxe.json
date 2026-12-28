@@ -1,0 +1,20 @@
+{
+  "id": "greataxe",
+  "name": "Greataxe",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d12",
+    "damage_type": "slashing"
+  },
+  "properties": [
+    "heavy",
+    "two-handed"
+  ],
+  "mastery": "cleave",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "weight_lb": 7,
+  "value_gp": 30,
+  "equip_slot": "weapon"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "greatsword",
+  "name": "Greatsword",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "2d6",
+    "damage_type": "slashing"
+  },
+  "properties": [
+    "heavy",
+    "two-handed"
+  ],
+  "mastery": "graze",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "weight_lb": 6,
+  "value_gp": 50,
+  "equip_slot": "weapon"
+}

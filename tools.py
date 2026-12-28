@@ -15,6 +15,7 @@ from combat_events import (
     begin_multiattack, next_multiattack_strike, death_save, resolve_spell,
 )
 from state_manager import Combatant, CombatState, GameState
+from inventory import change_inventory, resolve_item_action, catalog, item_display
 from catalog_actions import resolve_catalog_action, trigger_monster_effects
 from combat_engine import (
     apply_monster_damage, initialize_monster_resources, start_monster_turn,
@@ -120,14 +121,14 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "modify_inventory",
-            "description": "Add, remove, or use items. Inventory stores Item, Item (N), or Item (remaining/max). quantity is a positive number of items or uses; use consumes one by default. Charged items retain an empty (0/max) entry.",
+            "description": "Add, remove or consume simple items in the unified object inventory; standard item rules are in the catalog. Use item_action for items with executable effects.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "character_name": {"type": "string"},
                     "item": {"type": "string"},
                     "action": {"type": "string", "enum": ["add", "remove", "use"]},
-                    "quantity": {"type": "integer", "minimum": 1, "description": "Number of items or charges; defaults to 1. For charged items, remove discards whole kits while use spends charges."},
+                    "quantity": {"type": "integer", "minimum": 1, "description": "Items or charges; defaults to 1."},
                 },
                 "required": ["character_name", "item", "action"],
             },
@@ -200,22 +201,21 @@ TOOL_DEFINITIONS = [
     {
         "type": "function",
         "function": {
-            "name": "modify_valuable",
-            "description": "Add, remove, or appraise a distinct gem, piece of jewelry, or art object. Use a unique valuable_id to remove or appraise existing entries. value_gp is per item; omitted values remain unknown.",
+            "name": "item_action",
+            "description": "Inspect, equip/unequip, declare an attack or use an SRD catalog item. Requires confirmed_fired=true before spending ammunition. Item effects use the generic effect engine; player rolls are never invented.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "character_name": {"type": "string"},
-                    "action": {"type": "string", "enum": ["add", "remove", "appraise"]},
-                    "valuable_id": {"type": "string"},
-                    "name": {"type": "string"},
-                    "quantity": {"type": "integer", "minimum": 1},
-                    "value_gp": {"type": "number", "minimum": 0},
-                    "description": {"type": "string"},
+                    "item": {"type": "string"},
+                    "item_id": {"type": "string"},
+                    "operation": {"type": "string", "enum": ["inspect", "equip", "unequip", "attack", "use"]},
+                    "target": {"type": "string"},
+                    "confirmed_fired": {"type": "boolean"}
                 },
-                "required": ["character_name", "action"],
-            },
-        },
+                "required": ["character_name", "item", "operation"]
+            }
+        }
     },
     {
         "type": "function",
@@ -276,117 +276,6 @@ def _roll_dice(notation: str) -> int:
         return 0
     count, sides, mod = int(match.group(1)), int(match.group(2)), int(match.group(3) or 0)
     return sum(random.randint(1, sides) for _ in range(count)) + mod
-
-
-# Parse inventory text without changing the character's list-of-strings schema.
-# A trailing numeric suffix means quantity; a slash suffix means remaining uses
-# and capacity. Parentheses elsewhere in names are treated as literal text.
-# Examples: "Rations (8)", "Healer's Kit (7/10)", "Greatsword".
-_INVENTORY_SUFFIX = re.compile(r"^(?P<name>.+?)\s*\((?P<count>\d+)(?:/(?P<maximum>\d+))?\)$")
-
-
-def _parse_inventory_entry(entry: str) -> tuple[str, int, int | None]:
-    """Return (base name, current count, capacity or None) for one entry.
-
-    A plain item represents a quantity of one. Existing entries are expected
-    to be valid; malformed or zero-count stacks raise ValueError rather than
-    being silently changed. A charged item may have zero remaining uses.
-    """
-    if not isinstance(entry, str) or not entry.strip():
-        raise ValueError("Inventory item name must be a non-empty string")
-    text = entry.strip()
-    match = _INVENTORY_SUFFIX.fullmatch(text)
-    if not match:
-        return text, 1, None
-    name = match.group("name").strip()
-    count = int(match.group("count"))
-    maximum = int(match.group("maximum")) if match.group("maximum") else None
-    if not name or (maximum is None and count < 1) or (maximum is not None and (maximum < 1 or count > maximum)):
-        raise ValueError(f"Invalid inventory quantity: {entry}")
-    return name, count, maximum
-
-
-def _format_inventory_entry(name: str, count: int, maximum: int | None) -> str:
-    """Serialize inventory counts without attaching (1) to ordinary items."""
-    if maximum is not None:
-        return f"{name} ({count}/{maximum})"
-    return name if count == 1 else f"{name} ({count})"
-
-
-def _change_inventory(inventory: list[str], item: str, action: str, quantity: int = 1) -> dict:
-    """Safely mutate an inventory list and return a structured result.
-
-    Atomicity: validate the operation and available counts before assignment.
-    For charged items, `use` spends charges, `remove` removes the physical item,
-    and `add` refills charges (up to its fixed maximum). Noncharged stacks treat
-    `use` like `remove`. New charged entries can be added with `Item (N/M)`.
-    Requests must not include a stack suffix; supply `quantity` separately.
-    """
-    if action not in {"add", "remove", "use"}:
-        return {"error": "action must be add, remove, or use"}
-    if type(quantity) is not int or quantity < 1:
-        return {"error": "quantity must be a positive integer"}
-    try:
-        requested_name, initial_count, initial_max = _parse_inventory_entry(item)
-        if not isinstance(item, str) or not item.strip():
-            return {"error": "item must be a non-empty string"}
-        # Only 'add' accepts a charged-item notation for initial creation.
-        if initial_max is None and _INVENTORY_SUFFIX.fullmatch(item.strip()):
-            return {"error": "Pass the item name without (N); use quantity instead"}
-        if initial_max is not None and (action != "add" or quantity != 1):
-            return {"error": "Charged-item notation is only allowed for add with quantity=1"}
-        parsed = [_parse_inventory_entry(value) for value in inventory]
-    except ValueError as exc:
-        return {"error": str(exc)}
-
-    matches = [i for i, (name, _, _) in enumerate(parsed)
-               if name.casefold() == requested_name.casefold()]
-    if len(matches) > 1:
-        return {"error": "Ambiguous duplicate inventory entries; consolidate the item first"}
-    if not matches:
-        if action != "add":
-            return {"error": f"Item '{requested_name}' not found"}
-        if initial_max is not None:
-            if initial_count > initial_max:
-                return {"error": "Remaining uses exceed item capacity"}
-            inventory.append(_format_inventory_entry(requested_name, initial_count, initial_max))
-        else:
-            inventory.append(_format_inventory_entry(requested_name, quantity, None))
-        return {"status": "ok", "item": inventory[-1], "inventory": inventory}
-
-    index = matches[0]
-    name, current, maximum = parsed[index]
-    if maximum is not None:
-        if initial_max is not None and initial_max != maximum:
-            return {"error": "Item already exists with a different maximum charge count"}
-        if action == "add":
-            if current + quantity > maximum:
-                return {"error": "Cannot exceed maximum charges", "available_capacity": maximum - current}
-            current += quantity
-        elif action == "use":
-            if quantity > current:
-                return {"error": "Insufficient remaining uses", "available": current}
-            current -= quantity
-        else:
-            if quantity != 1:
-                return {"error": "A charged entry represents one item; remove quantity must be 1"}
-            del inventory[index]
-            return {"status": "ok", "item": name, "inventory": inventory}
-    else:
-        if initial_max is not None:
-            return {"error": "Existing item is not charge-tracked"}
-        if action == "add":
-            current += quantity
-        else:
-            if quantity > current:
-                return {"error": "Insufficient item quantity", "available": current}
-            current -= quantity
-            if current == 0:
-                del inventory[index]
-                return {"status": "ok", "item": name, "inventory": inventory}
-    updated = _format_inventory_entry(name, current, maximum)
-    inventory[index] = updated
-    return {"status": "ok", "item": updated, "inventory": inventory}
 
 
 # Execute a single model-requested tool against the mutable campaign snapshot.
@@ -699,23 +588,30 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                                    "concentration": concentration})
         return json.dumps({"error": "Character not found"})
 
-    # The in-memory inventory remains List[str]; parse and modify quantity or
-    # charge suffixes deterministically rather than asking the model to rewrite
-    # strings. Failed requests do not save or alter inventory state.
+    # All inventory entries are structured objects. Never silently rewrite
+    # standard catalog properties into character sheets.
     if name == "modify_inventory":
         character = next((c for c in state.party.characters
                           if c.name.casefold() == str(args.get("character_name", "")).casefold()), None)
         if character is None:
             return json.dumps({"error": "Character not found"})
-        result = _change_inventory(
-            character.inventory,
-            args.get("item"),
-            args.get("action"),
-            args.get("quantity", 1),
-        )
-        if result.get("status") == "ok":
+        try:
+            result = change_inventory(character.inventory, args.get("item", ""),
+                                      args.get("action", ""), args.get("quantity", 1))
             state.save_party()
-        return json.dumps(result)
+            return json.dumps({"status": "ok", **result})
+        except (ValueError, TypeError) as exc:
+            return json.dumps({"error": str(exc)})
+
+    # Snapshot ensures a failure in a chained item effect never consumes
+    # a potion or leaves a half-applied HP change behind.
+    if name == "item_action":
+        snapshot = state.party.model_copy(deep=True)
+        try:
+            return json.dumps({"status": "ok", **resolve_item_action(state, args)})
+        except (ValueError, TypeError, KeyError) as exc:
+            state.party = snapshot
+            return json.dumps({"error": str(exc)})
 
     # Change location only when combat is inactive and the requested node exists. Current code does not check whether the node is reachable through an exit from the current room.
     # Persist explicitly observed environmental changes across model turns.
@@ -736,46 +632,6 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         setattr(character.currency, denomination, balance + amount)
         state.save_party()
         return json.dumps({"status": "ok", "character": character.name, "currency": character.currency.model_dump()})
-
-    # Treasure uses stable IDs so identical-looking objects remain independent.
-    # Adding an item with no appraisal stores an unknown value rather than zero.
-    if name == "modify_valuable":
-        from state_manager import Valuable
-        character = next((c for c in state.party.characters if c.name.casefold() == str(args.get("character_name", "")).casefold()), None)
-        if character is None:
-            return json.dumps({"error": "Character not found"})
-        action = args.get("action")
-        quantity = args.get("quantity", 1)
-        if type(quantity) is not int or quantity < 1:
-            return json.dumps({"error": "quantity must be a positive integer"})
-        if action == "add":
-            try:
-                item = Valuable(name=args.get("name", ""), quantity=quantity,
-                                value_gp=args.get("value_gp"), description=args.get("description", ""))
-            except (ValueError, TypeError) as exc:
-                return json.dumps({"error": str(exc)})
-            character.valuables.append(item)
-            state.save_party()
-            return json.dumps({"status": "ok", "valuable": item.model_dump()})
-        if action not in {"remove", "appraise"}:
-            return json.dumps({"error": "action must be add, remove, or appraise"})
-        valuable_id = args.get("valuable_id")
-        item = next((v for v in character.valuables if v.id == valuable_id), None)
-        if item is None:
-            return json.dumps({"error": "Valuable ID not found; use the ID from the character sheet"})
-        if action == "remove":
-            if quantity > item.quantity:
-                return json.dumps({"error": "Insufficient valuable quantity", "available": item.quantity})
-            item.quantity -= quantity
-            if item.quantity == 0:
-                character.valuables.remove(item)
-        else:
-            value = args.get("value_gp")
-            if type(value) not in {int, float} or value < 0:
-                return json.dumps({"error": "appraise requires a nonnegative value_gp"})
-            item.value_gp = value
-        state.save_party()
-        return json.dumps({"status": "ok", "valuable_id": valuable_id, "valuables": [v.model_dump() for v in character.valuables]})
 
     if name == "update_environment":
         allowed = {"lighting", "visibility", "terrain", "weather", "hazards", "notes"}

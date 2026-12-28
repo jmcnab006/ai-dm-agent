@@ -1,0 +1,11 @@
+{
+  "id": "rope",
+  "name": "Rope",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 5,
+  "value_gp": 1,
+  "aliases": [
+    "Hemp Rope"
+  ]
+}

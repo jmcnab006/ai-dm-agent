@@ -1,0 +1,8 @@
+{
+  "id": "grappling_hook",
+  "name": "Grappling Hook",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 4,
+  "value_gp": 2
+}

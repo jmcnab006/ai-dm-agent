@@ -1,0 +1,26 @@
+{
+  "id": "hand_crossbow",
+  "name": "Hand Crossbow",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d6",
+    "damage_type": "piercing"
+  },
+  "properties": [
+    "ammunition",
+    "light",
+    "loading"
+  ],
+  "mastery": "vex",
+  "weapon_group": "martial",
+  "attack_kind": "ranged",
+  "weight_lb": 3,
+  "value_gp": 75,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 30,
+    "long": 120
+  },
+  "ammunition": "Bolts"
+}

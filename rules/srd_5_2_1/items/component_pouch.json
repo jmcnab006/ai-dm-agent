@@ -1,0 +1,8 @@
+{
+  "id": "component_pouch",
+  "name": "Component Pouch",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 2,
+  "value_gp": 25
+}

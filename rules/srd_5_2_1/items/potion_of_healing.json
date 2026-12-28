@@ -1,0 +1,16 @@
+{
+  "id": "potion_of_healing",
+  "name": "Potion of Healing",
+  "category": "potion",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 0.5,
+  "value_gp": 50,
+  "consumable": true,
+  "use_action": "bonus_action",
+  "effects": [
+    {
+      "op": "restore_hp",
+      "dice": "2d4+2"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "half_plate_armor",
+  "name": "Half Plate Armor",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 15,
+    "category": "medium",
+    "dex_cap": 2,
+    "strength": null
+  },
+  "weight_lb": 40,
+  "value_gp": 750,
+  "equip_slot": "armor"
+}

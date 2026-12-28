@@ -1,0 +1,23 @@
+{
+  "id": "javelin",
+  "name": "Javelin",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d6",
+    "damage_type": "piercing"
+  },
+  "properties": [
+    "thrown"
+  ],
+  "mastery": "slow",
+  "weapon_group": "simple",
+  "attack_kind": "melee",
+  "weight_lb": 2,
+  "value_gp": 0.5,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 30,
+    "long": 120
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ring_mail",
+  "name": "Ring Mail",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 14,
+    "category": "heavy",
+    "dex_cap": 0,
+    "strength": null
+  },
+  "weight_lb": 40,
+  "value_gp": 30,
+  "equip_slot": "armor"
+}

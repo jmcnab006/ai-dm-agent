@@ -1,0 +1,15 @@
+{
+  "id": "splint_armor",
+  "name": "Splint Armor",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 17,
+    "category": "heavy",
+    "dex_cap": 0,
+    "strength": 15
+  },
+  "weight_lb": 60,
+  "value_gp": 200,
+  "equip_slot": "armor"
+}

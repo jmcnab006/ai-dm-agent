@@ -1,0 +1,24 @@
+{
+  "id": "sling",
+  "name": "Sling",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d4",
+    "damage_type": "bludgeoning"
+  },
+  "properties": [
+    "ammunition"
+  ],
+  "mastery": "slow",
+  "weapon_group": "simple",
+  "attack_kind": "ranged",
+  "weight_lb": 0,
+  "value_gp": 0.1,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 30,
+    "long": 120
+  },
+  "ammunition": "Sling Bullets"
+}

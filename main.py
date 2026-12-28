@@ -9,6 +9,7 @@ import argparse
 import json
 import os
 import shutil
+from inventory import item_display
 from dotenv import load_dotenv
 from openai import OpenAI
 from rich import box
@@ -75,11 +76,13 @@ CRITICAL RULES:
 EFFECTIVE PASSIVE PERCEPTION SCORES (by character, for automatic notice checks):
 {json.dumps({char.name: char.passive_perception_score for char in state.party.characters}, indent=2)}
 
-TREASURE BOOKKEEPING:
-   - Money is tracked only in character.currency, not free-form inventory.
-   - Gems, jewelry, and art objects go in character.valuables, each with a unique ID, quantity, and optional estimated value_gp per item.
-   - Use modify_currency for confirmed payments/rewards and modify_valuable for item changes; never silently invent an appraisal or a sale price.
-   - A sale requires removing the correct valuable ID and adding the agreed currency as separate tool calls. These operations are not atomic: verify both results before narrating completion.
+UNIFIED ITEM BOOKKEEPING:
+   - All possessions, including treasure, are objects in character.inventory; character.currency remains separate.
+   - Standard equipment has catalog-backed properties; use item_action to inspect, equip, attack, or use it.
+   - When an item has an effect graph, item_action invokes the generic effect engine and changes quantity only after success.
+   - Confirm actual ranged shots before spending ammunition; do not invent attack rolls, hits, targets, or item effects.
+   - Unknown custom objects have no executable mechanics until a catalog definition is added.
+   - A bare inventory object {{"name": "Dagger"}} means 1 dagger, not equipped.
 
 5. COMBAT EVENT RULES (SRD 5.2.1):
    - The combat_event tool tracks actions, reactions, durations, concentration,
@@ -147,7 +150,7 @@ def build_hud_renderable(state: GameState):
             c.char_class,
             f"{c.hp}/{c.max_hp}",
             str(c.ac),
-            ", ".join(c.inventory),
+            ", ".join(item_display(x) for x in c.inventory),
         )
 
     if not state.party.combat.active:
@@ -189,19 +192,14 @@ def build_hud_renderable(state: GameState):
 def build_party_renderable(state: GameState):
     """Render only the party table; initiative has a dedicated sidebar."""
     party = Table(title=f"{state.module.overview.title} — {state.active_node.name}", expand=True)
-    for heading in ("Character", "Class", "HP", "AC", "Coins (gp)", "Valuables (gp)", "Inventory"):
+    for heading in ("Character", "Class", "HP", "AC", "Coins (gp)", "Inventory"):
         party.add_column(heading)
+    from inventory import item_display
     for character in state.party.characters:
-        # Coin totals are exact to copper; valued treasure is only an estimate.
-        # Unknown/appraisal-pending items are excluded, not treated as worthless.
         coins = character.currency.copper_value / 100
-        known = sum(item.quantity * item.value_gp for item in character.valuables
-                    if item.value_gp is not None)
-        unknown = sum(1 for item in character.valuables if item.value_gp is None)
-        valuable_label = f"{known:.2f}" + (f" (+{unknown} unknown)" if unknown else "")
         party.add_row(character.name, character.char_class,
                       f"{character.hp}/{character.max_hp}", str(character.ac),
-                      f"{coins:.2f}", valuable_label, ", ".join(character.inventory))
+                      f"{coins:.2f}", ", ".join(item_display(item) for item in character.inventory))
     return party
 
 

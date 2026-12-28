@@ -1,0 +1,7 @@
+{
+  "id": "tarnished_silver_locket",
+  "name": "Tarnished Silver Locket",
+  "category": "treasure",
+  "ruleset": "custom_example",
+  "notes": "Custom treasure: appraisal and actual value depend on the adventure."
+}

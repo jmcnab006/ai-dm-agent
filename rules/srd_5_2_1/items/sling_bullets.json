@@ -1,0 +1,10 @@
+{
+  "id": "sling_bullets",
+  "name": "Sling Bullets",
+  "category": "ammunition",
+  "ruleset": "srd_5_2_1",
+  "pack_quantity": 20,
+  "weight_lb": 0.075,
+  "value_gp": 0.002,
+  "consumable": true
+}

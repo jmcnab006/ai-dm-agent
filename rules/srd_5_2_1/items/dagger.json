@@ -1,0 +1,25 @@
+{
+  "id": "dagger",
+  "name": "Dagger",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d4",
+    "damage_type": "piercing"
+  },
+  "properties": [
+    "finesse",
+    "light",
+    "thrown"
+  ],
+  "mastery": "nick",
+  "weapon_group": "simple",
+  "attack_kind": "melee",
+  "weight_lb": 1,
+  "value_gp": 2,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 20,
+    "long": 60
+  }
+}

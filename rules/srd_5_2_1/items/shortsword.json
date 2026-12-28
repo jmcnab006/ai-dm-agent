@@ -1,0 +1,20 @@
+{
+  "id": "shortsword",
+  "name": "Shortsword",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d6",
+    "damage_type": "piercing"
+  },
+  "properties": [
+    "finesse",
+    "light"
+  ],
+  "mastery": "vex",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "weight_lb": 2,
+  "value_gp": 10,
+  "equip_slot": "weapon"
+}

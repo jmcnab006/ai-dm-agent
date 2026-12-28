@@ -1,0 +1,26 @@
+{
+  "id": "longbow",
+  "name": "Longbow",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d8",
+    "damage_type": "piercing"
+  },
+  "properties": [
+    "ammunition",
+    "heavy",
+    "two-handed"
+  ],
+  "mastery": "slow",
+  "weapon_group": "martial",
+  "attack_kind": "ranged",
+  "weight_lb": 2,
+  "value_gp": 50,
+  "equip_slot": "weapon",
+  "range_ft": {
+    "normal": 150,
+    "long": 600
+  },
+  "ammunition": "Arrows"
+}

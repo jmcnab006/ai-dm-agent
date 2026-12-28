@@ -1,0 +1,15 @@
+{
+  "id": "scale_mail",
+  "name": "Scale Mail",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 14,
+    "category": "medium",
+    "dex_cap": 2,
+    "strength": null
+  },
+  "weight_lb": 45,
+  "value_gp": 50,
+  "equip_slot": "armor"
+}

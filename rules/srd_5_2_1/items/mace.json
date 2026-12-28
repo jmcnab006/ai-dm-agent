@@ -1,0 +1,17 @@
+{
+  "id": "mace",
+  "name": "Mace",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d6",
+    "damage_type": "bludgeoning"
+  },
+  "properties": [],
+  "mastery": "sap",
+  "weapon_group": "simple",
+  "attack_kind": "melee",
+  "weight_lb": 4,
+  "value_gp": 5,
+  "equip_slot": "weapon"
+}

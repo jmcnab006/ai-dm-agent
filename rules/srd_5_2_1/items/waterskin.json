@@ -1,0 +1,8 @@
+{
+  "id": "waterskin",
+  "name": "Waterskin",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 5,
+  "value_gp": 0.2
+}

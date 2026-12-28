@@ -8,6 +8,7 @@ from uuid import uuid4
 from typing import Any, Dict, List, Optional
 from pydantic import ConfigDict, field_validator, model_validator
 from pydantic import BaseModel, Field
+from inventory import InventoryItem
 
 DATA_DIR = Path(__file__).parent / "data"
 PARTY_FILE = DATA_DIR / "party.json"
@@ -28,16 +29,6 @@ class Currency(BaseModel):
     def copper_value(self) -> int:
         """Return the exact combined value in copper pieces, avoiding float drift."""
         return self.pp * 1000 + self.gp * 100 + self.ep * 50 + self.sp * 10 + self.cp
-
-
-# Distinct valuables require IDs to distinguish same-name gems and artwork.
-# value_gp is an estimated value for ONE item; None means unappraised.
-class Valuable(BaseModel):
-    id: str = Field(default_factory=lambda: uuid4().hex)
-    name: str = Field(min_length=1)
-    quantity: int = Field(default=1, ge=1)
-    value_gp: Optional[float] = Field(default=None, ge=0)
-    description: str = ""
 
 
 # A character's durable identity, combat essentials and roleplaying hooks.
@@ -64,9 +55,9 @@ class Character(BaseModel):
     ac: int
     level: int = 1
     speed: int = 30
-    inventory: List[str] = Field(default_factory=list)
+    # Only item ownership state is stored here; standard mechanics live in the catalog.
+    inventory: List["InventoryItem"] = Field(default_factory=list)
     currency: Currency = Field(default_factory=Currency)
-    valuables: List[Valuable] = Field(default_factory=list)
     personality: str = ""
     flaw: str = ""
 

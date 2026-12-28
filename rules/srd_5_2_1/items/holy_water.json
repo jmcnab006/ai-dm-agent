@@ -1,0 +1,11 @@
+{
+  "id": "holy_water",
+  "name": "Holy Water",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 1,
+  "value_gp": 25,
+  "consumable": true,
+  "use_action": "manual",
+  "manual_effect": "DM adjudicates consumption and any relevant effect."
+}

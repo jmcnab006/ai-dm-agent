@@ -1,0 +1,15 @@
+{
+  "id": "padded_armor",
+  "name": "Padded Armor",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 11,
+    "category": "light",
+    "dex_cap": null,
+    "strength": null
+  },
+  "weight_lb": 8,
+  "value_gp": 5,
+  "equip_slot": "armor"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "gem",
+  "name": "Gem",
+  "category": "treasure",
+  "ruleset": "custom_example",
+  "notes": "Custom treasure: appraisal and actual value depend on the adventure."
+}

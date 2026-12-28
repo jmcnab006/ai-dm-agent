@@ -1,0 +1,8 @@
+{
+  "id": "bedroll",
+  "name": "Bedroll",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 7,
+  "value_gp": 1
+}

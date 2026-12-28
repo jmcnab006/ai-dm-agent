@@ -1,0 +1,19 @@
+{
+  "id": "sickle",
+  "name": "Sickle",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d4",
+    "damage_type": "slashing"
+  },
+  "properties": [
+    "light"
+  ],
+  "mastery": "nick",
+  "weapon_group": "simple",
+  "attack_kind": "melee",
+  "weight_lb": 2,
+  "value_gp": 1,
+  "equip_slot": "weapon"
+}

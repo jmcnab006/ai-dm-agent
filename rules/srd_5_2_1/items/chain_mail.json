@@ -1,0 +1,18 @@
+{
+  "id": "chain_mail",
+  "name": "Chain Mail",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "armor": {
+    "base_ac": 16,
+    "category": "heavy",
+    "dex_cap": 0,
+    "strength": 13
+  },
+  "weight_lb": 55,
+  "value_gp": 75,
+  "equip_slot": "armor",
+  "aliases": [
+    "Chainmail"
+  ]
+}

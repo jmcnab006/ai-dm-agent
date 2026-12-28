@@ -1,0 +1,21 @@
+{
+  "id": "whip",
+  "name": "Whip",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "damage": {
+    "dice": "1d4",
+    "damage_type": "slashing"
+  },
+  "properties": [
+    "finesse",
+    "reach"
+  ],
+  "mastery": "slow",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "weight_lb": 3,
+  "value_gp": 2,
+  "equip_slot": "weapon",
+  "reach_ft": 10
+}

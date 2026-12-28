@@ -1,0 +1,11 @@
+{
+  "id": "thieves_tools",
+  "name": "Thieves' Tools",
+  "category": "tool",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 1,
+  "value_gp": 25,
+  "aliases": [
+    "Thieves Tools"
+  ]
+}

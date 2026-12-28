@@ -1,0 +1,8 @@
+{
+  "id": "tent",
+  "name": "Tent",
+  "category": "gear",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 20,
+  "value_gp": 2
+}

@@ -1,0 +1,8 @@
+{
+  "id": "smith_s_tools",
+  "name": "Smith's Tools",
+  "category": "tool",
+  "ruleset": "srd_5_2_1",
+  "weight_lb": 8,
+  "value_gp": 20
+}
