@@ -1,26 +1,71 @@
 {
   "id": "zombie",
   "name": "Zombie",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 343",
+  "license": "CC BY 4.0",
   "monster": {
     "name": "Zombie",
+    "size": "Medium",
+    "creature_type": "Undead",
+    "alignment": "Neutral Evil",
     "ac": 8,
-    "hp": 22,
-    "dex_mod": -2,
-    "attack_bonus": 3,
-    "damage_dice": "1d6+1",
-    "saving_throws": {
-      "con": 3
+    "hp": 15,
+    "hit_dice": "2d8+6",
+    "ability_scores": {
+      "str": 13,
+      "dex": 6,
+      "con": 16,
+      "int": 3,
+      "wis": 6,
+      "cha": 5
     },
+    "saving_throws": {
+      "wis": 0
+    },
+    "speed": {
+      "walk": 20
+    },
+    "initiative_bonus": -2,
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 8,
+    "languages": [
+      "Understands Common plus one other language; cannot speak"
+    ],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
     "damage_immunities": [
       "poison"
     ],
     "condition_immunities": [
+      "exhaustion",
       "poisoned"
     ],
     "abilities": [
       {
         "catalog_ref": "undead_fortitude"
       }
-    ]
+    ],
+    "attacks": [
+      {
+        "id": "slam",
+        "name": "Slam",
+        "kind": "melee",
+        "attack_bonus": 3,
+        "reach_ft": 5,
+        "damage": [
+          {
+            "dice": "1d8+1",
+            "damage_type": "bludgeoning"
+          }
+        ]
+      }
+    ],
+    "description": "An undead creature animated by necromancy.",
+    "habitats": []
   }
 }

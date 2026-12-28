@@ -42,7 +42,8 @@ class RulesCatalogTests(unittest.TestCase):
         self.assertEqual(m.hp, 28)
         self.assertEqual(m.name, "Drowned Sailor")
         self.assertEqual(m.abilities[0].id, "undead_fortitude")
-        self.assertEqual(Monster(**{"template":"zombie"}).hp, 22)
+        # SRD 5.2.1 (2024) zombie has 15 HP; legacy XML stat block had 22.
+        self.assertEqual(Monster(**{"template":"zombie"}).hp, 15)
 
     def test_spell_uses_sheet_dc_and_shared_roll(self):
         args = dict(kind="spell", id="burning_hands", actor="Lyra",

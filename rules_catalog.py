@@ -33,6 +33,10 @@ def load_entry(kind: str, entry_id: str, root: Path | None = None) -> dict[str, 
     else:
         if not isinstance(data.get("monster"), dict):
             raise ValueError("Monster template lacks 'monster' object")
+        # Validate rich compendium records while retaining legacy templates.
+        if "ruleset" in data:
+            from monster_compendium import validate_monster_entry
+            validate_monster_entry(data)
     return copy.deepcopy(data)
 
 
@@ -73,7 +77,23 @@ def resolve_monster_template(raw: dict[str, Any], root: Path | None = None) -> d
         return raw
     entry = load_entry("monsters", raw["template"], root)
     merged = entry["monster"]
-    merged.update({key: copy.deepcopy(value) for key, value in raw.items() if key != "template"})
+    overrides = {key: copy.deepcopy(value) for key, value in raw.items() if key != "template"}
+    # Rich templates merge nested dictionaries, preserving other abilities,
+    # scores, and senses. Lists are intentionally replaced by overrides.
+    if "ruleset" in entry:
+        from monster_compendium import MonsterStatBlock
+        for key, value in overrides.items():
+            if isinstance(value, dict) and isinstance(merged.get(key), dict):
+                merged[key] = {**merged[key], **value}
+            else:
+                merged[key] = value
+        block = MonsterStatBlock.model_validate(merged)
+        projected = block.combat_snapshot()
+        for key in ("attack_bonus", "damage_dice", "dex_mod"):
+            if key in overrides:
+                projected[key] = overrides[key]
+        return projected
+    merged.update(overrides)
     return merged
 
 
@@ -87,6 +107,14 @@ def validate_catalog(root: Path | None = None) -> dict[str, int]:
             load_entry(kind, path.stem, root)
             if kind == "monsters":
                 from state_manager import Monster
-                Monster(**load_entry(kind, path.stem, root)["monster"])
+                entry = load_entry(kind, path.stem, root)
+                # Rich bestiary entries must be projected to the legacy combat
+                # shape before the old Monster model can validate them.
+                if "ruleset" in entry:
+                    from monster_compendium import MonsterStatBlock
+                    snapshot = MonsterStatBlock.model_validate(entry["monster"]).combat_snapshot()
+                    Monster(**snapshot)
+                else:
+                    Monster(**entry["monster"])
         counts[kind] = len(files)
     return counts
