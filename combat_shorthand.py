@@ -8,7 +8,7 @@ Use shell-like quoting (shlex) for names that include whitespace.
 import shlex
 
 
-def expand_combat_shorthand(message: str) -> str:
+def expand_combat_shorthand(message: str, state=None) -> str:
     """Return a structured player declaration, or leave ordinary prose alone.
 
     /hit TARGET DAMAGE TYPE [crit]
@@ -23,7 +23,7 @@ def expand_combat_shorthand(message: str) -> str:
     must be explicitly supplied rather than guessed from a spell name.
     """
     if not message.strip().startswith("/"):
-        return message
+        return expand_inline_combat(message, state)
     try:
         parts = shlex.split(message)
     except ValueError as exc:
@@ -84,3 +84,118 @@ def expand_combat_shorthand(message: str) -> str:
                 "Use the character's spell_save_dc and roll monster saves via combat_event spell. "
                 "Confirm range, resources and spell-specific rules; no player saves invented.")
     return message
+
+
+# Inline totals are declarations embedded in otherwise ordinary player prose.
+# A number after hit= is the COMPLETE attack roll, not damage or a d20 face.
+# Parsing never rolls dice or changes state, and it does not attempt to parse
+# arbitrary combat prose without both numbers.
+import re
+
+_INLINE_TOTAL = re.compile(r'(?<![\w])(?P<key>hit|damage)\s*=\s*(?P<value>[+-]?\d+)(?![\w])', re.I)
+_INLINE_TYPE = re.compile(r'(?<![\w])(?:type|damage_type)\s*=\s*(?P<value>[a-z]+)(?![\w])', re.I)
+_INLINE_CRIT = re.compile(r'(?<!\w)(?:crit|critical)\s*=\s*(?:true|yes|1)(?!\w)|(?<!\w)(?:critical hit|crit)(?![\w=])', re.I)
+
+
+def _find_named_entity(text: str, names: list[str]) -> str | None:
+    """Match a roster name as whole words, preferring the longest name.
+
+    This handles 'Zombie 1' before 'Zombie' and leaves synonyms, pronouns,
+    and ambiguous unnamed targets to the conversational DM.
+    """
+    for name in sorted(names, key=len, reverse=True):
+        if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', text, re.I):
+            return name
+    return None
+
+
+def _declared_weapon(text: str, inventory: list) -> str | None:
+    """Resolve an explicitly named item or the sole equipped weapon.
+
+    Name matching uses the catalog, so a declared standard weapon may be
+    accepted even if absent from the sheet. It does not guess the weapon when
+    multiple equipped entries exist.
+    """
+    from inventory import catalog
+    definitions = catalog()
+    # 'with her dagger' and 'using a longsword' are supported, as are
+    # direct matches of a listed inventory item in narrative prose.
+    explicit = re.search(r'\b(?:with|using|wielding)\s+(?:(?:his|her|their|my|a|an|the)\s+)?([a-z][\w\s\-\']*?)\s*(?=\s+(?:hit\s*=|damage\s*=)|[,.!?;]|$)', text, re.I)
+    if explicit:
+        candidate = explicit.group(1).strip()
+        # Remove generic fillers at the end without corrupting multiword names.
+        candidate = re.sub(r'\s+(?:and|then)$', '', candidate, flags=re.I)
+        if candidate:
+            return candidate
+    for entry in sorted(inventory, key=lambda x: len(x.name), reverse=True):
+        if re.search(r'(?<!\w)' + re.escape(entry.name) + r'(?!\w)', text, re.I):
+            return entry.name
+    equipped = [x for x in inventory if x.equipped and
+                (definitions.get(x.name) is None or definitions.get(x.name).category == "weapon")]
+    if len(equipped) == 1:
+        return equipped[0].name
+    return None
+
+
+def expand_inline_combat(message: str, state=None) -> str:
+    """Expand `Lyra attacks Zombie 1 ... hit=12 damage=7` into a tool request.
+
+    A complete attack declaration must give both hit and damage exactly once.
+    The system never treats hit=12 as twelve damage. Explicit weapon damage
+    type wins; otherwise use catalog data. The DM receives both the original
+    story text and a precise, optional tool call for deterministic resolution.
+    """
+    if message.lstrip().startswith('/'):
+        return message
+    found = list(_INLINE_TOTAL.finditer(message))
+    if not found:
+        return message
+    numbers = {}
+    for match in found:
+        key = match.group('key').casefold()
+        if key in numbers:
+            raise ValueError(f"Multiple {key}= values; describe one attack at a time")
+        numbers[key] = int(match.group('value'))
+    if set(numbers) != {'hit', 'damage'}:
+        raise ValueError('Inline attack requires both hit=TOTAL and damage=AMOUNT')
+    if numbers['damage'] < 0:
+        raise ValueError('Damage must be nonnegative')
+    if state is None:
+        return (f"{message}\n[Player-reported attack: hit_total={numbers['hit']}, "
+                f"damage={numbers['damage']}, critical={str(bool(_INLINE_CRIT.search(message))).lower()}. "
+                "This is an attack-roll TOTAL, not automatically a hit; compare to target AC. "
+                "Use player_attack to resolve without rerolling.]")
+
+    characters = state.party.characters
+    combatants = state.party.combat.order
+    attacker = _find_named_entity(message, [c.name for c in characters])
+    # Remove matched attacker text so names shared by a player and monster do not
+    # incorrectly designate the player as the target.
+    target_text = message
+    if attacker:
+        target_text = re.sub(r'(?<!\w)' + re.escape(attacker) + r'(?!\w)', '', message, count=1, flags=re.I)
+    monsters = [c.name for c in combatants if not c.is_player]
+    target = _find_named_entity(target_text, monsters)
+    # A single hostile participant removes ambiguity from 'a zombie', but
+    # multiple zombies must be distinguished before changing state.
+    if target is None and len(monsters) == 1 and re.search(r'\b(?:attack|attacks|hit|hits|strike|strikes|stab|stabs)\b', message, re.I):
+        target = monsters[0]
+    actor = next((c for c in characters if c.name == attacker), None)
+    weapon = _declared_weapon(message, actor.inventory) if actor else None
+    from inventory import catalog
+    definition = catalog().get(weapon) if weapon else None
+    dtype = _INLINE_TYPE.search(message)
+    damage_type = dtype.group('value').casefold() if dtype else (
+        definition.damage.get('damage_type') if definition and definition.damage else None
+    )
+    critical = bool(_INLINE_CRIT.search(message))
+    statement = (f"{message}\n[INLINE PLAYER ATTACK: attacker={attacker!r}; "
+                 f"monster_target={target!r}; weapon={weapon!r}; "
+                 f"attack_total={numbers['hit']}; damage={numbers['damage']}; "
+                 f"damage_type={damage_type!r}; critical={str(critical).lower()}. "
+                 "hit= is the complete attack roll, NOT a confirmed hit. "
+                 "Call player_attack with these fields exactly; it compares target AC, "
+                 "resolves defenses, and records damage on success. "
+                 "Do not roll for the player or call damage_monster separately. "
+                 "If attacker or target is unresolved, ask for identification instead.]")
+    return statement

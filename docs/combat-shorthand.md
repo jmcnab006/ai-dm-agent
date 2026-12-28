@@ -27,3 +27,29 @@ Use quotes around names with spaces. The `/cast` shorthand is **not** a complete
 ## Critical hits
 
 Missing `critical` on `damage_monster` is treated as `false`. The flag must be `true` only when explicitly reported as a critical hit. For lethal Undead Fortitude damage, a **damage type** remains mandatory to distinguish radiant damage from other types. A confirmed critical already has extra dice included in its reported damage, so the engine does not double it again.
+
+## Inline attack totals in normal prose
+
+You no longer need `/hit` for ordinary attacks. Examples:
+
+```text
+Lyra attacks a zombie with her dagger hit=12 damage=7
+Lyra attacks Zombie 1 hit=12 damage=7
+Valen attacks Zombie 1 hit=20 damage=13 crit
+Lyra attacks Zombie 1 using a magic dagger hit=14 damage=6 type=force
+```
+
+`hit=` is a **complete attack-roll total**, compared with monster AC by the
+`player_attack` tool. `damage=` is reported damage, applied only when the
+attack hits. Missing `crit` means false. A stated critical does not cause
+Python to reroll the player's damage.
+
+Weapon damage type is taken from the explicitly named SRD item. Without a
+weapon in the sentence, a single equipped item supplies the default. Explicit
+`type=...` takes precedence, and unknown improvised items are accepted as
+narrative possessions. If multiple weapons are equipped, the DM must not guess
+which weapon was used. Multiple monsters need an identifiable target name.
+
+The old `/hit` command is still supported, but it has different semantics:
+`/hit "Zombie 1" 12 slashing` reports **12 points of confirmed damage**,
+whereas `hit=12 damage=7` reports **an attack total of 12** and **7 damage**.

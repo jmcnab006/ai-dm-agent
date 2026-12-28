@@ -57,6 +57,7 @@ CRITICAL RULES:
      * If the active combatant is a MONSTER (`is_player: false`), immediately resolve its turn using `roll_monster_attack` (and `update_hp` if it hits), then call `next_turn` until it reaches a living PLAYER's turn.
      * If the active combatant is a PLAYER (`is_player: true`), prompt that specific player for their action and STOP.
    - Monster special traits are encoded in the active combatant's `abilities`. Passive traits (such as Undead Fortitude) are resolved by `damage_monster`, not by narration.
+   - When inline hit=TOTAL damage=AMOUNT is supplied, use player_attack with the declared attacker, target and weapon. hit= is an ATTACK TOTAL, not guaranteed success; do not roll a new attack or call damage_monster for that same attack. Infer damage type from catalog weapon or one equipped weapon only. Do not invent an equipped weapon when ambiguous.
    - Supply damage_type for player hits. If the player does not explicitly declare a critical, use critical=false. Reported damage already includes any critical dice; never double it again. Ask if damage type is missing on a lethal Undead Fortitude hit.
    - At a monster's turn, inspect available `abilities` and use `use_monster_ability` for an applicable action before `next_turn`; recharge and regeneration results appear in `turn_events`.
    - `use_monster_ability` returns required saving throw details, but NEVER rolls a player's save or changes player HP. Ask players for saves, STOP, and resolve outcomes from reported rolls on the next turn.
@@ -465,7 +466,9 @@ class DungeonMasterApp(App):
         if cmd in {"/combat", "/combat help"}:
             self.append_story_widget(Static(
                 "[bold]Combat shorthand[/bold]\n"
-                '/hit "Zombie 1" 12 slashing [crit]\n'
+                'Lyra attacks Zombie 1 with her dagger hit=12 damage=7\n'
+                'Valen attacks Zombie 1 hit=18 damage=10 crit\n'
+                '/hit "Zombie 1" 12 slashing [crit] (confirmed hit, damage only)\n'
                 '/save "Valen" dex 16\n'
                 '/init "Valen"=14 "Lyra"=18\n'
                 '/endturn\n'
@@ -486,7 +489,7 @@ class DungeonMasterApp(App):
         try:
             # Parse supported slash shorthand to a precise player declaration,
             # not a direct tool call: the model still applies combat rules.
-            model_text = expand_combat_shorthand(user_text)
+            model_text = expand_combat_shorthand(user_text, self.game_state)
         except ValueError as exc:
             self.append_story_widget(Static(f"[bold red]Combat shorthand:[/bold red] {exc}"))
             return

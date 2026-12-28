@@ -86,6 +86,27 @@ TOOL_DEFINITIONS = [
     {
         "type": "function",
         "function": {
+            "name": "player_attack",
+            "description": "Resolve a player-reported attack TOTAL (hit=) and damage (damage=). Compare against monster AC before applying damage. Do not roll player dice. Weapon properties come from the item catalog or the sole equipped weapon; custom weapons remain narrative. Never call damage_monster again for this attack.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "character_name": {"type": "string"},
+                    "monster_name": {"type": "string"},
+                    "hit_total": {"type": "integer", "description": "Complete player-reported attack roll, including modifiers"},
+                    "damage": {"type": "integer", "minimum": 0},
+                    "weapon": {"type": "string", "description": "Declared weapon; omit for equipped weapon fallback"},
+                    "damage_type": {"type": "string", "description": "Explicit player-declared damage type; omit to use weapon catalog"},
+                    "critical": {"type": "boolean", "description": "Only true for an explicitly declared critical; defaults false"}
+                },
+                "required": ["character_name", "monster_name", "hit_total", "damage"],
+                "additionalProperties": False
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "damage_monster",
             "description": "Deal pre-rolled damage to a monster, resolving defenses and Undead Fortitude. Critical defaults to false unless explicitly reported; include damage_type for lethal Fortitude hits.",
             "parameters": {
@@ -504,6 +525,77 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         state.party.combat = CombatState(active=False)
         state.save_party()
         return json.dumps({"status": "combat_ended"})
+
+    # Player attack totals are authoritative declarations, but not automatic
+    # hits. Compare the reported total to monster AC and apply reported damage
+    # through the same defense/trigger pipeline as damage_monster. Do not
+    # consume player abilities or reject homebrew weapons absent from the sheet.
+    if name == "player_attack":
+        from inventory import InventoryItem, find_item
+        from combat_engine import DAMAGE_TYPES
+        args_hit = args.get("hit_total")
+        amount = args.get("damage")
+        if type(args_hit) is not int or type(amount) is not int or amount < 0:
+            return json.dumps({"error": "hit_total must be an integer and damage nonnegative"})
+        if type(args.get("critical", False)) is not bool:
+            return json.dumps({"error": "critical must be boolean"})
+        player = next((x for x in state.party.characters
+                       if x.name.casefold() == str(args.get("character_name", "")).casefold()), None)
+        target = next((x for x in state.party.combat.order
+                       if not x.is_player and x.name.casefold() == str(args.get("monster_name", "")).casefold()), None)
+        if player is None or target is None or not state.party.combat.active:
+            return json.dumps({"error": "Active combat, a known player and a known monster target are required"})
+        original = copy.deepcopy(state.party)
+        try:
+            weapon = str(args.get("weapon") or "").strip()
+            if not weapon:
+                equipped = [x for x in player.inventory if x.equipped and
+                            (catalog().get(x.name) is None or catalog().get(x.name).category == "weapon")]
+                if len(equipped) == 1:
+                    weapon = equipped[0].name
+            definition = catalog().get(weapon) if weapon else None
+            explicit_type = args.get("damage_type")
+            damage_type = (explicit_type.casefold() if isinstance(explicit_type, str) else None)
+            if not damage_type and definition and definition.damage:
+                damage_type = definition.damage.get("damage_type")
+            if damage_type is not None and damage_type not in DAMAGE_TYPES:
+                raise ValueError("Unknown damage type; provide a standard type or omit it")
+            critical = args.get("critical", False)
+            hit = critical or args_hit >= target.ac
+            result = {"status": "resolved", "attacker": player.name, "monster": target.name,
+                      "hit_total": args_hit, "target_ac": target.ac, "hit": hit,
+                      "reported_damage": amount, "weapon": weapon or None,
+                      "damage_type": damage_type, "critical": critical}
+            if not hit:
+                # Inventory declarations remain authoritative even on a miss.
+                if weapon and find_item(player.inventory, weapon) is None:
+                    player.inventory.append(InventoryItem(name=definition.name if definition else weapon))
+                    result["automatically_added_weapon"] = True
+                    state.save_party()
+                result["remaining_hp"] = target.hp
+                return json.dumps(result)
+            # A declared weapon is owned for narrative-first purposes. Record
+            # it only after the attack can be resolved, never on an invalid call.
+            if weapon and find_item(player.inventory, weapon) is None:
+                player.inventory.append(InventoryItem(name=definition.name if definition else weapon))
+                result["automatically_added_weapon"] = True
+            if amount and damage_type is None and any(a.id == "undead_fortitude" for a in target.abilities) and amount >= target.hp:
+                raise ValueError("Damage type needed to resolve Undead Fortitude; declare type= or identify the weapon")
+            damage_result = apply_monster_damage(target, amount, damage_type, critical)
+            if damage_result["effective_damage"] > 0:
+                damage_result["concentration"] = concentration_after_damage(target, damage_result["effective_damage"])
+                damage_result["triggered_abilities"] = trigger_monster_effects(
+                    state, target, "on_zero_hp" if target.hp == 0 else "on_damage",
+                    damage_type=damage_type, critical=critical,
+                    damage=damage_result["effective_damage"])
+                damage_result["remaining_hp"] = target.hp
+                damage_result["defeated"] = target.hp == 0
+            result["resolution"] = damage_result
+            state.save_party()
+            return json.dumps(result)
+        except (ValueError, TypeError, KeyError) as exc:
+            state.party = original
+            return json.dumps({"error": str(exc)})
 
     # Route monster damage through the deterministic rules engine rather than
     # directly subtracting HP. A failed validation never modifies saved state.

@@ -110,6 +110,25 @@ The agent should accept player descriptions and declared outcomes. It need not c
 
 ### Combat shorthand
 
+### Inline attack results (recommended)
+
+Type attack totals and damage directly into the story text:
+
+```text
+Lyra attacks a zombie with her dagger hit=12 damage=7
+Lyra strikes Zombie 1 hit=18 damage=10
+Valen swings at Zombie 1 hit=9 damage=6 type=slashing
+Lyra attacks Zombie 1 with her dagger hit=20 damage=11 crit
+```
+
+- `hit=12` is the player's **final attack roll total**, compared against the monster's AC; it does **not** mean 12 damage or an automatically successful hit.
+- `damage=7` is the player-reported damage; it is applied only if the attack hits. The engine does not roll or double player damage again.
+- The damage type comes from the named weapon's SRD item entry, or from the **one** equipped item when no weapon is named. An explicit `type=fire` or `damage_type=fire` takes precedence. With multiple equipped weapons and no named weapon, specify the weapon or damage type rather than guessing.
+- A stated `crit` or `critical hit` sets `critical=true`; otherwise it is **false**. The reported `damage=` should already include critical dice.
+- If a custom weapon is declared but missing from inventory, the engine records it. For homebrew damage not in the SRD catalog, specify `type=...` when needed.
+- The parser uses named characters and active-combat monster names (or the sole monster in combat). If multiple monsters are present, name the target explicitly (for example `Zombie 1`).
+- This is still a narrative-first interface: the AI chooses the `player_attack` tool, and the engine handles AC, resistance, and triggered monster abilities. Slash commands remain supported for older workflows.
+
 Shorthand is expanded into **a player declaration sent to the AI**, not executed as a direct tool call. Use quotes for multiword names:
 
 ```text
