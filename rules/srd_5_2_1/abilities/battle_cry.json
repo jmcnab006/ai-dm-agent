@@ -1,0 +1,12 @@
+{
+  "id": "battle_cry",
+  "name": "Battle Cry (example/homebrew)",
+  "source": "example_homebrew",
+  "trigger": "on_action",
+  "effects": [
+    {
+      "op": "grant_temp_hp",
+      "amount": 4
+    }
+  ]
+}

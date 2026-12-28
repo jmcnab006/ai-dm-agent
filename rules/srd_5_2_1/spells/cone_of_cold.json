@@ -1,0 +1,40 @@
+{
+  "id": "cone_of_cold",
+  "name": "Cone Of Cold",
+  "level": 5,
+  "casting_time": "action",
+  "resolution": "effects",
+  "targeting": {
+    "shape": "60-foot cone",
+    "range_feet": 0,
+    "requires_dm_target_validation": true
+  },
+  "upcast": "DM adjudication: 1d8 per slot level",
+  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication.",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "8d8"
+    },
+    {
+      "op": "saving_throw",
+      "ability": "con",
+      "on_failure": [
+        {
+          "op": "apply_damage",
+          "damage_type": "cold"
+        }
+      ],
+      "on_success": [
+        {
+          "op": "modify_damage",
+          "mode": "half"
+        },
+        {
+          "op": "apply_damage",
+          "damage_type": "cold"
+        }
+      ]
+    }
+  ]
+}

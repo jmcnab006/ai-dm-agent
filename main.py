@@ -20,6 +20,7 @@ from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.widgets import Footer, Header, Input, Static
 
 from state_manager import DATA_DIR, PARTY_FILE, SESSION_FILE, GameState
+from combat_shorthand import expand_combat_shorthand
 from tools import TOOL_DEFINITIONS, execute_tool
 
 load_dotenv()
@@ -54,6 +55,11 @@ CRITICAL RULES:
    - Follow `combat.order` strictly using `combat.turn_index`:
      * If the active combatant is a MONSTER (`is_player: false`), immediately resolve its turn using `roll_monster_attack` (and `update_hp` if it hits), then call `next_turn` until it reaches a living PLAYER's turn.
      * If the active combatant is a PLAYER (`is_player: true`), prompt that specific player for their action and STOP.
+   - Monster special traits are encoded in the active combatant's `abilities`. Passive traits (such as Undead Fortitude) are resolved by `damage_monster`, not by narration.
+   - Supply damage_type for player hits. If the player does not explicitly declare a critical, use critical=false. Reported damage already includes any critical dice; never double it again. Ask if damage type is missing on a lethal Undead Fortitude hit.
+   - At a monster's turn, inspect available `abilities` and use `use_monster_ability` for an applicable action before `next_turn`; recharge and regeneration results appear in `turn_events`.
+   - `use_monster_ability` returns required saving throw details, but NEVER rolls a player's save or changes player HP. Ask players for saves, STOP, and resolve outcomes from reported rolls on the next turn.
+   - Never narrate a monster as dead if `damage_monster` returns `defeated: false`; an Undead Fortitude save may leave it at 1 HP.
    - When a player hits a monster, ask for damage (if not yet rolled), call `damage_monster`, and then call `next_turn`.
    - Once all monsters reach 0 HP, call `end_combat`.
 4. SECRETS & IMMERSION:
@@ -74,6 +80,31 @@ TREASURE BOOKKEEPING:
    - Gems, jewelry, and art objects go in character.valuables, each with a unique ID, quantity, and optional estimated value_gp per item.
    - Use modify_currency for confirmed payments/rewards and modify_valuable for item changes; never silently invent an appraisal or a sale price.
    - A sale requires removing the correct valuable ID and adding the agreed currency as separate tool calls. These operations are not atomic: verify both results before narrating completion.
+
+5. COMBAT EVENT RULES (SRD 5.2.1):
+   - The combat_event tool tracks actions, reactions, durations, concentration,
+     saving throws, multiattack, and death saves. Use it for these mechanics.
+   - Never invent player dice totals or creature positions. Ask the player to
+     supply rolls and pause; treat line of sight/range as DM adjudications.
+   - For a PLAYER casting a saving-throw spell, use their spell_save_dc from
+     the character sheet; the combat_event spell tool rolls MONSTER saves
+     automatically. If absent, ask for the DC rather than inventing one.
+     Players defending against spells still report their own saving throw totals.
+   - Player input may contain expanded shorthand reports for /hit, /save,
+     /init, /endturn, and /cast. Treat them as player declarations, never
+     as permission to invent hit rolls, spell range, or spell resources.
+   - When damage breaks concentration, request the reported Constitution save.
+   - For multiattack, use a declared sequence and resolve strikes individually;
+     do not apply damage until hit/save outcomes have been established.
+   - A free-text monster ability description is not executable mechanics. Only
+     explicitly configured and supported effects can be auto-resolved.
+
+5. DATA-DRIVEN 2024 SRD RULES:
+   - Prefer catalog_action for executable catalog spells. Do not invent spell mechanics.
+   - Catalog entries marked manual need DM adjudication, not fake resolved events.
+   - Confirm targets using range/geometry/cover before setting targets_confirmed true.
+   - Do not invent player saves or spell DCs. Get character spell_save_dc from sheet.
+   - Legacy tools remain available for compatibility, not proof of full SRD resolution.
 
 CURRENT PARTY & COMBAT STATE:
 {json.dumps(state.party.model_dump(), indent=2)}
@@ -423,6 +454,18 @@ class DungeonMasterApp(App):
             self.action_toggle_debug()
             return
 
+        if cmd in {"/combat", "/combat help"}:
+            self.append_story_widget(Static(
+                "[bold]Combat shorthand[/bold]\n"
+                '/hit "Zombie 1" 12 slashing [crit]\n'
+                '/save "Valen" dex 16\n'
+                '/init "Valen"=14 "Lyra"=18\n'
+                '/endturn\n'
+                '/cast "Lyra" "Burning Hands" "Zombie 1,Zombie 2" dex 3d6 fire [half]\n'
+                "Names with spaces must be quoted. Critical defaults to false."
+            ))
+            return
+
         if cmd == "/newgame":
             template = DATA_DIR / "party_template.json"
             if template.exists():
@@ -432,10 +475,17 @@ class DungeonMasterApp(App):
             self.exit(message="Save cleared! Run 'python main.py' to start a new campaign.")
             return
 
+        try:
+            # Parse supported slash shorthand to a precise player declaration,
+            # not a direct tool call: the model still applies combat rules.
+            model_text = expand_combat_shorthand(user_text)
+        except ValueError as exc:
+            self.append_story_widget(Static(f"[bold red]Combat shorthand:[/bold red] {exc}"))
+            return
         self.append_story_widget(
             Static(f"[bold]Party Action >[/bold] {user_text}", classes="player-msg")
         )
-        self.messages.append({"role": "user", "content": user_text})
+        self.messages.append({"role": "user", "content": model_text})
         self.game_state.save_history(self.messages)
 
         event.input.disabled = True

@@ -1,0 +1,26 @@
+{
+  "id": "zombie",
+  "name": "Zombie",
+  "monster": {
+    "name": "Zombie",
+    "ac": 8,
+    "hp": 22,
+    "dex_mod": -2,
+    "attack_bonus": 3,
+    "damage_dice": "1d6+1",
+    "saving_throws": {
+      "con": 3
+    },
+    "damage_immunities": [
+      "poison"
+    ],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "abilities": [
+      {
+        "catalog_ref": "undead_fortitude"
+      }
+    ]
+  }
+}

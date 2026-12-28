@@ -1,0 +1,92 @@
+"""Versioned, local SRD 5.2.1 rules catalog (no network or dynamic code execution).
+
+Adventure authors can add JSON definitions under rules/srd_5_2_1 or load a
+custom catalog directory explicitly. All definitions are validated before use.
+Templates are deep-copied, so encounter overrides do not modify the catalog.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+CATALOG = Path(__file__).resolve().parent / "rules" / "srd_5_2_1"
+_ID = re.compile(r"^[a-z][a-z0-9_]*$")
+
+
+def load_entry(kind: str, entry_id: str, root: Path | None = None) -> dict[str, Any]:
+    """Read one spell/monster/ability by safe ID; never accept relative paths."""
+    if kind not in {"spells", "monsters", "abilities"} or not _ID.fullmatch(entry_id):
+        raise ValueError("Invalid catalog kind or ID")
+    path = (root or CATALOG) / kind / f"{entry_id}.json"
+    if not path.is_file():
+        raise ValueError(f"Unknown {kind} catalog entry: {entry_id}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or data.get("id") != entry_id:
+        raise ValueError(f"Invalid catalog entry identity: {path}")
+    if kind == "spells":
+        validate_spell(data)
+    elif kind == "abilities":
+        validate_ability(data)
+    else:
+        if not isinstance(data.get("monster"), dict):
+            raise ValueError("Monster template lacks 'monster' object")
+    return copy.deepcopy(data)
+
+
+def validate_spell(data: dict[str, Any]) -> None:
+    """Reject unsupported spells rather than narrating an unimplemented effect."""
+    if not isinstance(data.get("name"), str) or not data["name"]:
+        raise ValueError("Spell must have a name")
+    if not isinstance(data.get("level"), int) or data["level"] not in range(10):
+        raise ValueError("Spell level must be 0-9")
+    if data.get("resolution") not in {"effects", "manual"}:
+        raise ValueError("Spell resolution must be effects or manual")
+    if data["resolution"] == "effects":
+        from effect_handlers import validate_effects
+        validate_effects(data.get("effects"))
+    elif data.get("effects"):
+        raise ValueError("Manual spell cannot declare executable effects")
+
+
+def validate_ability(data: dict[str, Any]) -> None:
+    """Ensure a reusable ability names a supported trigger and effect graph."""
+    if data.get("trigger") not in {
+        "on_damage", "on_zero_hp", "on_turn_start", "on_turn_end", "on_hit",
+        "on_save_failed", "on_save_succeeded", "on_action", "on_reaction",
+    }:
+        raise ValueError(f"Unknown ability trigger: {data.get('trigger')}")
+    from effect_handlers import validate_effects
+    validate_effects(data.get("effects"))
+
+
+def resolve_monster_template(raw: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    """Merge a catalog template with adventure overrides, preserving names/HP.
+
+    An adventure node can use {"template": "zombie", "name": "Zombie Sailor",
+    "hp": 28}. The merge is shallow for top-level stat-block keys; explicit
+    lists replace template lists, intentionally avoiding accidental duplication.
+    """
+    if not isinstance(raw, dict) or "template" not in raw:
+        return raw
+    entry = load_entry("monsters", raw["template"], root)
+    merged = entry["monster"]
+    merged.update({key: copy.deepcopy(value) for key, value in raw.items() if key != "template"})
+    return merged
+
+
+def validate_catalog(root: Path | None = None) -> dict[str, int]:
+    """Validate every JSON catalog entry; return category counts for CI."""
+    root = root or CATALOG
+    counts: dict[str, int] = {}
+    for kind in ("spells", "monsters", "abilities"):
+        files = sorted((root / kind).glob("*.json"))
+        for path in files:
+            load_entry(kind, path.stem, root)
+            if kind == "monsters":
+                from state_manager import Monster
+                Monster(**load_entry(kind, path.stem, root)["monster"])
+        counts[kind] = len(files)
+    return counts

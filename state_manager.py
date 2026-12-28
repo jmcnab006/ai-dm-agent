@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 from typing import Any, Dict, List, Optional
-from pydantic import ConfigDict, field_validator
+from pydantic import ConfigDict, field_validator, model_validator
 from pydantic import BaseModel, Field
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -78,6 +78,11 @@ class Character(BaseModel):
     passive_perception: Optional[int] = None
     perception: Optional[int] = None  # Alternate name for passive total, not skill bonus.
     initiative: Optional[int] = None
+    # Optional fixed spell saving throw DC supplied by the character sheet.
+    # This is the TOTAL opponents must meet or exceed, not a spell attack bonus.
+    # Monster saving throws are rolled by the engine; player saves still require
+    # their player's reported total (honor-system handling).
+    spell_save_dc: Optional[int] = Field(default=None, ge=1, le=40)
 
     @field_validator("ability_scores")
     @classmethod
@@ -146,16 +151,67 @@ class Character(BaseModel):
         return 10
 
 
+# Reusable, machine-readable monster abilities. The id identifies a supported
+# combat-engine handler for passive traits; action entries describe a limited-
+# use or rechargeable ability that the DM may choose during a monster turn.
+# The optional mechanics dictionary carries handler-specific configuration.
+# Unknown passive IDs intentionally fail closed when combat starts.
+class MonsterAbility(BaseModel):
+    @model_validator(mode="before")
+    @classmethod
+    def expand_catalog_ability(cls, raw):
+        """Resolve {catalog_ref: id} to a reusable executable ability graph."""
+        if isinstance(raw, dict) and "catalog_ref" in raw:
+            from rules_catalog import load_entry
+            entry = load_entry("abilities", raw["catalog_ref"])
+            data = {"id": entry["id"], "name": entry["name"],
+                    "type": "action" if entry["trigger"] == "on_action" else "passive",
+                    "description": entry.get("description", ""),
+                    "mechanics": {"trigger": entry["trigger"], "effects": entry["effects"],
+                                  "once_per_encounter": entry.get("once_per_encounter", False),
+                                  "unless_damage_types": entry.get("unless_damage_types", []),
+                                  "unless_critical": entry.get("unless_critical", False)}}
+            data.update({k: v for k, v in raw.items() if k != "catalog_ref"})
+            return data
+        return raw
+
+    id: str
+    name: str
+    type: str = "passive"  # passive or action
+    description: str = ""
+    mechanics: Dict[str, Any] = Field(default_factory=dict)
+
+
 # Adventure template for an encounter creature. These are room definitions; active combat uses copied Combatant instances so damage is tracked per encounter.
 # Pydantic validates the shape/types at construction; it does not enforce
 # campaign-rule or cross-file referential integrity.
 class Monster(BaseModel):
+    @model_validator(mode="before")
+    @classmethod
+    def expand_catalog_template(cls, raw):
+        """Allow adventure monsters to reference versioned catalog templates.
+
+        Keys supplied alongside 'template' override its default stat block.
+        Expanded data is persisted in combat snapshots, not in adventure JSON.
+        """
+        if isinstance(raw, dict) and "template" in raw:
+            from rules_catalog import resolve_monster_template
+            return resolve_monster_template(raw)
+        return raw
+
     name: str
     ac: int
     hp: int
     dex_mod: int = 0
     attack_bonus: int
     damage_dice: str
+    speed: int = Field(default=30, ge=0)
+    saving_throws: Dict[str, int] = Field(default_factory=dict)
+    damage_resistances: List[str] = Field(default_factory=list)
+    damage_immunities: List[str] = Field(default_factory=list)
+    damage_vulnerabilities: List[str] = Field(default_factory=list)
+    condition_immunities: List[str] = Field(default_factory=list)
+    abilities: List[MonsterAbility] = Field(default_factory=list)
 
 
 # Runtime initiative participant shared by players and monsters. Player identity is marked by is_player; monster attack fields may be absent for player entries.
@@ -165,11 +221,40 @@ class Combatant(BaseModel):
     name: str
     initiative: int
     is_player: bool
+    speed: int = Field(default=30, ge=0)
     hp: int
     max_hp: int
     ac: int
     attack_bonus: Optional[int] = None
     damage_dice: Optional[str] = None
+    # Snapshot creature rules into the saved combatant: resumed encounters must
+    # not lose their resistances or ability availability after a restart.
+    saving_throws: Dict[str, int] = Field(default_factory=dict)
+    damage_resistances: List[str] = Field(default_factory=list)
+    damage_immunities: List[str] = Field(default_factory=list)
+    damage_vulnerabilities: List[str] = Field(default_factory=list)
+    condition_immunities: List[str] = Field(default_factory=list)
+    abilities: List[MonsterAbility] = Field(default_factory=list)
+    ability_ready: Dict[str, bool] = Field(default_factory=dict)
+    ability_uses_remaining: Dict[str, int] = Field(default_factory=dict)
+    regeneration_suppressed: bool = False
+    # Generic rules engine state: temporary HP, movement, named effects and
+    # resources. Persisted as part of an active encounter across application restarts.
+    effect_state: Dict[str, Any] = Field(default_factory=dict)
+    conditions: List[str] = Field(default_factory=list)
+    # Round/turn-based event state; saved with the encounter for resume safety.
+    timed_conditions: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
+    concentration: Optional[Dict[str, Any]] = None
+    pending_concentration_dc: Optional[int] = None
+    action_used: bool = False
+    bonus_action_used: bool = False
+    reaction_used: bool = False
+    multiattack_queue: List[Dict[str, Any]] = Field(default_factory=list)
+    attacks_remaining: int = 0
+    death_successes: int = 0
+    death_failures: int = 0
+    stable: bool = False
+    dead: bool = False
 
 
 # Saved encounter lifecycle: active flag, one-based round, zero-based current turn index and initiative-sorted combatants.

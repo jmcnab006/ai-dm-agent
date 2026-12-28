@@ -4,16 +4,49 @@
 # This separation prevents the model from editing party.json directly, but the
 # dispatcher currently trusts some model-supplied values without validation.
 import json
+import copy
 import random
 import re
 from typing import Dict
+from combat_events import (
+    find_unit, apply_condition, remove_condition, resolve_save,
+    begin_concentration, submit_concentration_save, concentration_after_damage,
+    turn_start, turn_end, spend_budget, take_reaction,
+    begin_multiattack, next_multiattack_strike, death_save, resolve_spell,
+)
 from state_manager import Combatant, CombatState, GameState
+from catalog_actions import resolve_catalog_action, trigger_monster_effects
+from combat_engine import (
+    apply_monster_damage, initialize_monster_resources, start_monster_turn,
+    use_monster_action, add_monster_condition, roll_damage,
+)
 
 # Public tool catalog exposed on every DM model request. Descriptions guide
 # model selection; parameters are JSON-schema shapes, not Python validators.
 # When adding an operation, update this catalog AND execute_tool below; keep
 # parameter names in sync or the model will request unsupported arguments.
 TOOL_DEFINITIONS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "catalog_action",
+            "description": "Resolve a supported catalog spell or action through SRD 5.2.1 generic effect handlers. Target range, geometry, and cover must be confirmed separately. Character spell DCs come from party.json, monsters roll their saves, players report their own saving throw totals. Manual-only spells raise an error.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "kind": {"type": "string", "enum": ["spell", "ability"]},
+                    "id": {"type": "string"},
+                    "actor": {"type": "string"},
+                    "targets": {"type": "array", "items": {"type": "string"}},
+                    "targets_confirmed": {"type": "boolean"},
+                    "save_dc": {"type": "integer"},
+                    "player_saves": {"type": "object", "additionalProperties": {"type": "integer"}},
+                },
+                "required": ["kind", "id", "actor", "targets", "targets_confirmed"],
+                "additionalProperties": False,
+            },
+        },
+    },
     {
         "type": "function",
         "function": {
@@ -52,15 +85,17 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "damage_monster",
-            "description": "Deal damage to a specific monster in combat and check if it is defeated.",
+            "description": "Deal pre-rolled damage to a monster, resolving defenses and Undead Fortitude. Critical defaults to false unless explicitly reported; include damage_type for lethal Fortitude hits.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "monster_name": {"type": "string"},
                     "damage": {
-                        "type": "integer",
-                        "description": "Positive damage amount to subtract from monster HP.",
+                        "type": "integer", "minimum": 0,
+                        "description": "Pre-defense damage amount, including critical dice if appropriate.",
                     },
+                    "damage_type": {"type": "string", "description": "5e damage type, e.g. slashing, radiant, or poison."},
+                    "critical": {"type": "boolean", "description": "True only if player explicitly reports a critical hit; omitted means false."},
                 },
                 "required": ["monster_name", "damage"],
             },
@@ -182,6 +217,50 @@ TOOL_DEFINITIONS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "use_monster_ability",
+            "description": "Use a declared special monster action on the active monster's turn. Handles recharge/limited uses, rolls monster damage, and reports any player saving throw required; does not roll for players or apply damage.",
+            "parameters": {"type": "object", "properties": {
+                "monster_name": {"type": "string"}, "ability_id": {"type": "string"},
+            }, "required": ["monster_name", "ability_id"]},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "apply_monster_condition",
+            "description": "Track a named monster condition unless the monster is immune. Does not automate condition duration/effects.",
+            "parameters": {"type": "object", "properties": {
+                "monster_name": {"type": "string"}, "condition": {"type": "string"},
+            }, "required": ["monster_name", "condition"]},
+        },
+    },
+    {
+        "type": "function", "function": {
+            "name": "combat_event", "description": "Resolve structured SRD combat events. Do not invent player rolls, distances, or triggers. Supported operations: condition, remove_condition, save, concentrate, concentration_save, action, reaction, multiattack, strike, death_save, damage_player.",
+            "parameters": {"type": "object", "properties": {
+                "operation": {"type": "string", "enum": ["condition", "remove_condition", "save", "concentrate", "concentration_save", "action", "reaction", "multiattack", "strike", "death_save", "damage_player", "spell"]},
+                "actor": {"type": "string"}, "target": {"type": "string"}, "condition": {"type": "string"},
+                "rounds": {"type": "integer"}, "expires_at": {"type": "string", "enum": ["start", "end"]},
+                "source": {"type": "string"}, "save_ability": {"type": "string"}, "save_dc": {"type": "integer"},
+                "save_timing": {"type": "string", "enum": ["start", "end"]}, "player_total": {"type": "integer"},
+                "effect": {"type": "string"}, "duration_rounds": {"type": "integer"},
+                "kind": {"type": "string", "enum": ["action", "bonus_action", "reaction"]},
+                "reaction": {"type": "string"}, "trigger": {"type": "string"},
+                "ability_id": {"type": "string"},
+                "spell": {"type": "string"}, "targets": {"type": "array", "items": {"type": "string"}},
+                "damage_dice": {"type": "string"}, "damage_type": {"type": "string"},
+                "half_on_success": {"type": "boolean"}, "condition_on_failure": {"type": "string"},
+                "concentration_rounds": {"type": "integer"}, "player_saves": {"type": "object", "additionalProperties": {"type": "integer"}},
+                "advantage": {"type": "boolean"}, "disadvantage": {"type": "boolean"},
+                "within_five_feet": {"type": "boolean"},
+                "roll": {"type": "integer"}, "damage": {"type": "integer"}
+            }, "required": ["operation", "actor"], "additionalProperties": False}
+        }
+    },
+
 ]
 
 
@@ -319,7 +398,108 @@ def _change_inventory(inventory: list[str], item: str, action: str, quantity: in
 # state is the live GameState. Returns JSON text, not a Python result object.
 # Limitations: inputs are not universally range-checked; damage/initiative may
 # be model-controlled, and only some gameplay constraints are enforced here.
+def _combat_event(args: dict, state: GameState) -> dict:
+    """Dispatch explicit player-reported and deterministic encounter events.
+
+    Engine state is snapshotted before action, restored on errors, and saved
+    only after successful resolution. This prevents partial turn or resource
+    consumption when invalid arguments are supplied by the model.
+    """
+    combat = state.party.combat
+    if not combat.active or not combat.order:
+        raise ValueError("Combat is not active")
+    operation = args["operation"]
+    actor = find_unit(combat, args["actor"])
+    target = find_unit(combat, args["target"]) if "target" in args else actor
+    if operation == "condition":
+        result = apply_condition(target, args["condition"], rounds=args.get("rounds"),
+            expires_at=args.get("expires_at", "end"), source=args.get("source", ""),
+            save_ability=args.get("save_ability"), save_dc=args.get("save_dc"),
+            save_timing=args.get("save_timing", "end"))
+    elif operation == "remove_condition":
+        result = remove_condition(target, args["condition"])
+    elif operation == "save":
+        result = resolve_save(target, args["save_ability"], args["save_dc"],
+            player_total=args.get("player_total"), end_condition=args.get("condition"))
+    elif operation == "concentrate":
+        result = begin_concentration(actor, args["effect"], args.get("duration_rounds"))
+    elif operation == "concentration_save":
+        result = submit_concentration_save(actor, args["player_total"])
+    elif operation == "action":
+        result = spend_budget(combat, actor, args["kind"])
+    elif operation == "reaction":
+        result = take_reaction(combat, actor, args["trigger"], args["reaction"])
+    elif operation == "multiattack":
+        result = begin_multiattack(combat, actor, args["ability_id"])
+    elif operation == "strike":
+        result = next_multiattack_strike(combat, actor, target,
+            advantage=args.get("advantage", False), disadvantage=args.get("disadvantage", False),
+            within_five_feet=args.get("within_five_feet", False))
+    elif operation == "spell":
+        # For player casters, the saved sheet owns the spell save DC. Never
+        # invent a DC from level/class, and never silently overwrite a sheet DC
+        # with an inconsistent model-supplied value.
+        spell_dc = args.get("save_dc")
+        if actor.is_player and args.get("save_ability") is not None:
+            sheet = next((c for c in state.party.characters
+                          if c.name.casefold() == actor.name.casefold()), None)
+            if sheet and sheet.spell_save_dc is not None:
+                if spell_dc is not None and spell_dc != sheet.spell_save_dc:
+                    raise ValueError("Spell save DC disagrees with character sheet")
+                spell_dc = sheet.spell_save_dc
+        result = resolve_spell(combat, actor, spell=args["spell"], targets=args["targets"],
+            damage_dice=args.get("damage_dice"), damage_type=args.get("damage_type"),
+            save_ability=args.get("save_ability"), save_dc=spell_dc,
+            player_saves=args.get("player_saves"), half_on_success=args.get("half_on_success", False),
+            condition_on_failure=args.get("condition_on_failure"),
+            concentration_rounds=args.get("concentration_rounds"))
+        for unit in combat.order:
+            if unit.is_player:
+                sheet = next((c for c in state.party.characters if c.name.casefold() == unit.name.casefold()), None)
+                if sheet:
+                    sheet.hp = unit.hp
+    elif operation == "death_save":
+        result = death_save(actor, args["roll"])
+        if result.get("status") == "revived":
+            character = next((c for c in state.party.characters if c.name.casefold() == actor.name.casefold()), None)
+            if character:
+                character.hp = 1
+    elif operation == "damage_player":
+        if not target.is_player or type(args.get("damage")) is not int or args["damage"] < 0:
+            raise ValueError("damage_player requires a player target and nonnegative damage")
+        damage = args["damage"]
+        target.hp = max(0, target.hp - damage)
+        if target.hp == 0:
+            target.conditions = list(dict.fromkeys(target.conditions + ["unconscious"]))
+            target.concentration = None
+        check = concentration_after_damage(target, damage)
+        character = next((c for c in state.party.characters if c.name.casefold() == target.name.casefold()), None)
+        if character:
+            character.hp = target.hp
+        result = {"target": target.name, "remaining_hp": target.hp, "concentration": check}
+    else:
+        raise ValueError(f"Unsupported combat event operation: {operation}")
+    state.save_party()
+    return result
+
+
 def execute_tool(name: str, args: dict, state: GameState) -> str:
+    if name == "catalog_action":
+        original = state.party.model_copy(deep=True)
+        try:
+            return json.dumps(resolve_catalog_action(state, args))
+        except (KeyError, ValueError, TypeError) as exc:
+            state.party = original
+            return json.dumps({"error": str(exc)})
+    if name == "combat_event":
+        # Validate all inputs against a temporary copy before changing the
+        # persistent encounter; malformed tool calls must not corrupt a save.
+        original = state.party.model_copy(deep=True)
+        try:
+            return json.dumps(_combat_event(args, state))
+        except (KeyError, ValueError, TypeError) as exc:
+            state.party = original
+            return json.dumps({"error": str(exc)})
     # Build an initiative roster from party sheets and current-room monsters. Missing player initiative totals are silently rolled here, even though the DM prompt asks players to roll. Duplicate monster names get numeric suffixes.
     if name == "start_combat":
         combatants = []
@@ -334,6 +514,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                     name=char.name,
                     initiative=init_val,
                     is_player=True,
+                    speed=char.speed,
                     hp=char.hp,
                     max_hp=char.max_hp,
                     ac=char.ac,
@@ -351,18 +532,37 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                     name=display_name,
                     initiative=random.randint(1, 20) + m.dex_mod,
                     is_player=False,
+                    speed=m.speed,
                     hp=m.hp,
                     max_hp=m.hp,
                     ac=m.ac,
                     attack_bonus=m.attack_bonus,
                     damage_dice=m.damage_dice,
+                    saving_throws=m.saving_throws.copy(),
+                    damage_resistances=m.damage_resistances.copy(),
+                    damage_immunities=m.damage_immunities.copy(),
+                    damage_vulnerabilities=m.damage_vulnerabilities.copy(),
+                    condition_immunities=m.condition_immunities.copy(),
+                    abilities=[a.model_copy(deep=True) for a in m.abilities],
                 )
             )
+
+        for unit in combatants:
+            if not unit.is_player:
+                initialize_monster_resources(unit)
 
         combatants.sort(key=lambda c: c.initiative, reverse=True)
         state.party.combat = CombatState(active=True, round_num=1, turn_index=0, order=combatants)
         state.save_party()
         first = combatants[0]
+        # Do not perform a recharge check for a fresh encounter: all actions
+        # are initially available. Start-of-turn regeneration can occur here.
+        first_events = start_monster_turn(first) if not first.is_player else []
+        first_events += turn_start(state.party.combat, first)
+        if not first.is_player:
+            first_events += trigger_monster_effects(state, first, "on_turn_start")
+        if first_events:
+            state.save_party()
         return json.dumps(
             {
                 "status": "combat_started",
@@ -371,6 +571,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                     for c in combatants
                 ],
                 "active_turn": first.name,
+                "turn_events": first_events,
             }
         )
 
@@ -380,18 +581,32 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         if not combat.active or not combat.order:
             return json.dumps({"error": "Combat is not active"})
 
+        ending = combat.order[combat.turn_index]
+        end_events = turn_end(ending)
+        if not ending.is_player:
+            end_events += trigger_monster_effects(state, ending, "on_turn_end")
         for _ in range(len(combat.order)):
             combat.turn_index += 1
             if combat.turn_index >= len(combat.order):
                 combat.turn_index = 0
                 combat.round_num += 1
             current = combat.order[combat.turn_index]
-            if current.hp > 0:
+            eligible_regenerator = not current.is_player and any(
+                a.id == "regeneration" and a.mechanics.get("allow_at_zero", False)
+                for a in current.abilities)
+            if current.hp > 0 or (current.is_player and not current.dead and not current.stable) or eligible_regenerator:
+                turn_events = start_monster_turn(current) if not current.is_player else []
+                turn_events = end_events + turn_start(combat, current) + turn_events
+                if not current.is_player:
+                    turn_events += trigger_monster_effects(state, current, "on_turn_start")
+                if current.is_player and current.hp == 0:
+                    turn_events.append({"type": "player_death_save_due", "character": current.name})
                 state.save_party()
                 return json.dumps(
                     {
                         "round": combat.round_num,
                         "active_combatant": current.model_dump(),
+                        "turn_events": turn_events,
                     }
                 )
         return json.dumps({"status": "no_living_combatants"})
@@ -402,32 +617,86 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         state.save_party()
         return json.dumps({"status": "combat_ended"})
 
-    # Find a current non-player combatant by case-insensitive display name. Clamp its remaining HP at zero. Negative damage is not rejected here and can increase HP.
+    # Route monster damage through the deterministic rules engine rather than
+    # directly subtracting HP. A failed validation never modifies saved state.
     if name == "damage_monster":
-        for c in state.party.combat.order:
-            if not c.is_player and c.name.lower() == args["monster_name"].lower():
-                c.hp = max(0, c.hp - args["damage"])
-                defeated = c.hp == 0
-                state.save_party()
-                return json.dumps(
-                    {
-                        "monster": c.name,
-                        "remaining_hp": c.hp,
-                        "defeated": defeated,
-                    }
-                )
+        for unit in state.party.combat.order:
+            if not unit.is_player and unit.name.casefold() == args["monster_name"].casefold():
+                original = copy.deepcopy(state.party)
+                try:
+                    result = apply_monster_damage(
+                        unit, args["damage"], args.get("damage_type"), args.get("critical", False)
+                    )
+                    if result["effective_damage"] > 0:
+                        result["concentration"] = concentration_after_damage(unit, result["effective_damage"])
+                        result["triggered_abilities"] = trigger_monster_effects(
+                            state, unit, "on_zero_hp" if unit.hp == 0 else "on_damage",
+                            damage_type=args.get("damage_type"),
+                            critical=args.get("critical", False),
+                            damage=result["effective_damage"])
+                        result["remaining_hp"] = unit.hp
+                        result["defeated"] = unit.hp == 0
+                    state.save_party()
+                    return json.dumps(result)
+                except (ValueError, TypeError, KeyError) as exc:
+                    state.party = original
+                    return json.dumps({"error": str(exc)})
         return json.dumps({"error": f"Monster '{args['monster_name']}' not found in active combat"})
+
+    # Limited-use and rechargeable monster actions are only legal on that
+    # creature's turn. The outcome requests any needed player saving throw.
+    if name == "use_monster_ability":
+        combat = state.party.combat
+        if not combat.active or not combat.order:
+            return json.dumps({"error": "Combat is not active"})
+        unit = combat.order[combat.turn_index]
+        if unit.is_player or unit.name.casefold() != args["monster_name"].casefold():
+            return json.dumps({"error": "Only the active monster can use a special action"})
+        if any(c in {"incapacitated", "paralyzed", "petrified", "stunned", "unconscious"} for c in unit.conditions):
+            return json.dumps({"error": "Incapacitated monster cannot use abilities"})
+        if unit.action_used:
+            return json.dumps({"error": "Monster action already used this turn"})
+        try:
+            result = use_monster_action(unit, args["ability_id"])
+        except (ValueError, TypeError) as exc:
+            return json.dumps({"error": str(exc)})
+        unit.action_used = True
+        state.save_party()
+        return json.dumps(result)
+
+    if name == "apply_monster_condition":
+        for unit in state.party.combat.order:
+            if not unit.is_player and unit.name.casefold() == args["monster_name"].casefold():
+                try:
+                    result = add_monster_condition(unit, args["condition"])
+                except (ValueError, TypeError) as exc:
+                    return json.dumps({"error": str(exc)})
+                state.save_party()
+                return json.dumps(result)
+        return json.dumps({"error": "Monster not found in active combat"})
 
     # Apply signed damage/healing to a party character, clamp within 0..max_hp and mirror HP into the active combat copy to keep the HUD consistent.
     if name == "update_hp":
         for char in state.party.characters:
             if char.name.lower() == args["character_name"].lower():
                 char.hp = max(0, min(char.max_hp, char.hp + args["delta"]))
+                concentration = None
                 for c in state.party.combat.order:
                     if c.is_player and c.name.lower() == char.name.lower():
+                        previous_hp = c.hp
                         c.hp = char.hp
+                        if c.hp == 0:
+                            apply_condition(c, "unconscious")
+                        elif previous_hp == 0 and c.hp > 0:
+                            remove_condition(c, "unconscious")
+                            c.death_successes = 0
+                            c.death_failures = 0
+                            c.stable = False
+                        if args["delta"] < 0:
+                            concentration = concentration_after_damage(c, -args["delta"])
                 state.save_party()
-                return json.dumps({"status": "ok", "character": char.name, "new_hp": char.hp})
+                return json.dumps({"status": "ok", "character": char.name, "new_hp": char.hp,
+                                   "concentration": concentration})
         return json.dumps({"error": "Character not found"})
 
     # The in-memory inventory remains List[str]; parse and modify quantity or
@@ -543,15 +812,15 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         d20 = random.randint(1, 20)
         total_hit = d20 + args["attack_bonus"]
         hit = d20 == 20 or (d20 != 1 and total_hit >= args["target_ac"])
-        dmg = _roll_dice(args["damage_dice"]) if hit else 0
-        if d20 == 20:
-            dmg += _roll_dice(args["damage_dice"])
+        # SRD critical damage doubles the dice but adds any fixed modifier only once.
+        dmg = roll_damage(args["damage_dice"], critical=(d20 == 20)) if hit else 0
         return json.dumps(
             {
                 "attacker": args["attacker_name"],
                 "natural_roll": d20,
                 "total_attack": total_hit,
                 "hit": hit,
+                "critical": d20 == 20,
                 "damage": dmg,
             }
         )

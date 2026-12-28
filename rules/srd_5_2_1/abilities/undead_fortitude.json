@@ -1,0 +1,27 @@
+{
+  "id": "undead_fortitude",
+  "name": "Undead Fortitude",
+  "source": "srd_5_2_1",
+  "trigger": "on_zero_hp",
+  "unless_damage_types": [
+    "radiant"
+  ],
+  "unless_critical": true,
+  "effects": [
+    {
+      "op": "saving_throw",
+      "ability": "con",
+      "dc": {
+        "base": 5,
+        "add": "last_damage"
+      },
+      "on_success": [
+        {
+          "op": "set_hp",
+          "amount": 1
+        }
+      ],
+      "on_failure": []
+    }
+  ]
+}

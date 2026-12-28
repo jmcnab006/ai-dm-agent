@@ -1,0 +1,7 @@
+{
+  "id": "web",
+  "name": "Web",
+  "level": 2,
+  "resolution": "manual",
+  "notes": "Persistent area, terrain, repeated saves and escape actions."
+}

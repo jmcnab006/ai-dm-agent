@@ -1,0 +1,600 @@
+"""Deterministic, declarative combat effects for SRD 5.2.1 and homebrew.
+
+A catalog entry is a list of bounded operations. Effects run sequentially in
+one transaction managed by tools.py. There is no eval, Python expression
+language, dynamic import, model-selected module, or arbitrary disk access.
+
+The engine handles declared targets; it DOES NOT infer line of sight, shape,
+cover, distance, spell slots, class features, or map geometry. The caller must
+verify those before executing a spell. Player saving throws must be provided.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+from state_manager import Combatant, GameState
+from combat_engine import DAMAGE_TYPES, _defense_damage, apply_monster_damage, roll_damage
+from combat_events import apply_condition as existing_apply_condition
+from combat_events import remove_condition as existing_remove_condition
+from combat_events import resolve_save, concentration_after_damage
+
+Effect = dict[str, Any]
+Handler = Callable[["EffectContext", Effect], Any]
+HANDLERS: dict[str, Handler] = {}
+MAX_EFFECTS = 80
+MAX_DEPTH = 8
+
+
+def handler(name: str) -> Callable[[Handler], Handler]:
+    """Register an explicit effect primitive; refuse accidental duplicates."""
+    def register(fn: Handler) -> Handler:
+        if name in HANDLERS:
+            raise RuntimeError(f"Duplicate effect handler: {name}")
+        HANDLERS[name] = fn
+        return fn
+    return register
+
+
+@dataclass
+class EffectContext:
+    """Single action's scoped data; ephemeral values are never persisted."""
+    state: GameState
+    actor: Combatant
+    target: Combatant
+    player_saves: dict[str, int] = field(default_factory=dict)
+    values: dict[str, Any] = field(default_factory=dict)
+    events: list[dict[str, Any]] = field(default_factory=list)
+    depth: int = 0
+
+    def emit(self, name: str, **data: Any) -> dict[str, Any]:
+        event = {"effect": name, "target": self.target.name, **data}
+        self.events.append(event)
+        return event
+
+
+def _integer(value: Any, label: str, minimum: int | None = None) -> int:
+    if type(value) is not int or (minimum is not None and value < minimum):
+        raise ValueError(f"{label} requires an integer" + (f" >= {minimum}" if minimum is not None else ""))
+    return value
+
+
+def _amount(ctx: EffectContext, effect: Effect) -> int:
+    """Resolve bounded fixed, dice, or contextual amounts without expression evaluation."""
+    if "dice" in effect:
+        return roll_damage(effect["dice"])
+    value = effect.get("amount", 0)
+    if isinstance(value, str):
+        if value not in {"damage", "last_damage", "save_dc"}:
+            raise ValueError(f"Unsupported context value: {value}")
+        value = ctx.values.get(value)
+    return _integer(value, "amount", 0)
+
+
+def _status(unit: Combatant) -> dict[str, Any]:
+    return unit.effect_state
+
+
+def validate_effects(effects: Any, depth: int = 0) -> None:
+    """Fail closed on unknown ops, unknown keys, large sequences and deep graphs."""
+    if depth > MAX_DEPTH or not isinstance(effects, list) or len(effects) > MAX_EFFECTS:
+        raise ValueError("Effects must be a bounded list")
+    for item in effects:
+        if not isinstance(item, dict) or item.get("op") not in HANDLERS:
+            raise ValueError(f"Unknown effect operation: {item}")
+        if "dice" in item:
+            import re
+            if not isinstance(item["dice"], str) or not re.fullmatch(r"(?:[1-9]\d?)d(?:[2-9]|[1-9]\d{1,2})(?:[+-]\d+)?", item["dice"]):
+                raise ValueError(f"Invalid damage dice: {item['dice']}")
+        for key in ("effects", "on_success", "on_failure", "on_zero", "on_nonzero"):
+            if key in item:
+                validate_effects(item[key], depth + 1)
+
+
+def execute_effects(ctx: EffectContext, effects: list[Effect]) -> list[dict[str, Any]]:
+    """Validate and execute a sequential rule graph; caller owns rollback."""
+    validate_effects(effects)
+    for effect in effects:
+        HANDLERS[effect["op"]](ctx, effect)
+    return ctx.events
+
+
+@handler("set_damage")
+def set_damage(ctx: EffectContext, spec: Effect):
+    """Set pending damage amount (NOT target HP)."""
+    ctx.values["damage"] = _amount(ctx, spec)
+    return ctx.emit("set_damage", amount=ctx.values["damage"])
+
+
+@handler("get_damage")
+def get_damage(ctx: EffectContext, spec: Effect):
+    """Read the pending damage amount for auditing or subsequent effects."""
+    return ctx.emit("get_damage", amount=ctx.values.get("damage", 0))
+
+
+@handler("modify_damage")
+def modify_damage(ctx: EffectContext, spec: Effect):
+    """Modify pending damage with add, multiplier, or floor-half operations."""
+    current = _integer(ctx.values.get("damage", 0), "damage", 0)
+    mode = spec.get("mode", "add")
+    value = spec.get("amount", 0)
+    if mode == "add":
+        current = max(0, current + _integer(value, "damage modifier"))
+    elif mode == "half":
+        current //= 2
+    elif mode == "double":
+        current *= 2
+    elif mode == "set":
+        current = _integer(value, "damage", 0)
+    else:
+        raise ValueError("Unsupported damage modifier")
+    ctx.values["damage"] = current
+    return ctx.emit("modify_damage", amount=current)
+
+
+@handler("apply_damage")
+def apply_damage(ctx: EffectContext, spec: Effect):
+    """Apply pre-rolled or rolled damage and defenses, synchronizing player HP."""
+    amount = _amount(ctx, spec) if ("amount" in spec or "dice" in spec) else _integer(ctx.values.get("damage"), "pending damage", 0)
+    dtype = spec.get("damage_type")
+    if dtype not in DAMAGE_TYPES:
+        raise ValueError("apply_damage requires a valid damage_type")
+    if ctx.target.is_player:
+        # Player resistance/immunity from generic effects is represented in the
+        # encounter combatant, so the same defense precedence applies here.
+        amount, defense_events = _defense_damage(ctx.target, amount, dtype)
+        before = ctx.target.hp
+        temporary = _integer(_status(ctx.target).get("temporary_hp", 0), "temporary HP", 0)
+        absorbed = min(temporary, amount)
+        _status(ctx.target)["temporary_hp"] = temporary - absorbed
+        damage = amount - absorbed
+        ctx.target.hp = max(0, before - damage)
+        if ctx.target.hp == 0:
+            ctx.target.conditions = list(dict.fromkeys(ctx.target.conditions + ["unconscious"]))
+            ctx.target.concentration = None
+        concentration = concentration_after_damage(ctx.target, damage) if damage else None
+        result = {"previous_hp": before, "remaining_hp": ctx.target.hp, "damage": damage,
+                  "temporary_hp_absorbed": absorbed, "defenses": defense_events,
+                  "concentration": concentration}
+    else:
+        result = apply_monster_damage(ctx.target, amount, dtype, bool(spec.get("critical", False)))
+    ctx.values["last_damage"] = result.get("effective_damage", result.get("damage", 0))
+    event = ctx.emit("apply_damage", **result)
+    if not ctx.target.is_player and ctx.values["last_damage"] > 0:
+        from catalog_actions import trigger_monster_effects
+        result["triggered_abilities"] = trigger_monster_effects(
+            ctx.state, ctx.target,
+            "on_zero_hp" if ctx.target.hp == 0 else "on_damage",
+            damage_type=dtype, critical=bool(spec.get("critical", False)),
+            damage=ctx.values["last_damage"])
+        event["remaining_hp"] = ctx.target.hp
+        event["defeated"] = ctx.target.hp == 0
+    return event
+
+
+@handler("set_condition")
+def set_condition(ctx: EffectContext, spec: Effect):
+    """Replace a target's condition set with provided condition names."""
+    names = spec.get("conditions")
+    if not isinstance(names, list) or not all(isinstance(x, str) and x for x in names):
+        raise ValueError("set_condition requires conditions array")
+    from combat_events import apply_condition, remove_condition
+    for old in list(ctx.target.conditions):
+        remove_condition(ctx.target, old)
+    for name in names:
+        apply_condition(ctx.target, name)
+    return ctx.emit("set_condition", conditions=list(ctx.target.conditions))
+
+
+@handler("apply_condition")
+def apply_condition(ctx: EffectContext, spec: Effect):
+    """Apply condition, optionally with expiry rounds and repeated saves."""
+    name = spec.get("condition")
+    if not isinstance(name, str) or not name:
+        raise ValueError("condition name required")
+    result = existing_apply_condition(ctx.target, name, rounds=spec.get("rounds"),
+        expires_at=spec.get("expires_at", "end"), source=spec.get("source", ""),
+        save_ability=spec.get("save_ability"), save_dc=spec.get("save_dc"),
+        save_timing=spec.get("save_timing", "end"))
+    return ctx.emit("apply_condition", **result)
+
+
+@handler("modify_condition")
+def modify_condition(ctx: EffectContext, spec: Effect):
+    """Update an existing condition's duration or save DC; never create one."""
+    name = spec.get("condition")
+    if name not in ctx.target.conditions:
+        raise ValueError("Condition not present")
+    info = ctx.target.timed_conditions.get(name)
+    if not info:
+        raise ValueError("Condition has no timed metadata")
+    for key in ("rounds", "save_dc", "expires_at", "save_timing"):
+        if key in spec:
+            info[key] = spec[key]
+    return ctx.emit("modify_condition", condition=name, metadata=copy.deepcopy(info))
+
+
+@handler("remove_condition")
+def remove_condition(ctx: EffectContext, spec: Effect):
+    """Remove a condition and its timed metadata."""
+    return ctx.emit("remove_condition", **existing_remove_condition(ctx.target, spec["condition"]))
+
+
+@handler("get_condition")
+def get_condition(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_condition", conditions=list(ctx.target.conditions))
+
+
+@handler("set_advantage")
+def set_advantage(ctx: EffectContext, spec: Effect):
+    """Set an explicitly scoped advantage/disadvantage mode for manual adjudication."""
+    mode = spec.get("mode")
+    if mode not in {"advantage", "disadvantage", "normal"}:
+        raise ValueError("Invalid advantage mode")
+    key = spec.get("scope", "attack")
+    if key not in {"attack", "save", "check"}:
+        raise ValueError("Invalid advantage scope")
+    _status(ctx.target).setdefault("advantage", {})[key] = mode
+    return ctx.emit("set_advantage", scope=key, mode=mode)
+
+
+@handler("apply_advantage")
+def apply_advantage(ctx: EffectContext, spec: Effect):
+    """Record advantage for a scope; existing opposing modifier cancels it."""
+    spec = {"scope": spec.get("scope", "attack"), "mode": "advantage"}
+    existing = _status(ctx.target).get("advantage", {}).get(spec["scope"])
+    if existing == "disadvantage":
+        spec["mode"] = "normal"
+    return set_advantage(ctx, spec)
+
+
+@handler("modify_advantage")
+def modify_advantage(ctx: EffectContext, spec: Effect):
+    """Change advantage state using mode and scope (not a numeric bonus)."""
+    return set_advantage(ctx, spec)
+
+
+@handler("remove_advantage")
+def remove_advantage(ctx: EffectContext, spec: Effect):
+    scope = spec.get("scope", "attack")
+    _status(ctx.target).setdefault("advantage", {}).pop(scope, None)
+    return ctx.emit("remove_advantage", scope=scope)
+
+
+@handler("set_movement")
+def set_movement(ctx: EffectContext, spec: Effect):
+    """Set tracked movement remaining; distances are supplied, never inferred."""
+    feet = _integer(spec.get("feet"), "feet", 0)
+    _status(ctx.target)["movement_remaining"] = feet
+    return ctx.emit("set_movement", remaining_feet=feet)
+
+
+@handler("apply_movement")
+def apply_movement(ctx: EffectContext, spec: Effect):
+    """Spend a declared movement distance; do not invent a grid position."""
+    feet = _integer(spec.get("feet"), "feet", 0)
+    remaining = _integer(_status(ctx.target).get("movement_remaining", 0), "movement", 0)
+    if feet > remaining:
+        raise ValueError("Insufficient remaining movement")
+    _status(ctx.target)["movement_remaining"] = remaining - feet
+    return ctx.emit("apply_movement", spent_feet=feet, remaining_feet=remaining-feet)
+
+
+@handler("modify_movement")
+def modify_movement(ctx: EffectContext, spec: Effect):
+    """Add/subtract a movement allowance, clamping at zero."""
+    delta = _integer(spec.get("feet"), "feet")
+    new = max(0, _status(ctx.target).get("movement_remaining", 0) + delta)
+    _status(ctx.target)["movement_remaining"] = new
+    return ctx.emit("modify_movement", remaining_feet=new)
+
+
+@handler("remove_movement")
+def remove_movement(ctx: EffectContext, spec: Effect):
+    """Clear the tracked movement allowance."""
+    _status(ctx.target).pop("movement_remaining", None)
+    return ctx.emit("remove_movement")
+
+
+@handler("get_movement")
+def get_movement(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_movement", remaining_feet=_status(ctx.target).get("movement_remaining"))
+
+
+@handler("set_effect")
+def set_effect(ctx: EffectContext, spec: Effect):
+    """Set a named status payload; no arbitrary handler execution."""
+    key = spec.get("id")
+    if not isinstance(key, str) or not key or len(key) > 80:
+        raise ValueError("effect ID required")
+    payload = spec.get("value", True)
+    if not isinstance(payload, (dict, str, int, float, bool, list, type(None))):
+        raise ValueError("Invalid effect payload")
+    _status(ctx.target).setdefault("effects", {})[key] = copy.deepcopy(payload)
+    return ctx.emit("set_effect", id=key)
+
+
+@handler("apply_effect")
+def apply_effect(ctx: EffectContext, spec: Effect):
+    """Evaluate a nested, bounded sequence of approved effects."""
+    nested = spec.get("effects", [])
+    validate_effects(nested, ctx.depth+1)
+    ctx.depth += 1
+    try:
+        for child in nested:
+            HANDLERS[child["op"]](ctx, child)
+    finally:
+        ctx.depth -= 1
+    return ctx.emit("apply_effect", count=len(nested))
+
+
+@handler("modify_effect")
+def modify_effect(ctx: EffectContext, spec: Effect):
+    key = spec.get("id")
+    effects = _status(ctx.target).setdefault("effects", {})
+    if key not in effects:
+        raise ValueError("Effect not present")
+    effects[key] = copy.deepcopy(spec.get("value"))
+    return ctx.emit("modify_effect", id=key)
+
+
+@handler("remove_effect")
+def remove_effect(ctx: EffectContext, spec: Effect):
+    key = spec.get("id")
+    _status(ctx.target).setdefault("effects", {}).pop(key, None)
+    return ctx.emit("remove_effect", id=key)
+
+
+@handler("get_effect")
+def get_effect(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_effect", effects=copy.deepcopy(_status(ctx.target).get("effects", {})))
+
+
+@handler("restore_hp")
+def restore_hp(ctx: EffectContext, spec: Effect):
+    amount = _amount(ctx, spec)
+    before = ctx.target.hp
+    ctx.target.hp = min(ctx.target.max_hp, ctx.target.hp + amount)
+    if ctx.target.hp > 0 and "unconscious" in ctx.target.conditions:
+        existing_remove_condition(ctx.target, "unconscious")
+    return ctx.emit("restore_hp", restored=ctx.target.hp-before, remaining_hp=ctx.target.hp)
+
+
+@handler("set_hp")
+def set_hp(ctx: EffectContext, spec: Effect):
+    ctx.target.hp = min(ctx.target.max_hp, _integer(spec.get("amount"), "HP", 0))
+    return ctx.emit("set_hp", remaining_hp=ctx.target.hp)
+
+
+@handler("grant_temp_hp")
+def grant_temp_hp(ctx: EffectContext, spec: Effect):
+    amount = _amount(ctx, spec)
+    current = _status(ctx.target).get("temporary_hp", 0)
+    _status(ctx.target)["temporary_hp"] = max(current, amount)
+    return ctx.emit("grant_temp_hp", temporary_hp=_status(ctx.target)["temporary_hp"])
+
+
+@handler("saving_throw")
+def saving_throw(ctx: EffectContext, spec: Effect):
+    """Roll monster save, require player's reported roll, run result branch."""
+    ability = spec.get("ability")
+    if ability not in {"str", "dex", "con", "int", "wis", "cha"}:
+        raise ValueError("Unknown save ability")
+    dc = spec.get("dc", ctx.values.get("save_dc"))
+    if isinstance(dc, dict):
+        # The only accepted arithmetic form is a literal base plus one
+        # whitelisted event value. Never evaluate user-provided expressions.
+        bonus_key = dc.get("add")
+        if bonus_key not in {"last_damage", "damage"}:
+            raise ValueError("Unsupported save DC reference")
+        dc = _integer(dc.get("base"), "base DC", 0) + _integer(ctx.values.get(bonus_key), bonus_key, 0)
+    dc = _integer(dc, "save DC", 1)
+    total = ctx.player_saves.get(ctx.target.name)
+    result = resolve_save(ctx.target, ability, dc, player_total=total)
+    ctx.emit("saving_throw", **result)
+    nested = spec.get("on_success", []) if result["success"] else spec.get("on_failure", [])
+    for child in nested:
+        HANDLERS[child["op"]](ctx, child)
+    return result
+
+
+@handler("conditional")
+def conditional(ctx: EffectContext, spec: Effect):
+    """Evaluate a finite list of permitted condition predicates."""
+    kind = spec.get("test")
+    if kind == "target_hp_zero":
+        passed = ctx.target.hp == 0
+    elif kind == "target_has_condition":
+        passed = spec.get("condition") in ctx.target.conditions
+    elif kind == "damage_type_is":
+        passed = ctx.values.get("damage_type") == spec.get("damage_type")
+    elif kind == "critical":
+        passed = ctx.values.get("critical", False) is True
+    else:
+        raise ValueError(f"Unknown conditional test: {kind}")
+    branch = spec.get("on_success", []) if passed else spec.get("on_failure", [])
+    for child in branch:
+        HANDLERS[child["op"]](ctx, child)
+    return ctx.emit("conditional", test=kind, passed=passed)
+
+
+@handler("modify_resource")
+def modify_resource(ctx: EffectContext, spec: Effect):
+    """Change named encounter resource; never let it become negative."""
+    key = spec.get("id")
+    if not isinstance(key, str) or not key:
+        raise ValueError("Resource id required")
+    delta = _integer(spec.get("amount"), "resource amount")
+    resources = _status(ctx.target).setdefault("resources", {})
+    after = _integer(resources.get(key, 0), "resource", 0) + delta
+    if after < 0:
+        raise ValueError("Insufficient resource")
+    resources[key] = after
+    return ctx.emit("modify_resource", id=key, remaining=after)
+
+
+@handler("set_resource")
+def set_resource(ctx: EffectContext, spec: Effect):
+    key = spec.get("id")
+    if not isinstance(key, str) or not key:
+        raise ValueError("Resource id required")
+    amount = _integer(spec.get("amount"), "resource", 0)
+    _status(ctx.target).setdefault("resources", {})[key] = amount
+    return ctx.emit("set_resource", id=key, remaining=amount)
+
+
+@handler("get_resource")
+def get_resource(ctx: EffectContext, spec: Effect):
+    key = spec.get("id")
+    return ctx.emit("get_resource", id=key, remaining=_status(ctx.target).get("resources", {}).get(key))
+
+
+# Defensive status primitives are separate from numerical damage operations.
+# They update only the encounter snapshot, never overwrite the source monster
+# template in the adventure or SRD catalog.
+def _defense_list(ctx: EffectContext, key: str) -> list[str]:
+    return getattr(ctx.target, key)
+
+
+def _damage_type(spec: Effect) -> str:
+    dtype = spec.get("damage_type")
+    if dtype not in DAMAGE_TYPES:
+        raise ValueError("A recognized damage_type is required")
+    return dtype
+
+
+@handler("apply_resistance")
+def apply_resistance(ctx: EffectContext, spec: Effect):
+    dtype = _damage_type(spec)
+    if dtype not in ctx.target.damage_resistances:
+        ctx.target.damage_resistances.append(dtype)
+    return ctx.emit("apply_resistance", damage_type=dtype)
+
+
+@handler("remove_resistance")
+def remove_resistance(ctx: EffectContext, spec: Effect):
+    dtype = _damage_type(spec)
+    if dtype in ctx.target.damage_resistances:
+        ctx.target.damage_resistances.remove(dtype)
+    return ctx.emit("remove_resistance", damage_type=dtype)
+
+
+@handler("set_resistance")
+def set_resistance(ctx: EffectContext, spec: Effect):
+    types = spec.get("damage_types")
+    if not isinstance(types, list) or any(t not in DAMAGE_TYPES for t in types):
+        raise ValueError("Valid damage_types list required")
+    ctx.target.damage_resistances = list(dict.fromkeys(types))
+    return ctx.emit("set_resistance", damage_types=ctx.target.damage_resistances)
+
+
+@handler("get_resistance")
+def get_resistance(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_resistance", damage_types=list(ctx.target.damage_resistances))
+
+
+@handler("apply_immunity")
+def apply_immunity(ctx: EffectContext, spec: Effect):
+    dtype = _damage_type(spec)
+    if dtype not in ctx.target.damage_immunities:
+        ctx.target.damage_immunities.append(dtype)
+    return ctx.emit("apply_immunity", damage_type=dtype)
+
+
+@handler("remove_immunity")
+def remove_immunity(ctx: EffectContext, spec: Effect):
+    dtype = _damage_type(spec)
+    if dtype in ctx.target.damage_immunities:
+        ctx.target.damage_immunities.remove(dtype)
+    return ctx.emit("remove_immunity", damage_type=dtype)
+
+
+@handler("set_immunity")
+def set_immunity(ctx: EffectContext, spec: Effect):
+    types = spec.get("damage_types")
+    if not isinstance(types, list) or any(t not in DAMAGE_TYPES for t in types):
+        raise ValueError("Valid damage_types list required")
+    ctx.target.damage_immunities = list(dict.fromkeys(types))
+    return ctx.emit("set_immunity", damage_types=ctx.target.damage_immunities)
+
+
+@handler("get_immunity")
+def get_immunity(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_immunity", damage_types=list(ctx.target.damage_immunities))
+
+
+@handler("apply_vulnerability")
+def apply_vulnerability(ctx: EffectContext, spec: Effect):
+    dtype = _damage_type(spec)
+    if dtype not in ctx.target.damage_vulnerabilities:
+        ctx.target.damage_vulnerabilities.append(dtype)
+    return ctx.emit("apply_vulnerability", damage_type=dtype)
+
+
+@handler("remove_vulnerability")
+def remove_vulnerability(ctx: EffectContext, spec: Effect):
+    dtype = _damage_type(spec)
+    if dtype in ctx.target.damage_vulnerabilities:
+        ctx.target.damage_vulnerabilities.remove(dtype)
+    return ctx.emit("remove_vulnerability", damage_type=dtype)
+
+
+@handler("set_vulnerability")
+def set_vulnerability(ctx: EffectContext, spec: Effect):
+    types = spec.get("damage_types")
+    if not isinstance(types, list) or any(t not in DAMAGE_TYPES for t in types):
+        raise ValueError("Valid damage_types list required")
+    ctx.target.damage_vulnerabilities = list(dict.fromkeys(types))
+    return ctx.emit("set_vulnerability", damage_types=ctx.target.damage_vulnerabilities)
+
+
+@handler("get_vulnerability")
+def get_vulnerability(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_vulnerability", damage_types=list(ctx.target.damage_vulnerabilities))
+
+
+@handler("set_armor_class")
+def set_armor_class(ctx: EffectContext, spec: Effect):
+    ctx.target.ac = _integer(spec.get("amount"), "armor class", 0)
+    return ctx.emit("set_armor_class", ac=ctx.target.ac)
+
+
+@handler("modify_armor_class")
+def modify_armor_class(ctx: EffectContext, spec: Effect):
+    ctx.target.ac = max(0, ctx.target.ac + _integer(spec.get("amount"), "AC modifier"))
+    return ctx.emit("modify_armor_class", ac=ctx.target.ac)
+
+
+@handler("get_armor_class")
+def get_armor_class(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_armor_class", ac=ctx.target.ac)
+
+
+@handler("get_advantage")
+def get_advantage(ctx: EffectContext, spec: Effect):
+    scope = spec.get("scope", "attack")
+    if scope not in {"attack", "save", "check"}:
+        raise ValueError("Invalid advantage scope")
+    return ctx.emit("get_advantage", scope=scope,
+                    mode=_status(ctx.target).get("advantage", {}).get(scope, "normal"))
+
+
+@handler("get_hp")
+def get_hp(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_hp", hp=ctx.target.hp, max_hp=ctx.target.max_hp,
+                    temporary_hp=_status(ctx.target).get("temporary_hp", 0))
+
+
+@handler("set_speed")
+def set_speed(ctx: EffectContext, spec: Effect):
+    """Change encounter base speed in feet; persists until explicitly reset."""
+    ctx.target.speed = _integer(spec.get("feet"), "speed", 0)
+    _status(ctx.target)["movement_remaining"] = min(
+        _status(ctx.target).get("movement_remaining", ctx.target.speed), ctx.target.speed)
+    return ctx.emit("set_speed", speed_feet=ctx.target.speed)
+
+
+@handler("get_speed")
+def get_speed(ctx: EffectContext, spec: Effect):
+    return ctx.emit("get_speed", speed_feet=ctx.target.speed)

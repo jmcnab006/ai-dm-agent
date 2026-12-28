@@ -1,0 +1,40 @@
+{
+  "id": "burning_hands",
+  "name": "Burning Hands",
+  "level": 1,
+  "casting_time": "action",
+  "resolution": "effects",
+  "targeting": {
+    "shape": "15-foot cone",
+    "range_feet": 0,
+    "requires_dm_target_validation": true
+  },
+  "upcast": "DM adjudication: 1d6 per slot level",
+  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication.",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "3d6"
+    },
+    {
+      "op": "saving_throw",
+      "ability": "dex",
+      "on_failure": [
+        {
+          "op": "apply_damage",
+          "damage_type": "fire"
+        }
+      ],
+      "on_success": [
+        {
+          "op": "modify_damage",
+          "mode": "half"
+        },
+        {
+          "op": "apply_damage",
+          "damage_type": "fire"
+        }
+      ]
+    }
+  ]
+}

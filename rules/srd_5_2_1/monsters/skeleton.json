@@ -1,0 +1,21 @@
+{
+  "id": "skeleton",
+  "name": "Skeleton",
+  "monster": {
+    "name": "Skeleton",
+    "ac": 13,
+    "hp": 13,
+    "dex_mod": 2,
+    "attack_bonus": 4,
+    "damage_dice": "1d6+2",
+    "damage_vulnerabilities": [
+      "bludgeoning"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "condition_immunities": [
+      "poisoned"
+    ]
+  }
+}

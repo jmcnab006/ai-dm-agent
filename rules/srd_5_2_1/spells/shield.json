@@ -1,0 +1,7 @@
+{
+  "id": "shield",
+  "name": "Shield",
+  "level": 1,
+  "resolution": "manual",
+  "notes": "Reaction +5 AC including triggering hit and Magic Missile immunity."
+}

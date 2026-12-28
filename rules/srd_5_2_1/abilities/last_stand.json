@@ -1,0 +1,13 @@
+{
+  "id": "last_stand",
+  "name": "Last Stand (example/homebrew)",
+  "source": "example_homebrew",
+  "trigger": "on_zero_hp",
+  "effects": [
+    {
+      "op": "set_hp",
+      "amount": 1
+    }
+  ],
+  "once_per_encounter": true
+}

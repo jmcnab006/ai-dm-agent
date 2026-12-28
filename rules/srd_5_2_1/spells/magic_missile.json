@@ -1,0 +1,7 @@
+{
+  "id": "magic_missile",
+  "name": "Magic Missile",
+  "level": 1,
+  "resolution": "manual",
+  "notes": "Multiple darts and Shield interaction not automated."
+}

@@ -38,7 +38,25 @@
           "hp": 22,
           "dex_mod": -2,
           "attack_bonus": 3,
-          "damage_dice": "1d6+1"
+          "damage_dice": "1d6+1",
+          "saving_throws": {
+            "con": 3
+          },
+          "damage_immunities": [
+            "poison"
+          ],
+          "condition_immunities": [
+            "poisoned",
+            "exhaustion"
+          ],
+          "abilities": [
+            {
+              "id": "undead_fortitude",
+              "name": "Undead Fortitude",
+              "type": "passive",
+              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
+            }
+          ]
         },
         {
           "name": "Zombie",
@@ -46,7 +64,25 @@
           "hp": 22,
           "dex_mod": -2,
           "attack_bonus": 3,
-          "damage_dice": "1d6+1"
+          "damage_dice": "1d6+1",
+          "saving_throws": {
+            "con": 3
+          },
+          "damage_immunities": [
+            "poison"
+          ],
+          "condition_immunities": [
+            "poisoned",
+            "exhaustion"
+          ],
+          "abilities": [
+            {
+              "id": "undead_fortitude",
+              "name": "Undead Fortitude",
+              "type": "passive",
+              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
+            }
+          ]
         },
         {
           "name": "Zombie",
@@ -54,7 +90,25 @@
           "hp": 22,
           "dex_mod": -2,
           "attack_bonus": 3,
-          "damage_dice": "1d6+1"
+          "damage_dice": "1d6+1",
+          "saving_throws": {
+            "con": 3
+          },
+          "damage_immunities": [
+            "poison"
+          ],
+          "condition_immunities": [
+            "poisoned",
+            "exhaustion"
+          ],
+          "abilities": [
+            {
+              "id": "undead_fortitude",
+              "name": "Undead Fortitude",
+              "type": "passive",
+              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
+            }
+          ]
         }
       ],
       "exits": {
@@ -342,7 +396,25 @@
           "hp": 22,
           "dex_mod": -2,
           "attack_bonus": 3,
-          "damage_dice": "1d6+1"
+          "damage_dice": "1d6+1",
+          "saving_throws": {
+            "con": 3
+          },
+          "damage_immunities": [
+            "poison"
+          ],
+          "condition_immunities": [
+            "poisoned",
+            "exhaustion"
+          ],
+          "abilities": [
+            {
+              "id": "undead_fortitude",
+              "name": "Undead Fortitude",
+              "type": "passive",
+              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
+            }
+          ]
         },
         {
           "name": "Ghoul",
@@ -401,7 +473,25 @@
           "hp": 22,
           "dex_mod": -2,
           "attack_bonus": 3,
-          "damage_dice": "1d6+1"
+          "damage_dice": "1d6+1",
+          "saving_throws": {
+            "con": 3
+          },
+          "damage_immunities": [
+            "poison"
+          ],
+          "condition_immunities": [
+            "poisoned",
+            "exhaustion"
+          ],
+          "abilities": [
+            {
+              "id": "undead_fortitude",
+              "name": "Undead Fortitude",
+              "type": "passive",
+              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
+            }
+          ]
         },
         {
           "name": "Zombie",
@@ -409,7 +499,25 @@
           "hp": 22,
           "dex_mod": -2,
           "attack_bonus": 3,
-          "damage_dice": "1d6+1"
+          "damage_dice": "1d6+1",
+          "saving_throws": {
+            "con": 3
+          },
+          "damage_immunities": [
+            "poison"
+          ],
+          "condition_immunities": [
+            "poisoned",
+            "exhaustion"
+          ],
+          "abilities": [
+            {
+              "id": "undead_fortitude",
+              "name": "Undead Fortitude",
+              "type": "passive",
+              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
+            }
+          ]
         }
       ],
       "exits": {

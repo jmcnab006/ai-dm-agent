@@ -1,0 +1,7 @@
+{
+  "id": "hold_person",
+  "name": "Hold Person",
+  "level": 2,
+  "resolution": "manual",
+  "notes": "Concentration, Humanoid targeting and repeat saves each turn."
+}

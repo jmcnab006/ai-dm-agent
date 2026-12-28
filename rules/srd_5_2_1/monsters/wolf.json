@@ -1,0 +1,13 @@
+{
+  "id": "wolf",
+  "name": "Wolf",
+  "monster": {
+    "name": "Wolf",
+    "ac": 12,
+    "hp": 11,
+    "dex_mod": 2,
+    "attack_bonus": 4,
+    "damage_dice": "2d4+2",
+    "abilities": []
+  }
+}

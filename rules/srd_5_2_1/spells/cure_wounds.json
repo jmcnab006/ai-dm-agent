@@ -1,0 +1,7 @@
+{
+  "id": "cure_wounds",
+  "name": "Cure Wounds",
+  "level": 1,
+  "resolution": "manual",
+  "notes": "Requires caster ability modifier and scaling; use DM adjudication."
+}
