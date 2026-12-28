@@ -1,5 +1,5 @@
 {
-  "current_node": "ch1_01_beach",
+  "current_node": "ch1_02_dragons_rest",
   "combat": {
     "active": false,
     "round_num": 1,
@@ -227,7 +227,7 @@
       "race": "Dwarf",
       "sex": "Male",
       "alignment": "",
-      "hp": 30,
+      "hp": 26,
       "max_hp": 40,
       "ac": 18,
       "level": 4,
@@ -443,7 +443,7 @@
       "race": "Elf",
       "sex": "Female",
       "alignment": "",
-      "hp": 23,
+      "hp": 19,
       "max_hp": 25,
       "ac": 14,
       "level": 3,

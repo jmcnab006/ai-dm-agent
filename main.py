@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from rich import box
 from rich.columns import Columns
+from rich.markdown import Markdown as RichMarkdown
 from rich.table import Table
 from textual import work
 from textual.app import App, ComposeResult
@@ -405,7 +406,7 @@ class DungeonMasterApp(App):
                         Static(f"[bold]Party Action >[/bold] {content}", classes="player-msg")
                     )
                 elif role == "assistant" and content:
-                    box = Static(content, classes="dm-box")
+                    box = Static(RichMarkdown(content), classes="dm-box")
                     box.border_title = "Dungeon Master"
                     self.append_story_widget(box)
             self.append_story_widget(
@@ -416,7 +417,7 @@ class DungeonMasterApp(App):
             read_aloud = self.game_state.active_node.read_aloud.strip()
             opening = f"{hook}\n\n{read_aloud}" if hook else read_aloud
 
-            box = Static(opening, classes="dm-box")
+            box = Static(RichMarkdown(opening), classes="dm-box")
             box.border_title = "Dungeon Master"
             self.append_story_widget(box)
 
@@ -579,7 +580,7 @@ class DungeonMasterApp(App):
                     clean_reply = sanitize_narration(raw_reply, self.game_state)
 
                     def render_dm_box(text: str = clean_reply):
-                        box = Static(text, classes="dm-box")
+                        box = Static(RichMarkdown(text), classes="dm-box")
                         box.border_title = "Dungeon Master"
                         self.append_story_widget(box)
                         self.refresh_hud()
