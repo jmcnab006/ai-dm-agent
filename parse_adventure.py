@@ -10,17 +10,16 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 from dotenv import load_dotenv
-from openai import OpenAI
 from pypdf import PdfReader
 from pydantic import BaseModel, Field
 from rich.console import Console
 from rich.panel import Panel
 
-from state_manager import ADVENTURE_FILE, AdventureOverview, Check, Monster
+from state_manager import ADVENTURE_FILE, AdventureOverview, Check, Monster, AdventureItemPlacement, AdventureModule
+from adventure_items import audit_adventure_items
 
 load_dotenv()
 console = Console()
-client = OpenAI()
 
 
 # Strict Structured-Output models (OpenAI response_format forbids Dict[str, Any])
@@ -39,6 +38,8 @@ class ParsedAdventureNode(BaseModel):
     dm_secrets: str
     checks: List[Check]
     monsters: List[Monster]
+    # Include carried, found, awarded, hidden and container-held items when described.
+    items: List[AdventureItemPlacement]
     exits: List[ExitEntry]
 
 
@@ -140,13 +141,23 @@ EXTRACTION RULES:
    - Extract every skill check or saving throw mentioned in the room (e.g., "DC 14 Wisdom (Perception)" -> skill="Perception", dc=14) along with clear `success` and `failure` outcomes.
 6. Monsters (`monsters`):
    - Extract all hostile creatures present in the room. If exact 5e stats aren't written in the text, populate standard D&D 5e SRD stats for that creature (AC, HP, dex_mod, attack_bonus, damage_dice). List multiple identical monsters as separate entries.
-7. Exits (`exits`):
+7. Scene items (`items`):
+   - Extract ALL explicitly mentioned equipment, ammunition, consumables, loot,
+     treasures, containers, and NPC-carried items where relevant to play.
+   - Store exact names, optional descriptions and placement/location, quantity,
+     and whether hidden from players. Use [] when none are described.
+   - Standard SRD items resolve by name; non-SRD items are registered in the
+     adventure-local items registry after extraction, never in base SRD rules.
+   - Do not hallucinate loot or item properties not supported by the source.
+8. Exits (`exits`):
    - Map directional or named exits strictly using the `node_id` values defined in your output list or existing adventure IDs.
 {existing_context}"""
 
     # Structured parsing constrains response shape but does not prove that
     # synthesized stats, hidden clues or locations match the original module.
     with console.status("[bold cyan]Parsing adventure with GPT-4o Structured Outputs...[/bold cyan]"):
+        from openai import OpenAI
+        client = OpenAI()
         completion = client.beta.chat.completions.parse(
             model="gpt-4o",
             messages=[
@@ -232,6 +243,7 @@ def main():
     try:
         existing_overview = AdventureOverview().model_dump()
         existing_nodes: Dict[str, dict] = {}
+        existing_items: Dict[str, dict] = {}
 
         # Reuse existing nodes and lore only in explicit append mode. Flat
         # legacy node dictionaries are accepted and upgraded on next write.
@@ -241,6 +253,7 @@ def main():
                 if "nodes" in loaded:
                     existing_overview = loaded.get("overview", existing_overview)
                     existing_nodes = loaded.get("nodes", {})
+                    existing_items = loaded.get("items", {})
                 else:
                     existing_nodes = loaded
             console.print(f"[dim]Loaded {len(existing_nodes)} existing nodes from {args.output}[/dim]")
@@ -255,10 +268,22 @@ def main():
         final_overview = merge_overviews(existing_overview, new_overview) if args.append else new_overview
         final_nodes = {**existing_nodes, **new_nodes}
 
-        final_module = {
-            "overview": final_overview,
-            "nodes": final_nodes,
-        }
+        # Validate the entire output (including append mode) and keep all
+        # newly discovered custom loot in the adventure's own registry.
+        module = AdventureModule.model_validate({
+            "overview": final_overview, "nodes": final_nodes,
+            "items": existing_items,
+        })
+        audit = audit_adventure_items(module, register=True)
+        if audit["missing"]:
+            raise ValueError(f"Unresolved adventure items: {audit['missing']}")
+        # Keep authored template references and original room fields intact;
+        # only the custom item registry is updated from the typed model.
+        final_module = {"overview": final_overview, "nodes": final_nodes,
+                        "items": {key: value.model_dump()
+                                  for key, value in module.items.items()}}
+        if audit["registered"]:
+            console.print(f"[cyan]Registered {len(audit['registered'])} adventure-local items[/cyan]")
 
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as f:

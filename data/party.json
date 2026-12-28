@@ -101,6 +101,7 @@
       "passive_perception": null,
       "perception": 13,
       "initiative": 2,
+      "spell_save_dc": 14,
       "languages": [
         "Common",
         "Elvish"

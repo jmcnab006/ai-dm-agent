@@ -295,12 +295,38 @@ class Check(BaseModel):
 # One graph room/scene: player-facing description, private secrets, checks, encounter templates and named outgoing node links.
 # Pydantic validates the shape/types at construction; it does not enforce
 # campaign-rule or cross-file referential integrity.
+class AdventureItemPlacement(BaseModel):
+    """An explicitly placed item, reward or piece of treasure in a scene.
+
+    `hidden` preserves DM knowledge; only revealed items should be narrated.
+    The name resolves against the SRD catalog or adventure-local definitions.
+    """
+    name: str = Field(min_length=1)
+    quantity: int = Field(default=1, ge=1)
+    description: str = ""
+    location: str = ""
+    hidden: bool = False
+
+
+class AdventureItemDefinition(BaseModel):
+    """Homebrew/adventure item metadata, NOT a new official SRD entry.
+
+    Custom mechanics remain narrative until deliberately mapped to safe
+    generic effect handlers; descriptions must not be executed as Python.
+    """
+    name: str = Field(min_length=1)
+    category: str = "custom"
+    description: str = ""
+    source: str = "adventure"
+
+
 class AdventureNode(BaseModel):
     name: str
     read_aloud: str
     dm_secrets: str
     checks: List[Check]
     monsters: List[Monster]
+    items: List[AdventureItemPlacement] = Field(default_factory=list)
     exits: Dict[str, str]
     # Optional room override of the adventure-wide default environment.
     # None inherits overview.default_environment; supplying an object sets
@@ -327,8 +353,10 @@ class AdventureOverview(BaseModel):
 # Pydantic validates the shape/types at construction; it does not enforce
 # campaign-rule or cross-file referential integrity.
 class AdventureModule(BaseModel):
-    overview: AdventureOverview = AdventureOverview()
+    overview: AdventureOverview = Field(default_factory=AdventureOverview)
     nodes: Dict[str, AdventureNode]
+    # Only custom adventure items live here; the base rules/ catalog stays SRD-only.
+    items: Dict[str, AdventureItemDefinition] = Field(default_factory=dict)
 
 
 # Own the loaded party and adventure objects plus their disk representation.

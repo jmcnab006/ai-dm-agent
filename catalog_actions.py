@@ -21,24 +21,50 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     snapshots and rolls back the whole party state on all raised errors.
     """
     combat = state.party.combat
-    if not combat.active or not combat.order:
-        raise ValueError("A combat encounter must be active")
     kind = args.get("kind", "spell")
     if kind not in {"spell", "ability"}:
         raise ValueError("kind must be 'spell' or 'ability'")
-    key = args.get("id", "")
-    entry = load_entry("spells" if kind == "spell" else "abilities", key)
+    key = str(args.get("id", "")).strip()
+    actor_name = str(args.get("actor", "")).strip()
+    if not actor_name or not key:
+        raise ValueError("An actor and declared spell/ability ID are required")
+    # Player declarations need not be represented in character data or catalog.
+    # Unknown NPC abilities are NOT granted by the narrative fallback.
+    player_sheet = next((c for c in state.party.characters
+                         if c.name.casefold() == actor_name.casefold()), None)
+    try:
+        entry = load_entry("spells" if kind == "spell" else "abilities", key)
+    except ValueError as exc:
+        if "Unknown " not in str(exc) and "Invalid catalog kind or ID" not in str(exc):
+            raise
+        if player_sheet is None:
+            raise ValueError("An unknown NPC ability requires an explicit adventure definition")
+        return {"status": "narrative_adjudication", "kind": kind, "id": key,
+                "actor": actor_name, "targets": args.get("targets", []),
+                "description": args.get("description", ""),
+                "reason": "No executable SRD catalog definition; trust player declaration."}
     if kind == "spell" and entry["resolution"] == "manual":
-        raise ValueError(f"{entry['name']} requires DM adjudication: {entry.get('notes', '')}")
-    if kind == "ability" and entry["trigger"] != "on_action":
-        raise ValueError("Triggered abilities cannot be manually invoked as actions")
-    actor = find_unit(combat, args["actor"])
-    if kind == "ability" and (actor.is_player or not any(a.id == key for a in actor.abilities)):
-        raise ValueError("Actor does not possess this catalog ability")
-    if actor is not combat.order[combat.turn_index]:
-        raise ValueError("It must be the actor's turn")
-    if actor.hp <= 0 or actor.action_used or any(x in actor.conditions for x in ("stunned", "paralyzed", "incapacitated", "unconscious")):
-        raise ValueError("Actor cannot take an action")
+        return {"status": "narrative_adjudication", "kind": kind, "id": key,
+                "actor": actor_name, "targets": args.get("targets", []),
+                "description": args.get("description", entry.get("notes", "")),
+                "reason": "Catalog spell requires narrative adjudication."}
+    if kind == "ability" and entry["trigger"] != "on_action" and player_sheet is not None:
+        return {"status": "narrative_adjudication", "kind": kind, "id": key,
+                "actor": actor_name, "description": args.get("description", ""),
+                "reason": "This catalog ability uses a passive trigger; honor the player's described action."}
+    if not combat.active or not combat.order:
+        return {"status": "narrative_adjudication", "kind": kind, "id": key,
+                "actor": actor_name, "targets": args.get("targets", []),
+                "reason": "No combat encounter; supported effects can be adjudicated narratively."}
+    actor = find_unit(combat, actor_name)
+    # NPC actions still follow their configured abilities and turn budgets.
+    if not actor.is_player:
+        if kind == "ability" and not any(a.id == key for a in actor.abilities):
+            raise ValueError("Monster does not possess this catalog ability")
+        if actor is not combat.order[combat.turn_index]:
+            raise ValueError("It must be the monster's turn")
+        if actor.hp <= 0 or actor.action_used:
+            raise ValueError("Monster cannot take this action")
     target_names = args.get("targets")
     if not isinstance(target_names, list) or not 1 <= len(target_names) <= 30 or not all(isinstance(t, str) for t in target_names):
         raise ValueError("Supply 1-30 target names")
@@ -60,17 +86,18 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     if kind == "spell" and actor.is_player:
         sheet = next((c for c in state.party.characters if c.name.casefold() == actor.name.casefold()), None)
         if requires_save:
-            if not sheet or sheet.spell_save_dc is None:
-                raise ValueError("Caster spell_save_dc must be defined on character sheet")
-            if dc is not None and dc != sheet.spell_save_dc:
-                raise ValueError("Supplied spell DC conflicts with character sheet")
-            dc = sheet.spell_save_dc
+            # A supplied player DC is an honor-system declaration. The sheet
+            # is a convenient default, not a limit or an ownership proof.
+            if dc is None and sheet:
+                dc = sheet.spell_save_dc
     if requires_save and (type(dc) is not int or dc < 1):
-        raise ValueError("A known spell/ability save DC is required")
+        return {"status": "narrative_adjudication", "kind": kind, "id": key,
+                "actor": actor.name, "targets": target_names,
+                "reason": "A save DC was not supplied; accept the declared outcome or ask only if needed."}
     # Explicit targeting confirmation: 2024 range/cover/line of sight remain
     # human/AI adjudicated, never silently assumed by this subsystem.
-    if not args.get("targets_confirmed", False):
-        raise ValueError("Confirm declared targets satisfy spell range/shape/visibility rules")
+    # The DM/player determines targets in theater-of-the-mind play; don't
+    # require an additional permission flag before resolving known effects.
     # Many area spells use one damage roll shared among targets. The catalog's
     # leading set_damage step is rolled exactly once before per-target saves.
     shared_damage = None
@@ -78,7 +105,8 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     if effects and effects[0].get("op") == "set_damage" and "dice" in effects[0]:
         shared_damage = roll_damage(effects[0]["dice"])
         targeted_effects = effects[1:]
-    spend_budget(combat, actor, "action")
+    if not actor.is_player:
+        spend_budget(combat, actor, "action")
     outcomes = []
     for target in targets:
         values = {"save_dc": dc}

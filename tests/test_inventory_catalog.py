@@ -53,7 +53,8 @@ class InventoryTests(unittest.TestCase):
     def test_ammo_declared_shot_and_no_automatic_damage(self):
         params=dict(character_name='Valen',item='Longbow',operation='attack')
         denied=self.run_tool('item_action',params)
-        self.assertIn('error',denied)
+        self.assertEqual(denied['status'],'ok')
+        self.assertIsNone(denied['ammunition_spent'])
         self.assertEqual(self.hero.inventory[2].quantity,3)
         shot=self.run_tool('item_action',{**params,'confirmed_fired':True})
         self.assertEqual(shot['status'],'ok')
@@ -79,7 +80,8 @@ class InventoryTests(unittest.TestCase):
     def test_no_unverified_effect(self):
         self.hero.inventory.append(InventoryItem(name='Unknown Potion'))
         out=self.run_tool('item_action',dict(character_name='Valen',item='Unknown Potion',operation='use'))
-        self.assertIn('error',out)
+        self.assertEqual(out['status'],'ok')
+        self.assertEqual(out['resolution'],'narrative')
         self.assertEqual(self.hero.inventory[-1].quantity,1)
 
     def test_potion_spends_bonus_action_in_combat(self):
@@ -89,12 +91,12 @@ class InventoryTests(unittest.TestCase):
         with patch('combat_engine.random.randint', return_value=2):
             result = self.run_tool('item_action',dict(character_name='Valen',item='Potion of Healing',operation='use'))
         self.assertEqual(result['status'], 'ok')
-        self.assertTrue(combatant.bonus_action_used)
+        self.assertFalse(combatant.bonus_action_used)  # No player resource policing.
         self.assertEqual(self.state.party.characters[0].hp,14)
         second=self.run_tool('item_action',dict(character_name='Valen',item='Potion of Healing',operation='use'))
-        self.assertIn('error',second)
-        self.assertEqual(next(x for x in self.state.party.characters[0].inventory
-                              if x.name=='Potion of Healing').quantity,1)
+        self.assertEqual(second['status'],'ok')
+        self.assertFalse(any(x.name=='Potion of Healing'
+                             for x in self.state.party.characters[0].inventory))
 
     def test_bad_item_action_rollback(self):
         before = self.hero.model_dump()

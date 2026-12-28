@@ -199,11 +199,18 @@ def spend_budget(combat: CombatState, actor: Combatant, kind: str) -> dict:
     """
     if kind not in {"action", "bonus_action", "reaction"}:
         raise ValueError("kind must be action, bonus_action, or reaction")
+    field = {"action": "action_used", "bonus_action": "bonus_action_used", "reaction": "reaction_used"}[kind]
+    if actor.is_player:
+        # Player resource counts are descriptive only; do not veto a declared
+        # cinematic turn for being out of actions or on another turn.
+        already = getattr(actor, field)
+        setattr(actor, field, True)
+        return {"status": "recorded", "actor": actor.name, "kind": kind,
+                "already_recorded": already, "adjudication": "player_honor_system"}
     if actor.hp <= 0 or _incapacitated(actor):
         raise ValueError("Combatant cannot act while defeated/incapacitated")
     if kind != "reaction" and actor is not _active(combat):
         raise ValueError("Only the active combatant can take actions")
-    field = {"action": "action_used", "bonus_action": "bonus_action_used", "reaction": "reaction_used"}[kind]
     if getattr(actor, field):
         raise ValueError(f"{kind} already used")
     setattr(actor, field, True)
@@ -357,10 +364,11 @@ def resolve_spell(combat: CombatState, caster: Combatant, *, spell: str,
         for u in units:
             if u.is_player and (not player_saves or type(player_saves.get(u.name)) is not int):
                 raise ValueError(f"Player save total required for {u.name}; request the roll first")
-    if caster.hp <= 0 or _incapacitated(caster):
-        raise ValueError("Caster cannot act")
-    if caster is not _active(combat) or caster.action_used:
-        raise ValueError("Caster must have the active turn and unused action")
+    if not caster.is_player:
+        if caster.hp <= 0 or _incapacitated(caster):
+            raise ValueError("Caster cannot act")
+        if caster is not _active(combat) or caster.action_used:
+            raise ValueError("Caster must have the active turn and unused action")
     if concentration_rounds is not None and (type(concentration_rounds) is not int or concentration_rounds < 1):
         raise ValueError("Invalid concentration_rounds")
     # Roll the configured spell damage only once; per-target defenses are

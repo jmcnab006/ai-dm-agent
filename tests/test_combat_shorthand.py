@@ -50,7 +50,7 @@ class ShorthandTests(unittest.TestCase):
         self.assertEqual(result['targets'][0]['save']['dc'], 14)
         self.assertEqual(calls, ['saved'])
 
-    def test_conflicting_sheet_dc_is_rejected(self):
+    def test_declared_dc_overrides_sheet_without_permission_check(self):
         caster = Combatant(name='Lyra', is_player=True, initiative=15, hp=20, max_hp=20, ac=12)
         goblin = Combatant(name='Goblin', is_player=False, initiative=7, hp=10, max_hp=10, ac=13)
         party = SimpleNamespace(characters=[player()], combat=CombatState(active=True, order=[caster, goblin], turn_index=0))
@@ -61,8 +61,8 @@ class ShorthandTests(unittest.TestCase):
         from state_manager import PartyState
         state.party = PartyState(current_node='room', characters=[player()], combat=party.combat)
         result = json.loads(execute_tool('combat_event', args, state))
-        self.assertIn('disagrees', result['error'])
-        self.assertFalse(state.party.combat.order[0].action_used)
+        self.assertEqual(result['targets'][0]['save']['dc'], 12)
+        self.assertTrue(state.party.combat.order[0].action_used)
 
     def test_undead_fortitude_defaults_to_not_critical(self):
         from state_manager import MonsterAbility

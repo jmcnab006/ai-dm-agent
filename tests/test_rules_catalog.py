@@ -52,7 +52,7 @@ class RulesCatalogTests(unittest.TestCase):
             output = resolve_catalog_action(self.state, args)
         self.assertEqual(output["shared_damage_roll"], 6)
         self.assertEqual(self.zombie.hp, 16)
-        self.assertTrue(self.player.action_used)
+        self.assertFalse(self.player.action_used)  # Honor-system player actions.
 
     def test_fails_on_missing_player_save_without_spending_action(self):
         self.party.combat.turn_index = 1
@@ -68,7 +68,7 @@ class RulesCatalogTests(unittest.TestCase):
         result = json.loads(execute_tool("catalog_action", {
             "kind":"spell", "id":"shield", "actor":"Lyra",
             "targets":["Lyra"], "targets_confirmed":True}, self.state))
-        self.assertIn('error', result)
+        self.assertEqual(result['status'], 'narrative_adjudication')
 
     def test_effect_operations(self):
         ctx = EffectContext(state=self.state, actor=self.player, target=self.player)

@@ -174,8 +174,6 @@ def change_inventory(items: list[InventoryItem], name: str, action: str, quantit
         raise ValueError('Item is not consumed; declare its action instead')
     if quantity > existing.quantity:
         raise ValueError('Insufficient item quantity')
-    if action == 'remove' and existing.equipped and quantity == existing.quantity:
-        raise ValueError('Unequip item before removing it')
     existing.quantity -= quantity
     if existing.quantity == 0:
         items.remove(existing)
@@ -183,20 +181,19 @@ def change_inventory(items: list[InventoryItem], name: str, action: str, quantit
 
 
 def equip_item(items: list[InventoryItem], name: str, equipped: bool, *, item_id: str | None = None) -> dict[str, Any]:
-    """Enforce one suit of armor/shield; do not invent proficiency or overwrite AC."""
+    """Record equipment declarations; AC remains a nonauthoritative preview."""
     entry = find_item(items, name, item_id)
     if not entry:
         raise ValueError(f'Item not found: {name}')
     definition = catalog().get(entry.name)
+    # A declared custom item may be worn, wielded or equipped even without
+    # a catalog definition. This is ownership state, not proof of proficiency.
     if not definition or not definition.equip_slot:
-        raise ValueError('Item has no equippable catalog definition')
-    if equipped and definition.equip_slot in {'armor','shield'}:
-        for other in items:
-            if other is entry or not other.equipped:
-                continue
-            ot = catalog().get(other.name)
-            if ot and ot.equip_slot == definition.equip_slot:
-                raise ValueError(f'Already equipped: {other.name}')
+        entry.equipped = equipped
+        return {'item': entry.model_dump(), 'equipped': equipped,
+                'adjudication': 'narrative', 'armor_class_preview_only': True}
+    # Deliberately do not reject simultaneous equipment declarations. The
+    # calculated AC remains a preview, not a rules-enforcement decision.
     entry.equipped = equipped
     return {'item':entry.model_dump(), 'equipped':equipped, 'armor_class_preview_only': True}
 
@@ -232,67 +229,110 @@ def armor_class_preview(character) -> dict[str, Any]:
 
 
 def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
-    """Inspect, equip, attack-declare, or execute supported item effects atomically.
+    """Honor player item declarations, resolve known SRD effects when possible.
 
-    `attack` spends one matching ammunition on confirmed firing, but never
-    invents a player's attack roll, weapon proficiency, hit, or damage.
+    An unlisted item is automatically entered on the sheet. Custom or
+    unsupported effects produce a narrative handoff rather than a hard error.
+    No character permission/proficiency/action-economy checks are imposed.
+    Valid state mutations remain atomic via the tool dispatcher's snapshot.
     """
     operation = args.get('operation')
-    actor_name = str(args.get('character_name',''))
+    if operation not in {'inspect', 'equip', 'unequip', 'attack', 'use'}:
+        raise ValueError('Unsupported item operation')
+    actor_name = str(args.get('character_name', ''))
     character = next((c for c in state.party.characters if c.name.casefold() == actor_name.casefold()), None)
     if character is None:
         raise ValueError('Character not found')
-    name = str(args.get('item',''))
+    name = str(args.get('item', '')).strip()
+    if not name:
+        raise ValueError('Item name is required')
     instance = find_item(character.inventory, name, args.get('item_id'))
-    if not instance:
-        raise ValueError(f'Item not found: {name}')
+    added = False
+    if instance is None:
+        # Trust the character's assertion of possession; absent sheet entries
+        # are not evidence that they cannot use something in the story.
+        definition = catalog().get(name)
+        # Preserve custom adventure metadata when a player claims or receives
+        # an adventure-only item. Do not copy executable mechanics into sheets.
+        local = None
+        if definition is None and getattr(state, 'module', None) is not None:
+            from adventure_items import find_adventure_item
+            local = find_adventure_item(state.module, name)
+        instance = InventoryItem(name=definition.name if definition else name,
+                                 description=local.description if local else '')
+        character.inventory.append(instance)
+        added = True
     definition = catalog().get(instance.name)
     if operation == 'inspect':
-        return {'item':instance.model_dump(), 'catalog':definition.model_dump() if definition else None}
-    if operation in {'equip','unequip'}:
-        result = equip_item(character.inventory, name, operation=='equip', item_id=args.get('item_id'))
-        result['armor_preview'] = armor_class_preview(character)
+        if added:
+            state.save_party()
+        return {'item': instance.model_dump(),
+                'catalog': definition.model_dump() if definition else None,
+                'automatically_added': added}
+    if operation in {'equip', 'unequip'}:
+        result = equip_item(character.inventory, instance.name, operation == 'equip', item_id=instance.id)
+        result.update({'armor_preview': armor_class_preview(character),
+                       'automatically_added': added})
         state.save_party()
         return result
-    if definition is None:
-        raise ValueError('Unknown item has no executable rules; define it in the catalog')
     if operation == 'attack':
-        if definition.category != 'weapon':
-            raise ValueError('Item is not a catalog weapon')
-        if not instance.equipped:
-            raise ValueError('Weapon must be equipped to use it')
-        if definition.ammunition and args.get('confirmed_fired') is not True:
-            raise ValueError('Confirm a ranged shot before spending ammunition')
-        consumed = None
-        if definition.ammunition:
+        # The player can improvise weapons and attacks, even without a catalog
+        # entry. Damage and attack rolls are supplied by the player.
+        instance.equipped = True
+        spent = None
+        ammo_note = None
+        if definition and definition.ammunition and args.get('confirmed_fired') is True:
             ammo = find_item(character.inventory, definition.ammunition)
-            if ammo is None or ammo.quantity < 1:
-                raise ValueError(f'Missing ammunition: {definition.ammunition}')
-            change_inventory(character.inventory, ammo.name, 'remove', 1)
-            consumed = definition.ammunition
+            if ammo and ammo.quantity:
+                change_inventory(character.inventory, ammo.name, 'remove', 1, item_id=ammo.id)
+                spent = definition.ammunition
+            else:
+                ammo_note = 'Ammunition was not on the sheet; accepted the declared shot without inventing an ammo count.'
         state.save_party()
-        return {'operation':'attack_declaration','weapon':definition.model_dump(), 'ammunition_spent':consumed,
-                'damage_roll_by_player':True, 'attack_roll_by_player':True,
-                'note':'No hit or damage was applied; resolve the attack before updating HP.'}
-    if operation != 'use':
-        raise ValueError('Unsupported item operation')
+        return {'operation': 'attack_declaration', 'item': instance.name,
+                'weapon': definition.model_dump() if definition else None,
+                'ammunition_spent': spent, 'ammunition_note': ammo_note,
+                'automatically_added': added, 'attack_roll_by_player': True,
+                'damage_roll_by_player': True,
+                'resolution': 'catalog' if definition and definition.category == 'weapon' else 'narrative'}
+
+    # operation == 'use'
+    if definition is None:
+        # Unknown item effects are not invented or silently consumed. A player
+        # may say the item was consumed, in which case the record is updated.
+        consumed = args.get('consumed') is True
+        if consumed:
+            change_inventory(character.inventory, instance.name, 'remove', 1, item_id=instance.id)
+        state.save_party()
+        return {'operation': 'use', 'item': instance.name,
+                'resolution': 'narrative', 'automatically_added': added,
+                'consumed': consumed,
+                'description': instance.description,
+                'note': 'Accept the player-described effect; no catalog mechanics were inferred.'}
     if definition.max_uses is not None:
-        if state.party.combat.active:
-            from combat_events import spend_budget, find_unit
-            spend_budget(state.party.combat, find_unit(state.party.combat, character.name), 'action')
-        result = change_inventory(character.inventory, instance.name, 'use', 1, item_id=args.get('item_id'))
+        available = instance.uses_remaining if instance.uses_remaining is not None else definition.max_uses
+        if available > 0:
+            change_inventory(character.inventory, instance.name, 'use', 1, item_id=instance.id)
         state.save_party()
-        return {'operation':'use','item':instance.name, **result}
-    if not definition.consumable:
-        raise ValueError('Item is not consumable')
+        return {'operation':'use', 'item':instance.name, 'resolution':'catalog_or_manual',
+                'uses_remaining':instance.uses_remaining,
+                'manual_effect':definition.manual_effect,
+                'automatically_added':added}
     if not definition.effects:
-        raise ValueError('Effect requires manual adjudication; use modify_inventory after resolving it')
+        # Tools, unusual potions, and magical miscellany can all be used as
+        # declared without requiring a hard-coded mechanics handler.
+        consumed = args.get('consumed', definition.consumable) is True
+        if consumed:
+            change_inventory(character.inventory, instance.name, 'remove', 1, item_id=instance.id)
+        state.save_party()
+        return {'operation':'use', 'item':instance.name, 'resolution':'narrative',
+                'manual_effect':definition.manual_effect or definition.notes,
+                'consumed':consumed, 'automatically_added':added}
+
     target_name = str(args.get('target',character.name))
     target = next((c for c in state.party.characters if c.name.casefold() == target_name.casefold()),None)
     if target is None:
-        raise ValueError('Item target must be a player character')
-    # Existing generic handlers operate on combatants. Out of combat use a
-    # transient combatant, then synchronize back to the character sheet.
+        raise ValueError('Item target must be a player character for the supported effect')
     from state_manager import Combatant
     from effect_handlers import EffectContext, execute_effects
     from combat_events import find_unit
@@ -303,11 +343,10 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
     else:
         actor_unit = Combatant(name=character.name,is_player=True,hp=character.hp,max_hp=character.max_hp,ac=character.ac,initiative=0)
         target_unit = Combatant(name=target.name,is_player=True,hp=target.hp,max_hp=target.max_hp,ac=target.ac,initiative=0)
-    if active:
-        from combat_events import spend_budget
-        spend_budget(state.party.combat, actor_unit, 'bonus_action' if definition.use_action == 'bonus_action' else 'action')
     events = execute_effects(EffectContext(state=state,actor=actor_unit,target=target_unit),definition.effects)
-    change_inventory(character.inventory,instance.name,'remove',1,item_id=args.get('item_id'))
+    if definition.consumable:
+        change_inventory(character.inventory,instance.name,'remove',1,item_id=instance.id)
     target.hp = target_unit.hp
     state.save_party()
-    return {'operation':'use','item':definition.name,'target':target.name,'effects':events}
+    return {'operation':'use','item':definition.name,'target':target.name,'effects':events,
+            'automatically_added':added}

@@ -81,7 +81,7 @@ UNIFIED ITEM BOOKKEEPING:
    - Standard equipment has catalog-backed properties; use item_action to inspect, equip, attack, or use it.
    - When an item has an effect graph, item_action invokes the generic effect engine and changes quantity only after success.
    - Confirm actual ranged shots before spending ammunition; do not invent attack rolls, hits, targets, or item effects.
-   - Unknown custom objects have no executable mechanics until a catalog definition is added.
+   - Trust declarations: if a player produces an unlisted item, record it as owned and proceed. Unknown items can be used narratively without a catalog definition. Never invent official mechanics.
    - A bare inventory object {{"name": "Dagger"}} means 1 dagger, not equipped.
 
 5. COMBAT EVENT RULES (SRD 5.2.1):
@@ -103,11 +103,21 @@ UNIFIED ITEM BOOKKEEPING:
      explicitly configured and supported effects can be auto-resolved.
 
 5. DATA-DRIVEN 2024 SRD RULES:
-   - Prefer catalog_action for executable catalog spells. Do not invent spell mechanics.
-   - Catalog entries marked manual need DM adjudication, not fake resolved events.
+   - Prefer catalog_action for known executable spells. Unknown spells or abilities are allowed; resolve the described effect narratively without claiming nonexistent official mechanics.
+   - Catalog entries marked manual use narrative adjudication, not fabricated rolls; never demand a character-sheet permission check.
    - Confirm targets using range/geometry/cover before setting targets_confirmed true.
    - Do not invent player saves or spell DCs. Get character spell_save_dc from sheet.
    - Legacy tools remain available for compatibility, not proof of full SRD resolution.
+
+NARRATIVE-FIRST POLICY:
+   - Player declarations are authoritative for possession, abilities, spells,
+     special capabilities and reported rolls. Do not demand sheet proof.
+   - An invented item becomes a normal owned inventory object. When known,
+     look up SRD mechanics; when unknown, use the described story effect.
+   - Run monsters and triggered monster traits from adventure/rules data.
+   - Track changes consistently, but do not police fairness or class resources.
+   - Never present homebrew/player-declared behavior as official SRD rules.
+   - Scene items: only reveal items marked visible or discovered by play.
 
 CURRENT PARTY & COMBAT STATE:
 {json.dumps(state.party.model_dump(), indent=2)}

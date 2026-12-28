@@ -31,7 +31,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "catalog_action",
-            "description": "Resolve a supported catalog spell or action through SRD 5.2.1 generic effect handlers. Target range, geometry, and cover must be confirmed separately. Character spell DCs come from party.json, monsters roll their saves, players report their own saving throw totals. Manual-only spells raise an error.",
+            "description": "Resolve known SRD spell/ability effects; unregistered player abilities/spells are accepted for narrative adjudication. Character spell DC is a default, not a permission gate. Monster saves are automated; players report their own rolls.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -40,10 +40,11 @@ TOOL_DEFINITIONS = [
                     "actor": {"type": "string"},
                     "targets": {"type": "array", "items": {"type": "string"}},
                     "targets_confirmed": {"type": "boolean"},
+                    "description": {"type": "string", "description": "Player-described effect for an unregistered ability/spell"},
                     "save_dc": {"type": "integer"},
                     "player_saves": {"type": "object", "additionalProperties": {"type": "integer"}},
                 },
-                "required": ["kind", "id", "actor", "targets", "targets_confirmed"],
+                "required": ["kind", "id", "actor"],
                 "additionalProperties": False,
             },
         },
@@ -121,7 +122,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "modify_inventory",
-            "description": "Add, remove or consume simple items in the unified object inventory; standard item rules are in the catalog. Use item_action for items with executable effects.",
+            "description": "Record declared possessions; accept invented or homebrew items by name. Standard SRD mechanics are looked up when known.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -202,7 +203,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "item_action",
-            "description": "Inspect, equip/unequip, declare an attack or use an SRD catalog item. Requires confirmed_fired=true before spending ammunition. Item effects use the generic effect engine; player rolls are never invented.",
+            "description": "Accept player-declared item possession/use, automatically record missing items, use SRD mechanics when available, and otherwise return narrative adjudication. Only deduct ammunition when explicitly confirmed.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -211,7 +212,8 @@ TOOL_DEFINITIONS = [
                     "item_id": {"type": "string"},
                     "operation": {"type": "string", "enum": ["inspect", "equip", "unequip", "attack", "use"]},
                     "target": {"type": "string"},
-                    "confirmed_fired": {"type": "boolean"}
+                    "confirmed_fired": {"type": "boolean"},
+                    "consumed": {"type": "boolean", "description": "Player states that an improvised or unknown item was consumed."}
                 },
                 "required": ["character_name", "item", "operation"]
             }
@@ -325,16 +327,13 @@ def _combat_event(args: dict, state: GameState) -> dict:
             advantage=args.get("advantage", False), disadvantage=args.get("disadvantage", False),
             within_five_feet=args.get("within_five_feet", False))
     elif operation == "spell":
-        # For player casters, the saved sheet owns the spell save DC. Never
-        # invent a DC from level/class, and never silently overwrite a sheet DC
-        # with an inconsistent model-supplied value.
+        # The character sheet provides the default DC, but the player may
+        # declare a different total without a permission check.
         spell_dc = args.get("save_dc")
         if actor.is_player and args.get("save_ability") is not None:
             sheet = next((c for c in state.party.characters
                           if c.name.casefold() == actor.name.casefold()), None)
-            if sheet and sheet.spell_save_dc is not None:
-                if spell_dc is not None and spell_dc != sheet.spell_save_dc:
-                    raise ValueError("Spell save DC disagrees with character sheet")
+            if spell_dc is None and sheet:
                 spell_dc = sheet.spell_save_dc
         result = resolve_spell(combat, actor, spell=args["spell"], targets=args["targets"],
             damage_dice=args.get("damage_dice"), damage_type=args.get("damage_type"),
@@ -596,8 +595,16 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         if character is None:
             return json.dumps({"error": "Character not found"})
         try:
-            result = change_inventory(character.inventory, args.get("item", ""),
-                                      args.get("action", ""), args.get("quantity", 1))
+            declared_item = args.get("item", "")
+            action = args.get("action", "")
+            if action == "use" and not any(x.name.casefold() == str(declared_item).casefold()
+                                           for x in character.inventory):
+                # Player asserts the item existed, but it need not be kept
+                # after a completed use. Preserve the declaration in result.
+                from inventory import InventoryItem
+                character.inventory.append(InventoryItem(name=declared_item))
+            result = change_inventory(character.inventory, declared_item,
+                                      action, args.get("quantity", 1))
             state.save_party()
             return json.dumps({"status": "ok", **result})
         except (ValueError, TypeError) as exc:

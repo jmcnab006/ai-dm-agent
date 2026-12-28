@@ -11,13 +11,13 @@ from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
 from dotenv import load_dotenv
-from openai import OpenAI
 from pydantic import BaseModel, Field
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
 from state_manager import ADVENTURE_FILE, PARTY_FILE, AdventureModule, AdventureNode
+from adventure_items import audit_adventure_items
 
 load_dotenv()
 console = Console()
@@ -162,6 +162,7 @@ def auto_fix_module(module: AdventureModule, start_node: str, make_bidirectional
     # progress when the model does not return a usable proposed connection.
     while unreachable:
         roots = find_disconnected_roots(nodes, unreachable)
+        from openai import OpenAI
         client = OpenAI()
 
         reachable_summary = {
@@ -289,6 +290,8 @@ def main():
     parser.add_argument("--adventure", type=Path, default=ADVENTURE_FILE, help="Path to adventure.json")
     parser.add_argument("--party", type=Path, default=PARTY_FILE, help="Path to party.json for starting node")
     parser.add_argument("--start", type=str, default=None, help="Explicit starting node_id to traverse from")
+    parser.add_argument("--register-items", action="store_true",
+                        help="Add missing explicit scene items to the adventure-local registry; never changes SRD")
     parser.add_argument(
         "--fix",
         action="store_true",
@@ -325,9 +328,21 @@ def main():
             else:
                 console.print("[green]No fixes needed — graph is already connected![/green]")
 
+        item_audit = audit_adventure_items(module, register=args.register_items)
+        if args.register_items and item_audit["registered"]:
+            # Preserve monster template references and unknown adventure
+            # extensions; don't round-trip every node through Pydantic.
+            with open(args.adventure, "r", encoding="utf-8") as original:
+                raw = json.load(original)
+            if "nodes" not in raw:
+                raw = {"nodes": raw, "overview": module.overview.model_dump()}
+            raw["items"] = {key: val.model_dump() for key, val in module.items.items()}
+            with open(args.adventure, "w", encoding="utf-8") as output:
+                json.dump(raw, output, indent=2)
+            console.print(f"[cyan]Registered {len(item_audit['registered'])} custom items in {args.adventure}[/cyan]")
         report = analyze_graph(module, start_node)
 
-        has_errors = bool(report["broken_links"] or report["unreachable"])
+        has_errors = bool(report["broken_links"] or report["unreachable"] or item_audit["missing"])
         status_color = "red" if has_errors else "green"
         status_label = "ISSUES FOUND" if has_errors else "GRAPH HEALTHY"
 
@@ -347,6 +362,16 @@ def main():
                 border_style=status_color,
             )
         )
+
+        if item_audit["missing"]:
+            t_items = Table(title="Untracked Scene Items", border_style="red")
+            t_items.add_column("Node")
+            t_items.add_column("Item")
+            t_items.add_column("Reason")
+            for item in item_audit["missing"]:
+                t_items.add_row(item["node"], item["item"], item["reason"])
+            console.print(t_items)
+            console.print("[yellow]Run with --register-items to retain custom items in adventure.json.[/yellow]")
 
         if report["broken_links"]:
             t_broken = Table(title="❌ Broken Exit Links (Target ID Missing)", border_style="red")
