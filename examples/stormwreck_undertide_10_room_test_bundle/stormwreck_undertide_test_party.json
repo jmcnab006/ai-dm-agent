@@ -1,0 +1,60 @@
+{
+  "current_node": "trial_01_breakwater",
+  "characters": [
+    {
+      "name": "Lyra",
+      "class": "Rogue",
+      "race": "Elf",
+      "sex": "Female",
+      "alignment": "Chaotic Good",
+      "level": 3,
+      "hp": 22,
+      "max_hp": 22,
+      "ac": 15,
+      "initiative": 3,
+      "perception": 13,
+      "inventory": [
+        {"name": "Dagger", "equipped": false},
+        {"name": "Arrows", "quantity": 5},
+        {"name": "Potion of Healing"}
+      ]
+    },
+    {
+      "name": "Mara",
+      "class": "Fighter",
+      "race": "Human",
+      "sex": "Female",
+      "alignment": "Lawful Neutral",
+      "level": 3,
+      "hp": 31,
+      "max_hp": 31,
+      "ac": 17,
+      "initiative": 1,
+      "perception": 11,
+      "inventory": [
+        {"name": "Mace", "equipped": true},
+        {"name": "Shield", "equipped": true},
+        {"name": "Healer's Kit", "uses_remaining": 7}
+      ]
+    },
+    {
+      "name": "Eryn",
+      "class": "Wizard",
+      "race": "Human",
+      "sex": "Nonbinary",
+      "alignment": "Neutral Good",
+      "level": 3,
+      "hp": 19,
+      "max_hp": 19,
+      "ac": 12,
+      "initiative": 2,
+      "perception": 12,
+      "spell_save_dc": 13,
+      "inventory": [
+        {"name": "Quarterstaff", "equipped": true},
+        {"name": "Component Pouch"},
+        {"name": "Potion of Healing"}
+      ]
+    }
+  ]
+}

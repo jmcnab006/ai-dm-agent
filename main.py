@@ -16,6 +16,7 @@ from rich import box
 from rich.columns import Columns
 from rich.markdown import Markdown as RichMarkdown
 from rich.table import Table
+from rich.text import Text
 from textual import work
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, Vertical, VerticalScroll
@@ -403,7 +404,7 @@ class DungeonMasterApp(App):
                 content = msg.get("content")
                 if role == "user" and content:
                     self.append_story_widget(
-                        Static(f"[bold]Party Action >[/bold] {content}", classes="player-msg")
+                        Static(Text.assemble(("Party Action >", "bold"), f" {content}"), classes="player-msg")
                     )
                 elif role == "assistant" and content:
                     box = Static(RichMarkdown(content), classes="dm-box")
@@ -508,7 +509,7 @@ class DungeonMasterApp(App):
             model_text = expand_combat_shorthand(user_text, self.game_state)
             model_text += "\n" + equipment_note
         self.append_story_widget(
-            Static(f"[bold]Party Action >[/bold] {user_text}", classes="player-msg")
+            Static(Text.assemble(("Party Action >", "bold"), f" {user_text}"), classes="player-msg")
         )
         self.messages.append({"role": "user", "content": model_text})
         self.game_state.save_history(self.messages)
