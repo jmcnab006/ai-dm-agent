@@ -1,5 +1,21 @@
 {
   "current_node": "trial_01_breakwater",
+  "resolved_encounter_nodes": [],
+  "combat": {
+    "active": false,
+    "encounter_node_id": null,
+    "round_num": 1,
+    "turn_index": 0,
+    "order": []
+  },
+  "environment": {
+    "lighting": "Normal light",
+    "visibility": "Clear",
+    "terrain": "Normal",
+    "weather": "Light rain and sea wind",
+    "hazards": [],
+    "notes": "Exterior approach; wet stone"
+  },
   "characters": [
     {
       "name": "Lyra",
@@ -7,17 +23,57 @@
       "race": "Elf",
       "sex": "Female",
       "alignment": "Chaotic Good",
-      "level": 3,
       "hp": 22,
       "max_hp": 22,
       "ac": 15,
-      "initiative": 3,
-      "perception": 13,
+      "level": 3,
+      "speed": 30,
       "inventory": [
-        {"name": "Dagger", "equipped": false},
-        {"name": "Arrows", "quantity": 5},
-        {"name": "Potion of Healing"}
-      ]
+        {
+          "name": "Dagger",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Arrows",
+          "quantity": 5,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Potion of Healing",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        }
+      ],
+      "currency": {
+        "pp": 0,
+        "gp": 0,
+        "ep": 0,
+        "sp": 0,
+        "cp": 0
+      },
+      "personality": "",
+      "flaw": "",
+      "ability_scores": null,
+      "proficiency_bonus": null,
+      "saves": [],
+      "skills": [],
+      "passive_perception": null,
+      "perception": 13,
+      "initiative": 3,
+      "spell_save_dc": null
     },
     {
       "name": "Mara",
@@ -25,17 +81,57 @@
       "race": "Human",
       "sex": "Female",
       "alignment": "Lawful Neutral",
-      "level": 3,
       "hp": 31,
       "max_hp": 31,
       "ac": 17,
-      "initiative": 1,
-      "perception": 11,
+      "level": 3,
+      "speed": 30,
       "inventory": [
-        {"name": "Mace", "equipped": true},
-        {"name": "Shield", "equipped": true},
-        {"name": "Healer's Kit", "uses_remaining": 7}
-      ]
+        {
+          "name": "Mace",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Shield",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Healer's Kit",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": 7,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        }
+      ],
+      "currency": {
+        "pp": 0,
+        "gp": 0,
+        "ep": 0,
+        "sp": 0,
+        "cp": 0
+      },
+      "personality": "",
+      "flaw": "",
+      "ability_scores": null,
+      "proficiency_bonus": null,
+      "saves": [],
+      "skills": [],
+      "passive_perception": null,
+      "perception": 11,
+      "initiative": 1,
+      "spell_save_dc": null
     },
     {
       "name": "Eryn",
@@ -43,18 +139,57 @@
       "race": "Human",
       "sex": "Nonbinary",
       "alignment": "Neutral Good",
-      "level": 3,
       "hp": 19,
       "max_hp": 19,
       "ac": 12,
-      "initiative": 2,
-      "perception": 12,
-      "spell_save_dc": 13,
+      "level": 3,
+      "speed": 30,
       "inventory": [
-        {"name": "Quarterstaff", "equipped": true},
-        {"name": "Component Pouch"},
-        {"name": "Potion of Healing"}
-      ]
+        {
+          "name": "Quarterstaff",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Component Pouch",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Potion of Healing",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        }
+      ],
+      "currency": {
+        "pp": 0,
+        "gp": 0,
+        "ep": 0,
+        "sp": 0,
+        "cp": 0
+      },
+      "personality": "",
+      "flaw": "",
+      "ability_scores": null,
+      "proficiency_bonus": null,
+      "saves": [],
+      "skills": [],
+      "passive_perception": null,
+      "perception": 12,
+      "initiative": 2,
+      "spell_save_dc": 13
     }
   ]
 }

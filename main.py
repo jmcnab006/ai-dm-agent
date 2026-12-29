@@ -207,9 +207,16 @@ def build_hud_renderable(state: GameState):
 # Returns: a cleaned copy; neither the conversation history nor state is changed.
 def build_party_renderable(state: GameState):
     """Render only the party table; initiative has a dedicated sidebar."""
-    party = Table(title=f"{state.module.overview.title} — {state.active_node.name}", expand=True)
-    for heading in ("Character", "Class", "HP", "AC", "Coins (gp)", "Inventory"):
-        party.add_column(heading)
+    party = Table(title=f"{state.module.overview.title} — {state.active_node.name}",
+                  expand=True, box=box.SIMPLE_HEAVY)
+    # Reserve compact widths for numeric values; let long inventories wrap in
+    # the remaining area instead of squeezing every column equally.
+    party.add_column("Character", no_wrap=True)
+    party.add_column("Class", no_wrap=True)
+    party.add_column("HP", no_wrap=True, justify="right")
+    party.add_column("AC", no_wrap=True, justify="right")
+    party.add_column("Coins (gp)", no_wrap=True, justify="right")
+    party.add_column("Inventory", overflow="fold", ratio=2)
     from inventory import item_display
     for character in state.party.characters:
         coins = character.currency.copper_value / 100
@@ -226,8 +233,8 @@ def build_initiative_renderable(state: GameState):
                   box=box.SIMPLE, expand=True)
     table.add_column("", width=2, no_wrap=True)
     table.add_column("Init", justify="right", width=4)
-    table.add_column("Combatant", overflow="fold")
-    table.add_column("HP", justify="right")
+    table.add_column("Combatant", overflow="fold", ratio=2)
+    table.add_column("HP", justify="right", no_wrap=True)
     if not combat.active:
         table.add_row("", "", "No active combat", "")
     else:
@@ -243,8 +250,8 @@ def build_environment_renderable(state: GameState):
     """Render persisted, player-known scene conditions without DM secrets."""
     scene = state.party.environment
     table = Table(title="Environment", box=box.SIMPLE, expand=True, show_header=False)
-    table.add_column("Field", style="cyan", no_wrap=True)
-    table.add_column("Condition", overflow="fold")
+    table.add_column("Field", style="cyan", width=10, no_wrap=True)
+    table.add_column("Condition", overflow="fold", ratio=2)
     for label, value in (("Lighting", scene.lighting), ("Visibility", scene.visibility),
                          ("Terrain", scene.terrain), ("Weather", scene.weather),
                          ("Hazards", ", ".join(scene.hazards) or "None reported"),
@@ -286,8 +293,10 @@ class DungeonMasterApp(App):
     #hud-panel {
         dock: top;
         height: auto;
-        max-height: 45%;
-        padding: 0 1;
+        min-height: 12;
+        max-height: 40%;
+        padding: 1 2;
+        overflow-y: auto;
         border-bottom: heavy $accent;
         background: $surface;
     }
@@ -301,9 +310,9 @@ class DungeonMasterApp(App):
         height: 1fr;
     }
     #sidebar {
-        width: 36;
-        min-width: 28;
-        max-width: 42;
+        width: 54;
+        min-width: 42;
+        max-width: 60;
         height: 1fr;
         border-left: heavy $accent;
         background: $surface;
@@ -312,7 +321,8 @@ class DungeonMasterApp(App):
     }
     .side-section {
         height: auto;
-        margin-bottom: 1;
+        margin-bottom: 2;
+        padding: 1 1;
     }
     #story-log {
         height: 1fr;

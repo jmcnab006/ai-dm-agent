@@ -162,17 +162,18 @@ class CombatEngineTests(unittest.TestCase):
         self.assertEqual(restored.saving_throws["con"], 3)
         self.assertEqual(restored.abilities[0].id, "undead_fortitude")
 
-    def test_sample_adventure_zombies_have_srd_traits(self):
-        from pathlib import Path
-        adv = json.loads((Path(__file__).resolve().parents[1] / "data/adventure.json").read_text())
-        zombies = [m for node in adv["nodes"].values() for m in node.get("monsters", [])
-                   if m["name"].lower() == "zombie"]
-        self.assertGreaterEqual(len(zombies), 1)
-        for raw in zombies:
-            m = Monster.model_validate(raw)
-            self.assertEqual(m.saving_throws["con"], 3)
-            self.assertIn("poison", m.damage_immunities)
-            self.assertIn("undead_fortitude", [a.id for a in m.abilities])
+    def test_srd_catalog_zombie_has_expected_traits(self):
+        # The active adventure is interchangeable and need not contain zombies.
+        # Verify the reusable SRD template and its combat projection directly.
+        from rules_catalog import resolve_monster_template
+
+        raw = resolve_monster_template({"template": "zombie"})
+        m = Monster.model_validate(raw)
+        self.assertEqual(m.saving_throws["con"], 3)
+        self.assertEqual(m.saving_throws["wis"], 0)
+        self.assertIn("poison", m.damage_immunities)
+        self.assertIn("poisoned", m.condition_immunities)
+        self.assertIn("undead_fortitude", [a.id for a in m.abilities])
 
     def test_tool_persistence_on_resolution(self):
         z = zombie()
