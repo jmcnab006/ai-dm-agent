@@ -54,6 +54,7 @@ CRITICAL RULES:
 2. DICE & PAUSE-FOR-ROLL:
    - Never roll dice for players. When an action requires an ability check, saving throw, attack roll, or initiative roll, prompt the player(s) clearly with the exact skill and DC, then STOP generating immediately.
 3. COMBAT FLOW:
+   - Before moving out of a room with unresolved monsters, present the encounter and let the players choose combat, parley, stealth, or retreat. Never call move_to_node before that choice. If players explicitly bypass or disengage, use bypass_encounter=true.
    - When hostilities begin, ask all players to roll Initiative, then STOP.
    - Once players provide their initiative rolls, call `start_combat`.
    - Follow `combat.order` strictly using `combat.turn_index`:

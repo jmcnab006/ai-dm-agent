@@ -266,6 +266,8 @@ class Combatant(BaseModel):
 # campaign-rule or cross-file referential integrity.
 class CombatState(BaseModel):
     active: bool = False
+    # Room that created this encounter, even if saved combat is resumed later.
+    encounter_node_id: Optional[str] = None
     round_num: int = 1
     turn_index: int = 0
     order: List[Combatant] = []
@@ -290,6 +292,8 @@ class EnvironmentState(BaseModel):
 
 class PartyState(BaseModel):
     current_node: str
+    # Cleared, negotiated, or explicitly bypassed room encounters.
+    resolved_encounter_nodes: List[str] = Field(default_factory=list)
     combat: CombatState = CombatState()
     environment: EnvironmentState = Field(default_factory=EnvironmentState)
     characters: List[Character]

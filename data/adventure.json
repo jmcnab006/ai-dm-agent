@@ -1,6 +1,21 @@
 {
   "overview": {
-    "title": "Dragons of Stormwreck Isle",
+    "title": "Stormwreck Isle: The Undertide Beacon (10-Room Engine Trial)",
+    "backstory": "Original test side adventure set in the existing Stormwreck Isle campaign setting. Below an abandoned coastal watch station, an unstable bronze beacon is causing spectral disturbances. The rooms are authored as a functionality test, not copied from the published adventure.",
+    "player_hook": "At Dragon’s Rest, a request arrives to investigate strange blue flashes along a ruined breakwater; the characters may enter from the coastal stair. They are free to improvise solutions.",
+    "main_antagonist_and_motives": "An unattended tide engine is the central threat; the Tidebound Warden protects it, and restless sentries react to its disturbance rather than acting as a mastermind.",
+    "key_npcs_and_factions": [
+      "The inhabitants of Dragon’s Rest",
+      "Tidebound Warden",
+      "Lost signal-keepers"
+    ],
+    "campaign_goals": [
+      "Investigate the flashes",
+      "Explore the 10-room station",
+      "Resolve undead and guardian encounters by any means",
+      "Restore or safely disable the beacon",
+      "Recover any chosen treasure"
+    ],
     "default_environment": {
       "lighting": "Normal light",
       "visibility": "Clear",
@@ -8,728 +23,591 @@
       "weather": "None",
       "hazards": [],
       "notes": ""
+    }
+  },
+  "items": {
+    "breakwater_ledger": {
+      "name": "Breakwater Ledger",
+      "category": "quest",
+      "description": "Damaged ship-signal ledger containing a hint about the old beacon.",
+      "source": "adventure"
     },
-    "backstory": "According to legend, two families of dragons came into being in the very first days of the world's creation. Bahamut, the noble Platinum Dragon, made the metallic dragons-gold, silver, bronze, brass, and copper. Cruel, five-headed Tiamat made the chromatic dragons-red, blue, green, black, and white. The metallic and chromatic dragons share a mutual animosity that originates in the enmity between Bahamut and Tiamat.\n\nThe origin of Dragon's Rest is rooted in that animosity. Ages ago, a fire-breathing red dragon called Sharruth rampaged up and down the Sword Coast. Three metallic dragons joined forces to battle Sharruth and imprisoned her beneath the ocean floor, believing seawater would quench her fire and keep her bound forever. But Sharruth's fury, legend says, caused the undersea volcanic activity that formed Stormwreck Isle.\n\nIn all likelihood, Sharruth is long dead and entombed beneath the island, but chromatic dragons whisper that she still lives and will one day emerge from her prison. One fact is undeniable: the powerful magic embodied in such an ancient dragon has left a permanent mark on Stormwreck Isle. That magic has drawn other dragons to the island throughout the centuries, making it a recurring battlefield in the conflict between chromatic and metallic dragons. Several of these dragons have died there, each leaving behind a spiritual scar that causes unpredictable magical effects.\n\nA hundred years ago, a blue dragon tried to harness this destructive magic. A bronze dragon named Runara pleaded with him to abandon his schemes. When he refused, Runara killed him, adding one more dragon grave to the island.\n\nRunara has grown weary of strife, and Stormwreck Isle's wounds are a constant reminder to her of the cost of such conflict. Devoting herself to peace and reconciliation, she established the cloister of Dragon's Rest as a safe haven from violence. Living in human guise, Runara now serves as the leader of a tiny group of hermits and ascetics.",
-    "player_hook": "The characters are drawn to Dragon's Rest for various personal reasons, seeking wisdom, rest, or to fulfill a personal quest.",
-    "main_antagonist_and_motives": "Sparkrender, a blue dragon wyrmling, seeks to claim the destructive magic of Stormwreck Isle and use it to gain power.",
-    "key_npcs_and_factions": [
-      "Elder Runara",
-      "Kobolds of Dragon's Rest",
-      "Tarak",
-      "Varnoth"
-    ],
-    "campaign_goals": [
-      "Investigate the source of the zombie attacks.",
-      "Resolve the issues with the myconids in Seagrow Caves.",
-      "Deal with the curse at the wreck of Compass Rose.",
-      "Confront Sparkrender at the Clifftop Observatory."
-    ]
+    "sea_glass_key": {
+      "name": "Sea-Glass Key",
+      "category": "quest",
+      "description": "Translucent key bearing three wave marks.",
+      "source": "adventure"
+    },
+    "resonance_lens": {
+      "name": "Resonance Lens",
+      "category": "quest",
+      "description": "A focusing disc from the forgotten signal station.",
+      "source": "adventure"
+    },
+    "signal_codex": {
+      "name": "Signal Codex",
+      "category": "quest",
+      "description": "Diagram and instructions for the old beacon.",
+      "source": "adventure"
+    },
+    "warden_sigil": {
+      "name": "Warden Sigil",
+      "category": "treasure",
+      "description": "Bronze token from the Tidebound Warden.",
+      "source": "adventure"
+    },
+    "tide_crystal": {
+      "name": "Tide Crystal",
+      "category": "treasure",
+      "description": "Inert crystal recovered from the tide engine.",
+      "source": "adventure"
+    },
+    "gold_signal_medallion": {
+      "name": "Gold Signal Medallion",
+      "category": "treasure",
+      "description": "Gold-colored commemorative pendant, value unknown until appraised.",
+      "source": "adventure"
+    }
   },
   "nodes": {
-    "ch1_01_beach": {
-      "name": "Beach Landing",
-      "read_aloud": "Your journey was uneventful, but the island now visible off the bow promises rare wonders. Seaweed shimmers in countless brilliant colors below you, and rays of sunlight defy the overcast sky to illuminate the lush grass and dark basalt rock of the island. Avoiding the rocks jutting up from the ocean, your ship makes its way toward a calm harbor on the island's north side.",
-      "dm_secrets": "The zombies are the animated corpses of sailors who died in a recent shipwreck.",
-      "checks": [],
-      "monsters": [
-        {
-          "name": "Zombie",
-          "ac": 8,
-          "hp": 22,
-          "dex_mod": -2,
-          "attack_bonus": 3,
-          "damage_dice": "1d6+1",
-          "saving_throws": {
-            "con": 3
-          },
-          "damage_immunities": [
-            "poison"
-          ],
-          "condition_immunities": [
-            "poisoned",
-            "exhaustion"
-          ],
-          "abilities": [
-            {
-              "id": "undead_fortitude",
-              "name": "Undead Fortitude",
-              "type": "passive",
-              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
-            }
-          ]
-        },
-        {
-          "name": "Zombie",
-          "ac": 8,
-          "hp": 22,
-          "dex_mod": -2,
-          "attack_bonus": 3,
-          "damage_dice": "1d6+1",
-          "saving_throws": {
-            "con": 3
-          },
-          "damage_immunities": [
-            "poison"
-          ],
-          "condition_immunities": [
-            "poisoned",
-            "exhaustion"
-          ],
-          "abilities": [
-            {
-              "id": "undead_fortitude",
-              "name": "Undead Fortitude",
-              "type": "passive",
-              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
-            }
-          ]
-        },
-        {
-          "name": "Zombie",
-          "ac": 8,
-          "hp": 22,
-          "dex_mod": -2,
-          "attack_bonus": 3,
-          "damage_dice": "1d6+1",
-          "saving_throws": {
-            "con": 3
-          },
-          "damage_immunities": [
-            "poison"
-          ],
-          "condition_immunities": [
-            "poisoned",
-            "exhaustion"
-          ],
-          "abilities": [
-            {
-              "id": "undead_fortitude",
-              "name": "Undead Fortitude",
-              "type": "passive",
-              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
-            }
-          ]
-        }
-      ],
-      "exits": {
-        "path_up": "ch1_02_dragons_rest"
-      }
-    },
-    "ch1_02_dragons_rest": {
-      "name": "Dragon's Rest",
-      "read_aloud": "As you're about to leave the beach and start your climb, you hear a ruckus of splashing and a wet, gurgling moan behind you. Three figures are shambling up from the water's edge, about thirty feet away. They're dressed as sailors, but their skin is gray and they look drowned. Sea water drools from their slack mouths as they lurch toward you.",
-      "dm_secrets": "Runara is actually an adult bronze dragon disguised as a human.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "path_to_cells": "ch1_03_monastic_cells",
-        "path_to_temple": "ch1_04_temple_of_bahamut",
-        "return_to_beach": "ch1_01_beach",
-        "return_to_crystal_cave": "ch2_06_crystal_cave",
-        "path_to_wreck_of_compass_rose": "ch3_01_shipwreck",
-        "trail_to_observatory_approach": "ch4_01_observatory_approach"
-      }
-    },
-    "ch1_03_monastic_cells": {
-      "name": "Monastic Cells",
-      "read_aloud": "A long path leads from the rocky shore up the side of the cliff, with occasional stairs to ease the ascent. Here and there along the lower part of the path, well-tended garden plots hold flowers, herbs, and vegetables.",
-      "dm_secrets": "The westernmost cell is vacant and available for the characters.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "path_to_library": "ch1_05_library",
-        "return_to_dragons_rest": "ch1_02_dragons_rest"
-      }
-    },
-    "ch1_04_temple_of_bahamut": {
-      "name": "Temple of Bahamut",
-      "read_aloud": "The highest point of the cloister is crowned by an open-air temple that overhangs the cliff, supported by arched stone struts anchored to the cliff face. The north wall of the temple is carved directly into the rock, while the rest is open to the sea air. Heavy pillars mark the three open sides, supporting the wooden roof. In the center of the temple stands a stone statue of a kind-looking old man with canaries perched on his hands, shoulders, and head. A feeling of serenity suffuses the place.",
-      "dm_secrets": "The feeling of serenity is a lingering effect of the death of a dragon on this site.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "path_to_library": "ch1_05_library",
-        "return_to_dragons_rest": "ch1_02_dragons_rest"
-      }
-    },
-    "ch1_05_library": {
-      "name": "Library",
-      "read_aloud": "Of all the doorways cut into the cliff face, only one has an actual door. This entry's door is made of sturdy oak with iron bands, and it swings open easily to reveal a spacious library. Bookshelves line every wall, with three free-standing shelves in the west half of the room. In the east half is a table with two benches, writing implements, book stands, and glass-shielded lamps.",
-      "dm_secrets": "Runara spends nearly half her time in here, studying, copying, and annotating the library's collection.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "path_to_cells": "ch1_03_monastic_cells",
-        "return_to_temple_of_bahamut": "ch1_04_temple_of_bahamut"
-      }
-    },
-    "ch2_01_seagrow_caves_entrance": {
-      "name": "Seagrow Caves Entrance",
-      "read_aloud": "A cliff of dark gray stone towers two hundred feet above the crashing waves, which rush in and out of a yawning cave mouth. A swirling slick of colors dances on the water's surface, emanating from the cave.",
-      "dm_secrets": "A spore servant octopus lurks in the water and attacks any creatures (other than myconids) who enter the tunnel.",
-      "checks": [],
-      "monsters": [
-        {
-          "name": "Spore Servant Octopus",
-          "ac": 11,
-          "hp": 52,
-          "dex_mod": 1,
-          "attack_bonus": 5,
-          "damage_dice": "1d8+3"
-        }
-      ],
-      "exits": {
-        "path_to_fungus_farm": "ch2_02_fungus_farm"
-      }
-    },
-    "ch2_02_fungus_farm": {
-      "name": "Fungus Farm",
-      "read_aloud": "This fifty-foot-high cavern is a forest of multicolored fungi, ranging from tiny filaments to tree-sized mushrooms. A natural staircase of stone columns along the east wall leads up ten feet to a higher cave area in the north. Water burbles down from that upper cave and collects in a large pool. Two small mushroom-like people are working amid the mushrooms near the pond. A sickening smell, like sulfur, hangs in the air.",
-      "dm_secrets": "Three violet fungi grow among the harmless mushrooms here.",
+    "trial_01_breakwater": {
+      "name": "Breakwater Door",
+      "read_aloud": "A narrow stair leads down from a ruined watch post overlooking Stormwreck Isle. Rainwater snakes between dragon-carved stones, and an iron door bears a bronze tide wheel. A lantern hook and a weather-beaten supply chest stand beneath the arch.",
+      "dm_secrets": "Original side quest: this forgotten sea-signal station once served ships approaching Dragon’s Rest. A broken tide engine below is attracting restless dead. Runara has asked the party to investigate without destroying the ancient bronze beacon. The wheel is not locked; it is stiff. An engraved three-wave emblem foreshadows the control sequence in room 9. Offer an easy return to Dragon’s Rest. Encourage character introductions and inspect their initial equipment. No combat here.",
       "checks": [
         {
-          "skill": "Intelligence (Nature)",
+          "skill": "Athletics",
+          "dc": 11,
+          "success": "The wheel turns and the door opens.",
+          "failure": "The wheel stays stuck until the party uses leverage or cooperates."
+        },
+        {
+          "skill": "Perception",
           "dc": 12,
-          "success": "Finds 1d6 heart cap mushrooms, which Tarak can make into potions of healing.",
-          "failure": "Finds nothing of value."
+          "success": "The scratches on the wheel show it has been turned recently.",
+          "failure": "The scratches go unnoticed."
         }
       ],
-      "monsters": [
+      "monsters": [],
+      "items": [
         {
-          "name": "Violet Fungus",
-          "ac": 5,
-          "hp": 18,
-          "dex_mod": -5,
-          "attack_bonus": 2,
-          "damage_dice": "1d8"
+          "name": "Torch",
+          "location": "Supply chest",
+          "quantity": 4,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Rations",
+          "location": "Supply chest",
+          "quantity": 3,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Hooded Lantern",
+          "location": "Hook by the door",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Breakwater Ledger",
+          "location": "Supply chest",
+          "quantity": 1,
+          "hidden": true,
+          "description": "Water-damaged log of the old beacon station."
         }
       ],
       "exits": {
-        "path_to_larder": "ch2_03_larder",
-        "return_to_seagrow_caves_entrance": "ch2_01_seagrow_caves_entrance"
+        "down_stairs": "trial_02_gearroom"
+      },
+      "environment": {
+        "lighting": "Normal light",
+        "visibility": "Clear",
+        "terrain": "Normal",
+        "weather": "Light rain and sea wind",
+        "hazards": [],
+        "notes": "Exterior approach; wet stone"
       }
     },
-    "ch2_03_larder": {
-      "name": "Larder",
-      "read_aloud": "This cave reeks of rot, and the floor is covered with decaying vegetation. Three small mushroom-folk are working amid the filth. In the southwest corner of the cave, a bulbous object the size of a cart clings to the wall and ceiling, glistening like a glob of jelly.",
-      "dm_secrets": "The bulbous object is a stirge nest.",
+    "trial_02_gearroom": {
+      "name": "Salvage Gearroom",
+      "read_aloud": "The door opens into an equipment room lined with hooks, racks, and rusting lockers. A silver-green light filters through glass bricks. A skeleton-sized training dummy stands beside a rack of weapons, and crates of arrows sit beneath a cracked ship bell.",
+      "dm_secrets": "Demonstrate draw/stow/equip and inventory catalog. The training dummy is not a creature. The cache contains a standard dagger and arrows as well as a unique sea-glass key, recorded as adventure-local loot. A character may invent an item and the narrative-first DM should record it rather than gate their action. A bell inscription reads: “The current remembers what the sea takes.”",
       "checks": [
         {
-          "skill": "Intelligence (Nature)",
-          "dc": 15,
-          "success": "Identifies the bulbous object as a stirge nest.",
-          "failure": "Does not identify the object."
+          "skill": "Investigation",
+          "dc": 11,
+          "success": "The party spots the key behind a loose peg.",
+          "failure": "The key remains concealed until the racks are searched more carefully."
         }
       ],
-      "monsters": [
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        }
-      ],
-      "exits": {
-        "path_to_circle_chamber": "ch2_04_circle_chamber",
-        "return_to_fungus_farm": "ch2_02_fungus_farm"
-      }
-    },
-    "ch2_04_circle_chamber": {
-      "name": "Circle Chamber",
-      "read_aloud": "Six clusters of giant mushrooms are arranged in a rough circle around this cavern. Several human-sized mushroom folk stand in a circle in the center of the cave. The smell of sulfur is stronger here.",
-      "dm_secrets": "The myconids here are ill and fatigued from the blight that is spreading through the caves.",
-      "checks": [],
-      "monsters": [
-        {
-          "name": "Myconid Adult",
-          "ac": 12,
-          "hp": 22,
-          "dex_mod": 0,
-          "attack_bonus": 2,
-          "damage_dice": "2d4"
-        }
-      ],
-      "exits": {
-        "path_to_sinensas_sanctum": "ch2_05_sinensas_sanctum",
-        "return_to_larder": "ch2_03_larder"
-      }
-    },
-    "ch2_05_sinensas_sanctum": {
-      "name": "Sinensa's Sanctum",
-      "read_aloud": "Glowing fungus and colorful crystals grow from the walls and ceilings of this smaller cave. In the middle of the cave, two human-sized mushroom folk tend to a larger specimen of their kind. The large one is shriveled and covered with unhealthy purple blotches, and it does not move.",
-      "dm_secrets": "Sinensa, the myconid leader, is unconscious due to the blight.",
-      "checks": [],
-      "monsters": [
-        {
-          "name": "Myconid Adult",
-          "ac": 12,
-          "hp": 22,
-          "dex_mod": 0,
-          "attack_bonus": 2,
-          "damage_dice": "2d4"
-        },
-        {
-          "name": "Myconid Adult",
-          "ac": 12,
-          "hp": 22,
-          "dex_mod": 0,
-          "attack_bonus": 2,
-          "damage_dice": "2d4"
-        }
-      ],
-      "exits": {
-        "path_to_crystal_cave": "ch2_06_crystal_cave",
-        "return_to_circle_chamber": "ch2_04_circle_chamber"
-      }
-    },
-    "ch2_06_crystal_cave": {
-      "name": "Crystal Cave",
-      "read_aloud": "The air in this cave is choked with thick smoke that assaults your nostrils with a pungent odor of brimstone. Strange, flickering orange light illuminates the smoke. This area is free of fungal growth; instead, crystals grow from the rock. To your right, a large cluster of purple crystals juts from the stone. On the far wall, a glowing orange crystal wedged into a fissure in the cave wall seems to be the source of the light. Streaks of soot trace a path along the cave walls between the purple crystals and the fissure.",
-      "dm_secrets": "The orange crystal is blocking the vent and is actually an egg case. Breaking it releases a fire snake.",
-      "checks": [],
-      "monsters": [
-        {
-          "name": "Fume Drake",
-          "ac": 12,
-          "hp": 22,
-          "dex_mod": 2,
-          "attack_bonus": 4,
-          "damage_dice": "1d4+2"
-        },
-        {
-          "name": "Fume Drake",
-          "ac": 12,
-          "hp": 22,
-          "dex_mod": 2,
-          "attack_bonus": 4,
-          "damage_dice": "1d4+2"
-        },
-        {
-          "name": "Fire Snake",
-          "ac": 14,
-          "hp": 22,
-          "dex_mod": 2,
-          "attack_bonus": 3,
-          "damage_dice": "1d4+1"
-        }
-      ],
-      "exits": {
-        "exit_to_surface": "ch1_02_dragons_rest",
-        "return_to_sinensas_sanctum": "ch2_05_sinensas_sanctum"
-      }
-    },
-    "ch3_01_shipwreck": {
-      "name": "Wreck of Compass Rose",
-      "read_aloud": "Waves lap against a derelict ship lodged against a ridge of rocks and enormous dragon bones. A faint odor of rot wafts on the sea air, along with the sound of screeching seagulls and the roar of the surf. A tangled mess of tattered sails and rigging hangs off the starboard side of the main deck, offering one possible way to climb aboard. At the stern, you can make out a gaping hole in the hull beneath the water line.",
-      "dm_secrets": "The harpy is out looking for another ship to lure onto the rocks and will return after the characters have spent some time aboard.",
-      "checks": [],
       "monsters": [],
-      "exits": {
-        "climb_to_main_deck": "ch3_02_main_deck",
-        "return_to_dragons_rest": "ch1_02_dragons_rest"
-      }
-    },
-    "ch3_02_main_deck": {
-      "name": "Main Deck",
-      "read_aloud": "The moldering wood of the deck is slick with algae and seawater. Amid the tangle of rigging, splintered railings, and stray seaweed, you spot boots, bones, and bits of gore that seem considerably more recent than the wreck of this ship.",
-      "dm_secrets": "The crow's nest serves as a nest for the harpy that has made Compass Rose its lair.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "stairs_to_lower_deck": "ch3_03_lower_deck",
-        "stairs_to_forecastle": "ch3_04_forecastle",
-        "stairs_to_quarterdeck": "ch3_05_quarterdeck",
-        "return_to_shipwreck": "ch3_01_shipwreck"
-      }
-    },
-    "ch3_03_lower_deck": {
-      "name": "Lower Deck",
-      "read_aloud": "The descent to the lower deck is chilly, wet, and unsettling. Seawater obscures the floor and sloshes against the hull. Decaying crates and barrels are scattered around, some floating freely and others stacked into corners. You hear splashing as a walking corpse lumbers toward you, wading in water that doesn't quite reach its knees.",
-      "dm_secrets": "A ghoul lurks in the aft part of the hold, waiting to attack until the characters are busy with the zombie.",
-      "checks": [],
-      "monsters": [
+      "items": [
         {
-          "name": "Zombie",
-          "ac": 8,
-          "hp": 22,
-          "dex_mod": -2,
-          "attack_bonus": 3,
-          "damage_dice": "1d6+1",
-          "saving_throws": {
-            "con": 3
-          },
-          "damage_immunities": [
-            "poison"
-          ],
-          "condition_immunities": [
-            "poisoned",
-            "exhaustion"
-          ],
-          "abilities": [
-            {
-              "id": "undead_fortitude",
-              "name": "Undead Fortitude",
-              "type": "passive",
-              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
-            }
-          ]
+          "name": "Dagger",
+          "location": "Weapon rack",
+          "quantity": 2,
+          "hidden": false,
+          "description": ""
         },
         {
-          "name": "Ghoul",
-          "ac": 12,
-          "hp": 22,
-          "dex_mod": 2,
-          "attack_bonus": 4,
-          "damage_dice": "2d4+2"
+          "name": "Arrows",
+          "location": "Crate",
+          "quantity": 20,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Shield",
+          "location": "Locker",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Rope",
+          "location": "Coiled by the hatch",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Sea-Glass Key",
+          "location": "Behind a loose peg",
+          "quantity": 1,
+          "hidden": true,
+          "description": "A translucent key etched with three waves."
         }
       ],
       "exits": {
-        "stairs_to_hold": "ch3_06_hold",
-        "return_to_main_deck": "ch3_02_main_deck"
+        "up_stairs": "trial_01_breakwater",
+        "east_hatch": "trial_03_surge_gallery"
       }
     },
-    "ch3_04_forecastle": {
-      "name": "Forecastle",
-      "read_aloud": "The broken foremast leans out across a broken railing, with a tangle of rigging and tattered canvas trailing down to the rocks and dragon bones below. A rusted and rotting ballista stands near the broken mast.",
-      "dm_secrets": "The ballista no longer works.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "stairs_to_main_deck": "ch3_02_main_deck"
-      }
-    },
-    "ch3_05_quarterdeck": {
-      "name": "Quarterdeck",
-      "read_aloud": "The splintered remains of a mast jut up from this rear deck like a broken spear. The ship's wheel is askew, dislodged from its mechanism.",
-      "dm_secrets": "If the wheel is turned, it snaps free of its axle and falls, potentially alerting zombies in the captain's quarters.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "stairs_to_main_deck": "ch3_02_main_deck",
-        "door_to_captains_quarters": "ch3_07_captains_quarters"
-      }
-    },
-    "ch3_06_hold": {
-      "name": "Hold",
-      "read_aloud": "As the cold water engulfs you, a strange undersea world is revealed. Colorful seaweed grows over the shattered hull, especially around the gaping hole in the stern of the ship. Tiny fish dart among hunks of debris and cargo.",
-      "dm_secrets": "The captain's chest contains a cursed talisman responsible for animating drowned sailors as zombies.",
-      "checks": [],
-      "monsters": [],
-      "exits": {
-        "stairs_to_lower_deck": "ch3_03_lower_deck"
-      }
-    },
-    "ch3_07_captains_quarters": {
-      "name": "Captain's Quarters",
-      "read_aloud": "The door crashes open to reveal two drowned sailors in a cabin that must once have been luxurious. A bookcase, half collapsed, holds waterlogged and disintegrating books and scrolls. The polished wood desk leans awkwardly on three legs; it has an ornate compass set in its center. The bed is covered in rotting bedding and sags in the middle. A jagged hole gapes in the floor beside the bed.",
-      "dm_secrets": "The hole beside the captain's bed formed when the rotting floorboards collapsed under the weight of the captain's sea chest.",
-      "checks": [],
-      "monsters": [
-        {
-          "name": "Zombie",
-          "ac": 8,
-          "hp": 22,
-          "dex_mod": -2,
-          "attack_bonus": 3,
-          "damage_dice": "1d6+1",
-          "saving_throws": {
-            "con": 3
-          },
-          "damage_immunities": [
-            "poison"
-          ],
-          "condition_immunities": [
-            "poisoned",
-            "exhaustion"
-          ],
-          "abilities": [
-            {
-              "id": "undead_fortitude",
-              "name": "Undead Fortitude",
-              "type": "passive",
-              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
-            }
-          ]
-        },
-        {
-          "name": "Zombie",
-          "ac": 8,
-          "hp": 22,
-          "dex_mod": -2,
-          "attack_bonus": 3,
-          "damage_dice": "1d6+1",
-          "saving_throws": {
-            "con": 3
-          },
-          "damage_immunities": [
-            "poison"
-          ],
-          "condition_immunities": [
-            "poisoned",
-            "exhaustion"
-          ],
-          "abilities": [
-            {
-              "id": "undead_fortitude",
-              "name": "Undead Fortitude",
-              "type": "passive",
-              "description": "When reduced to 0 HP by non-radiant, noncritical damage, make a Constitution saving throw (DC 5 + effective damage). On success remain at 1 HP."
-            }
-          ]
-        }
-      ],
-      "exits": {
-        "stairs_to_quarterdeck": "ch3_05_quarterdeck"
-      }
-    },
-    "ch4_01_observatory_approach": {
-      "name": "Observatory Approach",
-      "read_aloud": "Clambering over the rocky ground of Stormwreck Isle, you spot strange, twisted protrusions of glassy crystal jutting from the earth. The vegetation in this area bears reddish branching scars that form similar shapes. Suddenly, you hear a screeching roar and notice a winged, glittering blue shape swooping overhead.",
-      "dm_secrets": "Sparkrender is returning to his lair and does not notice the characters.",
+    "trial_03_surge_gallery": {
+      "name": "Surge Gallery",
+      "read_aloud": "A long, waist-high walkway crosses three channels of roaring seawater. A bronze sluice wheel shakes as surf strikes the outer wall. A section of the bridge has fallen away into deep black water.",
+      "dm_secrets": "Exercise environment updates, movement, jumping, creative problem solving, condition application and removal. Strong currents are a narrative hazard, not an automatic damage tool invocation: if characters fall, request a player-reported Athletics or Acrobatics check, then report the consequence. When the valve is closed, mark terrain Normal and hazards cleared via update_environment. A rusty lever also works without the sea-glass key.",
       "checks": [
         {
-          "skill": "Intelligence (Nature)",
-          "dc": 10,
-          "success": "Recognizes the phenomenon as a sign of lightning strikes or dragon breath.",
-          "failure": "Does not recognize the phenomenon."
-        }
-      ],
-      "monsters": [],
-      "exits": {
-        "path_to_rotunda": "ch4_02_rotunda",
-        "trail_to_dragons_rest": "ch1_02_dragons_rest"
-      }
-    },
-    "ch4_02_rotunda": {
-      "name": "Rotunda Ruins",
-      "read_aloud": "Broken stone lines this plaza-fragments of elegant statues, once-magnificent pillars, and shining marble walls. At the center, a tall sculpture of rusted planets and gilded stars spins idly in a jerky mimicry of celestial motion.",
-      "dm_secrets": "The sculpture's current position suggests the comet will soon pass very close to Toril, which Sparkrender plans to use in his ritual.",
-      "checks": [
-        {
-          "skill": "Intelligence (Arcana)",
-          "dc": 15,
-          "success": "Realizes the comet's position is significant for Sparkrender's ritual.",
-          "failure": "Does not realize the significance of the comet's position."
-        }
-      ],
-      "monsters": [
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
+          "skill": "Acrobatics",
+          "dc": 12,
+          "success": "The character crosses the broken span safely.",
+          "failure": "The character slips; they can catch the rail or accept a cold-water plunge."
         },
         {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Stirge",
-          "ac": 14,
-          "hp": 2,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        }
-      ],
-      "exits": {
-        "bridge_to_kobold_camp": "ch4_03_kobold_camp",
-        "bridge_to_study": "ch4_04_isolated_study",
-        "return_to_observatory_approach": "ch4_01_observatory_approach",
-        "path_to_observatory_tower": "ch4_05_observatory_tower"
-      }
-    },
-    "ch4_03_kobold_camp": {
-      "name": "Kobold Camp",
-      "read_aloud": "Skittering sounds and whispers come from inside this ruined tower. Gaps in the stone are patched over with wooden planks and threadbare cloth.",
-      "dm_secrets": "The kobolds are preparing for Sparkrender's ritual and are hostile to intruders.",
-      "checks": [
-        {
-          "skill": "Charisma (Intimidation)",
+          "skill": "Athletics",
           "dc": 13,
-          "success": "Convinces the kobolds to back down.",
-          "failure": "The kobolds remain hostile."
-        }
-      ],
-      "monsters": [
-        {
-          "name": "Kobold",
-          "ac": 12,
-          "hp": 5,
-          "dex_mod": 2,
-          "attack_bonus": 4,
-          "damage_dice": "1d4+2"
-        },
-        {
-          "name": "Kobold",
-          "ac": 12,
-          "hp": 5,
-          "dex_mod": 2,
-          "attack_bonus": 4,
-          "damage_dice": "1d4+2"
-        },
-        {
-          "name": "Kobold",
-          "ac": 12,
-          "hp": 5,
-          "dex_mod": 2,
-          "attack_bonus": 4,
-          "damage_dice": "1d4+2"
-        },
-        {
-          "name": "Winged Kobold",
-          "ac": 13,
-          "hp": 7,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        },
-        {
-          "name": "Winged Kobold",
-          "ac": 13,
-          "hp": 7,
-          "dex_mod": 3,
-          "attack_bonus": 5,
-          "damage_dice": "1d4+3"
-        }
-      ],
-      "exits": {
-        "bridge_to_rotunda": "ch4_02_rotunda"
-      }
-    },
-    "ch4_04_isolated_study": {
-      "name": "Isolated Study",
-      "read_aloud": "The rhythm of the waves below echoes throughout this cramped tower. Part of the floor has crumbled away, dropping off into a chamber below. Amid the rubble, collapsed bookcases jut out at odd angles, and moldering books are strewn across the floor.",
-      "dm_secrets": "The journal contains a clue to unlocking the hidden entrance in the observatory tower.",
-      "checks": [
-        {
-          "skill": "Wisdom (Perception)",
-          "dc": 15,
-          "success": "Notices the arcane rune on the journal's lock.",
-          "failure": "Does not notice the rune."
+          "success": "The sluice wheel closes and the current subsides.",
+          "failure": "The wheel resists until someone braces it or uses another approach."
         }
       ],
       "monsters": [],
+      "items": [
+        {
+          "name": "Crowbar",
+          "location": "Maintenance bracket",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        }
+      ],
       "exits": {
-        "bridge_to_rotunda": "ch4_02_rotunda"
+        "west_hatch": "trial_02_gearroom",
+        "far_arch": "trial_04_drowned_watch"
+      },
+      "environment": {
+        "lighting": "Dim light",
+        "visibility": "Sea spray",
+        "terrain": "Broken walkway and slippery edges",
+        "weather": "None",
+        "hazards": [
+          "Fast current",
+          "Open water below the bridge"
+        ],
+        "notes": "Strong current until sluice closes"
       }
     },
-    "ch4_05_observatory_tower": {
-      "name": "Observatory Tower",
-      "read_aloud": "Rays of light dance across the remains of this tower's stained glass dome, making iridescent colors shimmer across the crumbled marble walls. Gilded lines and jeweled inlays form a detailed star map spanning the dusty floor. Four alabaster statues of scholars stand around the perimeter of the room, their expressions worn with time. Each ten-foot-tall statue is pointing or gesturing in a different direction.",
-      "dm_secrets": "The statues must be rotated to point at the Dragon of Dawn constellation to unlock the hidden entrance.",
+    "trial_04_drowned_watch": {
+      "name": "Drowned Watch",
+      "read_aloud": "Three waterlogged sentry cloaks hang from wall pegs. Beyond them, two drowned sailors rise from a shallow pool, seawater spilling from their mouths as they reach toward the party.",
+      "dm_secrets": "Core combat test: start_combat, player initiative, inline hit= attack total and damage= value, weapon-based damage types, critical default false, and Undead Fortitude. Both sailors reference the SRD zombie template, with adventure HP overrides. They may be talked around, distracted or defeated. Try radiant damage and explicit critical to confirm Fortitude bypass; do not force the party to fight.",
       "checks": [
         {
-          "skill": "Dexterity (Stealth)",
-          "dc": 14,
-          "success": "Avoids waking Sparkrender while moving around the area.",
-          "failure": "Wakes Sparkrender."
+          "skill": "Perception",
+          "dc": 12,
+          "success": "The party spots slow shapes shifting beneath the water before they stand.",
+          "failure": "The sailors rise before anyone notices the ripples."
         }
       ],
       "monsters": [
         {
-          "name": "Sparkrender (Blue Dragon Wyrmling)",
-          "ac": 17,
-          "hp": 52,
-          "dex_mod": 0,
-          "attack_bonus": 5,
-          "damage_dice": "1d10+3"
+          "template": "zombie",
+          "name": "Drowned Sailor",
+          "hp": 15
+        },
+        {
+          "template": "zombie",
+          "name": "Drowned Sailor",
+          "hp": 15
+        }
+      ],
+      "items": [
+        {
+          "name": "Potion of Healing",
+          "location": "Waterproof chest by the south wall",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Tarnished Silver Locket",
+          "location": "On a drowned sailor",
+          "quantity": 1,
+          "hidden": true,
+          "description": "Contains a tiny sketch of a family on the mainland."
         }
       ],
       "exits": {
-        "stairs_to_library": "ch4_06_secret_library",
-        "return_to_rotunda": "ch4_02_rotunda"
+        "west_arch": "trial_03_surge_gallery",
+        "north_door": "trial_05_salt_infirmary"
+      },
+      "environment": {
+        "lighting": "Dim light",
+        "visibility": "Mist over ankle-deep water",
+        "terrain": "Shallow flooded floor",
+        "weather": "None",
+        "hazards": [
+          "Slippery stones"
+        ],
+        "notes": ""
       }
     },
-    "ch4_06_secret_library": {
-      "name": "Secret Library",
-      "read_aloud": "Stale air heavy with the smell of old parchment floods your nostrils. The walls are lined with shelves stuffed full of old tomes and yellowing scrolls. Glass cases, toppled over and shattered, have strewn their contents across the stone floor. The sound of splintering wood echoes through the space, and a moment later you see an agitated bronze dragon the size of a bear, picking himself up from the wreckage of the old desk he apparently crashed into.",
-      "dm_secrets": "Aidron is trapped here by Sparkrender and needs help to escape.",
-      "checks": [],
-      "monsters": [
+    "trial_05_salt_infirmary": {
+      "name": "Salt Infirmary",
+      "read_aloud": "A narrow infirmary smells of brine and old herbs. A cot stands under a cracked dragon-glass window, and stoppered bottles gleam inside an unlocked cabinet. A faded mural depicts sailors helping one another onto shore.",
+      "dm_secrets": "Rest and healing test. Supply two potions, a healer’s kit, and anti-toxin. Demonstrate inventory stack reduction, charged healer’s kit uses, restore_hp, condition removal, and spell use by a player even if their sheet lacks the spell. The mural holds a clue: three waves, then a star, then a sun. Players may short-rest or roleplay freely.",
+      "checks": [
         {
-          "name": "Aidron (Bronze Dragon Wyrmling)",
-          "ac": 17,
-          "hp": 32,
-          "dex_mod": 0,
-          "attack_bonus": 5,
-          "damage_dice": "1d10+3"
+          "skill": "Medicine",
+          "dc": 11,
+          "success": "The party identifies which bottles are safe to drink.",
+          "failure": "Labels are illegible; the party can still choose to test a potion."
+        }
+      ],
+      "monsters": [],
+      "items": [
+        {
+          "name": "Potion of Healing",
+          "location": "Open medicine cabinet",
+          "quantity": 2,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Healer's Kit",
+          "location": "Cabinet shelf",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Antitoxin",
+          "location": "Cabinet shelf",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Rations",
+          "location": "Supply locker",
+          "quantity": 2,
+          "hidden": false,
+          "description": ""
         }
       ],
       "exits": {
-        "stairs_to_observatory_tower": "ch4_05_observatory_tower"
+        "south_door": "trial_04_drowned_watch",
+        "stone_steps": "trial_06_signal_archive"
+      },
+      "environment": {
+        "lighting": "Normal light",
+        "visibility": "Clear",
+        "terrain": "Normal",
+        "weather": "None",
+        "hazards": [],
+        "notes": "Quiet shelter suitable for resting"
+      }
+    },
+    "trial_06_signal_archive": {
+      "name": "Signal Archive",
+      "read_aloud": "Salt-stained charts and stacks of signal tablets crowd this round chamber. A brass telescope faces a slit toward the sea, while a crystal lens glows on a lectern. Letters on the wall fade in and out as a cold blue gleam passes over them.",
+      "dm_secrets": "Test knowledge checks, detection, passive Perception, custom story items, lore, and player-declared spells using catalog fallback. The lens is a unique local quest item, not an SRD item. The archive can also reveal a codex note on lightning resonating through the tide engine. Do not require a prepared spell or registered player ability to interpret the scene.",
+      "checks": [
+        {
+          "skill": "Arcana",
+          "dc": 12,
+          "success": "The party identifies the signal lens as a focusing component for the bronze engine.",
+          "failure": "The lens purpose remains uncertain, but it can be removed."
+        },
+        {
+          "skill": "Investigation",
+          "dc": 13,
+          "success": "A hidden panel reveals the beacon-control diagram.",
+          "failure": "The panel stays hidden unless examined more closely."
+        }
+      ],
+      "monsters": [],
+      "items": [
+        {
+          "name": "Resonance Lens",
+          "location": "Lectern",
+          "quantity": 1,
+          "hidden": false,
+          "description": "Blue crystal focusing disc for the beacon engine."
+        },
+        {
+          "name": "Signal Codex",
+          "location": "Hidden wall panel",
+          "quantity": 1,
+          "hidden": true,
+          "description": "Original instructions for the beacon, with three-wave / star / sun symbols."
+        }
+      ],
+      "exits": {
+        "down_steps": "trial_05_salt_infirmary",
+        "spiral_walk": "trial_07_ash_vault"
+      },
+      "environment": {
+        "lighting": "Dim blue glow",
+        "visibility": "Clear",
+        "terrain": "Normal",
+        "weather": "None",
+        "hazards": [],
+        "notes": "Shifting arcane glyphs; they are not an automatic damage hazard"
+      }
+    },
+    "trial_07_ash_vault": {
+      "name": "Ash Vault",
+      "read_aloud": "A volcanic fissure has split the old signal station. Orange embers shine through the crack, and broken funerary urns litter the floor. Two armored skeletons guard an ancient bronze hatch that hums faintly with trapped heat.",
+      "dm_secrets": "Test skeleton vulnerability to bludgeoning, poison immunity, monster armor, resistance/vulnerability flow, player reported damage, and monster combat. The skeletons are guardians that can be disabled by reassembling a broken ward. Magical improvisation is welcome. Avoid claiming this is an encounter from the published book; it is an original test scene.",
+      "checks": [
+        {
+          "skill": "Religion",
+          "dc": 13,
+          "success": "The party understands the urn inscriptions are protective, not threatening.",
+          "failure": "The inscriptions are difficult to interpret."
+        },
+        {
+          "skill": "Athletics",
+          "dc": 12,
+          "success": "The jammed hatch opens with force.",
+          "failure": "The hatch remains closed unless a tool or alternative approach is used."
+        }
+      ],
+      "monsters": [
+        {
+          "template": "skeleton",
+          "name": "Ash Skeleton"
+        },
+        {
+          "template": "skeleton",
+          "name": "Ash Skeleton"
+        }
+      ],
+      "items": [
+        {
+          "name": "Mace",
+          "location": "Beside a broken urn",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Holy Water",
+          "location": "On a fallen shelf",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        }
+      ],
+      "exits": {
+        "south_walk": "trial_06_signal_archive",
+        "bronze_hatch": "trial_08_drowned_chapel"
+      },
+      "environment": {
+        "lighting": "Dim emberlight",
+        "visibility": "Smoke near the ceiling",
+        "terrain": "Cracked basalt floor",
+        "weather": "None",
+        "hazards": [
+          "Hot fissure; contact may cause damage after DM adjudication"
+        ],
+        "notes": ""
+      }
+    },
+    "trial_08_drowned_chapel": {
+      "name": "Drowned Chapel",
+      "read_aloud": "The passage opens into a circular shrine flooded to the ankles. Bronze dragon figures stand in niches, and a wavering blue light pools over the central altar. A translucent guardian rises from the water, raising one hand in warning.",
+      "dm_secrets": "Test narrative interaction with a custom NPC monster, custom resistances, action/reaction tracking, condition effects, save prompts, and concentration; combat is optional. The Tidebound Warden speaks first: “Return the light to the sea.” It will accept the Resonance Lens or an equally convincing improvised solution. If attacked, it is resistant to cold and immune to poison, and will defend the shrine. The warden’s special ward is a roleplaying effect, not falsely attributed to the SRD.",
+      "checks": [
+        {
+          "skill": "Persuasion",
+          "dc": 13,
+          "success": "The warden agrees to allow passage if the beacon is restored.",
+          "failure": "The warden insists on a tangible sign of good intentions."
+        },
+        {
+          "skill": "Arcana",
+          "dc": 13,
+          "success": "The party recognizes a lingering concentration-like ward binding the guardian.",
+          "failure": "The ward remains mysterious."
+        }
+      ],
+      "monsters": [
+        {
+          "name": "Tidebound Warden",
+          "ac": 13,
+          "hp": 24,
+          "dex_mod": 1,
+          "attack_bonus": 4,
+          "damage_dice": "1d6+2",
+          "saving_throws": {
+            "con": 2,
+            "wis": 2
+          },
+          "damage_resistances": [
+            "cold"
+          ],
+          "damage_immunities": [
+            "poison"
+          ],
+          "condition_immunities": [
+            "poisoned"
+          ],
+          "abilities": []
+        }
+      ],
+      "items": [
+        {
+          "name": "Warden Sigil",
+          "location": "Inside the altar bowl",
+          "quantity": 1,
+          "hidden": true,
+          "description": "Small bronze seal bearing a dragon and a wave."
+        }
+      ],
+      "exits": {
+        "bronze_hatch": "trial_07_ash_vault",
+        "seaward_passage": "trial_09_tide_engine"
+      },
+      "environment": {
+        "lighting": "Dim magical light",
+        "visibility": "Thin mist",
+        "terrain": "Ankle-deep water",
+        "weather": "None",
+        "hazards": [],
+        "notes": "Peaceful if the warden is reasoned with"
+      }
+    },
+    "trial_09_tide_engine": {
+      "name": "Tide Engine",
+      "read_aloud": "A huge bronze gear surrounds a column of seawater suspended in midair. Three wheels marked with a wave, a star, and a sun turn at different speeds. Every rotation sends a low pulse through the walls.",
+      "dm_secrets": "Test environmental hazards, timer-like narration, multiple checks, puzzles, conditional spells, item interaction, movement effects, and changing environment. Solution: set wheels in wave→star→sun order, with or without lens. A player may improvise a different way to stabilize it. If they disrupt it, request a saving throw; player supplies result. Do not apply unreported damage or police custom abilities. On success clear hazards and allow the vault door to room 10.",
+      "checks": [
+        {
+          "skill": "Investigation",
+          "dc": 12,
+          "success": "The correct wheel order can be reconstructed from soot traces.",
+          "failure": "The mechanism remains puzzling without another clue."
+        },
+        {
+          "skill": "Arcana",
+          "dc": 14,
+          "success": "The character stabilizes the suspended water column.",
+          "failure": "The water surges; the party can try a different technique."
+        },
+        {
+          "skill": "Dexterity",
+          "dc": 12,
+          "success": "The character ducks a burst of spray.",
+          "failure": "The burst knocks the character back, with consequences adjudicated from the scene."
+        }
+      ],
+      "monsters": [],
+      "items": [
+        {
+          "name": "Tide Crystal",
+          "location": "Suspended inside the water column",
+          "quantity": 1,
+          "hidden": true,
+          "description": "A translucent fragment that can be carried as a keepsake once the engine is safe."
+        }
+      ],
+      "exits": {
+        "return_to_chapel": "trial_08_drowned_chapel",
+        "vault_door": "trial_10_beacon_heart"
+      },
+      "environment": {
+        "lighting": "Pulsing blue light",
+        "visibility": "Intermittent spray",
+        "terrain": "Narrow catwalk around machinery",
+        "weather": "None",
+        "hazards": [
+          "Unstable water column",
+          "Moving bronze gears"
+        ],
+        "notes": "Hazards disappear when the engine is stabilized"
+      }
+    },
+    "trial_10_beacon_heart": {
+      "name": "Beacon Heart",
+      "read_aloud": "A tall chamber opens above the sea. In its center, a dormant beacon reflects a hundred small stars in the curved glass ceiling. The island shoreline is visible through cracked shutters, and the bronze lamp waits for its lens.",
+      "dm_secrets": "Final integration test: resolve the quest with narrative choice. Installing Resonance Lens starts the beacon; an improvised spell or custom item may also work. The Tidebound Warden, if befriended, can help. Give rewards, update currencies, grant custom treasure, record environment change, and end any remaining combat. The beacon can guide a passing ship toward Stormwreck Isle. The party can return the way it came.",
+      "checks": [
+        {
+          "skill": "Arcana",
+          "dc": 12,
+          "success": "The party aligns the beacon and lights a stable blue signal.",
+          "failure": "The beacon sputters; trying again or using another clever method is allowed."
+        }
+      ],
+      "monsters": [],
+      "items": [
+        {
+          "name": "Emerald",
+          "location": "Beacon lockbox",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        },
+        {
+          "name": "Gold Signal Medallion",
+          "location": "Beacon lockbox",
+          "quantity": 1,
+          "hidden": true,
+          "description": "A distinctive gold-colored medallion commemorating the old station."
+        },
+        {
+          "name": "Potion of Healing",
+          "location": "Beacon lockbox",
+          "quantity": 1,
+          "hidden": false,
+          "description": ""
+        }
+      ],
+      "exits": {
+        "return_to_engine": "trial_09_tide_engine"
+      },
+      "environment": {
+        "lighting": "Sunlight or blue beacon light",
+        "visibility": "Clear",
+        "terrain": "Normal",
+        "weather": "None",
+        "hazards": [],
+        "notes": "The beacon is off until the party restores it"
       }
     }
   }

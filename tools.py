@@ -160,10 +160,10 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "move_to_node",
-            "description": "Move the party to a connected adventure node ID.",
+            "description": "Move to a connected scene only after resolving its current encounter. If players explicitly avoid, negotiate past, or flee an encounter, set bypass_encounter=true; never infer bypass from ordinary travel.",
             "parameters": {
                 "type": "object",
-                "properties": {"next_node_id": {"type": "string"}},
+                "properties": {"next_node_id": {"type": "string"}, "bypass_encounter": {"type": "boolean", "description": "Only true if the party explicitly avoids or disengages from the encounter."}},
                 "required": ["next_node_id"],
             },
         },
@@ -411,6 +411,10 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             return json.dumps({"error": str(exc)})
     # Build an initiative roster from party sheets and current-room monsters. Missing player initiative totals are silently rolled here, even though the DM prompt asks players to roll. Duplicate monster names get numeric suffixes.
     if name == "start_combat":
+        if state.party.combat.active:
+            return json.dumps({"error": "Combat is already active", "encounter_node_id": state.party.combat.encounter_node_id})
+        if not state.active_node.monsters:
+            return json.dumps({"error": "No monsters are listed in the current room; do not start an empty encounter", "current_node": state.party.current_node})
         combatants = []
         player_inits: Dict[str, int] = args["player_initiatives"]
 
@@ -461,7 +465,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 initialize_monster_resources(unit)
 
         combatants.sort(key=lambda c: c.initiative, reverse=True)
-        state.party.combat = CombatState(active=True, round_num=1, turn_index=0, order=combatants)
+        state.party.combat = CombatState(active=True, encounter_node_id=state.party.current_node, round_num=1, turn_index=0, order=combatants)
         state.save_party()
         first = combatants[0]
         # Do not perform a recharge check for a fresh encounter: all actions
@@ -522,6 +526,11 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
 
     # Reset combat to its initial inactive state. The model is responsible for deciding when all foes are gone; this branch does not independently verify victory.
     if name == "end_combat":
+        if not state.party.combat.active:
+            return json.dumps({"error": "No active combat to end"})
+        origin = state.party.combat.encounter_node_id or state.party.current_node
+        if origin not in state.party.resolved_encounter_nodes:
+            state.party.resolved_encounter_nodes.append(origin)
         state.party.combat = CombatState(active=False)
         state.save_party()
         return json.dumps({"status": "combat_ended"})
@@ -748,11 +757,30 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         return json.dumps({"status": "ok", "environment": state.party.environment.model_dump()})
 
     if name == "move_to_node":
-        if state.party.combat.active:
-            return json.dumps(
-                {"error": "Cannot leave room while combat is active. Call end_combat first."}
-            )
-        next_id = args["next_node_id"]
+        next_id = args.get("next_node_id")
+        if next_id not in state.module.nodes:
+            return json.dumps({"error": f"Node {next_id} does not exist"})
+        if next_id == state.party.current_node:
+            return json.dumps({"status": "already_here", "current_node": next_id})
+        bypass = args.get("bypass_encounter", False)
+        if type(bypass) is not bool:
+            return json.dumps({"error": "bypass_encounter must be boolean"})
+        if state.party.combat.active and not bypass:
+            return json.dumps({"error": "Resolve the current combat before leaving or explicitly bypass it", "encounter_node_id": state.party.combat.encounter_node_id})
+        current_id = state.party.current_node
+        unresolved = (bool(state.active_node.monsters)
+                      and current_id not in state.party.resolved_encounter_nodes)
+        if unresolved and not bypass:
+            return json.dumps({
+                "status": "encounter_pending",
+                "current_node": current_id,
+                "monsters": [m.name for m in state.active_node.monsters],
+                "message": "The party has not resolved or explicitly bypassed this encounter. Ask for player initiative if hostilities begin; otherwise negotiate or bypass explicitly before moving."
+            })
+        if bypass and current_id not in state.party.resolved_encounter_nodes:
+            state.party.resolved_encounter_nodes.append(current_id)
+        if bypass and state.party.combat.active:
+            state.party.combat = CombatState(active=False)
         if next_id in state.module.nodes:
             state.party.current_node = next_id
             # Scene changes are local to the old room. Load public defaults
