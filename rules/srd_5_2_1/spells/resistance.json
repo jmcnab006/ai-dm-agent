@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "resistance",
+  "name": "Resistance",
+  "ruleset": "srd_5_2_1",
+  "level": 0,
+  "school": "Abjuration",
+  "classes": [
+    "Cleric",
+    "Druid"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 1 minute",
+  "concentration": true,
+  "description": "You touch a willing creature and choose a damage type: Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing, or Thunder. When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by 1d4. A creature can benefit from this spell only once per turn.",
+  "higher_levels": "",
+  "rolls": [
+    "1d4"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 158,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

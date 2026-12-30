@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stone_shape",
+  "name": "Stone Shape",
+  "ruleset": "srd_5_2_1",
+  "level": 4,
+  "school": "Transmutation",
+  "classes": [
+    "Cleric",
+    "Druid",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "V, S, M (soft clay)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "soft clay"
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "You touch a stone object of Medium size or smaller or a section of stone no more than 5 feet in any dimension and form it into any shape you like. For example, you could shape a large rock into a weapon, statue, or coffer, or you could make a small passage through a wall that is 5 feet thick. You could also shape a stone door or its frame to seal the door shut. The object you create can have up to two hinges and a latch, but finer mechanical detail isn’t possible.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 165,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

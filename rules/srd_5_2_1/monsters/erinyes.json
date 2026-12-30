@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "erinyes",
+  "name": "Erinyes",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 283",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 283,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Erinyes",
+    "size": "Medium",
+    "creature_type": "Fiend (Devil)",
+    "alignment": "Lawful Evil",
+    "ac": 18,
+    "hp": 178,
+    "hit_dice": "21d8 + 84",
+    "ability_scores": {
+      "str": 18,
+      "dex": 16,
+      "con": 18,
+      "int": 14,
+      "wis": 14,
+      "cha": 18
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 7,
+      "con": 8,
+      "int": 2,
+      "wis": 2,
+      "cha": 8
+    },
+    "skills": {
+      "perception": 6,
+      "persuasion": 8
+    },
+    "initiative_bonus": 7,
+    "speed": {
+      "walk": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Fly 60 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 16,
+    "languages": [
+      "Infernal; telepathy 120 ft."
+    ],
+    "cr": "12",
+    "proficiency_bonus": 4,
+    "damage_resistances": [
+      "cold"
+    ],
+    "damage_immunities": [
+      "fire",
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The erinyes makes three Withering Sword attacks and can use Entangling Rope.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Withering Sword",
+        "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 13 (2d8 + 4) Slashing damage plus 11 (2d10) Ne- crotic damage. Entangling Rope (Requires Magic Rope). Strength Saving Throw: DC 16, one creature the erinyes can see within 120 feet. Failure: 14 (4d6) Force damage, and the target has the Restrained condition until the rope is de- stroyed, the erinyes uses a Bonus Action to release the target, or the erinyes uses Entangling Rope again.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Diabolical Restoration",
+        "description": "If the erinyes dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit",
+        "resolution": "manual"
+      },
+      {
+        "name": "Points somewhere in the Nine Hells",
+        "description": "",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The erinyes has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Rope",
+        "description": "The erinyes has a magic rope. While bearing it, the erinyes can use the Entangling Rope action. The rope has AC 20, HP 90, and Immunity to Poison and Psychic damage. The rope turns to dust if reduced to 0 Hit Points, if it is 5+ feet away from the erinyes for 1 hour or more, or if the erinyes dies. If the rope is damaged or destroyed, the erinyes can fully restore it when finishing a Short or Long Rest.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [
+      {
+        "text": "Parry. Trigger: The erinyes is hit by a melee attack roll"
+      },
+      {
+        "text": "while holding a weapon. Response: The erinyes adds 4"
+      },
+      {
+        "text": "to its AC against that attack, possibly causing it to miss."
+      },
+      {
+        "text": "Ettercap"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Erinyes Medium Fiend (Devil), Lawful Evil AC 18 Initiative +7 (17) HP 178 (21d8 + 84) Speed 30 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 16 +3 Con 18 +4 +4 +7 +8 Int 14 +2 Wis 14 +2 Cha 18 +4 +2 +2 +8 Skills Perception +6, Persuasion +8 Resistances Cold Immunities Fire, Poison; Poisoned Senses Truesight 120 ft.; Passive Perception 16 Languages Infernal; telepathy 120 ft. CR 12 (XP 8,400; PB +4) Traits Diabolical Restoration. If the erinyes dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Nine Hells. Magic Resistance. The erinyes has Advantage on saving throws against spells and other magical effects. Magic Rope. The erinyes has a magic rope. While bearing it, the erinyes can use the Entangling Rope action. The rope has AC 20, HP 90, and Immunity to Poison and Psychic damage. The rope turns to dust if reduced to 0 Hit Points, if it is 5+ feet away from the erinyes for 1 hour or more, or if the erinyes dies. If the rope is damaged or destroyed, the erinyes can fully restore it when finishing a Short or Long Rest. Actions Multiattack. The erinyes makes three Withering Sword attacks and can use Entangling Rope. Withering Sword. Melee Attack Roll: +8, reach 5 ft. Hit: 13 (2d8 + 4) Slashing damage plus 11 (2d10) Necrotic damage. Entangling Rope (Requires Magic Rope). Strength Saving Throw: DC 16, one creature the erinyes can see within 120 feet. Failure: 14 (4d6) Force damage, and the target has the Restrained condition until the rope is destroyed, the erinyes uses a Bonus Action to release the target, or the erinyes uses Entangling Rope again. Reactions Parry. Trigger: The erinyes is hit by a melee attack roll while holding a weapon. Response: The erinyes adds 4 to its AC against that attack, possibly causing it to miss. Ettercap"
+  },
+  "tags": []
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "giant_vulture",
+  "name": "Giant Vulture",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 354",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 354,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Vulture",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Neutral Evil",
+    "ac": 10,
+    "hp": 25,
+    "hit_dice": "3d10 + 9",
+    "ability_scores": {
+      "str": 15,
+      "dex": 10,
+      "con": 16,
+      "int": 6,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 0,
+      "con": 3,
+      "int": -2,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 3
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 10,
+      "fly": 60
+    },
+    "speed_description": "10 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 13,
+    "languages": [
+      "Understands Common but can’t speak"
+    ],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "necrotic"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The vulture has Advantage on an attack roll against a creature if at least one of the vulture’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Vulture Large Monstrosity, Neutral Evil AC 10 Initiative +0 (10) HP 25 (3d10 + 9) Speed 10 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 10 +0 +0 Con 16 +3 +2 +3 Int 6 Wis 12 +1 Cha 7 -2 -2 +1 -2 -2 Skills Perception +3 Resistances Necrotic Senses Darkvision 60 ft.; Passive Perception 13 Languages Understands Common but can’t speak CR 1 (XP 200; PB +2) Traits Pack Tactics. The vulture has Advantage on an attack roll against a creature if at least one of the vulture’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Gouge.Melee Attack Roll: +4, reach 5 ft. Hit: 9 (2d6 + 2) Piercing damage, and the target has the Poisoned condition until the end of its next turn."
+  },
+  "tags": []
+}

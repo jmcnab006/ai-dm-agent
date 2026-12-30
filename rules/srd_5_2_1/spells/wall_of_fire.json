@@ -1,13 +1,51 @@
 {
+  "schema_version": 1,
   "id": "wall_of_fire",
-  "name": "Wall Of Fire",
+  "name": "Wall of Fire",
+  "ruleset": "srd_5_2_1",
   "level": 4,
+  "school": "Evocation",
+  "classes": [
+    "Druid",
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "V, S, M (a piece of charcoal)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a piece of charcoal"
+  },
+  "duration": "Concentration, up to 1 minute",
+  "concentration": true,
+  "description": "You create a wall of fire on a solid surface within range. You can make the wall up to 60 feet long, 20 feet high, and 1 foot thick, or a ringed wall up to 20 feet in diameter, 20 feet high, and 1 foot thick. The wall is opaque and lasts for the duration. When the wall appears, each creature in its area makes a Dexterity saving throw, taking 5d8 Fire damage on a failed save or half as much damage on a successful one. One side of the wall, selected by you when you cast this spell, deals 5d8 Fire damage to each creature that ends its turn within 10 feet of that side or inside the wall. A creature takes the same damage when it enters the wall for the first time on a turn or ends its turn there. The other side of the wall deals no damage.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d8 for each spell slot level above 4. 2",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d8 for each spell slot level above 4. 2",
+  "rolls": [
+    "5d8",
+    "5d8",
+    "1d8"
+  ],
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "situational",
     "damage_type": "fire",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 172,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

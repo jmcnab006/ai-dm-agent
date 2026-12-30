@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "mimic",
+  "name": "Mimic",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 308",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 308,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Mimic",
+    "size": "Medium",
+    "creature_type": "Monstrosity",
+    "alignment": "Neutral",
+    "ac": 12,
+    "hp": 58,
+    "hit_dice": "9d8 + 18",
+    "ability_scores": {
+      "str": 17,
+      "dex": 12,
+      "con": 15,
+      "int": 5,
+      "wis": 13,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 1,
+      "con": 2,
+      "int": -3,
+      "wis": 1,
+      "cha": -1
+    },
+    "skills": {
+      "stealth": 5
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 20
+    },
+    "speed_description": "20 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 11,
+    "languages": [],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "acid"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "prone"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll:+5 (with Advantage if the target is Grappled by the mimic), reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage—or 12 (2d8 + 3) Piercing damage if the target is Grappled by the mimic—plus 4 (1d8) Acid damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Pseudopod",
+        "text": "Melee Attack Roll:+5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage plus 4 (1d8) Acid dam- age. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 13). Ability checks made to escape this grapple have Disadvantage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Adhesive (Object Form Only)",
+        "description": "The mimic adheres to anything that touches it. A Huge or smaller creature adhered to the mimic has the Grappled condition (escape",
+        "resolution": "manual"
+      },
+      {
+        "name": "DC 13)",
+        "description": "Ability checks made to escape this grapple have Disadvantage.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Shape-Shift. The mimic shape-shifts to resemble a Me-"
+      },
+      {
+        "text": "dium or Small object while retaining its game statistics,"
+      },
+      {
+        "text": "or it returns to its true blob form. Any equipment it is"
+      },
+      {
+        "text": "wearing or carrying isn’t transformed."
+      },
+      {
+        "text": "Minotaur of Baphomet"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Mimic Medium Monstrosity, Neutral AC 12 Initiative +3 (13) HP 58 (9d8 + 18) Speed 20 ft. MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 12 +1 Con 15 +2 +3 +1 +2 Int 5 Wis 13 +1 Cha 8 -3 -3 +1 -1 -1 Skills Stealth +5 Immunities Acid;Prone Senses Darkvision 60 ft.; Passive Perception 11 Languages None CR 2 (XP 450; PB +2) Traits Adhesive (Object Form Only). The mimic adheres to anything that touches it. A Huge or smaller creature adhered to the mimic has the Grappled condition (escape DC 13). Ability checks made to escape this grapple have Disadvantage. Actions Bite. Melee Attack Roll:+5 (with Advantage if the target is Grappled by the mimic), reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage—or 12 (2d8 + 3) Piercing damage if the target is Grappled by the mimic—plus 4 (1d8) Acid damage. Pseudopod. Melee Attack Roll:+5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage plus 4 (1d8) Acid damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 13). Ability checks made to escape this grapple have Disadvantage. Bonus Actions Shape-Shift. The mimic shape-shifts to resemble a Medium or Small object while retaining its game statistics, or it returns to its true blob form. Any equipment it is wearing or carrying isn’t transformed. Minotaur of Baphomet"
+  },
+  "tags": []
+}

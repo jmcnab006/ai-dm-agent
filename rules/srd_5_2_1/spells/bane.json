@@ -1,12 +1,48 @@
 {
+  "schema_version": 1,
   "id": "bane",
   "name": "Bane",
+  "ruleset": "srd_5_2_1",
   "level": 1,
+  "school": "Enchantment",
+  "classes": [
+    "Bard",
+    "Cleric",
+    "Warlock"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "30 feet",
+  "components": "V, S, M (a drop of blood)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a drop of blood"
+  },
+  "duration": "Concentration, up to 1 minute",
+  "concentration": true,
+  "description": "Up to three creatures of your choice that you can see within range must each make a Charisma saving throw. Whenever a target that fails this save makes an attack roll or a saving throw before the spell ends, the target must subtract 1d4 from the attack roll or save.\n\nUsing a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
+  "rolls": [
+    "1d4"
+  ],
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "cha",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 112,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

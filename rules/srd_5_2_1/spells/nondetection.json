@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "nondetection",
+  "name": "Nondetection",
+  "ruleset": "srd_5_2_1",
+  "level": 3,
+  "school": "Abjuration",
+  "classes": [
+    "Bard",
+    "Ranger",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "V, S, M (a pinch of diamond dust worth",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": ""
+  },
+  "duration": "8 hours",
+  "concentration": false,
+  "description": "1 25+ GP, which the spell consumes) For the duration, you hide a target that you touch from Divination spells. The target can be a willing creature, or it can be a place or an object no larger than 10 feet in any dimension. The target can’t be targeted by any Divination spell or perceived through magical scrying sensors.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 151,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

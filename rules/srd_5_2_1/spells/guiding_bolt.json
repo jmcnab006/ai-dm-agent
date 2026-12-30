@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "guiding_bolt",
+  "name": "Guiding Bolt",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Evocation",
+  "classes": [
+    "Cleric"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "1 round",
+  "concentration": false,
+  "description": "You hurl a bolt of light toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes 4d6 Radiant damage, and the 8 next attack roll made against it before the end of your next turn has Advantage.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 1.",
+  "rolls": [
+    "4d6",
+    "1d6"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "spell",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 138,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

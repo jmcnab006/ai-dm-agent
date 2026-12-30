@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "hunter_s_mark",
+  "name": "Hunter’s Mark",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Divination",
+  "classes": [
+    "Ranger"
+  ],
+  "ritual": false,
+  "casting_time": "Bonus Action",
+  "range": "90 feet",
+  "components": "V",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 1 hour",
+  "concentration": true,
+  "description": "You magically mark one creature you can see within range as your quarry. Until the spell ends, you deal an extra 1d6 Force damage to the target whenever you hit it with an attack roll. You also have Advantage on any Wisdom (Perception or Survival) check you make to find it. 1 If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action to move the mark to a new creature you can see within range.\n\nUsing a Higher-Level Spell Slot. Your Concentration can last longer with a spell slot of level 3–4 (up to 8 hours) or 5+ (up to 24 hours).",
+  "higher_levels": "Using a Higher-Level Spell Slot. Your Concentration can last longer with a spell slot of level 3–4 (up to 8 hours) or 5+ (up to 24 hours).",
+  "rolls": [
+    "1d6"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "situational",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 141,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

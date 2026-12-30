@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "hill_giant",
+  "name": "Hill Giant",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 298",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 298,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Hill Giant",
+    "size": "Huge",
+    "creature_type": "Giant",
+    "alignment": "Chaotic Evil",
+    "ac": 13,
+    "hp": 105,
+    "hit_dice": "10d12 + 40",
+    "ability_scores": {
+      "str": 21,
+      "dex": 8,
+      "con": 19,
+      "int": 5,
+      "wis": 9,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": -1,
+      "con": 4,
+      "int": -3,
+      "wis": -1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 2
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {},
+    "passive_perception": 12,
+    "languages": [
+      "Giant"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "tree_club",
+        "name": "Tree Club",
+        "kind": "melee",
+        "attack_bonus": 8,
+        "description": "Melee Attack Roll:+8, reach 10 ft. Hit: 18 (3d8 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "damage": [
+          {
+            "dice": "3d8+5",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 10
+      },
+      {
+        "id": "trash_lob",
+        "name": "Trash Lob",
+        "kind": "ranged",
+        "attack_bonus": 8,
+        "description": "Ranged Attack Roll:+8, range 60/240 ft. Hit: 16 (2d10 + 5) Bludgeoning damage, and the target has the Poisoned condition until the end of its next turn. Hippogriff",
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "damage_type": "bludgeoning"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The giant makes two attacks, using Tree Club or Trash Lob in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Tree Club",
+        "text": "Melee Attack Roll:+8, reach 10 ft. Hit: 18 (3d8 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Trash Lob",
+        "text": "Ranged Attack Roll:+8, range 60/240 ft. Hit: 16 (2d10 + 5) Bludgeoning damage, and the target has the Poisoned condition until the end of its next turn. Hippogriff",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Hill Giant Huge Giant, Chaotic Evil AC 13 Initiative +2 (12) HP 105 (10d12 + 40) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 21 +5 Dex 8 Con 19 +4 +5 -1 -1 +4 Int 5 Wis 9 Cha 6 -3 -3 -1 -1 -2 -2 Skills Perception +2 Senses Passive Perception 12 Languages Giant CR 5 (XP 1,800; PB +3) 8 Actions Multiattack. The giant makes two attacks, using Tree Club or Trash Lob in any combination. Tree Club. Melee Attack Roll:+8, reach 10 ft. Hit: 18 (3d8 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Trash Lob. Ranged Attack Roll:+8, range 60/240 ft. Hit: 16 (2d10 + 5) Bludgeoning damage, and the target has the Poisoned condition until the end of its next turn. Hippogriff"
+  },
+  "tags": []
+}

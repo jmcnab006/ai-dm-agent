@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "ghast",
+  "name": "Ghast",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 287",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 287,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ghast",
+    "size": "Medium",
+    "creature_type": "Undead",
+    "alignment": "Chaotic Evil",
+    "ac": 13,
+    "hp": 36,
+    "hit_dice": "8d8",
+    "ability_scores": {
+      "str": 16,
+      "dex": 17,
+      "con": 10,
+      "int": 11,
+      "wis": 10,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 3,
+      "con": 0,
+      "int": 0,
+      "wis": 2,
+      "cha": -1
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Common"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "necrotic"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "exhaustion",
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "Melee Attack Roll:+5, reach 5 ft. Hit: 10 (2d6 +3) Slashing damage. If the target is a non-Undead creature, it is subjected to the following effect. Consti- tution Saving Throw: DC 10. Failure: The target has the Paralyzed condition until the end of its next turn. Ghost",
+        "damage": [
+          {
+            "dice": "2d6+3",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll:+5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 9 (2d8) Necrotic damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll:+5, reach 5 ft. Hit: 10 (2d6 +3) Slashing damage. If the target is a non-Undead creature, it is subjected to the following effect. Consti- tution Saving Throw: DC 10. Failure: The target has the Paralyzed condition until the end of its next turn. Ghost",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Stench",
+        "description": "Constitution Saving Throw: DC 10, any creature that starts its turn in a 5-foot Emanation originating from the ghast. Failure: The target has the Poisoned condition until the start of its next turn. Success: The target is immune to this ghast’s Stench for 24 hours.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Ghast Medium Undead, Chaotic Evil AC 13 Initiative +3 (13) HP 36 (8d8) Speed 30 ft. 7 MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 17 +3 Con 10 +0 +0 +3 +3 Int 11 +0 +0 Wis 10 +0 +2 Cha 8 -1 -1 Resistances Necrotic Immunities Poison; Charmed, Exhaustion, Poisoned Senses Darkvision 60 ft.; Passive Perception 10 Languages Common CR 2 (XP 450; PB +2) Traits Stench. Constitution Saving Throw: DC 10, any creature that starts its turn in a 5-foot Emanation originating from the ghast. Failure: The target has the Poisoned condition until the start of its next turn. Success: The target is immune to this ghast’s Stench for 24 hours. Actions Bite. Melee Attack Roll:+5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 9 (2d8) Necrotic damage. Claw. Melee Attack Roll:+5, reach 5 ft. Hit: 10 (2d6 +3) Slashing damage. If the target is a non-Undead creature, it is subjected to the following effect. Constitution Saving Throw: DC 10. Failure: The target has the Paralyzed condition until the end of its next turn. Ghost"
+  },
+  "tags": []
+}

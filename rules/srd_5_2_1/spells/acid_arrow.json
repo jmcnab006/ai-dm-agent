@@ -1,13 +1,49 @@
 {
+  "schema_version": 1,
   "id": "acid_arrow",
   "name": "Acid Arrow",
+  "ruleset": "srd_5_2_1",
   "level": 2,
+  "school": "Evocation",
+  "classes": [
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "90 feet",
+  "components": "V, S, M (powdered rhubarb leaf)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "powdered rhubarb leaf"
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 Acid damage and 2d4 Acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage only.\n\nUsing a Higher-Level Spell Slot. The damage (both initial and later) increases by 1d4 for each spell slot level above 2.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage (both initial and later) increases by 1d4 for each spell slot level above 2.",
+  "rolls": [
+    "4d4",
+    "2d4",
+    "1d4"
+  ],
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
     "damage_type": "acid",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 107,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

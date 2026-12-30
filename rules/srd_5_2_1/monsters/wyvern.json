@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "wyvern",
+  "name": "Wyvern",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 343",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 343,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Wyvern",
+    "size": "Large",
+    "creature_type": "Dragon",
+    "alignment": "Unaligned",
+    "ac": 14,
+    "hp": 127,
+    "hit_dice": "15d10 + 45",
+    "ability_scores": {
+      "str": 19,
+      "dex": 10,
+      "con": 16,
+      "int": 5,
+      "wis": 12,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 0,
+      "con": 3,
+      "int": -3,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 4
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30,
+      "fly": 80
+    },
+    "speed_description": "30 ft., Fly 80 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 14,
+    "languages": [],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "2d8+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "sting",
+        "name": "Sting",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll:+7, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage plus24 (7d6) Poison damage, and the target has the Poisoned condition until the start of the wyvern’s next turn. Xorn",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The wyvern makes one Bite attack and one Sting attack.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Sting",
+        "text": "Melee Attack Roll:+7, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage plus24 (7d6) Poison damage, and the target has the Poisoned condition until the start of the wyvern’s next turn. Xorn",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Wyvern Large Dragon, Unaligned AC 14 Initiative +0 (10) HP 127 (15d10 + 45) Speed 30 ft., Fly 80 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 10 +0 +0 Con 16 +3 +4 +3 Int 5 Wis 12 +1 Cha 6 -3 -3 +1 -2 -2 Skills Perception +4 Senses Darkvision 120 ft.; Passive Perception 14 Languages None CR 6 (XP 2,300; PB +3) Actions Multiattack. The wyvern makes one Bite attack and one Sting attack. Bite. Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Piercing damage. Sting. Melee Attack Roll:+7, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage plus24 (7d6) Poison damage, and the target has the Poisoned condition until the start of the wyvern’s next turn. Xorn"
+  },
+  "tags": []
+}

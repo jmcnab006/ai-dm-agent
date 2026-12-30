@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "animated_rug_of_smothering",
+  "name": "Animated Rug of Smothering",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 259",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 259,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Animated Rug of Smothering",
+    "size": "Large",
+    "creature_type": "Construct",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 27,
+    "hit_dice": "5d10",
+    "ability_scores": {
+      "str": 17,
+      "dex": 14,
+      "con": 10,
+      "int": 1,
+      "wis": 3,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 2,
+      "con": 0,
+      "int": -5,
+      "wis": -4,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 10
+    },
+    "speed_description": "10 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 6,
+    "languages": [],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison",
+      "psychic"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "deafened"
+    ],
+    "attacks": [
+      {
+        "id": "smother",
+        "name": "Smother",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Bludgeoning damage. If the target is a Medium or smaller creature, the rug can give it the Grappled con- dition (escape DC 13) instead of dealing damage. Until the grapple ends, the target has the Blinded and Re- strained conditions, is suffocating, and takes 10 (2d6 + 3) Bludgeoning damage at the start of each of its turns. The rug can smother only one creature at a time. While grappling the target, the rug can’t take this ac- tion, the rug halves the damage it takes (round down), and the target takes the same amount of damage. Ankheg",
+        "damage": [
+          {
+            "dice": "2d6+3",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Smother",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Bludgeoning damage. If the target is a Medium or smaller creature, the rug can give it the Grappled con- dition (escape DC 13) instead of dealing damage. Until the grapple ends, the target has the Blinded and Re- strained conditions, is suffocating, and takes 10 (2d6 + 3) Bludgeoning damage at the start of each of its turns. The rug can smother only one creature at a time. While grappling the target, the rug can’t take this ac- tion, the rug halves the damage it takes (round down), and the target takes the same amount of damage. Ankheg",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Animated Rug of Smothering Large Construct, Unaligned AC 12 Initiative +4 (14) HP 27 (5d10) Speed 10 ft. 9 MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 14 +2 Con 10 +0 +0 +3 +2 Int 1 Wis 3 Cha 1 -5 -5 -4 -4 -5 -5 Immunities Poison, Psychic; Charmed, Deafened, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned Senses Blindsight 60 ft.; Passive Perception 6 Languages None CR 2 (XP 450; PB +2) Actions Smother. Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Bludgeoning damage. If the target is a Medium or smaller creature, the rug can give it the Grappled condition (escape DC 13) instead of dealing damage. Until the grapple ends, the target has the Blinded and Restrained conditions, is suffocating, and takes 10 (2d6 + 3) Bludgeoning damage at the start of each of its turns. The rug can smother only one creature at a time. While grappling the target, the rug can’t take this action, the rug halves the damage it takes (round down), and the target takes the same amount of damage. Ankheg"
+  },
+  "tags": []
+}

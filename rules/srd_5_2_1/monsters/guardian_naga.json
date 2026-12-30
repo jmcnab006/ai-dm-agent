@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "guardian_naga",
+  "name": "Guardian Naga",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 296",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 296,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Guardian Naga",
+    "size": "Large",
+    "creature_type": "Celestial",
+    "alignment": "Lawful Good",
+    "ac": 18,
+    "hp": 136,
+    "hit_dice": "16d10 + 48",
+    "ability_scores": {
+      "str": 19,
+      "dex": 18,
+      "con": 16,
+      "int": 16,
+      "wis": 19,
+      "cha": 18
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 8,
+      "con": 7,
+      "int": 7,
+      "wis": 8,
+      "cha": 8
+    },
+    "skills": {
+      "arcana": 11,
+      "history": 11,
+      "religion": 11
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 40,
+      "climb": 40,
+      "swim": 40
+    },
+    "speed_description": "40 ft., Climb 40 ft., Swim 40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 14,
+    "languages": [
+      "Celestial",
+      "Common"
+    ],
+    "cr": "10",
+    "proficiency_bonus": 4,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "paralyzed",
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The naga makes two Bite attacks. It can replace any attack with a use of Poisonous Spittle. Bite.Melee Attack Roll:+8, reach 10 ft. Hit: 17 (2d12 + 4) Piercing damage plus 22 (4d10) Poison damage. Poisonous Spittle.Constitution Saving Throw:DC 16, one creature the naga can see within 60 feet. Failure: 31 (7d8) Poison damage, and the target has the Blinded condition until the start of the naga’s next turn. Success: Half damage only. 6",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The naga casts one of the following spells, requiring no Somatic or Material components and using Wisdom as the spellcasting ability (spell save DC 16): At Will:Thaumaturgy 1/Day Each:Clairvoyance, Cure Wounds (level 6 ver- sion), Flame Strike (level 6 version), Geas, True Seeing Guards",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Celestial Restoration",
+        "description": "If the naga dies, it returns to life in 1d6 days and regains all its Hit Points unless Dispel",
+        "resolution": "manual"
+      },
+      {
+        "name": "Evil and Good is cast on its remains",
+        "description": "",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Guardian Naga Large Celestial, Lawful Good AC 18 Initiative +4 (14) HP 136 (16d10 + 48) Speed 40 ft., Climb 40 ft., Swim 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 18 +4 Con 16 +3 +4 +8 +7 Int 16 +3 Wis 19 +4 Cha 18 +4 +7 +8 +8 Skills Arcana +11, History +11, Religion +11 Immunities Poison; Charmed, Paralyzed, Poisoned, Restrained Senses Darkvision 60 ft.; Passive Perception 14 Languages Celestial, Common CR 10 (XP 5,900; PB +4) Traits Celestial Restoration. If the naga dies, it returns to life in 1d6 days and regains all its Hit Points unless Dispel Evil and Good is cast on its remains. Actions Multiattack. The naga makes two Bite attacks. It can replace any attack with a use of Poisonous Spittle. Bite.Melee Attack Roll:+8, reach 10 ft. Hit: 17 (2d12 + 4) Piercing damage plus 22 (4d10) Poison damage. Poisonous Spittle.Constitution Saving Throw:DC 16, one creature the naga can see within 60 feet. Failure: 31 (7d8) Poison damage, and the target has the Blinded condition until the start of the naga’s next turn. Success: Half damage only. 6 Spellcasting. The naga casts one of the following spells, requiring no Somatic or Material components and using Wisdom as the spellcasting ability (spell save DC 16): At Will:Thaumaturgy 1/Day Each:Clairvoyance, Cure Wounds (level 6 version), Flame Strike (level 6 version), Geas, True Seeing Guards"
+  },
+  "tags": []
+}

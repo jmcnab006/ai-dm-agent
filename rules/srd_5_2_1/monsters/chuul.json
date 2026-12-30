@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "chuul",
+  "name": "Chuul",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 273",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 273,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Chuul",
+    "size": "Large",
+    "creature_type": "Aberration",
+    "alignment": "Chaotic Evil",
+    "ac": 16,
+    "hp": 76,
+    "hit_dice": "9d10 + 27",
+    "ability_scores": {
+      "str": 19,
+      "dex": 10,
+      "con": 16,
+      "int": 5,
+      "wis": 11,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 0,
+      "con": 3,
+      "int": -3,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {
+      "perception": 4
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30,
+      "swim": 30
+    },
+    "speed_description": "30 ft., Swim 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 14,
+    "languages": [
+      "Understands Deep Speech but can’t speak"
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "The chuul makes two Pincer attacks and uses Paralyzing Tentacles. Pincer.Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of two pincers. Paralyzing Tentacles.Constitution Saving Throw: DC 13, one creature Grappled by the chuul. Failure: The target has the Poisoned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically. While Poisoned, the target has the Paralyzed condition. Clay Golem",
+        "damage": [
+          {
+            "dice": "1d10+4",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The chuul makes two Pincer attacks and uses Paralyzing Tentacles. Pincer.Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of two pincers. Paralyzing Tentacles.Constitution Saving Throw: DC 13, one creature Grappled by the chuul. Failure: The target has the Poisoned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically. While Poisoned, the target has the Paralyzed condition. Clay Golem",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The chuul can breathe air and water.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Sense Magic",
+        "description": "The chuul senses magic within 120 feet of itself. This trait otherwise works like the Detect Magic spell but isn’t itself magical.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Chuul Large Aberration, Chaotic Evil AC 16 Initiative +0 (10) HP 76 (9d10 + 27) Speed 30 ft., Swim 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 10 +0 +0 Con 16 +3 +4 +3 Int 5 Wis 11 +0 +0 Cha 5 -3 -3 -3 -3 Skills Perception +4 Immunities Poison; Poisoned Senses Darkvision 60 ft.; Passive Perception 14 Languages Understands Deep Speech but can’t speak CR 4 (XP 1,100; PB +2) Traits Amphibious. The chuul can breathe air and water. Sense Magic. The chuul senses magic within 120 feet of itself. This trait otherwise works like the Detect Magic spell but isn’t itself magical. Actions Multiattack. The chuul makes two Pincer attacks and uses Paralyzing Tentacles. Pincer.Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of two pincers. Paralyzing Tentacles.Constitution Saving Throw: DC 13, one creature Grappled by the chuul. Failure: The target has the Poisoned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically. While Poisoned, the target has the Paralyzed condition. Clay Golem"
+  },
+  "tags": []
+}

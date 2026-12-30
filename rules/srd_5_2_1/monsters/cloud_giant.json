@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "cloud_giant",
+  "name": "Cloud Giant",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 275",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 275,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Cloud Giant",
+    "size": "Huge",
+    "creature_type": "Giant",
+    "alignment": "Neutral",
+    "ac": 14,
+    "hp": 200,
+    "hit_dice": "16d12 + 96",
+    "ability_scores": {
+      "str": 27,
+      "dex": 10,
+      "con": 22,
+      "int": 12,
+      "wis": 16,
+      "cha": 16
+    },
+    "saving_throws": {
+      "str": 8,
+      "dex": 0,
+      "con": 10,
+      "int": 1,
+      "wis": 7,
+      "cha": 3
+    },
+    "skills": {
+      "insight": 7,
+      "perception": 11
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 40,
+      "fly": 20
+    },
+    "speed_description": "40 ft., Fly 20 ft. (hover)",
+    "senses": {},
+    "passive_perception": 21,
+    "languages": [
+      "Common",
+      "Giant"
+    ],
+    "cr": "9",
+    "proficiency_bonus": 4,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "thundercloud",
+        "name": "Thundercloud",
+        "kind": "ranged",
+        "attack_bonus": 12,
+        "description": "Ranged Attack Roll:+12, range 240 ft. Hit: 18 (3d6 + 8) Thunder damage, and the target has the Incapacitated condition until the end of its next turn.",
+        "damage": [
+          {
+            "dice": "3d6+8",
+            "damage_type": "thunder"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The giant makes two attacks, using Thun- derous Mace or Thundercloud in any combination. It can replace one attack with a use of Spellcasting to cast Fog Cloud.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Thunderous Mace",
+        "text": "Melee Attack Roll: +12, reach 10 ft. Hit: 21 (3d8 + 8) Bludgeoning damage plus 7 (2d6) Thunder damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Thundercloud",
+        "text": "Ranged Attack Roll:+12, range 240 ft. Hit: 18 (3d6 + 8) Thunder damage, and the target has the Incapacitated condition until the end of its next turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The giant casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 15): At Will:Detect Magic, Fog Cloud, Light 1/Day Each:Control Weather, Gaseous Form, Telekinesis",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Misty Step. The giant casts the Misty Step spell, using"
+      },
+      {
+        "text": "the same spellcasting ability as Spellcasting."
+      },
+      {
+        "text": "Cockatrice"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Cloud Giant Huge Giant, Neutral AC 14 Initiative +4 (14) HP 200 (16d12 + 96) Speed 40 ft., Fly 20 ft. (hover) MOD SAVE MOD SAVE MOD SAVE Str 27 +8 Dex 10 +0 +0 Con 22 +6 +8 +10 Int 12 +1 Wis 16 +3 Cha 16 +3 +1 +7 +3 Skills Insight +7, Perception +11 Senses Passive Perception 21 Languages Common, Giant CR 9 (XP 5,000; PB +4) Actions Multiattack. The giant makes two attacks, using Thunderous Mace or Thundercloud in any combination. It can replace one attack with a use of Spellcasting to cast Fog Cloud. Thunderous Mace. Melee Attack Roll: +12, reach 10 ft. Hit: 21 (3d8 + 8) Bludgeoning damage plus 7 (2d6) Thunder damage. Thundercloud. Ranged Attack Roll:+12, range 240 ft. Hit: 18 (3d6 + 8) Thunder damage, and the target has the Incapacitated condition until the end of its next turn. Spellcasting. The giant casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 15): At Will:Detect Magic, Fog Cloud, Light 1/Day Each:Control Weather, Gaseous Form, Telekinesis Bonus Actions Misty Step. The giant casts the Misty Step spell, using the same spellcasting ability as Spellcasting. Cockatrice"
+  },
+  "tags": []
+}

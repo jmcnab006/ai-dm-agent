@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "pit_fiend",
+  "name": "Pit Fiend",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 314",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 314,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Pit Fiend",
+    "size": "Large",
+    "creature_type": "Fiend (Devil)",
+    "alignment": "Lawful Evil",
+    "ac": 21,
+    "hp": 337,
+    "hit_dice": "27d10 + 189",
+    "ability_scores": {
+      "str": 26,
+      "dex": 14,
+      "con": 24,
+      "int": 22,
+      "wis": 18,
+      "cha": 24
+    },
+    "saving_throws": {
+      "str": 8,
+      "dex": 8,
+      "con": 7,
+      "int": 6,
+      "wis": 10,
+      "cha": 7
+    },
+    "skills": {
+      "perception": 10,
+      "persuasion": 19
+    },
+    "initiative_bonus": 14,
+    "speed": {
+      "walk": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Fly 60 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 20,
+    "languages": [
+      "Infernal; telepathy 120 ft."
+    ],
+    "cr": "20",
+    "proficiency_bonus": 6,
+    "damage_resistances": [
+      "cold"
+    ],
+    "damage_immunities": [
+      "fire",
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 14,
+        "description": "The pit fiend makes one Bite attack, two Devilish Claw attacks, and one Fiery Mace attack. Bite.Melee Attack Roll: +14, reach 10 ft. Hit: 18 (3d6 + 8) Piercing damage. If the target is a creature, it must make the following saving throw. Constitution Saving Throw: DC 21. Failure: The target has the Poisoned condition. While Poisoned, the target can’t regain Hit Points and takes 21 (6d6) Poison damage at the start of each of its turns, and it repeats the save at the end of each of its turns, ending the effect on itself on a suc- cess. After 1 minute, it succeeds automatically. Devilish Claw.Melee Attack Roll: +14, reach 10 ft. Hit: 26 (4d8 + 8) Necrotic damage.",
+        "damage": [
+          {
+            "dice": "3d6+8",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The pit fiend makes one Bite attack, two Devilish Claw attacks, and one Fiery Mace attack. Bite.Melee Attack Roll: +14, reach 10 ft. Hit: 18 (3d6 + 8) Piercing damage. If the target is a creature, it must make the following saving throw. Constitution Saving Throw: DC 21. Failure: The target has the Poisoned condition. While Poisoned, the target can’t regain Hit Points and takes 21 (6d6) Poison damage at the start of each of its turns, and it repeats the save at the end of each of its turns, ending the effect on itself on a suc- cess. After 1 minute, it succeeds automatically. Devilish Claw.Melee Attack Roll: +14, reach 10 ft. Hit: 26 (4d8 + 8) Necrotic damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Fiery Mace",
+        "text": "Melee Attack Roll: +14, reach 10 ft. Hit: 22 (4d6 + 8) Force damage plus 21 (6d6) Fire damage. Hellfire Spellcasting (Recharge 4–6). The pit fiend casts Fireball (level 5 version) twice, requiring no Mate- rial components and using Charisma as the spellcasting ability (spell save DC 21). It can replace one Fireball with Hold Monster (level 7 version) or Wall of Fire. 5 Planetar",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Diabolical Restoration",
+        "description": "If the pit fiend dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit",
+        "resolution": "manual"
+      },
+      {
+        "name": "Points somewhere in the Nine Hells",
+        "description": "",
+        "resolution": "manual"
+      },
+      {
+        "name": "Fear Aura",
+        "description": "The pit fiend emanates an aura in a 20foot Emanation while it doesn’t have the Incapacitated condition. Wisdom Saving Throw: DC 21, any enemy that starts its turn in the aura. Failure: The target has the Frightened condition until the start of its next turn. Success: The target is immune to this pit fiend’s aura for 24 hours.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Legendary Resistance (4/Day)",
+        "description": "If the pit fiend fails a saving throw, it can choose to succeed instead.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The pit fiend has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Pit Fiend Large Fiend (Devil), Lawful Evil AC 21 Initiative +14 (24) HP 337 (27d10 + 189) Speed 30 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 26 +8 Dex 14 +2 Con 24 +7 +8 +8 +7 Int 22 +6 Wis 18 +4 Cha 24 +7 +6 +10 +7 Skills Perception +10, Persuasion +19 Resistances Cold Immunities Fire, Poison;Poisoned Senses Truesight 120 ft.; Passive Perception 20 Languages Infernal; telepathy 120 ft. CR 20 (XP 25,000; PB +6) Traits Diabolical Restoration. If the pit fiend dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Nine Hells. Fear Aura. The pit fiend emanates an aura in a 20foot Emanation while it doesn’t have the Incapacitated condition. Wisdom Saving Throw: DC 21, any enemy that starts its turn in the aura. Failure: The target has the Frightened condition until the start of its next turn. Success: The target is immune to this pit fiend’s aura for 24 hours. Legendary Resistance (4/Day). If the pit fiend fails a saving throw, it can choose to succeed instead. Magic Resistance. The pit fiend has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The pit fiend makes one Bite attack, two Devilish Claw attacks, and one Fiery Mace attack. Bite.Melee Attack Roll: +14, reach 10 ft. Hit: 18 (3d6 + 8) Piercing damage. If the target is a creature, it must make the following saving throw. Constitution Saving Throw: DC 21. Failure: The target has the Poisoned condition. While Poisoned, the target can’t regain Hit Points and takes 21 (6d6) Poison damage at the start of each of its turns, and it repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically. Devilish Claw.Melee Attack Roll: +14, reach 10 ft. Hit: 26 (4d8 + 8) Necrotic damage. Fiery Mace. Melee Attack Roll: +14, reach 10 ft. Hit: 22 (4d6 + 8) Force damage plus 21 (6d6) Fire damage. Hellfire Spellcasting (Recharge 4–6). The pit fiend casts Fireball (level 5 version) twice, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 21). It can replace one Fireball with Hold Monster (level 7 version) or Wall of Fire. 5 Planetar"
+  },
+  "tags": []
+}

@@ -1,12 +1,46 @@
 {
+  "schema_version": 1,
   "id": "misty_step",
   "name": "Misty Step",
+  "ruleset": "srd_5_2_1",
   "level": 2,
+  "school": "Conjuration",
+  "classes": [
+    "Sorcerer",
+    "Warlock",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "0 Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
+  "higher_levels": "",
+  "rolls": [],
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 150,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

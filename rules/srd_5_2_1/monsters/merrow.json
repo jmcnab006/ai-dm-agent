@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "merrow",
+  "name": "Merrow",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 308",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 308,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Merrow",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Chaotic Evil",
+    "ac": 13,
+    "hp": 45,
+    "hit_dice": "6d10 + 12",
+    "ability_scores": {
+      "str": 18,
+      "dex": 15,
+      "con": 15,
+      "int": 8,
+      "wis": 10,
+      "cha": 9
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 2,
+      "int": -1,
+      "wis": 0,
+      "cha": -1
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 10,
+      "swim": 40
+    },
+    "speed_description": "10 ft., Swim 40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Abyssal",
+      "Primordial (Aquan)"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage, and the target has the Poisoned con- dition until the end of the merrow’s next turn.",
+        "damage": [
+          {
+            "dice": "1d4+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Slashing damage.",
+        "damage": [
+          {
+            "dice": "2d4+4",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "harpoon",
+        "name": "Harpoon",
+        "kind": "ranged",
+        "attack_bonus": 6,
+        "description": "Melee or Ranged Attack Roll: +6, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage. If the target is a Large or smaller creature, the merrow pulls the target up to 15 feet straight toward itself. Mimic",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The merrow makes two attacks, using Bite, Claw, or Harpoon in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage, and the target has the Poisoned con- dition until the end of the merrow’s next turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Slashing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Harpoon",
+        "text": "Melee or Ranged Attack Roll: +6, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage. If the target is a Large or smaller creature, the merrow pulls the target up to 15 feet straight toward itself. Mimic",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The merrow can breathe air and water.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Merrow Large Monstrosity, Chaotic Evil AC 13 Initiative +2 (12) HP 45 (6d10 + 12) Speed 10 ft., Swim 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 15 +2 Con 15 +2 +4 +2 +2 Int 8 Wis 10 +0 +0 Cha 9 -1 -1 -1 -1 Senses Darkvision 60 ft.; Passive Perception 10 Languages Abyssal, Primordial (Aquan) CR 2 (XP 450; PB +2) Traits Amphibious.The merrow can breathe air and water. Actions Multiattack. The merrow makes two attacks, using Bite, Claw, or Harpoon in any combination. Bite. Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage, and the target has the Poisoned condition until the end of the merrow’s next turn. Claw. Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Slashing damage. Harpoon. Melee or Ranged Attack Roll: +6, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage. If the target is a Large or smaller creature, the merrow pulls the target up to 15 feet straight toward itself. Mimic"
+  },
+  "tags": []
+}

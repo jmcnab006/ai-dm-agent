@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "produce_flame",
+  "name": "Produce Flame",
+  "ruleset": "srd_5_2_1",
+  "level": 0,
+  "school": "Conjuration",
+  "classes": [
+    "Druid"
+  ],
+  "ritual": false,
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "10 minutes",
+  "concentration": false,
+  "description": "A flickering flame appears in your hand and remains there for the duration. While there, the flame emits no heat and ignites nothing, and it sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. The spell ends if you cast it again. Until the spell ends, you can take a Magic action to hurl fire at a creature or an object within 60 feet of you. Make a ranged spell attack. On a hit, the target takes 1d8 Fire damage.\n\nCantrip Upgrade. The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8).",
+  "higher_levels": "Cantrip Upgrade. The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8).",
+  "rolls": [
+    "1d8",
+    "1d8",
+    "2d8",
+    "3d8",
+    "4d8"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "spell",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 156,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

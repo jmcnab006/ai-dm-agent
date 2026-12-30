@@ -61,6 +61,17 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 return json.dumps({"status": "ok", "character": char.name, "new_hp": char.hp,
                                    "concentration": concentration})
         return json.dumps({"error": "Character not found"})
+    if name == "modify_ac":
+        from ac_manager import change_character_ac
+        character = next((c for c in state.party.characters
+                          if c.matches_name(str(args.get("character_name", "")))), None)
+        if character is None:
+            return json.dumps({"error": "Character not found"})
+        try:
+            return json.dumps(change_character_ac(state, character,
+                                                  ac=args.get("ac"), delta=args.get("delta")))
+        except (ValueError, TypeError) as exc:
+            return json.dumps({"error": str(exc)})
     if name == "modify_inventory":
         character = next((c for c in state.party.characters
                           if c.matches_name(str(args.get("character_name", "")))), None)

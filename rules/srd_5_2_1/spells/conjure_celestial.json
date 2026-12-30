@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "conjure_celestial",
+  "name": "Conjure Celestial",
+  "ruleset": "srd_5_2_1",
+  "level": 7,
+  "school": "Conjuration",
+  "classes": [
+    "Cleric"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "90 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "description": "You conjure a spirit from the Upper Planes, which manifests as a pillar of light in a 10-foot-radius, 40-foot-high Cylinder centered on a point within range. For each creature you can see in the Cylinder, choose which of these lights shines on it: Healing Light. The target regains Hit Points equal to 4d12 plus your spellcasting ability modifier. Searing Light. The target makes a Dexterity saving throw, taking 6d12 Radiant damage on a failed save or half as much damage on a successful one. Until the spell ends, Bright Light fills the Cylinder, and when you move on your turn, you can also move the Cylinder up to 30 feet. Whenever the Cylinder moves into the space of a creature you can see and whenever a creature you can see enters the Cylinder or ends its turn there, you can bathe it in one of the lights. A creature can be affected by this spell only once per turn.\n\nUsing a Higher-Level Spell Slot. The healing and damage increase by 1d12 for each spell slot level above 7.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The healing and damage increase by 1d12 for each spell slot level above 7.",
+  "rolls": [
+    "4d12",
+    "6d12",
+    "1d12"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "dex",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 118,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

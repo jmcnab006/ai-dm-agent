@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "hideous_laughter",
+  "name": "Hideous Laughter",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Enchantment",
+  "classes": [
+    "Bard",
+    "Warlock",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "30 feet",
+  "components": "V, S, M (a tart and a feather)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a tart and a feather"
+  },
+  "duration": "Concentration, up to 1 minute",
+  "concentration": true,
+  "description": "One creature of your choice that you can see within range makes a Wisdom saving throw. On a failed save, it has the Prone and Incapacitated conditions for the duration. During that time, it laughs uncontrollably if it’s capable of laughter, and it can’t end the Prone condition on itself. At the end of each of its turns and each time it takes damage, it makes another Wisdom saving throw. The target has Advantage on the save if the save is triggered by damage. On a successful save, the spell ends.\n\nUsing a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "wis",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 140,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

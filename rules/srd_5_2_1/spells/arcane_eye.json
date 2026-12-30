@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "arcane_eye",
+  "name": "Arcane Eye",
+  "ruleset": "srd_5_2_1",
+  "level": 4,
+  "school": "Divination",
+  "classes": [
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "30 feet",
+  "components": "V, S, M (a bit of bat fur)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a bit of bat fur"
+  },
+  "duration": "Concentration, up to 1 hour",
+  "concentration": true,
+  "description": "You create an Invisible, invulnerable eye within range that hovers for the duration. You mentally receive visual information from the eye, which can see in every direction. It also has Darkvision with a range of 30 feet. As a Bonus Action, you can move the eye up to 30 feet in any direction. A solid barrier blocks the eye’s movement, but the eye can pass through an opening as small as 1 inch in diameter.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 110,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

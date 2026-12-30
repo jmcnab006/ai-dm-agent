@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "young_bronze_dragon",
+  "name": "Young Bronze Dragon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 270",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 270,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Young Bronze Dragon",
+    "size": "Large",
+    "creature_type": "Dragon (Metallic)",
+    "alignment": "Lawful Good",
+    "ac": 17,
+    "hp": 142,
+    "hit_dice": "15d10 + 60",
+    "ability_scores": {
+      "str": 21,
+      "dex": 10,
+      "con": 19,
+      "int": 14,
+      "wis": 13,
+      "cha": 17
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": 3,
+      "con": 4,
+      "int": 2,
+      "wis": 4,
+      "cha": 3
+    },
+    "skills": {
+      "insight": 4,
+      "perception": 7,
+      "stealth": 3
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 40,
+      "fly": 80,
+      "swim": 40
+    },
+    "speed_description": "40 ft., Fly 80 ft., Swim 40 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      },
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "cr": "8",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "lightning"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rend",
+        "name": "Rend",
+        "kind": "melee",
+        "attack_bonus": 8,
+        "description": "Melee Attack Roll: +8, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage. Lightning Breath (Recharge 5–6).Dexterity Saving Throw: DC 15, each creature in a 60-foot-long, 5-foot- wide Line. Failure: 49 (9d10) Lightning damage. Suc- cess: Half damage. Repulsion Breath.Strength Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: The target is pushed up to 40 feet straight away from the dragon and has the Prone condition.",
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes three Rend attacks. It can replace one attack with a use of Repulsion Breath.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +8, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage. Lightning Breath (Recharge 5–6).Dexterity Saving Throw: DC 15, each creature in a 60-foot-long, 5-foot- wide Line. Failure: 49 (9d10) Lightning damage. Suc- cess: Half damage. Repulsion Breath.Strength Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: The target is pushed up to 40 feet straight away from the dragon and has the Prone condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Young Bronze Dragon Large Dragon (Metallic), Lawful Good AC 17 Initiative +3 (13) HP 142 (15d10 + 60) Speed 40 ft., Fly 80 ft., Swim 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 21 +5 Dex 10 +0 +3 Con 19 +4 +5 +4 Int 14 +2 Wis 13 +1 Cha 17 +3 +2 +4 +3 Skills Insight +4, Perception +7, Stealth +3 Immunities Lightning Senses Blindsight 30 ft., Darkvision 120 ft.; Passive Perception 17 Languages Common, Draconic CR 8 (XP 3,900; PB +3) Traits Amphibious. The dragon can breathe air and water. Actions Multiattack. The dragon makes three Rend attacks. It can replace one attack with a use of Repulsion Breath. Rend. Melee Attack Roll: +8, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage. Lightning Breath (Recharge 5–6).Dexterity Saving Throw: DC 15, each creature in a 60-foot-long, 5-footwide Line. Failure: 49 (9d10) Lightning damage. Success: Half damage. Repulsion Breath.Strength Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: The target is pushed up to 40 feet straight away from the dragon and has the Prone condition."
+  },
+  "tags": []
+}

@@ -1,9 +1,33 @@
 {
+  "schema_version": 1,
   "id": "magic_missile",
   "name": "Magic Missile",
+  "ruleset": "srd_5_2_1",
   "level": 1,
+  "school": "Evocation",
+  "classes": [
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "You create three glowing darts of magical force. Each dart strikes a creature of your choice that you can see within range. A dart deals 1d4 + 1 Force damage to its target. The darts all strike simultaneously, and you can direct them to hit one creature or several.\n\nUsing a Higher-Level Spell Slot. The spell creates one more dart for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The spell creates one more dart for each spell slot level above 1.",
+  "rolls": [
+    "1d4 + 1"
+  ],
   "resolution": "manual",
-  "notes": "Three darts at level 1, plus one per slot level above 1; each dart hits automatically, dealing 1d4+1 force damage. Targets and Shield defense require adjudication when applicable. The catalog executor does not yet automate dart allocation.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
@@ -15,5 +39,16 @@
     "special_defenses": [
       "shield"
     ]
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 146,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Three darts at level 1, plus one per slot level above 1; each dart hits automatically, dealing 1d4+1 force damage. Targets and Shield defense require adjudication when applicable. The catalog executor does not yet automate dart allocation."
 }

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "goblin_minion",
+  "name": "Goblin Minion",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 290",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 290,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Goblin Minion",
+    "size": "Small",
+    "creature_type": "Fey (Goblinoid)",
+    "alignment": "Chaotic Neutral",
+    "ac": 12,
+    "hp": 7,
+    "hit_dice": "2d6",
+    "ability_scores": {
+      "str": 8,
+      "dex": 15,
+      "con": 10,
+      "int": 10,
+      "wis": 8,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 2,
+      "con": 0,
+      "int": 0,
+      "wis": -1,
+      "cha": -1
+    },
+    "skills": {
+      "stealth": 6
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 9,
+    "languages": [
+      "Common",
+      "Goblin"
+    ],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "dagger",
+        "name": "Dagger",
+        "kind": "ranged",
+        "attack_bonus": 4,
+        "description": "Melee or Ranged Attack Roll:+4, reach 5 ft. or range 20/60 ft. Hit: 4 (1d4 + 2) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d4+2",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Dagger",
+        "text": "Melee or Ranged Attack Roll:+4, reach 5 ft. or range 20/60 ft. Hit: 4 (1d4 + 2) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Nimble Escape. The goblin takes the Disengage or"
+      },
+      {
+        "text": "Hide action."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Goblin Minion Small Fey (Goblinoid), Chaotic Neutral AC 12 Initiative +2 (12) HP 7 (2d6) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 8 Dex 15 +2 Con 10 +0 +0 -1 -1 +2 Int 10 +0 +0 Wis 8 Cha 8 -1 -1 -1 -1 Skills Stealth +6 Gear Daggers (3) Senses Darkvision 60 ft.; Passive Perception 9 Languages Common, Goblin CR 1/8 (XP 25; PB +2) Actions Dagger. Melee or Ranged Attack Roll:+4, reach 5 ft. or range 20/60 ft. Hit: 4 (1d4 + 2) Piercing damage. Bonus Actions Nimble Escape. The goblin takes the Disengage or Hide action."
+  },
+  "tags": []
+}

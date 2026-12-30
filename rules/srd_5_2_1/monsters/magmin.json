@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "magmin",
+  "name": "Magmin",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 305",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 305,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Magmin",
+    "size": "Small",
+    "creature_type": "Elemental",
+    "alignment": "Chaotic Neutral",
+    "ac": 14,
+    "hp": 13,
+    "hit_dice": "3d6 + 3",
+    "ability_scores": {
+      "str": 7,
+      "dex": 15,
+      "con": 12,
+      "int": 8,
+      "wis": 11,
+      "cha": 10
+    },
+    "saving_throws": {
+      "str": -2,
+      "dex": 2,
+      "con": 1,
+      "int": -1,
+      "wis": 0,
+      "cha": 0
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Primordial (Ignan)"
+    ],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "fire"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "touch",
+        "name": "Touch",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Fire damage. If the target is a creature or a flammable object that isn’t being worn or carried, it starts burning.",
+        "damage": [
+          {
+            "dice": "2d4+2",
+            "damage_type": "fire"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Touch",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Fire damage. If the target is a creature or a flammable object that isn’t being worn or carried, it starts burning.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Death Burst",
+        "description": "The magmin explodes when it dies. Dexterity Saving Throw: DC 11, each creature in a 10-foot",
+        "resolution": "manual"
+      },
+      {
+        "name": "Emanation originating from the magmin",
+        "description": "Failure: 7 (2d6)",
+        "resolution": "manual"
+      },
+      {
+        "name": "Fire damage",
+        "description": "Success: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Ignited Illumination. The magmin sets itself ablaze"
+      },
+      {
+        "text": "or extinguishes its flames. While ablaze, the magmin"
+      },
+      {
+        "text": "sheds Bright Light in a 10-foot radius and Dim Light for"
+      },
+      {
+        "text": "an additional 10 feet."
+      },
+      {
+        "text": "Manticore"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Magmin Small Elemental, Chaotic Neutral AC 14 Initiative +2 (12) HP 13 (3d6 + 3) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 7 Dex 15 +2 Con 12 +1 -2 -2 +2 +1 Int 8 Wis 11 +0 +0 Cha 10 +0 +0 -1 -1 Immunities Fire Senses Darkvision 60 ft.; Passive Perception 10 Languages Primordial (Ignan) CR 1/2 (XP 100; PB +2) Traits Death Burst. The magmin explodes when it dies. Dexterity Saving Throw: DC 11, each creature in a 10-foot Emanation originating from the magmin. Failure: 7 (2d6) Fire damage. Success: Half damage. Actions Touch. Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Fire damage. If the target is a creature or a flammable object that isn’t being worn or carried, it starts burning. Bonus Actions Ignited Illumination. The magmin sets itself ablaze or extinguishes its flames. While ablaze, the magmin sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet. Manticore"
+  },
+  "tags": []
+}

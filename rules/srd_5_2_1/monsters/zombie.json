@@ -1,9 +1,17 @@
 {
+  "schema_version": 1,
   "id": "zombie",
   "name": "Zombie",
   "ruleset": "srd_5_2_1",
   "source": "System Reference Document 5.2.1, p. 343",
   "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 343,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
   "monster": {
     "name": "Zombie",
     "size": "Medium",
@@ -11,7 +19,7 @@
     "alignment": "Neutral Evil",
     "ac": 8,
     "hp": 15,
-    "hit_dice": "2d8+6",
+    "hit_dice": "2d8 + 6",
     "ability_scores": {
       "str": 13,
       "dex": 6,
@@ -21,12 +29,19 @@
       "cha": 5
     },
     "saving_throws": {
-      "wis": 0
+      "str": 1,
+      "dex": -2,
+      "con": 3,
+      "int": -4,
+      "wis": 0,
+      "cha": -3
     },
+    "skills": {},
+    "initiative_bonus": -2,
     "speed": {
       "walk": 20
     },
-    "initiative_bonus": -2,
+    "speed_description": "20 ft.",
     "senses": {
       "darkvision": {
         "range_ft": 60
@@ -34,21 +49,18 @@
     },
     "passive_perception": 8,
     "languages": [
-      "Understands Common plus one other language; cannot speak"
+      "Understands Common plus one other language"
     ],
     "cr": "1/4",
     "proficiency_bonus": 2,
+    "damage_resistances": [],
     "damage_immunities": [
       "poison"
     ],
+    "damage_vulnerabilities": [],
     "condition_immunities": [
       "exhaustion",
       "poisoned"
-    ],
-    "abilities": [
-      {
-        "catalog_ref": "undead_fortitude"
-      }
     ],
     "attacks": [
       {
@@ -56,16 +68,39 @@
         "name": "Slam",
         "kind": "melee",
         "attack_bonus": 3,
-        "reach_ft": 5,
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Bludgeoning damage.",
         "damage": [
           {
             "dice": "1d8+1",
             "damage_type": "bludgeoning"
           }
-        ]
+        ],
+        "reach_ft": 5
       }
     ],
-    "description": "An undead creature animated by necromancy.",
-    "habitats": []
-  }
+    "actions": [
+      {
+        "name": "Slam",
+        "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Bludgeoning damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Undead Fortitude",
+        "description": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Zombie Medium Undead, Neutral Evil AC 8 Initiative -2 (8) HP 15 (2d8 + 6) Speed 20 ft. MOD SAVE MOD SAVE MOD SAVE Str 13 +1 Dex6 Con16 +3 +1 -2 -2 +3 Int 3 Wis 6 Cha5 -4 -4 -2 +0 -3 -3 Immunities Poison; Exhaustion, Poisoned Senses Darkvision 60 ft.; Passive Perception 8 Languages Understands Common plus one other language but can’t speak CR 1/4 (XP 50; PB +2) Traits Undead Fortitude. If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead. Actions Slam. Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Bludgeoning damage.",
+    "abilities": [
+      {
+        "catalog_ref": "undead_fortitude"
+      }
+    ]
+  },
+  "tags": []
 }

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "imp",
+  "name": "Imp",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 300",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 300,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Imp",
+    "size": "Tiny",
+    "creature_type": "Fiend (Devil)",
+    "alignment": "Lawful Evil",
+    "ac": 13,
+    "hp": 21,
+    "hit_dice": "6d4 + 6",
+    "ability_scores": {
+      "str": 6,
+      "dex": 17,
+      "con": 13,
+      "int": 11,
+      "wis": 12,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": -2,
+      "dex": 3,
+      "con": 1,
+      "int": 0,
+      "wis": 1,
+      "cha": 2
+    },
+    "skills": {
+      "deception": 4,
+      "insight": 3,
+      "stealth": 5
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 20,
+      "fly": 40
+    },
+    "speed_description": "20 ft., Fly 40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Infernal"
+    ],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "cold"
+    ],
+    "damage_immunities": [
+      "fire",
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Sting",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage plus 7 (2d6) Poison damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Invisibility",
+        "text": "The imp casts Invisibility on itself, requiring no spell components and using Charisma as the spell- casting ability.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Shape-Shift",
+        "text": "The imp shape-shifts to resemble a rat (Speed 20 ft.), a raven (20 ft., Fly 60 ft.), or a spider (20 ft., Climb 20 ft.), or it returns to its true form. Its game statistics are the same in each form, except for its Speed. Any equipment it is wearing or carrying isn’t transformed. Incubus",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The imp has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Imp Tiny Fiend (Devil), Lawful Evil AC 13 Initiative +3 (13) HP 21 (6d4 + 6) Speed 20 ft., Fly 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 6 Dex 17 +3 Con 13 +1 -2 -2 +3 +1 Int 11 +0 +0 Wis 12 +1 Cha 14 +2 +1 +2 Skills Deception +4, Insight +3, Stealth +5 Resistances Cold Immunities Fire, Poison; Poisoned Senses Darkvision 120 ft. (unimpeded by magical Darkness); Passive Perception 11 Languages Common, Infernal CR 1 (XP 200; PB +2) Traits Magic Resistance. The imp has Advantage on saving throws against spells and other magical effects. Actions Sting. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage plus 7 (2d6) Poison damage. Invisibility. The imp casts Invisibility on itself, requiring no spell components and using Charisma as the spellcasting ability. Shape-Shift. The imp shape-shifts to resemble a rat (Speed 20 ft.), a raven (20 ft., Fly 60 ft.), or a spider (20 ft., Climb 20 ft.), or it returns to its true form. Its game statistics are the same in each form, except for its Speed. Any equipment it is wearing or carrying isn’t transformed. Incubus"
+  },
+  "tags": []
+}

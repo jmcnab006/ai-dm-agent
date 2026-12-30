@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "bulette",
+  "name": "Bulette",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 272",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 272,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Bulette",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 17,
+    "hp": 94,
+    "hit_dice": "9d10 + 45",
+    "ability_scores": {
+      "str": 19,
+      "dex": 11,
+      "con": 21,
+      "int": 2,
+      "wis": 10,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 0,
+      "con": 5,
+      "int": -4,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {
+      "perception": 6
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 40,
+      "burrow": 40
+    },
+    "speed_description": "40 ft., Burrow 40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      },
+      "tremorsense": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "The bulette makes two Bite attacks. Bite.Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "2d12+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The bulette makes two Bite attacks. Bite.Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Deadly Leap",
+        "text": "The bulette spends 5 feet of movement to jump to a space within 15 feet that contains one or more Large or smaller creatures. Dexterity Saving Throw: DC 15, each creature in the bulette’s destina- tion space. Failure: 19 (3d12) Bludgeoning damage, and 2 the target has the Prone condition. Success: Half dam- age, and the target is pushed 5 feet straight away from the bulette.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Leap. The bulette jumps up to 30 feet by spending 10"
+      },
+      {
+        "text": "feet of movement."
+      },
+      {
+        "text": "Centaur"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Bulette Large Monstrosity, Unaligned AC 17 Initiative +0 (10) HP 94 (9d10 + 45) Speed 40 ft., Burrow 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 11 +0 +0 Con 21 +5 +4 +5 Int 2 Wis 10 +0 +0 Cha 5 -4 -4 -3 -3 Skills Perception +6 Senses Darkvision 60 ft., Tremorsense 120 ft.; Passive Perception 16 Languages None CR 5 (XP 1,800; PB +3) Actions Multiattack. The bulette makes two Bite attacks. Bite.Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage. Deadly Leap. The bulette spends 5 feet of movement to jump to a space within 15 feet that contains one or more Large or smaller creatures. Dexterity Saving Throw: DC 15, each creature in the bulette’s destination space. Failure: 19 (3d12) Bludgeoning damage, and 2 the target has the Prone condition. Success: Half damage, and the target is pushed 5 feet straight away from the bulette. Bonus Actions Leap. The bulette jumps up to 30 feet by spending 10 feet of movement. Centaur"
+  },
+  "tags": []
+}

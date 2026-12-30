@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "giant_owl",
+  "name": "Giant Owl",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 352",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 352,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Owl",
+    "size": "Large",
+    "creature_type": "Celestial",
+    "alignment": "Neutral",
+    "ac": 12,
+    "hp": 19,
+    "hit_dice": "3d10 + 3",
+    "ability_scores": {
+      "str": 13,
+      "dex": 15,
+      "con": 12,
+      "int": 10,
+      "wis": 14,
+      "cha": 10
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 2,
+      "con": 1,
+      "int": 0,
+      "wis": 4,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 6,
+      "stealth": 6
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 5,
+      "fly": 60
+    },
+    "speed_description": "5 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 16,
+    "languages": [
+      "Celestial; understands Common",
+      "Elvish",
+      "and"
+    ],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "necrotic",
+      "radiant"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Spellcasting",
+        "text": "The owl casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability: At Will:Detect Evil and Good, Detect Magic 1/Day:Clairvoyance",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Flyby",
+        "description": "The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Owl Large Celestial, Neutral AC 12 Initiative +2 (12) HP 19 (3d10 + 3) Speed 5 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 13 +1 Dex 15 +2 Con 12 +1 +1 +2 +1 Int 10 +0 +0 Wis 14 +2 Cha 10 +0 +0 +4 Skills Perception +6, Stealth +6 Resistances Necrotic, Radiant Senses Darkvision 120 ft.; Passive Perception 16 Languages Celestial; understands Common, Elvish, and Sylvan but can’t speak them CR 1/4 (XP 50; PB +2) Traits Flyby. The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach. Actions Talons.Melee Attack Roll: +4, reach 5 ft. Hit: 7 (1d10 + 2) Slashing damage. Spellcasting. The owl casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability: At Will:Detect Evil and Good, Detect Magic 1/Day:Clairvoyance"
+  },
+  "tags": []
+}

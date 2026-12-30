@@ -396,3 +396,19 @@ This work includes material taken from the System Reference Document 5.2.1 ("SRD
 - Official SRD PDF: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 - Content and licensing for any non-SRD adventure, imported bestiary, homebrew, or other book material must be evaluated separately.
 - The application makes OpenAI API requests that may incur usage costs. Never put API keys in a public repository.
+
+### Armor Class adjustments
+
+The saved character `ac` remains authoritative. Equipping or stowing an item with an additive `armor.ac_bonus` in the JSON item catalog applies only the difference in active bonuses; repeating the same equip/stow is idempotent. Bonuses in a named equip slot count only once (highest bonus), so two shields don't stack. Active player combatants are updated simultaneously. Base AC from worn armor, spells, class features and custom items are deliberately not inferred.
+
+The rules tool `modify_ac` provides an explicit override for effects and rulings: `{"character_name":"Mara","delta":-2}` or `{"character_name":"Mara","ac":15}`. Specify exactly one of `delta` or `ac`. Do not manually apply a bonus that equipment already adjusted. Temporary bonuses need a reversal when their effect ends; this change does not yet automate their expiration.
+
+### Updating all SRD 5.2.1 spells and monsters
+
+The repository includes **339 spells and 330 monster stat blocks** extracted from
+the official 364-page CC BY 4.0 SRD 5.2.1 PDF. The source-specific, offline
+importer `import_srd_521.py` can reproduce these canonical JSON records and
+validates coverage before installation. Read
+[docs/srd-5.2.1-catalog-import.md](docs/srd-5.2.1-catalog-import.md) for
+commands, attribution, and manual-review requirements. The importer never
+substitutes guessed mechanics for missing source data.

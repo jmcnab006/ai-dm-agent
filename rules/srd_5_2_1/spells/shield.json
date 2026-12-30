@@ -1,12 +1,45 @@
 {
+  "schema_version": 1,
   "id": "shield",
   "name": "Shield",
+  "ruleset": "srd_5_2_1",
   "level": 1,
+  "school": "Abjuration",
+  "classes": [
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Reaction, which you take when you are",
+  "range": "Self",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "1 round",
+  "concentration": false,
+  "description": "hit by an attack roll or targeted by the Magic Missile spell An imperceptible barrier of magical force protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from Magic Missile.",
+  "higher_levels": "",
+  "rolls": [],
   "resolution": "manual",
-  "notes": "Reaction +5 AC including triggering hit and Magic Missile immunity.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 161,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Reaction +5 AC including triggering hit and Magic Missile immunity."
 }

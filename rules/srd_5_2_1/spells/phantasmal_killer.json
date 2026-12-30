@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "phantasmal_killer",
+  "name": "Phantasmal Killer",
+  "ruleset": "srd_5_2_1",
+  "level": 4,
+  "school": "Illusion",
+  "classes": [
+    "Bard",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 1 minute",
+  "concentration": true,
+  "description": "You tap into the nightmares of a creature you can see within range and create an illusion of its deepest fears, visible only to that creature. The target makes a Wisdom saving throw. On a failed save, the target takes 4d10 Psychic damage and has Disadvantage on ability checks and attack rolls for the duration. On a successful save, the target takes half as much damage, and the spell ends. For the duration, the target makes a Wisdom saving throw at the end of each of its turns. On a failed save, it takes the Psychic damage again. On a successful save, the spell ends.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d10 for each spell slot level above 4.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d10 for each spell slot level above 4.",
+  "rolls": [
+    "4d10",
+    "1d10"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "situational",
+    "saving_throw": "wis",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 152,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

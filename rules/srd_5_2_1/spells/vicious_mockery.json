@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "vicious_mockery",
+  "name": "Vicious Mockery",
+  "ruleset": "srd_5_2_1",
+  "level": 0,
+  "school": "Enchantment",
+  "classes": [
+    "Bard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "60 feet",
+  "components": "V",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "You unleash a string of insults laced with subtle enchantments at one creature you can see or hear within range. The target must succeed on a Wisdom saving throw or take 1d6 Psychic damage and have Disadvantage on the next attack roll it makes before the end of its next turn.\n\nCantrip Upgrade. The damage increases by 1d6 when you reach levels 5 (2d6), 11 (3d6), and 17 (4d6).",
+  "higher_levels": "Cantrip Upgrade. The damage increases by 1d6 when you reach levels 5 (2d6), 11 (3d6), and 17 (4d6).",
+  "rolls": [
+    "1d6",
+    "1d6",
+    "2d6",
+    "3d6",
+    "4d6"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "situational",
+    "saving_throw": "wis",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 171,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

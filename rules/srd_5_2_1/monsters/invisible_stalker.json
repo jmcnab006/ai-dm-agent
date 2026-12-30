@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "invisible_stalker",
+  "name": "Invisible Stalker",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 301",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 301,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Invisible Stalker",
+    "size": "Large",
+    "creature_type": "Elemental",
+    "alignment": "Neutral",
+    "ac": 14,
+    "hp": 97,
+    "hit_dice": "13d10 + 26",
+    "ability_scores": {
+      "str": 16,
+      "dex": 19,
+      "con": 14,
+      "int": 10,
+      "wis": 15,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 4,
+      "con": 2,
+      "int": 0,
+      "wis": 2,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 8,
+      "stealth": 10
+    },
+    "initiative_bonus": 7,
+    "speed": {
+      "walk": 50,
+      "fly": 50
+    },
+    "speed_description": "50 ft., Fly 50 ft. (hover)",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 18,
+    "languages": [
+      "Common",
+      "Primordial (Auran)"
+    ],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "exhaustion",
+      "grappled",
+      "paralyzed"
+    ],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "The stalker makes three Wind Swipe at- tacks. It can replace one attack with a use of Vortex. Wind Swipe.Melee Attack Roll: +7, reach 5 ft. Hit: 11 (2d6 + 4) Force damage. Vortex.Constitution Saving Throw: DC 14, one Large or smaller creature in the stalker’s space. Failure: 7 (1d8 + 3) Thunder damage, and the target has the Grappled condition (escape DC 13). Until the grapple ends, the target can’t cast spells with a Verbal component and takes 7 (2d6) Thunder damage at the start of each of the stalker’s turns. Iron Golem",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "force"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The stalker makes three Wind Swipe at- tacks. It can replace one attack with a use of Vortex. Wind Swipe.Melee Attack Roll: +7, reach 5 ft. Hit: 11 (2d6 + 4) Force damage. Vortex.Constitution Saving Throw: DC 14, one Large or smaller creature in the stalker’s space. Failure: 7 (1d8 + 3) Thunder damage, and the target has the Grappled condition (escape DC 13). Until the grapple ends, the target can’t cast spells with a Verbal component and takes 7 (2d6) Thunder damage at the start of each of the stalker’s turns. Iron Golem",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Air Form",
+        "description": "The stalker can enter an enemy’s space and stop there. It can move through a space as narrow as 1 inch without expending extra movement to do so.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Invisibility",
+        "description": "The stalker has the Invisible condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Invisible Stalker Large Elemental, Neutral AC 14 Initiative +7 (22) HP 97 (13d10 + 26) Speed 50 ft., Fly 50 ft. (hover) MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 19 +4 Con 14 +2 +3 +4 +2 Int 10 +0 +0 Wis 15 +2 Cha 11 +0 +0 +2 Skills Perception +8, Stealth +10 Resistances Bludgeoning, Piercing, Slashing Immunities Poison; Exhaustion, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, Unconscious Senses Darkvision 60 ft.; Passive Perception 18 Languages Common, Primordial (Auran) CR 6 (XP 2,300; PB +3) Traits Air Form. The stalker can enter an enemy’s space and stop there. It can move through a space as narrow as 1 inch without expending extra movement to do so. Invisibility. The stalker has the Invisible condition. Actions Multiattack. The stalker makes three Wind Swipe attacks. It can replace one attack with a use of Vortex. Wind Swipe.Melee Attack Roll: +7, reach 5 ft. Hit: 11 (2d6 + 4) Force damage. Vortex.Constitution Saving Throw: DC 14, one Large or smaller creature in the stalker’s space. Failure: 7 (1d8 + 3) Thunder damage, and the target has the Grappled condition (escape DC 13). Until the grapple ends, the target can’t cast spells with a Verbal component and takes 7 (2d6) Thunder damage at the start of each of the stalker’s turns. Iron Golem"
+  },
+  "tags": []
+}

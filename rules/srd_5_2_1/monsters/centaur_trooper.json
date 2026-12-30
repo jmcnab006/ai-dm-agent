@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "centaur_trooper",
+  "name": "Centaur Trooper",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 272",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 272,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Centaur Trooper",
+    "size": "Large",
+    "creature_type": "Fey",
+    "alignment": "Neutral Good",
+    "ac": 16,
+    "hp": 45,
+    "hit_dice": "6d10 + 12",
+    "ability_scores": {
+      "str": 18,
+      "dex": 14,
+      "con": 14,
+      "int": 9,
+      "wis": 13,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 2,
+      "int": -1,
+      "wis": 1,
+      "cha": 0
+    },
+    "skills": {
+      "athletics": 6,
+      "perception": 3
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {},
+    "passive_perception": 13,
+    "languages": [
+      "Elvish",
+      "Sylvan"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "pike",
+        "name": "Pike",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d10+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      },
+      {
+        "id": "longbow",
+        "name": "Longbow",
+        "kind": "ranged",
+        "attack_bonus": 4,
+        "description": "Ranged Attack Roll: +4, range 150/600 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d8+2",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The centaur makes two attacks, using Pike or Longbow in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Pike",
+        "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Longbow",
+        "text": "Ranged Attack Roll: +4, range 150/600 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Trampling Charge (Recharge 5–6). The centaur moves"
+      },
+      {
+        "text": "up to its Speed without provoking Opportunity Attacks"
+      },
+      {
+        "text": "and can move through the spaces of Medium or smaller"
+      },
+      {
+        "text": "creatures. Each creature whose space the centaur en-"
+      },
+      {
+        "text": "ters is targeted once by the following effect. Strength"
+      },
+      {
+        "text": "Saving Throw: DC 14. Failure: 7 (1d6 + 4) Bludgeoning"
+      },
+      {
+        "text": "damage, and the target has the Prone condition."
+      },
+      {
+        "text": "Chain Devil"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Centaur Trooper Large Fey, Neutral Good AC 16 Initiative +2 (12) HP 45 (6d10 + 12) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 14 +2 Con 14 +2 +4 +2 +2 Int 9 Wis 13 +1 Cha 11 +0 +0 -1 -1 +1 Skills Athletics +6, Perception +3 Gear Breastplate, Longbow, Pike Senses Passive Perception 13 Languages Elvish, Sylvan CR 2 (XP 450; PB +2) Actions Multiattack. The centaur makes two attacks, using Pike or Longbow in any combination. Pike. Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Piercing damage. Longbow. Ranged Attack Roll: +4, range 150/600 ft. Hit: 6 (1d8 + 2) Piercing damage. Bonus Actions Trampling Charge (Recharge 5–6). The centaur moves up to its Speed without provoking Opportunity Attacks and can move through the spaces of Medium or smaller creatures. Each creature whose space the centaur enters is targeted once by the following effect. Strength Saving Throw: DC 14. Failure: 7 (1d6 + 4) Bludgeoning damage, and the target has the Prone condition. Chain Devil"
+  },
+  "tags": []
+}

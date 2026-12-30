@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "piranha",
+  "name": "Piranha",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 358",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 358,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Piranha",
+    "size": "Tiny",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 1,
+    "hit_dice": "1d4 - 1",
+    "ability_scores": {
+      "str": 2,
+      "dex": 16,
+      "con": 9,
+      "int": 1,
+      "wis": 7,
+      "cha": 2
+    },
+    "saving_throws": {
+      "str": -4,
+      "dex": 3,
+      "con": -1,
+      "int": -5,
+      "wis": -2,
+      "cha": -4
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 5,
+      "swim": 40
+    },
+    "speed_description": "5 ft., Swim 40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 8,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The piranha can breathe only underwater.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Piranha Tiny Beast, Unaligned AC 13 Initiative +3 (13) HP 1 (1d4 - 1) Speed 5 ft., Swim 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 2 Dex 16 +3 Con 9 -4 -4 +3 -1 -1 Int 1 Wis 7 Cha 2 -5 -5 -2 -2 -4 -4 Senses Darkvision 60 ft.; Passive Perception 8 Languages None CR 0 (XP 10; PB +2) Traits Water Breathing. The piranha can breathe only underwater. Actions Bite.Melee Attack Roll: +5 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 1 Piercing damage."
+  },
+  "tags": []
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "shambling_mound",
+  "name": "Shambling Mound",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 323",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 323,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Shambling Mound",
+    "size": "Large",
+    "creature_type": "Plant",
+    "alignment": "Unaligned",
+    "ac": 15,
+    "hp": 110,
+    "hit_dice": "13d10 + 39",
+    "ability_scores": {
+      "str": 18,
+      "dex": 8,
+      "con": 16,
+      "int": 5,
+      "wis": 10,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": -1,
+      "con": 3,
+      "int": -3,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {
+      "stealth": 3
+    },
+    "initiative_bonus": -1,
+    "speed": {
+      "walk": 30,
+      "swim": 20
+    },
+    "speed_description": "30 ft., Swim 20 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [
+      "cold",
+      "fire"
+    ],
+    "damage_immunities": [
+      "lightning"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "deafened",
+      "exhaustion"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The shambling mound makes three",
+        "resolution": "manual"
+      },
+      {
+        "name": "Charged Tendril attacks",
+        "text": "It can replace one attack with a use of Engulf.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Charged Tendril",
+        "text": "Melee Attack Roll: +7, reach 10 ft. Hit: 7 (1d6 + 4) Bludgeoning damage plus 5 (2d4)",
+        "resolution": "manual"
+      },
+      {
+        "name": "Lightning damage",
+        "text": "If the target is a Medium or smaller creature, the shambling mound pulls the target 5 feet straight toward itself.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Engulf",
+        "text": "Strength Saving Throw: DC 15, one Medium or smaller creature within 5 feet. Failure: The target is pulled into the shambling mound’s space and has the Grappled condition (escape DC 14). Until the grapple ends, the target has the Blinded and Restrained con- ditions, and it takes 10 (3d6) Lightning damage at the start of each of its turns. When the shambling mound moves, the Grappled target moves with it, costing it no extra movement. The shambling mound can have only one creature Grappled by this action at a time. 3 Shield Guardian",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Lightning Absorption",
+        "description": "Whenever the shambling mound is subjected to Lightning damage, it regains a number of",
+        "resolution": "manual"
+      },
+      {
+        "name": "Hit Points equal to the Lightning damage dealt",
+        "description": "",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Shambling Mound Large Plant, Unaligned AC 15 Initiative -1 (9) HP 110 (13d10 + 39) Speed 30 ft., Swim 20 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 8 Con 16 +3 +4 -1 -1 +3 Int 5 Wis 10 +0 +0 Cha 5 -3 -3 -3 -3 Skills Stealth +3 Resistances Cold, Fire Immunities Lightning; Deafened, Exhaustion Senses Blindsight 60 ft.; Passive Perception 10 Languages None CR 5 (XP 1,800; PB +3) Traits Lightning Absorption. Whenever the shambling mound is subjected to Lightning damage, it regains a number of Hit Points equal to the Lightning damage dealt. Actions Multiattack. The shambling mound makes three Charged Tendril attacks. It can replace one attack with a use of Engulf. Charged Tendril. Melee Attack Roll: +7, reach 10 ft. Hit: 7 (1d6 + 4) Bludgeoning damage plus 5 (2d4) Lightning damage. If the target is a Medium or smaller creature, the shambling mound pulls the target 5 feet straight toward itself. Engulf. Strength Saving Throw: DC 15, one Medium or smaller creature within 5 feet. Failure: The target is pulled into the shambling mound’s space and has the Grappled condition (escape DC 14). Until the grapple ends, the target has the Blinded and Restrained conditions, and it takes 10 (3d6) Lightning damage at the start of each of its turns. When the shambling mound moves, the Grappled target moves with it, costing it no extra movement. The shambling mound can have only one creature Grappled by this action at a time. 3 Shield Guardian"
+  },
+  "tags": []
+}

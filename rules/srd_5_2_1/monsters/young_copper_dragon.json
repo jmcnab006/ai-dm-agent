@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "young_copper_dragon",
+  "name": "Young Copper Dragon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 276",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 276,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Young Copper Dragon",
+    "size": "Large",
+    "creature_type": "Dragon (Metallic)",
+    "alignment": "Chaotic Good",
+    "ac": 17,
+    "hp": 119,
+    "hit_dice": "14d10 + 42",
+    "ability_scores": {
+      "str": 19,
+      "dex": 12,
+      "con": 17,
+      "int": 16,
+      "wis": 13,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 4,
+      "con": 3,
+      "int": 3,
+      "wis": 4,
+      "cha": 2
+    },
+    "skills": {
+      "deception": 5,
+      "perception": 7,
+      "stealth": 4
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 40,
+      "climb": 40,
+      "fly": 80
+    },
+    "speed_description": "40 ft., Climb 40 ft., Fly 80 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      },
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "cr": "7",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "acid"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rend",
+        "name": "Rend",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll: +7, reach 10 ft. Hit: 15 (2d10 + 4) Slashing damage. Acid Breath (Recharge 5–6).Dexterity Saving Throw: DC 14, each creature in a 40-foot-long, 5-foot- wide Line. Failure: 40 (9d8) Acid damage. Success: Half damage. Slowing Breath.Constitution Saving Throw: DC 14, each creature in a 30-foot Cone. Failure: The target can’t take Reactions; its Speed is halved; and it can take either an action or a Bonus Action on its turn, not both. This effect lasts until the end of its next turn.",
+        "damage": [
+          {
+            "dice": "2d10+4",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes three Rend attacks. It can replace one attack with a use of Slowing Breath.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +7, reach 10 ft. Hit: 15 (2d10 + 4) Slashing damage. Acid Breath (Recharge 5–6).Dexterity Saving Throw: DC 14, each creature in a 40-foot-long, 5-foot- wide Line. Failure: 40 (9d8) Acid damage. Success: Half damage. Slowing Breath.Constitution Saving Throw: DC 14, each creature in a 30-foot Cone. Failure: The target can’t take Reactions; its Speed is halved; and it can take either an action or a Bonus Action on its turn, not both. This effect lasts until the end of its next turn.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Young Copper Dragon Large Dragon (Metallic), Chaotic Good AC 17 Initiative +4 (14) HP 119 (14d10 + 42) Speed 40 ft., Climb 40 ft., Fly 80 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 12 +1 Con 17 +3 +4 +4 +3 Int 16 +3 Wis 13 +1 Cha 15 +2 +3 +4 +2 Skills Deception +5, Perception +7, Stealth +4 Immunities Acid Senses Blindsight 30 ft., Darkvision 120 ft.; Passive Perception 17 Languages Common, Draconic CR 7 (XP 2,900; PB +3) Actions Multiattack. The dragon makes three Rend attacks. It can replace one attack with a use of Slowing Breath. Rend. Melee Attack Roll: +7, reach 10 ft. Hit: 15 (2d10 + 4) Slashing damage. Acid Breath (Recharge 5–6).Dexterity Saving Throw: DC 14, each creature in a 40-foot-long, 5-footwide Line. Failure: 40 (9d8) Acid damage. Success: Half damage. Slowing Breath.Constitution Saving Throw: DC 14, each creature in a 30-foot Cone. Failure: The target can’t take Reactions; its Speed is halved; and it can take either an action or a Bonus Action on its turn, not both. This effect lasts until the end of its next turn."
+  },
+  "tags": []
+}

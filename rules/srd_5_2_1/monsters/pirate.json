@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "pirate",
+  "name": "Pirate",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 314",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 314,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Pirate",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 14,
+    "hp": 33,
+    "hit_dice": "6d8 + 6",
+    "ability_scores": {
+      "str": 10,
+      "dex": 16,
+      "con": 12,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 5,
+      "con": 1,
+      "int": -1,
+      "wis": 1,
+      "cha": 4
+    },
+    "skills": {},
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 11,
+    "languages": [
+      "Common plus one other language"
+    ],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "ranged",
+        "attack_bonus": 5,
+        "description": "The pirate makes two Dagger attacks. It can replace one attack with a use of Enthrall- ing Panache. Dagger.Melee or Ranged Attack Roll: +5, reach 5 ft. or range 20/60 ft. Hit: 5 (1d4 + 3) Piercing damage. 4 Enthralling Panache.Wisdom Saving Throw: DC 12, one creature the pirate can see within 30 feet. Failure: The target has the Charmed condition until the start of the pirate’s next turn.",
+        "damage": [
+          {
+            "dice": "1d4+3",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The pirate makes two Dagger attacks. It can replace one attack with a use of Enthrall- ing Panache. Dagger.Melee or Ranged Attack Roll: +5, reach 5 ft. or range 20/60 ft. Hit: 5 (1d4 + 3) Piercing damage. 4 Enthralling Panache.Wisdom Saving Throw: DC 12, one creature the pirate can see within 30 feet. Failure: The target has the Charmed condition until the start of the pirate’s next turn.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Pirate Medium or Small Humanoid, Neutral AC 14 Initiative +5 (15) HP 33 (6d8 + 6) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 10 +0 +0 Dex 16 +3 Con 12 +1 +5 +1 Int 8 Wis 12 +1 Cha 14 +2 -1 -1 +1 +4 Gear Daggers (6), Leather Armor Senses Passive Perception 11 Languages Common plus one other language CR 1 (XP 200; PB +2) Actions Multiattack. The pirate makes two Dagger attacks. It can replace one attack with a use of Enthralling Panache. Dagger.Melee or Ranged Attack Roll: +5, reach 5 ft. or range 20/60 ft. Hit: 5 (1d4 + 3) Piercing damage. 4 Enthralling Panache.Wisdom Saving Throw: DC 12, one creature the pirate can see within 30 feet. Failure: The target has the Charmed condition until the start of the pirate’s next turn."
+  },
+  "tags": []
+}

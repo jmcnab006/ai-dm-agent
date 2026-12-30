@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 from rich.console import Console
 from state_manager import Character, PartyState
-from ui.render import build_party_renderable
+from ui.render import build_party_renderable, build_inventory_renderable
 from combat_shorthand import expand_inline_combat
 from tools import execute_tool
 import json
@@ -33,9 +33,31 @@ class HudIdentityTests(unittest.TestCase):
         self.assertIn("Race", rendered)
         self.assertIn("Elf", rendered)
         self.assertIn("Lyra Brightblade", rendered)
-        self.assertIn("Dagger (3) [equipped]", rendered)
+        self.assertIn("Dagger (3)", rendered)
         self.assertIn("Potion of Healing", rendered)
-        self.assertIn("Dagger (3) [equipped], Potion of Healing", rendered)
+        self.assertIn("Dagger (3), Potion of Healing", rendered)
+
+    def test_equipped_items_bold_cyan_and_first(self):
+        from state_manager import InventoryItem
+        items = [
+            InventoryItem(name="Rope"),
+            InventoryItem(name="Shield", equipped=True),
+            InventoryItem(name="Potion of Healing"),
+            InventoryItem(name="Dagger", quantity=2, equipped=True),
+        ]
+        original_names = [item.name for item in items]
+        rendered = build_inventory_renderable(items)
+        self.assertEqual(str(rendered), "Shield, Dagger (2), Rope, Potion of Healing")
+        self.assertEqual([item.name for item in items], original_names)
+        spans = [(str(rendered)[span.start:span.end], span.style) for span in rendered.spans]
+        self.assertEqual(spans, [("Shield", "bold cyan"), ("Dagger (2)", "bold cyan")])
+
+    def test_inventory_empty_and_literal_brackets(self):
+        from state_manager import InventoryItem
+        self.assertEqual(str(build_inventory_renderable([])), "—")
+        text = build_inventory_renderable([InventoryItem(name="Odd [blue] relic", equipped=True)])
+        self.assertEqual(str(text), "Odd [blue] relic")
+        self.assertEqual(text.spans[0].style, "bold cyan")
 
     def test_short_name_remains_tool_identity(self):
         result = json.loads(execute_tool("update_hp", {

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "divine_favor",
+  "name": "Divine Favor",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Transmutation",
+  "classes": [
+    "Paladin"
+  ],
+  "ritual": false,
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "1 minute",
+  "concentration": false,
+  "description": "Until the spell ends, your attacks with weapons deal an extra 1d4 Radiant damage on a hit.",
+  "higher_levels": "",
+  "rolls": [
+    "1d4"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 125,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

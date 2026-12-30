@@ -8,3 +8,5 @@ venv/
 data/session_history.json
 *.backup
 *.bak
+# Generated SRD PDF extraction preview (review before installing)
+srd_521_staging/

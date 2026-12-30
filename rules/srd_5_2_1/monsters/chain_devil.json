@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "id": "chain_devil",
+  "name": "Chain Devil",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 272",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 272,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Chain Devil",
+    "size": "Medium",
+    "creature_type": "Fiend (Devil)",
+    "alignment": "Lawful Evil",
+    "ac": 15,
+    "hp": 85,
+    "hit_dice": "10d8 + 40",
+    "ability_scores": {
+      "str": 18,
+      "dex": 15,
+      "con": 18,
+      "int": 11,
+      "wis": 12,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 7,
+      "int": 0,
+      "wis": 4,
+      "cha": 2
+    },
+    "skills": {},
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Infernal; telepathy 120 ft."
+    ],
+    "cr": "8",
+    "proficiency_bonus": 3,
+    "damage_resistances": [
+      "bludgeoning",
+      "cold",
+      "piercing",
+      "slashing"
+    ],
+    "damage_immunities": [
+      "fire",
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "chain",
+        "name": "Chain",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of two chains, and it has the Restrained con- dition until the grapple ends.",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The devil makes two Chain attacks and uses Conjure Infernal Chain.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Chain",
+        "text": "Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of two chains, and it has the Restrained con- dition until the grapple ends.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Conjure Infernal Chain",
+        "text": "The devil conjures a fiery chain to bind a creature.Dexterity Saving Throw: DC 15, one creature the devil can see within 60 feet. Failure: 9 (2d4 + 4) Fire damage, and the target has the Restrained condition until the end of the devil’s next turn, at which point the chain disappears. If the target is Large or smaller, the devil moves the target up to 30 feet straight toward itself. Success: The chain disappears.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Diabolical Restoration",
+        "description": "If the devil dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit",
+        "resolution": "manual"
+      },
+      {
+        "name": "Points somewhere in the Nine Hells",
+        "description": "",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The devil has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [
+      {
+        "text": "Unnerving Gaze.Trigger: A creature the devil can"
+      },
+      {
+        "text": "see starts its turn within 30 feet of the devil and can"
+      },
+      {
+        "text": "see the devil. Response—Wisdom Saving Throw: DC"
+      },
+      {
+        "text": "15, the triggering creature. Failure: The target has the"
+      },
+      {
+        "text": "Frightened condition until the end of its turn. Success:"
+      },
+      {
+        "text": "The target is immune to this devil’s Unnerving Gaze"
+      },
+      {
+        "text": "for 24 hours."
+      },
+      {
+        "text": "Chimera"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Chain Devil Medium Fiend (Devil), Lawful Evil AC 15 Initiative +5 (15) HP 85 (10d8 + 40) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 15 +2 Con 18 +4 +4 +2 +7 Int 11 +0 +0 Wis 12 +1 Cha 14 +2 +4 +2 Resistances Bludgeoning, Cold, Piercing, Slashing Immunities Fire, Poison; Poisoned Senses Darkvision 120 ft. (unimpeded by magical Darkness); Passive Perception 11 Languages Infernal; telepathy 120 ft. CR 8 (XP 3,900; PB +3) Traits Diabolical Restoration. If the devil dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Nine Hells. Magic Resistance. The devil has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The devil makes two Chain attacks and uses Conjure Infernal Chain. Chain. Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14) from one of two chains, and it has the Restrained condition until the grapple ends. Conjure Infernal Chain. The devil conjures a fiery chain to bind a creature.Dexterity Saving Throw: DC 15, one creature the devil can see within 60 feet. Failure: 9 (2d4 + 4) Fire damage, and the target has the Restrained condition until the end of the devil’s next turn, at which point the chain disappears. If the target is Large or smaller, the devil moves the target up to 30 feet straight toward itself. Success: The chain disappears. Reactions Unnerving Gaze.Trigger: A creature the devil can see starts its turn within 30 feet of the devil and can see the devil. Response—Wisdom Saving Throw: DC 15, the triggering creature. Failure: The target has the Frightened condition until the end of its turn. Success: The target is immune to this devil’s Unnerving Gaze for 24 hours. Chimera"
+  },
+  "tags": []
+}

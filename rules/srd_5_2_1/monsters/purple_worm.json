@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "purple_worm",
+  "name": "Purple Worm",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 316",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 316,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Purple Worm",
+    "size": "Gargantuan",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 18,
+    "hp": 247,
+    "hit_dice": "15d20 + 90",
+    "ability_scores": {
+      "str": 28,
+      "dex": 7,
+      "con": 22,
+      "int": 1,
+      "wis": 8,
+      "cha": 4
+    },
+    "saving_throws": {
+      "str": 9,
+      "dex": -2,
+      "con": 11,
+      "int": -5,
+      "wis": 4,
+      "cha": -3
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 50,
+      "burrow": 50
+    },
+    "speed_description": "50 ft., Burrow 50 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      },
+      "tremorsense": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [],
+    "cr": "15",
+    "proficiency_bonus": 5,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The worm makes one Bite attack and one Tail Stinger attack. Bite.Melee Attack Roll:+14, reach 10 ft. Hit: 22 (3d8 + 9) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 19), and it has the Restrained condition until the grapple ends. Tail Stinger.Melee Attack Roll:+14, reach 10 ft. Hit: 16 (2d6 + 9) Piercing damage plus 35 (10d6) Poi- son damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Tunneler",
+        "description": "The worm can burrow through solid rock at half its Burrow Speed and leaves a 10-foot-diameter tunnel in its wake.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Swallow.Strength Saving Throw: DC 19, one Large or"
+      },
+      {
+        "text": "smaller creature Grappled by the worm (it can have up"
+      },
+      {
+        "text": "to three creatures swallowed at a time). Failure: The tar-"
+      },
+      {
+        "text": "get is swallowed by the worm, and the Grappled con-"
+      },
+      {
+        "text": "dition ends. A swallowed creature has the Blinded and"
+      },
+      {
+        "text": "Restrained conditions, has Total Cover against attacks"
+      },
+      {
+        "text": "and other effects outside the worm, and takes 17 (5d6)"
+      },
+      {
+        "text": "Acid damage at the start of each of the worm’s turns."
+      },
+      {
+        "text": "If the worm takes 30 damage or more on a single turn"
+      },
+      {
+        "text": "from a creature inside it, the worm must succeed on a"
+      },
+      {
+        "text": "DC 21 Constitution saving throw at the end of that turn"
+      },
+      {
+        "text": "or regurgitate all swallowed creatures, each of which"
+      },
+      {
+        "text": "falls in a space within 5 feet of the worm and has the"
+      },
+      {
+        "text": "Prone condition. If the worm dies, any swallowed crea-"
+      },
+      {
+        "text": "ture no longer has the Restrained condition and can"
+      },
+      {
+        "text": "escape from the corpse using 20 feet of movement,"
+      },
+      {
+        "text": "exiting Prone."
+      },
+      {
+        "text": "Quasit"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Purple Worm Gargantuan Monstrosity, Unaligned AC 18 Initiative +3 (13) HP 247 (15d20 + 90) Speed 50 ft., Burrow 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 28 +9 Dex 7 Con 22 +6 +9 -2 -2 +11 Int 1 Wis 8 Cha 4 -5 -5 -1 +4 -3 -3 Senses Blindsight 30 ft., Tremorsense 60 ft.; Passive Perception 9 Languages None CR 15 (XP 13,000; PB +5) Traits Tunneler. The worm can burrow through solid rock at half its Burrow Speed and leaves a 10-foot-diameter tunnel in its wake. Actions Multiattack. The worm makes one Bite attack and one Tail Stinger attack. Bite.Melee Attack Roll:+14, reach 10 ft. Hit: 22 (3d8 + 9) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 19), and it has the Restrained condition until the grapple ends. Tail Stinger.Melee Attack Roll:+14, reach 10 ft. Hit: 16 (2d6 + 9) Piercing damage plus 35 (10d6) Poison damage. Bonus Actions Swallow.Strength Saving Throw: DC 19, one Large or smaller creature Grappled by the worm (it can have up to three creatures swallowed at a time). Failure: The target is swallowed by the worm, and the Grappled condition ends. A swallowed creature has the Blinded and Restrained conditions, has Total Cover against attacks and other effects outside the worm, and takes 17 (5d6) Acid damage at the start of each of the worm’s turns. If the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a DC 21 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, each of which falls in a space within 5 feet of the worm and has the Prone condition. If the worm dies, any swallowed creature no longer has the Restrained condition and can escape from the corpse using 20 feet of movement, exiting Prone. Quasit"
+  },
+  "tags": []
+}

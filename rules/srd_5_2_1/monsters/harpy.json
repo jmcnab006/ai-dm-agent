@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "harpy",
+  "name": "Harpy",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 297",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 297,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Harpy",
+    "size": "Medium",
+    "creature_type": "Monstrosity",
+    "alignment": "Chaotic Evil",
+    "ac": 11,
+    "hp": 38,
+    "hit_dice": "7d8 + 7",
+    "ability_scores": {
+      "str": 12,
+      "dex": 13,
+      "con": 12,
+      "int": 7,
+      "wis": 10,
+      "cha": 13
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 1,
+      "con": 1,
+      "int": -2,
+      "wis": 0,
+      "cha": 1
+    },
+    "skills": {},
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 20,
+      "fly": 40
+    },
+    "speed_description": "20 ft., Fly 40 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [
+      "Common"
+    ],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 3,
+        "description": "Melee Attack Roll:+3, reach 5 ft. Hit: 6 (2d4 + 1) Slashing damage.",
+        "damage": [
+          {
+            "dice": "2d4+1",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll:+3, reach 5 ft. Hit: 6 (2d4 + 1) Slashing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Luring Song",
+        "text": "The harpy sings a magical melody, which lasts until the harpy’s Concentration ends on it. Wisdom Saving Throw: DC 11, each Humanoid and Giant in a 300-foot Emanation originating from the harpy when the song starts. Failure: The target has the Charmed condition until the song ends and repeats the save at the end of each of its turns. While Charmed, the target has the Incapacitated condition and ignores the Luring",
+        "resolution": "manual"
+      },
+      {
+        "name": "Song of other harpies",
+        "text": "If the target is more than 5 feet from the harpy, the target moves on its turn toward the harpy by the most direct route, trying to get within 5 feet of the harpy. It doesn’t avoid Opportunity Attacks; however, before moving into damaging terrain (such as lava or a pit) and whenever it takes damage from a source other than the harpy, the target repeats the save. Success: The target is immune to this harpy’s Luring Song for 24 hours. Hell Hound",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Harpy Medium Monstrosity, Chaotic Evil AC 11 Initiative +1 (11) HP 38 (7d8 + 7) Speed 20 ft., Fly 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 12 +1 Dex 13 +1 Con 12 +1 +1 +1 +1 Int 7 Wis 10 +0 +0 Cha 13 +1 -2 -2 +1 Senses Passive Perception 10 Languages Common CR 1 (XP 200; PB +2) 7 Actions Claw. Melee Attack Roll:+3, reach 5 ft. Hit: 6 (2d4 + 1) Slashing damage. Luring Song. The harpy sings a magical melody, which lasts until the harpy’s Concentration ends on it. Wisdom Saving Throw: DC 11, each Humanoid and Giant in a 300-foot Emanation originating from the harpy when the song starts. Failure: The target has the Charmed condition until the song ends and repeats the save at the end of each of its turns. While Charmed, the target has the Incapacitated condition and ignores the Luring Song of other harpies. If the target is more than 5 feet from the harpy, the target moves on its turn toward the harpy by the most direct route, trying to get within 5 feet of the harpy. It doesn’t avoid Opportunity Attacks; however, before moving into damaging terrain (such as lava or a pit) and whenever it takes damage from a source other than the harpy, the target repeats the save. Success: The target is immune to this harpy’s Luring Song for 24 hours. Hell Hound"
+  },
+  "tags": []
+}

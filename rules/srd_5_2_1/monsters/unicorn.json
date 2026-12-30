@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "id": "unicorn",
+  "name": "Unicorn",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 334",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 334,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Unicorn",
+    "size": "Large",
+    "creature_type": "Celestial",
+    "alignment": "Lawful Good",
+    "ac": 12,
+    "hp": 97,
+    "hit_dice": "13d10 + 26",
+    "ability_scores": {
+      "str": 18,
+      "dex": 14,
+      "con": 15,
+      "int": 11,
+      "wis": 17,
+      "cha": 16
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 2,
+      "int": 0,
+      "wis": 3,
+      "cha": 3
+    },
+    "skills": {},
+    "initiative_bonus": 8,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 13,
+    "languages": [
+      "Celestial",
+      "Elvish",
+      "Sylvan; telepathy 120 ft."
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "paralyzed",
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "The unicorn makes one Hooves attack and one Radiant Horn attack. Hooves.Melee Attack Roll:+7, reach 5 ft. Hit: 11 (2d6 + 4) Bludgeoning damage. Radiant Horn.Melee Attack Roll:+7, reach 5 ft. Hit: 9 (1d10 + 4) Radiant damage.",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The unicorn makes one Hooves attack and one Radiant Horn attack. Hooves.Melee Attack Roll:+7, reach 5 ft. Hit: 11 (2d6 + 4) Bludgeoning damage. Radiant Horn.Melee Attack Roll:+7, reach 5 ft. Hit: 9 (1d10 + 4) Radiant damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The unicorn casts one of the following spells, requiring no spell components and using Cha- risma as the spellcasting ability (spell save DC 14): At Will: Detect Evil and Good, Druidcraft 1/Day Each: Calm Emotions, Dispel Evil and Good, En- tangle, Pass without Trace, Word of Recall",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Legendary Resistance (3/Day)",
+        "description": "If the unicorn fails a saving throw, it can choose to succeed instead.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The unicorn has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Unicorn’s Blessing (3/Day). The unicorn touches an-"
+      },
+      {
+        "text": "other creature with its horn and casts Cure Wounds"
+      },
+      {
+        "text": "or Lesser Restoration on that creature, using the same"
+      },
+      {
+        "text": "spellcasting ability as Spellcasting."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [
+      {
+        "text": "Legendary Action Uses: 3. Immediately after another"
+      },
+      {
+        "text": "creature’s turn, the unicorn can expend a use to take one"
+      },
+      {
+        "text": "of the following actions. The unicorn regains all expended"
+      },
+      {
+        "text": "uses at the start of each of its turns."
+      },
+      {
+        "text": "Charging Horn. The unicorn moves up to half its Speed"
+      },
+      {
+        "text": "without provoking Opportunity Attacks, and it makes"
+      },
+      {
+        "text": "one Radiant Horn attack."
+      },
+      {
+        "text": "Shimmering Shield. The unicorn targets itself or one"
+      },
+      {
+        "text": "creature it can see within 60 feet of itself. The target"
+      },
+      {
+        "text": "gains 10 (3d6) Temporary Hit Points, and its AC in-"
+      },
+      {
+        "text": "creases by 2 until the end of the unicorn’s next turn."
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "The unicorn can’t take this action again until the start of"
+      },
+      {
+        "text": "its next turn."
+      },
+      {
+        "text": "Vampires"
+      }
+    ],
+    "stat_block_text": "Unicorn Large Celestial, Lawful Good AC 12 Initiative +8 (18) HP 97 (13d10 + 26) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 14 +2 Con 15 +2 +4 +2 +2 Int 11 +0 +0 Wis 17 +3 Cha 16 +3 +3 +3 Immunities Poison;Charmed, Paralyzed, Poisoned Senses Darkvision 60 ft.; Passive Perception 13 Languages Celestial, Elvish, Sylvan; telepathy 120 ft. CR 5 (XP 1,800; PB +3) Traits Legendary Resistance (3/Day). If the unicorn fails a saving throw, it can choose to succeed instead. Magic Resistance. The unicorn has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The unicorn makes one Hooves attack and one Radiant Horn attack. Hooves.Melee Attack Roll:+7, reach 5 ft. Hit: 11 (2d6 + 4) Bludgeoning damage. Radiant Horn.Melee Attack Roll:+7, reach 5 ft. Hit: 9 (1d10 + 4) Radiant damage. Spellcasting. The unicorn casts one of the following spells, requiring no spell components and using Charisma as the spellcasting ability (spell save DC 14): At Will: Detect Evil and Good, Druidcraft 1/Day Each: Calm Emotions, Dispel Evil and Good, Entangle, Pass without Trace, Word of Recall Bonus Actions Unicorn’s Blessing (3/Day). The unicorn touches another creature with its horn and casts Cure Wounds or Lesser Restoration on that creature, using the same spellcasting ability as Spellcasting. Legendary Actions Legendary Action Uses: 3. Immediately after another creature’s turn, the unicorn can expend a use to take one of the following actions. The unicorn regains all expended uses at the start of each of its turns. Charging Horn. The unicorn moves up to half its Speed without provoking Opportunity Attacks, and it makes one Radiant Horn attack. Shimmering Shield. The unicorn targets itself or one creature it can see within 60 feet of itself. The target gains 10 (3d6) Temporary Hit Points, and its AC increases by 2 until the end of the unicorn’s next turn. 4 The unicorn can’t take this action again until the start of its next turn. Vampires"
+  },
+  "tags": []
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "rust_monster",
+  "name": "Rust Monster",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 320",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 320,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Rust Monster",
+    "size": "Medium",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 14,
+    "hp": 33,
+    "hit_dice": "6d8 + 6",
+    "ability_scores": {
+      "str": 13,
+      "dex": 12,
+      "con": 13,
+      "int": 2,
+      "wis": 13,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 1,
+      "con": 1,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {},
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 11,
+    "languages": [],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "melee",
+        "attack_bonus": 3,
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d8+1",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The rust monster makes one Bite attack and uses Antennae twice.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Antennae",
+        "text": "The rust monster targets one nonmagical metal object—armor or a weapon—worn or carried by a creature within 5 feet of itself.Dexterity Saving Throw: DC 11, the creature with the object. Failure: The object takes a -1 penalty to the AC it offers (ar- mor) or to its attack rolls (weapon). Armor is destroyed if the penalty reduces its AC to 10, and a weapon is destroyed if its penalty reaches -5. The penalty can be removed by casting the Mending spell on the armor or weapon.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Destroy Metal",
+        "text": "The rust monster touches a nonmagi- cal metal object within 5 feet of itself that isn’t being worn or carried. The touch destroys a 1-foot Cube of the object.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Iron Scent",
+        "description": "The rust monster can pinpoint the location of ferrous metal within 30 feet of itself.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [
+      {
+        "text": "Reflexive Antennae. Trigger: An attack roll hits the rust"
+      },
+      {
+        "text": "monster. Response: The rust monster uses Antennae."
+      },
+      {
+        "text": "Sahuagin"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Rust Monster Medium Monstrosity, Unaligned AC 14 Initiative +1 (11) HP 33 (6d8 + 6) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 13 +1 Dex12 +1 Con 13 +1 +1 +1 +1 Int 2 Wis 13 +1 Cha 6 -4 -4 +1 -2 -2 Senses Darkvision 60 ft.; Passive Perception 11 Languages None CR 1/2 (XP 100; PB +2) Traits Iron Scent. The rust monster can pinpoint the location of ferrous metal within 30 feet of itself. Actions Multiattack. The rust monster makes one Bite attack and uses Antennae twice. Bite. Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Piercing damage. Antennae. The rust monster targets one nonmagical metal object—armor or a weapon—worn or carried by a creature within 5 feet of itself.Dexterity Saving Throw: DC 11, the creature with the object. Failure: The object takes a -1 penalty to the AC it offers (armor) or to its attack rolls (weapon). Armor is destroyed if the penalty reduces its AC to 10, and a weapon is destroyed if its penalty reaches -5. The penalty can be removed by casting the Mending spell on the armor or weapon. Destroy Metal. The rust monster touches a nonmagical metal object within 5 feet of itself that isn’t being worn or carried. The touch destroys a 1-foot Cube of the object. Reactions Reflexive Antennae. Trigger: An attack roll hits the rust monster. Response: The rust monster uses Antennae. Sahuagin"
+  },
+  "tags": []
+}

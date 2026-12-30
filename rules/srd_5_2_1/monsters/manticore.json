@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "manticore",
+  "name": "Manticore",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 306",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 306,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Manticore",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Lawful Evil",
+    "ac": 14,
+    "hp": 68,
+    "hit_dice": "8d10 + 24",
+    "ability_scores": {
+      "str": 17,
+      "dex": 16,
+      "con": 17,
+      "int": 7,
+      "wis": 12,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 3,
+      "con": 3,
+      "int": -2,
+      "wis": 1,
+      "cha": -1
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30,
+      "fly": 50
+    },
+    "speed_description": "30 ft., Fly 50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 11,
+    "languages": [
+      "Common"
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rend",
+        "name": "Rend",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage.",
+        "damage": [
+          {
+            "dice": "1d8+3",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "tail_spike",
+        "name": "Tail Spike",
+        "kind": "ranged",
+        "attack_bonus": 5,
+        "description": "Ranged Attack Roll: +5, range 100/200 ft. Hit: 7 (1d8 + 3) Piercing damage. Marilith",
+        "damage": [
+          {
+            "dice": "1d8+3",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The manticore makes three attacks, using Rend or Tail Spike in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Tail Spike",
+        "text": "Ranged Attack Roll: +5, range 100/200 ft. Hit: 7 (1d8 + 3) Piercing damage. Marilith",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Manticore Large Monstrosity, Lawful Evil AC 14 Initiative +3 (13) HP 68 (8d10 + 24) Speed 30 ft., Fly 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 16 +3 Con 17 +3 +3 +3 +3 Int 7 Wis 12 +1 Cha 8 -2 -2 +1 -1 -1 Senses Darkvision 60 ft.; Passive Perception 11 Languages Common CR 3 (XP 700; PB +2) Actions Multiattack. The manticore makes three attacks, using Rend or Tail Spike in any combination. Rend. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage. Tail Spike. Ranged Attack Roll: +5, range 100/200 ft. Hit: 7 (1d8 + 3) Piercing damage. Marilith"
+  },
+  "tags": []
+}

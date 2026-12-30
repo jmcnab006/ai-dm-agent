@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "xorn",
+  "name": "Xorn",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 343",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 343,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Xorn",
+    "size": "Medium",
+    "creature_type": "Elemental",
+    "alignment": "Neutral",
+    "ac": 19,
+    "hp": 84,
+    "hit_dice": "8d8 + 48",
+    "ability_scores": {
+      "str": 17,
+      "dex": 10,
+      "con": 22,
+      "int": 11,
+      "wis": 10,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 0,
+      "con": 6,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 6,
+      "stealth": 6
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 20,
+      "burrow": 20
+    },
+    "speed_description": "20 ft., Burrow 20 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      },
+      "tremorsense": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Primordial (Terran)"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "paralyzed",
+      "petrified",
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit:17 (4d6 + 3) Piercing damage.",
+        "damage": [
+          {
+            "dice": "4d6+3",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage.",
+        "damage": [
+          {
+            "dice": "1d10+3",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The xorn makes one Bite attack and three Claw attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +6, reach 5 ft. Hit:17 (4d6 + 3) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Earth Glide",
+        "description": "The xorn can burrow through nonmagical, unworked earth and stone. While doing so, the xorn doesn’t disturb the material it moves through.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Treasure Sense",
+        "description": "The xorn can pinpoint the location of precious metals and stones within 60 feet of itself.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Charge. The xorn moves up to its Speed or Burrow"
+      },
+      {
+        "text": "Speed straight toward an enemy it can sense."
+      },
+      {
+        "text": "Zombies"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Xorn Medium Elemental, Neutral AC 19 Initiative +0 (10) HP 84 (8d8 + 48) Speed 20 ft., Burrow 20 ft. 3 MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 10 +0 +0 Con22 +6 +3 +6 Int 11 +0 +0 Wis 10 +0 +0 Cha 11 +0 +0 Skills Perception +6, Stealth +6 Immunities Poison; Paralyzed, Petrified, Poisoned Senses Darkvision 60 ft., Tremorsense 60 ft.; Passive Perception 16 Languages Primordial (Terran) CR 5 (XP 1,800; PB +3) Traits Earth Glide. The xorn can burrow through nonmagical, unworked earth and stone. While doing so, the xorn doesn’t disturb the material it moves through. Treasure Sense. The xorn can pinpoint the location of precious metals and stones within 60 feet of itself. Actions Multiattack. The xorn makes one Bite attack and three Claw attacks. Bite. Melee Attack Roll: +6, reach 5 ft. Hit:17 (4d6 + 3) Piercing damage. Claw. Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage. Bonus Actions Charge. The xorn moves up to its Speed or Burrow Speed straight toward an enemy it can sense. Zombies"
+  },
+  "tags": []
+}

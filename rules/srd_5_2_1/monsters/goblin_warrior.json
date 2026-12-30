@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "goblin_warrior",
+  "name": "Goblin Warrior",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 290",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 290,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Goblin Warrior",
+    "size": "Small",
+    "creature_type": "Fey (Goblinoid)",
+    "alignment": "Chaotic Neutral",
+    "ac": 15,
+    "hp": 10,
+    "hit_dice": "3d6",
+    "ability_scores": {
+      "str": 8,
+      "dex": 15,
+      "con": 10,
+      "int": 10,
+      "wis": 8,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 2,
+      "con": 0,
+      "int": 0,
+      "wis": -1,
+      "cha": -1
+    },
+    "skills": {
+      "stealth": 6
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 9,
+    "languages": [
+      "Common",
+      "Goblin"
+    ],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Scimitar",
+        "text": "Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage, plus 2 (1d4) Slashing damage if the attack roll had Advantage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Shortbow",
+        "text": "Ranged Attack Roll:+4, range 80/320 ft. Hit: 5 (1d6 + 2) Piercing damage, plus 2 (1d4) Piercing damage if the attack roll had Advantage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Nimble Escape. The goblin takes the Disengage or"
+      },
+      {
+        "text": "Hide action."
+      },
+      {
+        "text": "0"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Goblin Warrior Small Fey (Goblinoid), Chaotic Neutral AC 15 Initiative +2 (12) HP 10 (3d6) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 8 Dex 15 +2 Con 10 +0 +0 -1 -1 +2 Int 10 +0 +0 Wis 8 Cha 8 -1 -1 -1 -1 Skills Stealth +6 Gear Leather Armor, Scimitar, Shield, Shortbow Senses Darkvision 60 ft.; Passive Perception 9 Languages Common, Goblin CR 1/4 (XP 50; PB +2) Actions Scimitar. Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage, plus 2 (1d4) Slashing damage if the attack roll had Advantage. Shortbow. Ranged Attack Roll:+4, range 80/320 ft. Hit: 5 (1d6 + 2) Piercing damage, plus 2 (1d4) Piercing damage if the attack roll had Advantage. Bonus Actions Nimble Escape. The goblin takes the Disengage or Hide action. 0"
+  },
+  "tags": []
+}

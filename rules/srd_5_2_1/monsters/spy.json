@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "spy",
+  "name": "Spy",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 329",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 329,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Spy",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 12,
+    "hp": 27,
+    "hit_dice": "6d8",
+    "ability_scores": {
+      "str": 10,
+      "dex": 15,
+      "con": 10,
+      "int": 12,
+      "wis": 14,
+      "cha": 16
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 2,
+      "con": 0,
+      "int": 1,
+      "wis": 2,
+      "cha": 3
+    },
+    "skills": {
+      "deception": 5,
+      "insight": 4,
+      "investigation": 5
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {},
+    "passive_perception": 16,
+    "languages": [
+      "Common plus one other language"
+    ],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Shortsword",
+        "text": "Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 7 (2d6) Poison damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Hand Crossbow",
+        "text": "Ranged Attack Roll:+4, range 30/120 ft. Hit: 5 (1d6 + 2) Piercing damage plus 7 (2d6) Poi- son damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Cunning Action. The spy takes the Dash, Disengage, or"
+      },
+      {
+        "text": "Hide action."
+      },
+      {
+        "text": "Stirge"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Spy Medium or Small Humanoid, Neutral AC 12 Initiative +4 (14) HP 27 (6d8) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 10 +0 +0 Dex 15 +2 Con 10 +0 +0 +2 Int 12 +1 Wis 14 +2 Cha 16 +3 +1 +2 +3 Skills Deception +5, Insight +4, Investigation +5, Perception +6, Sleight of Hand +4, Stealth +6 Gear Hand Crossbow, Shortsword, Thieves’ Tools Senses Passive Perception 16 Languages Common plus one other language CR 1 (XP 200; PB +2) Actions Shortsword. Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 7 (2d6) Poison damage. Hand Crossbow. Ranged Attack Roll:+4, range 30/120 ft. Hit: 5 (1d6 + 2) Piercing damage plus 7 (2d6) Poison damage. Bonus Actions Cunning Action. The spy takes the Dash, Disengage, or Hide action. Stirge"
+  },
+  "tags": []
+}

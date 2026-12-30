@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "rakshasa",
+  "name": "Rakshasa",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 317",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 317,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Rakshasa",
+    "size": "Medium",
+    "creature_type": "Fiend",
+    "alignment": "Lawful Evil",
+    "ac": 17,
+    "hp": 221,
+    "hit_dice": "26d8 + 104",
+    "ability_scores": {
+      "str": 14,
+      "dex": 17,
+      "con": 18,
+      "int": 13,
+      "wis": 16,
+      "cha": 20
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 3,
+      "con": 4,
+      "int": 1,
+      "wis": 3,
+      "cha": 5
+    },
+    "skills": {
+      "deception": 10,
+      "insight": 8,
+      "perception": 8
+    },
+    "initiative_bonus": 8,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 18,
+    "languages": [
+      "Common",
+      "Infernal"
+    ],
+    "cr": "13",
+    "proficiency_bonus": 5,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "charmed",
+      "frightened"
+    ],
+    "damage_vulnerabilities": [
+      "piercing damage from weapons wielded by"
+    ],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The rakshasa makes three Cursed Touch attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Cursed Touch",
+        "text": "Melee Attack Roll: +10, reach 5 ft. Hit: 12 (2d6 + 5) Slashing damage plus 19 (3d12) Necrotic damage. If the target is a creature, it is cursed. While cursed, the target gains no benefit from finishing a Short or Long Rest. Baleful Command (Recharge 5–6).Wisdom Saving Throw: DC 18, each enemy in a 30-foot Emanation orig- inating from the rakshasa. Failure: 28 (8d6) Psychic dam- age, and the target has the Frightened and Incapacitated conditions until the start of the rakshasa’s next turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The rakshasa casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 18): At Will: Detect Magic, Detect Thoughts, Disguise Self, Mage Hand, Minor Illusion 1/Day Each: Fly, Invisibility, Major Image, Plane Shift Red Dragons",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Greater Magic Resistance",
+        "description": "The rakshasa automatically succeeds on saving throws against spells and other magical effects, and the attack rolls of spells automatically miss it. Without the rakshasa’s permission, no spell can observe the rakshasa remotely or detect its thoughts, creature type, or alignment.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Fiendish Restoration",
+        "description": "If the rakshasa dies outside the Nine Hells, its body turns to ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Nine Hells.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Rakshasa Medium Fiend, Lawful Evil AC 17 Initiative +8 (18) HP 221 (26d8 + 104) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 14 +2 Dex 17 +3 Con 18 +4 +2 +3 +4 Int 13 +1 Wis 16 +3 Cha 20 +5 +1 +3 +5 Skills Deception +10, Insight +8, Perception +8 Vulnerabilities Piercing damage from weapons wielded by creatures under the effect of a Bless spell Immunities Charmed, Frightened Senses Truesight 60 ft.; Passive Perception 18 Languages Common, Infernal CR 13 (XP 10,000; PB +5) Traits Greater Magic Resistance. The rakshasa automatically succeeds on saving throws against spells and other magical effects, and the attack rolls of spells automatically miss it. Without the rakshasa’s permission, no spell can observe the rakshasa remotely or detect its thoughts, creature type, or alignment. Fiendish Restoration. If the rakshasa dies outside the Nine Hells, its body turns to ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Nine Hells. Actions Multiattack. The rakshasa makes three Cursed Touch attacks. Cursed Touch. Melee Attack Roll: +10, reach 5 ft. Hit: 12 (2d6 + 5) Slashing damage plus 19 (3d12) Necrotic damage. If the target is a creature, it is cursed. While cursed, the target gains no benefit from finishing a Short or Long Rest. Baleful Command (Recharge 5–6).Wisdom Saving Throw: DC 18, each enemy in a 30-foot Emanation originating from the rakshasa. Failure: 28 (8d6) Psychic damage, and the target has the Frightened and Incapacitated conditions until the start of the rakshasa’s next turn. Spellcasting. The rakshasa casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 18): At Will: Detect Magic, Detect Thoughts, Disguise Self, Mage Hand, Minor Illusion 1/Day Each: Fly, Invisibility, Major Image, Plane Shift Red Dragons"
+  },
+  "tags": []
+}

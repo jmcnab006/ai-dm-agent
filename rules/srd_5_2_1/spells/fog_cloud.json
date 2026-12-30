@@ -1,12 +1,47 @@
 {
+  "schema_version": 1,
   "id": "fog_cloud",
   "name": "Fog Cloud",
+  "ruleset": "srd_5_2_1",
   "level": 1,
+  "school": "Conjuration",
+  "classes": [
+    "Druid",
+    "Ranger",
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 1 hour",
+  "concentration": true,
+  "description": "You create a 20-foot-radius Sphere of fog centered on a point within range. The Sphere is Heavily Obscured. It lasts for the duration or until a strong wind (such as one created by Gust of Wind) disperses it.\n\nUsing a Higher-Level Spell Slot. The fog’s radius increases by 20 feet for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The fog’s radius increases by 20 feet for each spell slot level above 1.",
+  "rolls": [],
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 133,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

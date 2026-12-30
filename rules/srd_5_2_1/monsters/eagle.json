@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "eagle",
+  "name": "Eagle",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 348",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 348,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Eagle",
+    "size": "Small",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 4,
+    "hit_dice": "1d6 + 1",
+    "ability_scores": {
+      "str": 6,
+      "dex": 15,
+      "con": 12,
+      "int": 2,
+      "wis": 14,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": -2,
+      "dex": 2,
+      "con": 1,
+      "int": -4,
+      "wis": 2,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 6
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 10,
+      "fly": 60
+    },
+    "speed_description": "10 ft., Fly 60 ft.",
+    "senses": {},
+    "passive_perception": 16,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Eagle Small Beast, Unaligned AC 12 Initiative +2 (12) HP 4 (1d6 + 1) Speed 10 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 6 Dex 15 +2 Con 12 +1 -2 -2 +2 +1 Int 2 Wis 14 +2 Cha 7 -4 -4 +2 -2 -2 Skills Perception +6 Senses Passive Perception 16 Languages None CR 0 (XP 10; PB +2) Actions Talons.Melee Attack Roll: +4, reach 5 feet. Hit: 4 (1d4 + 2) Slashing damage."
+  },
+  "tags": []
+}

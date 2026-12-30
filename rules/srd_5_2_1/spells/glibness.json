@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "glibness",
+  "name": "Glibness",
+  "ruleset": "srd_5_2_1",
+  "level": 8,
+  "school": "Enchantment",
+  "classes": [
+    "Bard",
+    "Warlock"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "V",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "1 hour",
+  "concentration": false,
+  "description": "Until the spell ends, when you make a Charisma check, you can replace the number you roll with a 15. Additionally, no matter what you say, magic that would determine if you are telling the truth indicates that you are being truthful.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 136,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

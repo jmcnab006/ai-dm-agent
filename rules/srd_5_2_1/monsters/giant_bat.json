@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "giant_bat",
+  "name": "Giant Bat",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 349",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 349,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Bat",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 22,
+    "hit_dice": "4d10",
+    "ability_scores": {
+      "str": 15,
+      "dex": 16,
+      "con": 11,
+      "int": 2,
+      "wis": 12,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 3,
+      "con": 0,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 10,
+      "fly": 60
+    },
+    "speed_description": "10 ft., Fly 60 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 11,
+    "languages": [],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Bat Large Beast, Unaligned AC 13 Initiative +3 (13) HP 22 (4d10) Speed 10 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 16 +3 Con 11 +0 +0 +2 +3 Int 2 Wis 12 +1 Cha 6 -4 -4 +1 -2 -2 Senses Blindsight 120 ft.; Passive Perception 11 Languages None CR 1/4 (XP 50; PB +2) Actions Bite.Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage."
+  },
+  "tags": []
+}

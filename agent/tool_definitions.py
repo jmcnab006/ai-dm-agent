@@ -116,6 +116,23 @@ TOOL_DEFINITIONS = [
     {
         "type": "function",
         "function": {
+            "name": "modify_ac",
+            "description": "Set or adjust character AC for spells and DM adjudication. Supply exactly one of ac (absolute) or delta (signed). Equipment with JSON catalog ac_bonus is updated automatically by item_action; never double-apply it.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "character_name": {"type": "string"},
+                    "ac": {"type": "integer", "minimum": 0, "maximum": 100},
+                    "delta": {"type": "integer", "minimum": -100, "maximum": 100},
+                },
+                "required": ["character_name"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "modify_inventory",
             "description": "PERSIST a character's inventory change when an item is picked up, gifted, looted, purchased, dropped, transferred or consumed. Use add/remove/use and actual quantities before narrating completion. For transfers call once for each character. Do not call for merely seeing an item. Player-declared homebrew items are accepted.",
             "parameters": {

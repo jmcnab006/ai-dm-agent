@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "jackal",
+  "name": "Jackal",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 356",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 356,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Jackal",
+    "size": "Small",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 3,
+    "hit_dice": "1d6",
+    "ability_scores": {
+      "str": 8,
+      "dex": 15,
+      "con": 11,
+      "int": 3,
+      "wis": 12,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 2,
+      "con": 0,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 5,
+      "stealth": 4
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 90
+      }
+    },
+    "passive_perception": 15,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Jackal Small Beast, Unaligned AC 12 Initiative +2 (12) HP 3 (1d6) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 8 Dex 15 +2 Con 11 +0 +0 -1 -1 +2 Int 3 Wis 12 +1 Cha 6 -4 -4 +1 -2 -2 Skills Perception +5, Stealth +4 Senses Darkvision 90 ft.;Passive Perception 15 Languages None CR 0 (XP 10; PB +2) Actions Bite.Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 – 1) Piercing damage."
+  },
+  "tags": []
+}

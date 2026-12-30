@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "chimera",
+  "name": "Chimera",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 273",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 273,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Chimera",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Chaotic Evil",
+    "ac": 14,
+    "hp": 114,
+    "hit_dice": "12d10 + 48",
+    "ability_scores": {
+      "str": 19,
+      "dex": 11,
+      "con": 19,
+      "int": 3,
+      "wis": 14,
+      "cha": 10
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 0,
+      "con": 4,
+      "int": -4,
+      "wis": 2,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 8
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 18,
+    "languages": [
+      "Understands Draconic but can’t speak"
+    ],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "The chimera makes one Ram attack, one Bite attack, and one Claw attack. It can replace the Claw attack with a use of Fire Breath if available. Bite.Melee Attack Roll: +7, reach 5 ft. Hit: 11 (2d6 + 4) Piercing damage, or 18 (4d6 + 4) Piercing damage if the chimera had Advantage on the attack roll. Claw.Melee Attack Roll: +7, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage. Ram.Melee Attack Roll: +7, reach 5 ft. Hit: 10 (1d12 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition. Fire Breath (Recharge 5–6). Dexterity Saving Throw: DC 15, each creature in a 15-foot Cone. Failure: 31 (7d8) Fire damage. Success: Half damage. Chuul",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The chimera makes one Ram attack, one Bite attack, and one Claw attack. It can replace the Claw attack with a use of Fire Breath if available. Bite.Melee Attack Roll: +7, reach 5 ft. Hit: 11 (2d6 + 4) Piercing damage, or 18 (4d6 + 4) Piercing damage if the chimera had Advantage on the attack roll. Claw.Melee Attack Roll: +7, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage. Ram.Melee Attack Roll: +7, reach 5 ft. Hit: 10 (1d12 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition. Fire Breath (Recharge 5–6). Dexterity Saving Throw: DC 15, each creature in a 15-foot Cone. Failure: 31 (7d8) Fire damage. Success: Half damage. Chuul",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Chimera Large Monstrosity, Chaotic Evil AC 14 Initiative +0 (10) HP 114 (12d10 + 48) Speed 30 ft., Fly 60 ft. 3 MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 11 +0 +0 Con 19 +4 +4 +4 Int 3 Wis 14 +2 Cha 10 +0 +0 -4 -4 +2 Skills Perception +8 Senses Darkvision 60 ft.; Passive Perception 18 Languages Understands Draconic but can’t speak CR 6 (XP 2,300; PB +3) Actions Multiattack. The chimera makes one Ram attack, one Bite attack, and one Claw attack. It can replace the Claw attack with a use of Fire Breath if available. Bite.Melee Attack Roll: +7, reach 5 ft. Hit: 11 (2d6 + 4) Piercing damage, or 18 (4d6 + 4) Piercing damage if the chimera had Advantage on the attack roll. Claw.Melee Attack Roll: +7, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage. Ram.Melee Attack Roll: +7, reach 5 ft. Hit: 10 (1d12 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition. Fire Breath (Recharge 5–6). Dexterity Saving Throw: DC 15, each creature in a 15-foot Cone. Failure: 31 (7d8) Fire damage. Success: Half damage. Chuul"
+  },
+  "tags": []
+}

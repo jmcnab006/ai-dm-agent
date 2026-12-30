@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "shadow",
+  "name": "Shadow",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 322",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 322,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Shadow",
+    "size": "Medium",
+    "creature_type": "Undead",
+    "alignment": "Chaotic Evil",
+    "ac": 12,
+    "hp": 27,
+    "hit_dice": "5d8 + 5",
+    "ability_scores": {
+      "str": 6,
+      "dex": 14,
+      "con": 13,
+      "int": 6,
+      "wis": 10,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": -2,
+      "dex": 2,
+      "con": 1,
+      "int": -2,
+      "wis": 0,
+      "cha": -1
+    },
+    "skills": {
+      "stealth": 6
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "acid",
+      "cold",
+      "fire",
+      "lightning",
+      "thunder"
+    ],
+    "damage_immunities": [
+      "necrotic",
+      "poison"
+    ],
+    "damage_vulnerabilities": [
+      "radiant"
+    ],
+    "condition_immunities": [
+      "exhaustion",
+      "frightened"
+    ],
+    "attacks": [
+      {
+        "id": "draining_swipe",
+        "name": "Draining Swipe",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Necrotic damage, and the target’s Strength score decreases by 1d4. The target dies if this reduces that score to 0. If a Humanoid is slain by this attack, a Shadow rises from the corpse 1d4 hours later.",
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "damage_type": "necrotic"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Draining Swipe",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Necrotic damage, and the target’s Strength score decreases by 1d4. The target dies if this reduces that score to 0. If a Humanoid is slain by this attack, a Shadow rises from the corpse 1d4 hours later.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amorphous",
+        "description": "The shadow can move through a space as narrow as 1 inch without expending extra movement to do so.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Sunlight Weakness",
+        "description": "While in sunlight, the shadow has",
+        "resolution": "manual"
+      },
+      {
+        "name": "Disadvantage on D20 Tests",
+        "description": "",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Shadow Stealth. While in Dim Light or Darkness, the"
+      },
+      {
+        "text": "shadow takes the Hide action."
+      },
+      {
+        "text": "Shambling Mound"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Shadow Medium Undead, Chaotic Evil AC 12 Initiative +2 (12) HP 27 (5d8 + 5) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 6 Dex 14 +2 Con 13 +1 -2 -2 +2 +1 Int 6 Wis 10 +0 +0 Cha 8 -2 -2 -1 -1 Skills Stealth +6 Vulnerabilities Radiant Resistances Acid, Cold, Fire, Lightning, Thunder Immunities Necrotic, Poison; Exhaustion, Frightened, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, Unconscious Senses Darkvision 60 ft.; Passive Perception 10 Languages None CR 1/2 (XP 100; PB +2) Traits Amorphous. The shadow can move through a space as narrow as 1 inch without expending extra movement to do so. Sunlight Weakness. While in sunlight, the shadow has Disadvantage on D20 Tests. Actions Draining Swipe. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Necrotic damage, and the target’s Strength score decreases by 1d4. The target dies if this reduces that score to 0. If a Humanoid is slain by this attack, a Shadow rises from the corpse 1d4 hours later. Bonus Actions Shadow Stealth. While in Dim Light or Darkness, the shadow takes the Hide action. Shambling Mound"
+  },
+  "tags": []
+}

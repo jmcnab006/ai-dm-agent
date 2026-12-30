@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "identify",
+  "name": "Identify",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Divination",
+  "classes": [
+    "Bard",
+    "Wizard"
+  ],
+  "ritual": true,
+  "casting_time": "1 minute or Ritual",
+  "range": "Touch",
+  "components": "V, S, M (a pearl worth 100+ GP)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a pearl worth 100+ GP"
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "You touch an object throughout the spell’s casting. If the object is a magic item or some other magical object, you learn its properties and how to use them, whether it requires Attunement, and how many charges it has, if any. You learn whether any ongoing spells are affecting the item and what they are. If the item was created by a spell, you learn that spell’s name. If you instead touch a creature throughout the casting, you learn which ongoing spells, if any, are currently affecting it.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 142,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

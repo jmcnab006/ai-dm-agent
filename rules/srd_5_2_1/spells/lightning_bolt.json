@@ -1,16 +1,33 @@
 {
+  "schema_version": 1,
   "id": "lightning_bolt",
   "name": "Lightning Bolt",
+  "ruleset": "srd_5_2_1",
   "level": 3,
-  "casting_time": "action",
-  "resolution": "effects",
-  "targeting": {
-    "shape": "100-foot line, 5 feet wide",
-    "range_feet": 0,
-    "requires_dm_target_validation": true
+  "school": "Evocation",
+  "classes": [
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "V, S, M (a bit of fur and a crystal rod)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a bit of fur and a crystal rod"
   },
-  "upcast": "DM adjudication: 1d6 per slot level",
-  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication.",
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "A stroke of lightning forming a 100-foot-long, 5-foot-wide Line blasts out from you in a direction you choose. Each creature in the Line makes a Dexterity saving throw, taking 8d6 Lightning damage on a failed save or half as much damage on a successful one.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 3.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 3.",
+  "rolls": [
+    "8d6",
+    "1d6"
+  ],
+  "resolution": "effects",
   "effects": [
     {
       "op": "set_damage",
@@ -42,5 +59,22 @@
     "saving_throw": "dex",
     "damage_type": "lightning",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 144,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "upcast": "DM adjudication: 1d6 per slot level",
+  "targeting": {
+    "shape": "100-foot line, 5 feet wide",
+    "range_feet": 0,
+    "requires_dm_target_validation": true
+  },
+  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication."
 }

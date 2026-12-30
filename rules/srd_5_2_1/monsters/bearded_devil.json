@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "bearded_devil",
+  "name": "Bearded Devil",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 262",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 262,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Bearded Devil",
+    "size": "Medium",
+    "creature_type": "Fiend (Devil)",
+    "alignment": "Lawful Evil",
+    "ac": 13,
+    "hp": 58,
+    "hit_dice": "9d8 + 18",
+    "ability_scores": {
+      "str": 16,
+      "dex": 15,
+      "con": 15,
+      "int": 9,
+      "wis": 11,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": 2,
+      "con": 4,
+      "int": -1,
+      "wis": 0,
+      "cha": 4
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Infernal; telepathy 120 ft."
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "cold"
+    ],
+    "damage_immunities": [
+      "fire",
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "frightened",
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "beard",
+        "name": "Beard",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage, and the target has the Poisoned condition until the start of the devil’s next turn. Until this poison ends, the target can’t regain Hit Points. Infernal Glaive.Melee Attack Roll: +5, reach 10 ft. Hit: 8 (1d10 + 3) Slashing damage. If the target is a crea- ture and doesn’t already have an infernal wound, it is subjected to the following effect. Constitution Saving Throw: DC 12. Failure: The target receives an infernal wound. While wounded, the target loses 5 (1d10) Hit",
+        "damage": [
+          {
+            "dice": "1d8+3",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The devil makes one Beard attack and one Infernal Glaive attack.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Beard",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage, and the target has the Poisoned condition until the start of the devil’s next turn. Until this poison ends, the target can’t regain Hit Points. Infernal Glaive.Melee Attack Roll: +5, reach 10 ft. Hit: 8 (1d10 + 3) Slashing damage. If the target is a crea- ture and doesn’t already have an infernal wound, it is subjected to the following effect. Constitution Saving Throw: DC 12. Failure: The target receives an infernal wound. While wounded, the target loses 5 (1d10) Hit",
+        "resolution": "manual"
+      },
+      {
+        "name": "Points at the start of each of its turns",
+        "text": "The wound closes after 1 minute, after a spell restores Hit Points to the target, or after the target or a creature within 5 feet of it takes an action to stanch the wound, doing so by suc- ceeding on a DC 12 Wisdom (Medicine) check. Behir",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The devil has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Bearded Devil Medium Fiend (Devil), Lawful Evil AC 13 Initiative +2 (12) HP 58 (9d8 + 18) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 15 +2 Con 15 +2 +5 +2 +4 Int 9 Wis 11 +0 +0 Cha 14 +2 -1 -1 +4 Resistances Cold Immunities Fire, Poison; Frightened, Poisoned Senses Darkvision 120 ft. (unimpeded by magical Darkness); Passive Perception 10 Languages Infernal; telepathy 120 ft. CR 3 (XP 700; PB +2) Traits Magic Resistance. The devil has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The devil makes one Beard attack and one Infernal Glaive attack. Beard. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage, and the target has the Poisoned condition until the start of the devil’s next turn. Until this poison ends, the target can’t regain Hit Points. Infernal Glaive.Melee Attack Roll: +5, reach 10 ft. Hit: 8 (1d10 + 3) Slashing damage. If the target is a creature and doesn’t already have an infernal wound, it is subjected to the following effect. Constitution Saving Throw: DC 12. Failure: The target receives an infernal wound. While wounded, the target loses 5 (1d10) Hit Points at the start of each of its turns. The wound closes after 1 minute, after a spell restores Hit Points to the target, or after the target or a creature within 5 feet of it takes an action to stanch the wound, doing so by succeeding on a DC 12 Wisdom (Medicine) check. Behir"
+  },
+  "tags": []
+}

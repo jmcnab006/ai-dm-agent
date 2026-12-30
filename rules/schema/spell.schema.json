@@ -10,6 +10,11 @@
     "level"
   ],
   "properties": {
+    "ruleset": {
+      "type": "string",
+      "default": "srd_5_2_1",
+      "description": "Versioned ruleset identifier"
+    },
     "schema_version": {
       "type": "integer",
       "default": 1,

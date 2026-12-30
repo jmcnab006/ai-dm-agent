@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "conjure_fey",
+  "name": "Conjure Fey",
+  "ruleset": "srd_5_2_1",
+  "level": 6,
+  "school": "Conjuration",
+  "classes": [
+    "Druid"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "60 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "description": "You conjure a Medium spirit from the Feywild in an unoccupied space you can see within range. The spirit lasts for the duration, and it looks like a Fey creature of your choice. When the spirit appears, you can make one melee spell attack against a creature within 5 feet of it. On a hit, the target takes Psychic damage equal to 3d12 plus your spellcasting ability modifier, and the target has the Frightened condition until the start of your next turn, with both you and the spirit as the source of the fear. As a Bonus Action on your later turns, you can teleport the spirit to an unoccupied space you can see within 30 feet of the space it left and make the attack against a creature within 5 feet of it.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d12 for each spell slot level above 6.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d12 for each spell slot level above 6.",
+  "rolls": [
+    "3d12",
+    "1d12"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "spell",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 118,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

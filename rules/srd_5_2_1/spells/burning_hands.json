@@ -1,16 +1,33 @@
 {
+  "schema_version": 1,
   "id": "burning_hands",
   "name": "Burning Hands",
+  "ruleset": "srd_5_2_1",
   "level": 1,
-  "casting_time": "action",
-  "resolution": "effects",
-  "targeting": {
-    "shape": "15-foot cone",
-    "range_feet": 0,
-    "requires_dm_target_validation": true
+  "school": "Evocation",
+  "classes": [
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
   },
-  "upcast": "DM adjudication: 1d6 per slot level",
-  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication.",
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "A thin sheet of flames shoots forth from you. Each creature in a 15-foot Cone makes a Dexterity saving throw, taking 3d6 Fire damage on a failed save or half as much damage on a successful one. Flammable objects in the Cone that aren’t being worn or carried start burning.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 1.",
+  "rolls": [
+    "3d6",
+    "1d6"
+  ],
+  "resolution": "effects",
   "effects": [
     {
       "op": "set_damage",
@@ -42,5 +59,22 @@
     "saving_throw": "dex",
     "damage_type": "fire",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 114,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "upcast": "DM adjudication: 1d6 per slot level",
+  "targeting": {
+    "shape": "15-foot cone",
+    "range_feet": 0,
+    "requires_dm_target_validation": true
+  },
+  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication."
 }

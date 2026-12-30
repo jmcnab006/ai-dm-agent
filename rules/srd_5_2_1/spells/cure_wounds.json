@@ -1,12 +1,45 @@
 {
+  "schema_version": 1,
   "id": "cure_wounds",
   "name": "Cure Wounds",
+  "ruleset": "srd_5_2_1",
   "level": 1,
+  "school": "Abjuration",
+  "classes": [],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "A creature you touch regains a number of Hit Points equal to 2d8 plus your spellcasting ability modifier.\n\nUsing a Higher-Level Spell Slot. The healing increases by 2d8 for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The healing increases by 2d8 for each spell slot level above 1.",
+  "rolls": [
+    "2d8",
+    "2d8"
+  ],
   "resolution": "manual",
-  "notes": "Requires caster ability modifier and scaling; use DM adjudication.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 121,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Requires caster ability modifier and scaling; use DM adjudication."
 }

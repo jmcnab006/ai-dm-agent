@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "heal",
+  "name": "Heal",
+  "ruleset": "srd_5_2_1",
+  "level": 6,
+  "school": "Abjuration",
+  "classes": [
+    "Cleric",
+    "Druid"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "60 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "Choose a creature that you can see within range. Positive energy washes through the target, restoring 70 Hit Points. This spell also ends the Blinded, Deafened, and Poisoned conditions on the target.\n\nUsing a Higher-Level Spell Slot. The healing increases by 10 for each spell slot level above 6.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The healing increases by 10 for each spell slot level above 6.",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 139,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

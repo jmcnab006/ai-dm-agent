@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "id": "sphinx_of_lore",
+  "name": "Sphinx of Lore",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 327",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 327,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Sphinx of Lore",
+    "size": "Large",
+    "creature_type": "Celestial",
+    "alignment": "Lawful Neutral",
+    "ac": 17,
+    "hp": 170,
+    "hit_dice": "20d10 + 60",
+    "ability_scores": {
+      "str": 18,
+      "dex": 15,
+      "con": 16,
+      "int": 18,
+      "wis": 18,
+      "cha": 18
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 3,
+      "int": 4,
+      "wis": 4,
+      "cha": 4
+    },
+    "skills": {
+      "arcana": 12,
+      "history": 12,
+      "perception": 8
+    },
+    "initiative_bonus": 10,
+    "speed": {
+      "walk": 40,
+      "fly": 60
+    },
+    "speed_description": "40 ft., Fly 60 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 18,
+    "languages": [
+      "Celestial",
+      "Common"
+    ],
+    "cr": "11",
+    "proficiency_bonus": 4,
+    "damage_resistances": [
+      "necrotic",
+      "radiant"
+    ],
+    "damage_immunities": [
+      "psychic"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "frightened"
+    ],
+    "attacks": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 8,
+        "description": "Melee Attack Roll: +8, reach 5 ft. Hit: 14 (3d6 + 4) Slashing damage. Mind-Rending Roar (Recharge 5–6). Wisdom Saving Throw: DC 16, each enemy in a 300-foot Emanation originating from the sphinx. Failure: 35 (10d6) Psychic damage, and the target has the Incapacitated condition until the start of the sphinx’s next turn.",
+        "damage": [
+          {
+            "dice": "3d6+4",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The sphinx makes three Claw attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 14 (3d6 + 4) Slashing damage. Mind-Rending Roar (Recharge 5–6). Wisdom Saving Throw: DC 16, each enemy in a 300-foot Emanation originating from the sphinx. Failure: 35 (10d6) Psychic damage, and the target has the Incapacitated condition until the start of the sphinx’s next turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The sphinx casts one of the following spells, requiring no Material components and using In- telligence as the spellcasting ability (spell save DC 16): At Will:Detect Magic, Identify, Mage Hand, Minor Illu- sion, Prestidigitation 1/Day Each:Dispel Magic, Legend Lore, Locate Object, Plane Shift, Remove Curse, Tongues",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Inscrutable",
+        "description": "No magic can observe the sphinx remotely or detect its thoughts without its permission. Wisdom (Insight) checks made to ascertain its intentions or sincerity are made with Disadvantage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+        "description": "If the sphinx fails a saving throw, it can choose to succeed instead.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [
+      {
+        "text": "Legendary Action Uses: 3 (4 in Lair). Immediately after"
+      },
+      {
+        "text": "another creature’s turn, the sphinx can expend a use to"
+      },
+      {
+        "text": "take one of the following actions. The sphinx regains all"
+      },
+      {
+        "text": "expended uses at the start of each of its turns."
+      },
+      {
+        "text": "Arcane Prowl. The sphinx can teleport up to 30 feet"
+      },
+      {
+        "text": "to an unoccupied space it can see, and it makes one"
+      },
+      {
+        "text": "Claw attack."
+      },
+      {
+        "text": "Weight of Years.Constitution Saving Throw: DC 16,"
+      },
+      {
+        "text": "one creature the sphinx can see within 120 feet. Failure:"
+      },
+      {
+        "text": "The target gains 1 Exhaustion level. While the target has"
+      },
+      {
+        "text": "any Exhaustion levels, it appears 3d10 years older. Fail-"
+      },
+      {
+        "text": "ure or Success: The sphinx can’t take this action again"
+      },
+      {
+        "text": "until the start of its next turn."
+      }
+    ],
+    "stat_block_text": "Sphinx of Lore Large Celestial, Lawful Neutral AC 17 Initiative +10 (20) HP 170 (20d10 + 60) Speed 40 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 15 +2 Con 16 +3 +4 +2 +3 Int 18 +4 Wis 18 +4 Cha 18 +4 +4 +4 +4 Skills Arcana +12, History +12, Perception +8, Religion +12 Resistances Necrotic, Radiant Immunities Psychic; Charmed, Frightened Senses Truesight 120 ft.; Passive Perception 18 Languages Celestial, Common CR 11 (XP 7,200, or 8,400 in lair; PB +4) Traits Inscrutable. No magic can observe the sphinx remotely or detect its thoughts without its permission. Wisdom (Insight) checks made to ascertain its intentions or sincerity are made with Disadvantage. Legendary Resistance (3/Day, or 4/Day in Lair). If the sphinx fails a saving throw, it can choose to succeed instead. Actions Multiattack. The sphinx makes three Claw attacks. Claw. Melee Attack Roll: +8, reach 5 ft. Hit: 14 (3d6 + 4) Slashing damage. Mind-Rending Roar (Recharge 5–6). Wisdom Saving Throw: DC 16, each enemy in a 300-foot Emanation originating from the sphinx. Failure: 35 (10d6) Psychic damage, and the target has the Incapacitated condition until the start of the sphinx’s next turn. Spellcasting. The sphinx casts one of the following spells, requiring no Material components and using Intelligence as the spellcasting ability (spell save DC 16): At Will:Detect Magic, Identify, Mage Hand, Minor Illusion, Prestidigitation 1/Day Each:Dispel Magic, Legend Lore, Locate Object, Plane Shift, Remove Curse, Tongues Legendary Actions Legendary Action Uses: 3 (4 in Lair). Immediately after another creature’s turn, the sphinx can expend a use to take one of the following actions. The sphinx regains all expended uses at the start of each of its turns. Arcane Prowl. The sphinx can teleport up to 30 feet to an unoccupied space it can see, and it makes one Claw attack. Weight of Years.Constitution Saving Throw: DC 16, one creature the sphinx can see within 120 feet. Failure: The target gains 1 Exhaustion level. While the target has any Exhaustion levels, it appears 3d10 years older. Failure or Success: The sphinx can’t take this action again until the start of its next turn."
+  },
+  "tags": []
+}

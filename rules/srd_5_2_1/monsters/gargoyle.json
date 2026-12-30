@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "gargoyle",
+  "name": "Gargoyle",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 286",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 286,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Gargoyle",
+    "size": "Medium",
+    "creature_type": "Elemental",
+    "alignment": "Chaotic Evil",
+    "ac": 15,
+    "hp": 67,
+    "hit_dice": "9d8 + 27",
+    "ability_scores": {
+      "str": 15,
+      "dex": 11,
+      "con": 16,
+      "int": 6,
+      "wis": 11,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 0,
+      "con": 3,
+      "int": -2,
+      "wis": 0,
+      "cha": -2
+    },
+    "skills": {
+      "stealth": 4
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Primordial (Terran)"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "exhaustion",
+      "petrified",
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll:+4, reach 5 ft. Hit: 7 (2d4 + 2) Slashing damage. Gelatinous Cube",
+        "damage": [
+          {
+            "dice": "2d4+2",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The gargoyle makes two Claw attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll:+4, reach 5 ft. Hit: 7 (2d4 + 2) Slashing damage. Gelatinous Cube",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Flyby",
+        "description": "The gargoyle doesn’t provoke an Opportunity",
+        "resolution": "manual"
+      },
+      {
+        "name": "Attack when it flies out of an enemy’s reach",
+        "description": "",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Gargoyle Medium Elemental, Chaotic Evil AC 15 Initiative +2 (12) HP 67 (9d8 + 27) Speed 30 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 11 +0 +0 Con 16 +3 +2 +3 Int 6 Wis 11 +0 +0 Cha 7 -2 -2 -2 -2 Skills Stealth +4 Immunities Poison; Exhaustion, Petrified, Poisoned Senses Darkvision 60 ft.; Passive Perception 10 Languages Primordial (Terran) CR 2 (XP 450; PB +2) Traits Flyby. The gargoyle doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach. Actions Multiattack. The gargoyle makes two Claw attacks. Claw. Melee Attack Roll:+4, reach 5 ft. Hit: 7 (2d4 + 2) Slashing damage. Gelatinous Cube"
+  },
+  "tags": []
+}

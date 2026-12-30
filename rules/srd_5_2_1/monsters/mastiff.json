@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "mastiff",
+  "name": "Mastiff",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 357",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 357,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Mastiff",
+    "size": "Medium",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 5,
+    "hit_dice": "1d8 + 1",
+    "ability_scores": {
+      "str": 13,
+      "dex": 14,
+      "con": 12,
+      "int": 3,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 2,
+      "con": 1,
+      "int": -4,
+      "wis": 3,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 5
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Piercing damage",
+        "text": "If the target is a Medium or smaller creature, it has the Prone condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Mastiff Medium Beast, Unaligned AC 12 Initiative +2 (12) HP 5 (1d8 + 1) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 13 +1 Dex 14 +2 Con 12 +1 +1 +2 +1 Int 3 Wis 12 +1 Cha 7 -4 -4 +3 -2 -2 Skills Perception +5 Senses Darkvision 60 ft.; Passive Perception 15 Languages None CR 1/8 (XP 25; PB +2) Actions Bite.Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition."
+  },
+  "tags": []
+}

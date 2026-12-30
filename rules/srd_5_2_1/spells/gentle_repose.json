@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "gentle_repose",
+  "name": "Gentle Repose",
+  "ruleset": "srd_5_2_1",
+  "level": 2,
+  "school": "Necromancy",
+  "classes": [
+    "Cleric",
+    "Paladin",
+    "Wizard"
+  ],
+  "ritual": true,
+  "casting_time": "Action or Ritual",
+  "range": "Touch",
+  "components": "V, S, M (2 Copper Pieces, which the spell",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": ""
+  },
+  "duration": "10 days",
+  "concentration": false,
+  "description": "consumes) You touch a corpse or other remains. For the duration, the target is protected from decay and can’t become Undead. The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don’t count against the time limit of spells such as Raise Dead.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 135,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

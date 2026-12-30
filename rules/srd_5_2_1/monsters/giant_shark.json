@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "giant_shark",
+  "name": "Giant Shark",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 353",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 353,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Shark",
+    "size": "Huge",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 92,
+    "hit_dice": "8d12 + 40",
+    "ability_scores": {
+      "str": 23,
+      "dex": 11,
+      "con": 21,
+      "int": 1,
+      "wis": 10,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": 0,
+      "con": 5,
+      "int": -5,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {
+      "perception": 3
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 5,
+      "swim": 60
+    },
+    "speed_description": "5 ft., Swim 60 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 13,
+    "languages": [],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 9,
+        "description": "The shark makes two Bite attacks. Bite.Melee Attack Roll:+9 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 22 (3d10 + 6) Piercing damage.",
+        "damage": [
+          {
+            "dice": "3d10+6",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The shark makes two Bite attacks. Bite.Melee Attack Roll:+9 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 22 (3d10 + 6) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The shark can breathe only underwater.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Shark Huge Beast, Unaligned AC 13 Initiative +3 (13) HP 92 (8d12 + 40) Speed 5 ft., Swim 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 23 +6 Dex 11 +0 +0 Con 21 +5 +6 +5 Int 1 Wis 10 +0 +0 Cha 5 -5 -5 -3 -3 Skills Perception +3 Senses Blindsight 60 ft.; Passive Perception 13 Languages None CR 5 (XP 1,800; PB +3) Traits Water Breathing. The shark can breathe only underwater. Actions Multiattack. The shark makes two Bite attacks. Bite.Melee Attack Roll:+9 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 22 (3d10 + 6) Piercing damage."
+  },
+  "tags": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "animal_messenger",
+  "name": "Animal Messenger",
+  "ruleset": "srd_5_2_1",
+  "level": 2,
+  "school": "Enchantment",
+  "classes": [
+    "Bard",
+    "Druid",
+    "Ranger"
+  ],
+  "ritual": true,
+  "casting_time": "Action or Ritual",
+  "range": "30 feet",
+  "components": "V, S, M (a morsel of food)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a morsel of food"
+  },
+  "duration": "24 hours",
+  "concentration": false,
+  "description": "A Tiny Beast of your choice that you can see within range must succeed on a Charisma saving throw, or it attempts to deliver a message for you (if the target’s Challenge Rating isn’t 0, it automatically succeeds). You specify a location you have visited and a recipient who matches a general description, such as “a person dressed in the uniform of the town guard” or “a red-haired dwarf wearing a pointed hat.” You also communicate a message of up to twenty-five words. The Beast travels for the duration toward the specified location, covering about 25 miles per 24 hours or 50 miles if the Beast can fly. When the Beast arrives, it delivers your message to the creature that you described, mimicking your communication. If the Beast doesn’t reach its destination before the spell ends, the message is lost, and the Beast returns to where you cast the spell.\n\nUsing a Higher-Level Spell Slot. The spell’s duration increases by 48 hours for each spell slot level above 2.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The spell’s duration increases by 48 hours for each spell slot level above 2.",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "cha",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 108,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

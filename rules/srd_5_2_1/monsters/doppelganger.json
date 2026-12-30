@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "doppelganger",
+  "name": "Doppelganger",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 280",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 280,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Doppelganger",
+    "size": "Medium",
+    "creature_type": "Monstrosity",
+    "alignment": "Neutral",
+    "ac": 14,
+    "hp": 52,
+    "hit_dice": "8d8 + 16",
+    "ability_scores": {
+      "str": 11,
+      "dex": 18,
+      "con": 14,
+      "int": 11,
+      "wis": 12,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 4,
+      "con": 2,
+      "int": 0,
+      "wis": 1,
+      "cha": 2
+    },
+    "skills": {
+      "deception": 6,
+      "insight": 3
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 11,
+    "languages": [
+      "Common plus three other languages"
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "charmed"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "slam",
+        "name": "Slam",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll:+6 (with Advantage during the first round of each combat), reach 5 ft. Hit: 11 (2d6 + 4) Bludgeoning damage.",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The doppelganger makes two Slam attacks and uses Unsettling Visage if available.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Slam",
+        "text": "Melee Attack Roll:+6 (with Advantage during the first round of each combat), reach 5 ft. Hit: 11 (2d6 + 4) Bludgeoning damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Read Thoughts",
+        "text": "The doppelganger casts Detect Thoughts, requiring no spell components and using Charisma as the spellcasting ability (spell save DC 12). Unsettling Visage (Recharge 6).Wisdom Saving Throw: DC 12, each creature in a 15-foot Emanation originating from the doppelganger that can see the doppelganger. Failure: The target has the Frightened condition and re- peats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Shape-Shift. The doppelganger shape-shifts into a Me-"
+      },
+      {
+        "text": "dium or Small Humanoid, or it returns to its true form."
+      },
+      {
+        "text": "Its game statistics, other than its size, are the same in"
+      },
+      {
+        "text": "each form. Any equipment it is wearing or carrying isn’t"
+      },
+      {
+        "text": "transformed."
+      },
+      {
+        "text": "Dragon Turtle"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Doppelganger Medium Monstrosity, Neutral AC 14 Initiative +4 (14) HP 52 (8d8 + 16) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 11 +0 +0 Dex 18 +4 Con 14 +2 +4 +2 Int 11 +0 +0 Wis 12 +1 Cha 14 +2 +1 +2 Skills Deception +6, Insight +3 Immunities Charmed Senses Darkvision 60 ft.; Passive Perception 11 Languages Common plus three other languages CR 3 (XP 700; PB +2) Actions Multiattack. The doppelganger makes two Slam attacks and uses Unsettling Visage if available. Slam. Melee Attack Roll:+6 (with Advantage during the first round of each combat), reach 5 ft. Hit: 11 (2d6 + 4) Bludgeoning damage. Read Thoughts. The doppelganger casts Detect Thoughts, requiring no spell components and using Charisma as the spellcasting ability (spell save DC 12). Unsettling Visage (Recharge 6).Wisdom Saving Throw: DC 12, each creature in a 15-foot Emanation originating from the doppelganger that can see the doppelganger. Failure: The target has the Frightened condition and repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically. Bonus Actions Shape-Shift. The doppelganger shape-shifts into a Medium or Small Humanoid, or it returns to its true form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed. Dragon Turtle"
+  },
+  "tags": []
+}

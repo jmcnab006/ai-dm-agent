@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "id": "kraken",
+  "name": "Kraken",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 303",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 303,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Kraken",
+    "size": "Gargantuan",
+    "creature_type": "Monstrosity (Titan)",
+    "alignment": "Chaotic Evil",
+    "ac": 18,
+    "hp": 481,
+    "hit_dice": "26d20 + 208",
+    "ability_scores": {
+      "str": 30,
+      "dex": 11,
+      "con": 26,
+      "int": 22,
+      "wis": 18,
+      "cha": 20
+    },
+    "saving_throws": {
+      "str": 17,
+      "dex": 7,
+      "con": 15,
+      "int": 6,
+      "wis": 11,
+      "cha": 5
+    },
+    "skills": {
+      "history": 13,
+      "perception": 11
+    },
+    "initiative_bonus": 14,
+    "speed": {
+      "walk": 30,
+      "swim": 120
+    },
+    "speed_description": "30 ft., Swim 120 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 21,
+    "languages": [
+      "Understands Abyssal",
+      "Celestial",
+      "Infernal",
+      "and"
+    ],
+    "cr": "23",
+    "proficiency_bonus": 7,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold",
+      "lightning"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "frightened",
+      "grappled"
+    ],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 17,
+        "description": "The kraken makes two Tentacle attacks and uses Fling, Lightning Strike, or Swallow. Tentacle.Melee Attack Roll: +17, reach 30 ft. Hit: 24 (4d6 + 10) Bludgeoning damage. The target has the Grappled condition (escape DC 20) from one of ten tentacles, and it has the Restrained condition until the grapple ends. Fling.The kraken throws a Large or smaller creature Grappled by it to a space it can see within 60 feet of itself that isn’t in the air. Dexterity Saving Throw: DC 25, the creature thrown and each creature in the des- tination space. Failure: 18 (4d8) Bludgeoning damage, and the target has the Prone condition. Success: Half damage only.",
+        "damage": [
+          {
+            "dice": "4d6+10",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 30
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The kraken makes two Tentacle attacks and uses Fling, Lightning Strike, or Swallow. Tentacle.Melee Attack Roll: +17, reach 30 ft. Hit: 24 (4d6 + 10) Bludgeoning damage. The target has the Grappled condition (escape DC 20) from one of ten tentacles, and it has the Restrained condition until the grapple ends. Fling.The kraken throws a Large or smaller creature Grappled by it to a space it can see within 60 feet of itself that isn’t in the air. Dexterity Saving Throw: DC 25, the creature thrown and each creature in the des- tination space. Failure: 18 (4d8) Bludgeoning damage, and the target has the Prone condition. Success: Half damage only.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Lightning Strike",
+        "text": "Dexterity Saving Throw: DC 23, one creature the kraken can see within 120 feet. Failure: 33 (6d10) Lightning damage. Success: Half damage. Swallow.Dexterity Saving Throw:DC 25, one creature Grappled by the kraken (it can have up to four crea- tures swallowed at a time). Failure: 23 (3d8 + 10) Pierc- ing damage. If the target is Large or smaller, it is swal- lowed and no longer Grappled. A swallowed creature has the Restrained condition, has Total Cover against attacks and other effects outside the kraken, and takes 24 (7d6) Acid damage at the start of each of its turns. If the kraken takes 50 damage or more on a single 3 turn from a creature inside it, the kraken must succeed on a DC 25 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, each of which falls in a space within 10 feet of the kraken with the Prone condition. If the kraken dies, any swallowed creature no longer has the Restrained condition and can escape from the corpse using 15 feet of movement, exiting Prone.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The kraken can breathe air and water.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+        "description": "If the kraken fails a saving throw, it can choose to succeed instead.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Siege Monster",
+        "description": "The kraken deals double damage to objects and structures.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [
+      {
+        "text": "Legendary Action Uses: 3 (4 in Lair). Immediately after"
+      },
+      {
+        "text": "another creature’s turn, the kraken can expend a use to"
+      },
+      {
+        "text": "take one of the following actions. The kraken regains all"
+      },
+      {
+        "text": "expended uses at the start of each of its turns."
+      },
+      {
+        "text": "Storm Bolt. The kraken uses Lightning Strike."
+      },
+      {
+        "text": "Toxic Ink. Constitution Saving Throw: DC 23, each"
+      },
+      {
+        "text": "creature in a 15-foot Emanation originating from the"
+      },
+      {
+        "text": "kraken while it is underwater. Failure: The target has"
+      },
+      {
+        "text": "the Blinded and Poisoned conditions until the end of"
+      },
+      {
+        "text": "the kraken’s next turn. The kraken then moves up to"
+      },
+      {
+        "text": "its Speed. Failure or Success: The kraken can’t take this"
+      },
+      {
+        "text": "action again until the start of its next turn."
+      },
+      {
+        "text": "Lamia"
+      }
+    ],
+    "stat_block_text": "Kraken Gargantuan Monstrosity (Titan), Chaotic Evil AC 18 Initiative +14 (24) HP 481 (26d20 + 208) Speed 30 ft., Swim 120 ft. MOD SAVE MOD SAVE MOD SAVE Str 30 +10 +17 Dex 11 +0 +7 Con 26 +8 +15 Int 22 +6 Wis 18 +4 Cha 20 +5 +6 +11 +5 Skills History +13, Perception +11 Immunities Cold, Lightning;Frightened, Grappled, Paralyzed, Restrained Senses Truesight 120 ft.; Passive Perception 21 Languages Understands Abyssal, Celestial, Infernal, and Primordial but can’t speak; telepathy 120 ft. CR 23 (XP 50,000, or 62,000 in lair; PB +7) Traits Amphibious. The kraken can breathe air and water. Legendary Resistance (4/Day, or 5/Day in Lair). If the kraken fails a saving throw, it can choose to succeed instead. Siege Monster. The kraken deals double damage to objects and structures. Actions Multiattack. The kraken makes two Tentacle attacks and uses Fling, Lightning Strike, or Swallow. Tentacle.Melee Attack Roll: +17, reach 30 ft. Hit: 24 (4d6 + 10) Bludgeoning damage. The target has the Grappled condition (escape DC 20) from one of ten tentacles, and it has the Restrained condition until the grapple ends. Fling.The kraken throws a Large or smaller creature Grappled by it to a space it can see within 60 feet of itself that isn’t in the air. Dexterity Saving Throw: DC 25, the creature thrown and each creature in the destination space. Failure: 18 (4d8) Bludgeoning damage, and the target has the Prone condition. Success: Half damage only. Lightning Strike. Dexterity Saving Throw: DC 23, one creature the kraken can see within 120 feet. Failure: 33 (6d10) Lightning damage. Success: Half damage. Swallow.Dexterity Saving Throw:DC 25, one creature Grappled by the kraken (it can have up to four creatures swallowed at a time). Failure: 23 (3d8 + 10) Piercing damage. If the target is Large or smaller, it is swallowed and no longer Grappled. A swallowed creature has the Restrained condition, has Total Cover against attacks and other effects outside the kraken, and takes 24 (7d6) Acid damage at the start of each of its turns. If the kraken takes 50 damage or more on a single 3 turn from a creature inside it, the kraken must succeed on a DC 25 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, each of which falls in a space within 10 feet of the kraken with the Prone condition. If the kraken dies, any swallowed creature no longer has the Restrained condition and can escape from the corpse using 15 feet of movement, exiting Prone. Legendary Actions Legendary Action Uses: 3 (4 in Lair). Immediately after another creature’s turn, the kraken can expend a use to take one of the following actions. The kraken regains all expended uses at the start of each of its turns. Storm Bolt. The kraken uses Lightning Strike. Toxic Ink. Constitution Saving Throw: DC 23, each creature in a 15-foot Emanation originating from the kraken while it is underwater. Failure: The target has the Blinded and Poisoned conditions until the end of the kraken’s next turn. The kraken then moves up to its Speed. Failure or Success: The kraken can’t take this action again until the start of its next turn. Lamia"
+  },
+  "tags": []
+}

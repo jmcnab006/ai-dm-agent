@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "ettin",
+  "name": "Ettin",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 284",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 284,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ettin",
+    "size": "Large",
+    "creature_type": "Giant",
+    "alignment": "Chaotic Evil",
+    "ac": 12,
+    "hp": 85,
+    "hit_dice": "10d10 + 30",
+    "ability_scores": {
+      "str": 21,
+      "dex": 8,
+      "con": 17,
+      "int": 6,
+      "wis": 10,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": -1,
+      "con": 3,
+      "int": -2,
+      "wis": 0,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 4
+    },
+    "initiative_bonus": -1,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 14,
+    "languages": [
+      "Giant"
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "frightened"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "battleaxe",
+        "name": "Battleaxe",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll:+7, reach 5 ft. Hit: 14 (2d8 +5) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "damage": [
+          {
+            "dice": "2d8+5",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "morningstar",
+        "name": "Morningstar",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll:+7, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage, and the target has Disad- vantage on the next attack roll it makes before the end of its next turn. Fire Elemental",
+        "damage": [
+          {
+            "dice": "2d8+5",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The ettin makes one Battleaxe attack and one Morningstar attack.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Battleaxe",
+        "text": "Melee Attack Roll:+7, reach 5 ft. Hit: 14 (2d8 +5) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Morningstar",
+        "text": "Melee Attack Roll:+7, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage, and the target has Disad- vantage on the next attack roll it makes before the end of its next turn. Fire Elemental",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Ettin Large Giant, Chaotic Evil AC 12 Initiative -1 (9) HP 85 (10d10 + 30) Speed 40 ft. 4 MOD SAVE MOD SAVE MOD SAVE Str 21 +5 Dex 8 Con 17 +3 +5 -1 -1 +3 Int 6 Wis 10 +0 +0 Cha 8 -2 -2 -1 -1 Skills Perception +4 Immunities Blinded, Charmed, Deafened, Frightened, Stunned, Unconscious Gear Battleaxe, Morningstar Senses Darkvision 60 ft.; Passive Perception 14 Languages Giant CR 4 (XP 1,100; PB +2) Actions Multiattack. The ettin makes one Battleaxe attack and one Morningstar attack. Battleaxe. Melee Attack Roll:+7, reach 5 ft. Hit: 14 (2d8 +5) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition. Morningstar. Melee Attack Roll:+7, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage, and the target has Disadvantage on the next attack roll it makes before the end of its next turn. Fire Elemental"
+  },
+  "tags": []
+}

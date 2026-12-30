@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "ancient_red_dragon",
+  "name": "Ancient Red Dragon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 319",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 319,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ancient Red Dragon",
+    "size": "Gargantuan",
+    "creature_type": "Dragon (Chromatic)",
+    "alignment": "Chaotic Evil",
+    "ac": 22,
+    "hp": 507,
+    "hit_dice": "26d20 + 234",
+    "ability_scores": {
+      "str": 30,
+      "dex": 10,
+      "con": 29,
+      "int": 18,
+      "wis": 15,
+      "cha": 27
+    },
+    "saving_throws": {
+      "str": 10,
+      "dex": 7,
+      "con": 9,
+      "int": 4,
+      "wis": 9,
+      "cha": 8
+    },
+    "skills": {
+      "perception": 16,
+      "stealth": 7
+    },
+    "initiative_bonus": 14,
+    "speed": {
+      "walk": 40,
+      "climb": 40,
+      "fly": 80
+    },
+    "speed_description": "40 ft., Climb 40 ft., Fly 80 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      },
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "cr": "24",
+    "proficiency_bonus": 7,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "fire"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Scorching Ray (level 3 version).",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +17, reach 15 ft. Hit: 19 (2d8 + 10) Slashing damage plus 10 (3d6) Fire damage. Fire Breath (Recharge 5–6). Dexterity Saving Throw: DC 24, each creature in a 90-foot Cone. Failure: 91 (26d6) Fire damage. Success: Half damage. 9",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 23, +15 to hit with spell attacks): At Will:Command (level 2 version), Detect Magic, Scorching Ray (level 3 version) 1/Day Each:Fireball (level 6 version), Scrying",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [
+      {
+        "text": "Legendary Action Uses: 3 (4 in Lair). Immediately after"
+      },
+      {
+        "text": "another creature’s turn, the dragon can expend a use to"
+      },
+      {
+        "text": "take one of the following actions. The dragon regains all"
+      },
+      {
+        "text": "expended uses at the start of each of its turns."
+      },
+      {
+        "text": "Commanding Presence.The dragon uses Spellcasting"
+      },
+      {
+        "text": "to cast Command (level 2 version). The dragon can’t"
+      },
+      {
+        "text": "take this action again until the start of its next turn."
+      },
+      {
+        "text": "Fiery Rays. The dragon uses Spellcasting to cast Scorch-"
+      },
+      {
+        "text": "ing Ray (level 3 version). The dragon can’t take this ac-"
+      },
+      {
+        "text": "tion again until the start of its next turn."
+      },
+      {
+        "text": "Pounce.The dragon moves up to half its Speed, and it"
+      },
+      {
+        "text": "makes one Rend attack."
+      },
+      {
+        "text": "Remorhaz"
+      }
+    ],
+    "stat_block_text": "Ancient Red Dragon Gargantuan Dragon (Chromatic), Chaotic Evil AC 22 Initiative +14 (24) HP 507 (26d20 + 234) Speed 40 ft., Climb 40 ft., Fly 80 ft. MOD SAVE MOD SAVE MOD SAVE Str 30 +10 +10 Dex 10 +0 +7 Con 29 +9 +9 Int 18 +4 Wis 15 +2 Cha 27 +8 +4 +9 +8 Skills Perception +16, Stealth +7 Immunities Fire Senses Blindsight 60 ft., Darkvision 120 ft.; Passive Perception 26 Languages Common, Draconic CR 24 (XP 62,000, or 75,000 in lair; PB +7) Traits Legendary Resistance (4/Day, or 5/Day in Lair). If the dragon fails a saving throw, it can choose to succeed instead. Actions Multiattack. The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Scorching Ray (level 3 version). Rend. Melee Attack Roll: +17, reach 15 ft. Hit: 19 (2d8 + 10) Slashing damage plus 10 (3d6) Fire damage. Fire Breath (Recharge 5–6). Dexterity Saving Throw: DC 24, each creature in a 90-foot Cone. Failure: 91 (26d6) Fire damage. Success: Half damage. 9 Spellcasting. The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 23, +15 to hit with spell attacks): At Will:Command (level 2 version), Detect Magic, Scorching Ray (level 3 version) 1/Day Each:Fireball (level 6 version), Scrying Legendary Actions Legendary Action Uses: 3 (4 in Lair). Immediately after another creature’s turn, the dragon can expend a use to take one of the following actions. The dragon regains all expended uses at the start of each of its turns. Commanding Presence.The dragon uses Spellcasting to cast Command (level 2 version). The dragon can’t take this action again until the start of its next turn. Fiery Rays. The dragon uses Spellcasting to cast Scorching Ray (level 3 version). The dragon can’t take this action again until the start of its next turn. Pounce.The dragon moves up to half its Speed, and it makes one Rend attack. Remorhaz"
+  },
+  "tags": []
+}

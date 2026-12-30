@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "arcane_sword",
+  "name": "Arcane Sword",
+  "ruleset": "srd_5_2_1",
+  "level": 7,
+  "school": "Evocation",
+  "classes": [
+    "Bard",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "90 feet",
+  "components": "V, S, M (a miniature sword worth",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 1 minute",
+  "concentration": true,
+  "description": "250+ GP) You create a spectral sword that hovers within range. It lasts for the duration. When the sword appears, you make a melee spell attack against a target within 5 feet of the sword. On a hit, the target takes Force damage equal to 4d12 plus your spellcasting ability modifier. On your later turns, you can take a Bonus Action to move the sword up to 30 feet to a spot you can see and repeat the attack against the same target or a different one.",
+  "higher_levels": "",
+  "rolls": [
+    "4d12"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "spell",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 110,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

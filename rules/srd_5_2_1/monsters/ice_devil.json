@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "ice_devil",
+  "name": "Ice Devil",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 300",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 300,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ice Devil",
+    "size": "Large",
+    "creature_type": "Fiend (Devil)",
+    "alignment": "Lawful Evil",
+    "ac": 18,
+    "hp": 228,
+    "hit_dice": "24d10 + 96",
+    "ability_scores": {
+      "str": 21,
+      "dex": 14,
+      "con": 18,
+      "int": 18,
+      "wis": 15,
+      "cha": 18
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": 7,
+      "con": 9,
+      "int": 4,
+      "wis": 7,
+      "cha": 9
+    },
+    "skills": {
+      "insight": 7,
+      "perception": 7,
+      "persuasion": 9
+    },
+    "initiative_bonus": 7,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 17,
+    "languages": [
+      "Infernal; telepathy 120 ft."
+    ],
+    "cr": "14",
+    "proficiency_bonus": 5,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold",
+      "fire",
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The devil makes three Ice Spear attacks. It can replace one attack with a Tail attack.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Ice Spear",
+        "text": "Melee or Ranged Attack Roll:+10, reach 5 ft. or range 30/120 ft. Hit: 14 (2d8 + 5) Piercing damage plus 10 (3d6) Cold damage. Until the end of its next turn, the target can’t take a Bonus Action or Reaction, its Speed decreases by 10 feet, and it can move or take one action on its turn, not both. Hit or Miss: The spear magically returns to the devil’s hand immediately after a ranged attack.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Tail",
+        "text": "Melee Attack Roll:+10, reach 10 ft. Hit: 15 (3d6 + 5) Bludgeoning damage plus 18 (4d8) Cold damage. Ice Wall (Recharge 6). The devil casts Wall of Ice (level 8 version), requiring no spell components and using In- telligence as the spellcasting ability (spell save DC 17). Imp",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Diabolical Restoration",
+        "description": "If the devil dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit",
+        "resolution": "manual"
+      },
+      {
+        "name": "Points somewhere in the Nine Hells",
+        "description": "",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The devil has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Ice Devil Large Fiend (Devil), Lawful Evil AC 18 Initiative +7 (17) HP 228 (24d10 + 96) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 21 +5 Dex 14 +2 Con 18 +4 +5 +7 +9 Int 18 +4 Wis 15 +2 Cha 18 +4 +4 +7 +9 Skills Insight +7, Perception +7, Persuasion +9 Immunities Cold, Fire, Poison;Poisoned Senses Blindsight 120 ft.; Passive Perception 17 Languages Infernal; telepathy 120 ft. CR 14 (XP 11,500; PB +5) Traits Diabolical Restoration. If the devil dies outside the Nine Hells, its body disappears in sulfurous smoke, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Nine Hells. Magic Resistance. The devil has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The devil makes three Ice Spear attacks. It can replace one attack with a Tail attack. Ice Spear. Melee or Ranged Attack Roll:+10, reach 5 ft. or range 30/120 ft. Hit: 14 (2d8 + 5) Piercing damage plus 10 (3d6) Cold damage. Until the end of its next turn, the target can’t take a Bonus Action or Reaction, its Speed decreases by 10 feet, and it can move or take one action on its turn, not both. Hit or Miss: The spear magically returns to the devil’s hand immediately after a ranged attack. Tail. Melee Attack Roll:+10, reach 10 ft. Hit: 15 (3d6 + 5) Bludgeoning damage plus 18 (4d8) Cold damage. Ice Wall (Recharge 6). The devil casts Wall of Ice (level 8 version), requiring no spell components and using Intelligence as the spellcasting ability (spell save DC 17). Imp"
+  },
+  "tags": []
+}

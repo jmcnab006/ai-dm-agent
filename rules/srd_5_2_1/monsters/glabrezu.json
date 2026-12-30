@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "glabrezu",
+  "name": "Glabrezu",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 289",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 289,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Glabrezu",
+    "size": "Large",
+    "creature_type": "Fiend (Demon)",
+    "alignment": "Chaotic Evil",
+    "ac": 17,
+    "hp": 189,
+    "hit_dice": "18d10 + 90",
+    "ability_scores": {
+      "str": 20,
+      "dex": 15,
+      "con": 21,
+      "int": 19,
+      "wis": 17,
+      "cha": 16
+    },
+    "saving_throws": {
+      "str": 9,
+      "dex": 2,
+      "con": 9,
+      "int": 4,
+      "wis": 7,
+      "cha": 7
+    },
+    "skills": {
+      "deception": 7,
+      "perception": 7
+    },
+    "initiative_bonus": 6,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 17,
+    "languages": [
+      "Abyssal; telepathy 120 ft."
+    ],
+    "cr": "9",
+    "proficiency_bonus": 4,
+    "damage_resistances": [
+      "cold",
+      "fire",
+      "lightning"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [
+      {
+        "id": "pincer",
+        "name": "Pincer",
+        "kind": "melee",
+        "attack_bonus": 9,
+        "description": "Melee Attack Roll:+9, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 15) from one of two pincers.",
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The glabrezu makes two Pincer attacks and uses Pummel or Spellcasting.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Pincer",
+        "text": "Melee Attack Roll:+9, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 15) from one of two pincers.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Pummel",
+        "text": "Dexterity Saving Throw:DC 17, one creature",
+        "resolution": "manual"
+      },
+      {
+        "name": "Grappled by the glabrezu",
+        "text": "Failure: 15 (3d6 + 5) Blud- geoning damage. Success: Half damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The glabrezu casts one of the following spells, requiring no Material components and using In- telligence as the spellcasting ability (spell save DC 16): At Will:Darkness, Detect Magic, Dispel Magic 1/Day Each:Confusion, Fly, Power Word Stun Gladiator",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Demonic Restoration",
+        "description": "If the glabrezu dies outside the Abyss, its body dissolves into ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Abyss.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The glabrezu has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Glabrezu Large Fiend (Demon), Chaotic Evil AC 17 Initiative +6 (16) HP 189 (18d10 + 90) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 20 +5 Dex 15 +2 Con 21 +5 +9 +2 +9 Int 19 +4 Wis 17 +3 Cha 16 +3 +4 +7 +7 Skills Deception +7, Perception +7 Resistances Cold, Fire, Lightning Immunities Poison; Poisoned Senses Truesight 120 ft.; Passive Perception 17 Languages Abyssal; telepathy 120 ft. CR 9 (XP 5,000; PB +4) Traits Demonic Restoration. If the glabrezu dies outside the Abyss, its body dissolves into ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Abyss. Magic Resistance. The glabrezu has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The glabrezu makes two Pincer attacks and uses Pummel or Spellcasting. Pincer. Melee Attack Roll:+9, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 15) from one of two pincers. Pummel. Dexterity Saving Throw:DC 17, one creature Grappled by the glabrezu. Failure: 15 (3d6 + 5) Bludgeoning damage. Success: Half damage. Spellcasting. The glabrezu casts one of the following spells, requiring no Material components and using Intelligence as the spellcasting ability (spell save DC 16): At Will:Darkness, Detect Magic, Dispel Magic 1/Day Each:Confusion, Fly, Power Word Stun Gladiator"
+  },
+  "tags": []
+}

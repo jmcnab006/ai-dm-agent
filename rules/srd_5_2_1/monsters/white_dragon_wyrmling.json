@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "white_dragon_wyrmling",
+  "name": "White Dragon Wyrmling",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 339",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 339,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "White Dragon Wyrmling",
+    "size": "Medium",
+    "creature_type": "Dragon (Chromatic)",
+    "alignment": "Chaotic Evil",
+    "ac": 16,
+    "hp": 32,
+    "hit_dice": "5d8 + 10",
+    "ability_scores": {
+      "str": 14,
+      "dex": 10,
+      "con": 14,
+      "int": 5,
+      "wis": 10,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 2,
+      "con": 2,
+      "int": -3,
+      "wis": 2,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 4,
+      "stealth": 2
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "burrow": 15,
+      "fly": 60,
+      "swim": 30
+    },
+    "speed_description": "30 ft., Burrow 15 ft., Fly 60 ft., Swim 30 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      },
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Draconic"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes two Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage plus 2 (1d4) Cold damage. Cold Breath (Recharge 5–6). Constitution Saving Throw: DC 12, each creature in a 15-foot Cone. Failure: 22 (5d8) Cold damage. Success: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Ice Walk",
+        "description": "The dragon can move across and climb icy surfaces without needing to make an ability check. Additionally, Difficult Terrain composed of ice or snow doesn’t cost it extra movement.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "White Dragon Wyrmling Medium Dragon (Chromatic), Chaotic Evil AC 16 Initiative +2 (12) HP 32 (5d8 + 10) Speed 30 ft., Burrow 15 ft., Fly 60 ft., Swim 30 ft. MOD SAVE MOD SAVE MOD SAVE Str14 +2 Dex 10 +0 +2 Con 14 +2 +2 +2 Int5 Wis 10 +0 +2 Cha 11 +0 +0 -3 -3 Skills Perception +4, Stealth +2 Immunities Cold Senses Blindsight 10 ft., Darkvision 60 ft.; Passive Perception 14 Languages Draconic CR 2 (450 XP; PB +2) Traits Ice Walk. The dragon can move across and climb icy surfaces without needing to make an ability check. Additionally, Difficult Terrain composed of ice or snow doesn’t cost it extra movement. Actions Multiattack. The dragon makes two Rend attacks. Rend. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage plus 2 (1d4) Cold damage. Cold Breath (Recharge 5–6). Constitution Saving Throw: DC 12, each creature in a 15-foot Cone. Failure: 22 (5d8) Cold damage. Success: Half damage."
+  },
+  "tags": []
+}

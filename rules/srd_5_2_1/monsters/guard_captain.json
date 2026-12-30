@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "guard_captain",
+  "name": "Guard Captain",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 296",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 296,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Guard Captain",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 18,
+    "hp": 75,
+    "hit_dice": "10d8 + 30",
+    "ability_scores": {
+      "str": 18,
+      "dex": 14,
+      "con": 16,
+      "int": 12,
+      "wis": 14,
+      "cha": 13
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 3,
+      "int": 1,
+      "wis": 2,
+      "cha": 1
+    },
+    "skills": {
+      "athletics": 6,
+      "perception": 4
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 14,
+    "languages": [
+      "Common"
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "ranged",
+        "attack_bonus": 6,
+        "description": "The guard makes two attacks, using Javelin or Longsword in any combination. Javelin.Melee or Ranged Attack Roll: +6, reach 5 ft. or range 30/120 ft. Hit: 14 (3d6 + 4) Piercing damage. Longsword.Melee Attack Roll: +6, reach 5 ft. Hit: 15 (2d10 + 4) Slashing damage. Half-Dragon",
+        "damage": [
+          {
+            "dice": "3d6+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The guard makes two attacks, using Javelin or Longsword in any combination. Javelin.Melee or Ranged Attack Roll: +6, reach 5 ft. or range 30/120 ft. Hit: 14 (3d6 + 4) Piercing damage. Longsword.Melee Attack Roll: +6, reach 5 ft. Hit: 15 (2d10 + 4) Slashing damage. Half-Dragon",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Guard Captain Medium or Small Humanoid, Neutral AC 18 Initiative +4 (14) HP 75 (10d8 + 30) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 14 +2 Con 16 +3 +4 +2 +3 Int 12 +1 Wis 14 +2 Cha 13 +1 +1 +2 +1 Skills Athletics +6, Perception +4 Gear Breastplate, Javelins (6), Longsword, Shield Senses Passive Perception 14 Languages Common CR 4 (XP 1,100; PB +2) Actions Multiattack. The guard makes two attacks, using Javelin or Longsword in any combination. Javelin.Melee or Ranged Attack Roll: +6, reach 5 ft. or range 30/120 ft. Hit: 14 (3d6 + 4) Piercing damage. Longsword.Melee Attack Roll: +6, reach 5 ft. Hit: 15 (2d10 + 4) Slashing damage. Half-Dragon"
+  },
+  "tags": []
+}

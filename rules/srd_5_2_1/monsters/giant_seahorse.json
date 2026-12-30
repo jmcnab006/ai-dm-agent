@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "giant_seahorse",
+  "name": "Giant Seahorse",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 353",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 353,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Seahorse",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 14,
+    "hp": 16,
+    "hit_dice": "3d10",
+    "ability_scores": {
+      "str": 15,
+      "dex": 12,
+      "con": 11,
+      "int": 2,
+      "wis": 12,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 1,
+      "con": 0,
+      "int": -4,
+      "wis": 1,
+      "cha": -3
+    },
+    "skills": {},
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 5,
+      "swim": 40
+    },
+    "speed_description": "5 ft., Swim 40 ft.",
+    "senses": {},
+    "passive_perception": 11,
+    "languages": [],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The seahorse can breathe only underwater.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Bubble Dash. While underwater, the seahorse moves"
+      },
+      {
+        "text": "up to half its Swim Speed without provoking Opportu-"
+      },
+      {
+        "text": "nity Attacks."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Seahorse Large Beast, Unaligned AC 14 Initiative +1 (11) HP 16 (3d10) Speed 5 ft., Swim 40 ft. 3 MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 12 +1 Con 11 +0 +0 +2 +1 Int 2 Wis 12 +1 Cha 5 -4 -4 +1 -3 -3 Senses Passive Perception 11 Languages None CR 1/2 (XP 100; PB +2) Traits Water Breathing. The seahorse can breathe only underwater. Actions Ram.Melee Attack Roll:+4, reach 5 ft. Hit: 9 (2d6 + 2) Bludgeoning damage, or 11 (2d8 + 2) Bludgeoning damage if the seahorse moved 20+ feet straight toward the target immediately before the hit. Bonus Actions Bubble Dash. While underwater, the seahorse moves up to half its Swim Speed without provoking Opportunity Attacks."
+  },
+  "tags": []
+}

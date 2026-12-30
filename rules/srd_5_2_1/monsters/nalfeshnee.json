@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "nalfeshnee",
+  "name": "Nalfeshnee",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 310",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 310,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Nalfeshnee",
+    "size": "Large",
+    "creature_type": "Fiend (Demon)",
+    "alignment": "Chaotic Evil",
+    "ac": 18,
+    "hp": 184,
+    "hit_dice": "16d10 + 96",
+    "ability_scores": {
+      "str": 21,
+      "dex": 10,
+      "con": 22,
+      "int": 19,
+      "wis": 12,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": 0,
+      "con": 11,
+      "int": 9,
+      "wis": 6,
+      "cha": 7
+    },
+    "skills": {},
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 20,
+      "fly": 30
+    },
+    "speed_description": "20 ft., Fly 30 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 11,
+    "languages": [
+      "Abyssal; telepathy 120 ft."
+    ],
+    "cr": "13",
+    "proficiency_bonus": 5,
+    "damage_resistances": [
+      "cold",
+      "fire",
+      "lightning"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "frightened",
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The nalfeshnee makes three Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll:+10, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage plus 11 (2d10) Force damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Teleport",
+        "text": "The nalfeshnee teleports up to 120 feet to an unoccupied space it can see.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Demonic Restoration",
+        "description": "If the nalfeshnee dies outside the Abyss, its body dissolves into ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Abyss.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The nalfeshnee has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Horror Nimbus (Recharge 5–6).Wisdom Saving"
+      },
+      {
+        "text": "Throw: DC 15, each creature in a 15-foot Emanation"
+      },
+      {
+        "text": "originating from the nalfeshnee. Failure: 28 (8d6) Psy-"
+      },
+      {
+        "text": "chic damage, and the target has the Frightened condi-"
+      },
+      {
+        "text": "tion for 1 minute, until it takes damage, or until it ends"
+      },
+      {
+        "text": "its turn with the nalfeshnee out of line of sight. Success:"
+      },
+      {
+        "text": "The target is immune to this nalfeshnee’s Horror Nim-"
+      },
+      {
+        "text": "bus for 24 hours."
+      }
+    ],
+    "reactions": [
+      {
+        "text": "Pursuit.Trigger: Another creature the nalfeshnee can"
+      },
+      {
+        "text": "see ends its move within 120 feet of the nalfeshnee."
+      },
+      {
+        "text": "Response: The nalfeshnee uses Teleport, but its des-"
+      },
+      {
+        "text": "tination space must be within 10 feet of the trigger-"
+      },
+      {
+        "text": "ing creature."
+      },
+      {
+        "text": "Night Hag"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Nalfeshnee Large Fiend (Demon), Chaotic Evil AC 18 Initiative +5 (15) HP 184 (16d10 + 96) Speed 20 ft., Fly 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 21 +5 Dex 10 +0 +0 Con 22 +6 +5 +11 Int 19 +4 Wis 12 +1 Cha 15 +2 +9 +6 +7 Resistances Cold, Fire, Lightning Immunities Poison;Frightened, Poisoned Senses Truesight 120 ft.; Passive Perception 11 Languages Abyssal; telepathy 120 ft. CR 13 (XP 10,000; PB +5) Traits Demonic Restoration. If the nalfeshnee dies outside the Abyss, its body dissolves into ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Abyss. Magic Resistance. The nalfeshnee has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The nalfeshnee makes three Rend attacks. Rend. Melee Attack Roll:+10, reach 10 ft. Hit: 16 (2d10 + 5) Slashing damage plus 11 (2d10) Force damage. Teleport. The nalfeshnee teleports up to 120 feet to an unoccupied space it can see. Bonus Actions Horror Nimbus (Recharge 5–6).Wisdom Saving Throw: DC 15, each creature in a 15-foot Emanation originating from the nalfeshnee. Failure: 28 (8d6) Psychic damage, and the target has the Frightened condition for 1 minute, until it takes damage, or until it ends its turn with the nalfeshnee out of line of sight. Success: The target is immune to this nalfeshnee’s Horror Nimbus for 24 hours. Reactions Pursuit.Trigger: Another creature the nalfeshnee can see ends its move within 120 feet of the nalfeshnee. Response: The nalfeshnee uses Teleport, but its destination space must be within 10 feet of the triggering creature. Night Hag"
+  },
+  "tags": []
+}

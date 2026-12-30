@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "animal_friendship",
+  "name": "Animal Friendship",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Enchantment",
+  "classes": [
+    "Bard",
+    "Druid",
+    "Ranger"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "30 feet",
+  "components": "V, S, M (a morsel of food)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a morsel of food"
+  },
+  "duration": "24 hours",
+  "concentration": false,
+  "description": "Target a Beast that you can see within range. The target must succeed on a Wisdom saving throw or have the Charmed condition for the duration. If you or one of your allies deals damage to the target, the spells ends.\n\nUsing a Higher-Level Spell Slot. You can target one additional Beast for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. You can target one additional Beast for each spell slot level above 1.",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "wis",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 107,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

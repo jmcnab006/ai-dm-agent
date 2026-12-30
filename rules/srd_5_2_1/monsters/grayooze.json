@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "grayooze",
+  "name": "GrayOoze",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 293",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 293,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "GrayOoze",
+    "size": "Medium",
+    "creature_type": "Ooze",
+    "alignment": "Unaligned",
+    "ac": 9,
+    "hp": 22,
+    "hit_dice": "3d8 + 9",
+    "ability_scores": {
+      "str": 12,
+      "dex": 6,
+      "con": 16,
+      "int": 1,
+      "wis": 6,
+      "cha": 2
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": -2,
+      "con": 3,
+      "int": -5,
+      "wis": -2,
+      "cha": -4
+    },
+    "skills": {
+      "stealth": 2
+    },
+    "initiative_bonus": -2,
+    "speed": {
+      "walk": 10,
+      "climb": 10
+    },
+    "speed_description": "10 ft., Climb 10 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 8,
+    "languages": [],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "acid",
+      "cold",
+      "fire"
+    ],
+    "damage_immunities": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "exhaustion"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "pseudopod",
+        "name": "Pseudopod",
+        "kind": "melee",
+        "attack_bonus": 3,
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 10 (2d8 + 1) Acid damage. Nonmagical armor worn by the target takes a -1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10. The penalty can be removed by casting the Mending spell on the armor. Green Dragons",
+        "damage": [
+          {
+            "dice": "2d8+1",
+            "damage_type": "acid"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Pseudopod",
+        "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 10 (2d8 + 1) Acid damage. Nonmagical armor worn by the target takes a -1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10. The penalty can be removed by casting the Mending spell on the armor. Green Dragons",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amorphous",
+        "description": "The ooze can move through a space as narrow as 1 inch without expending extra movement to do so.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Corrosive Form",
+        "description": "Nonmagical ammunition is destroyed immediately after hitting the ooze and dealing any damage. Any nonmagical weapon takes a cumulative -1 penalty to attack rolls immediately after dealing damage to the ooze and coming into contact with it. The weapon is destroyed if the penalty reaches -5. The penalty can be removed by casting the Mending spell on the weapon. The ooze can eat through 2-inch-thick, nonmagical metal or wood in 1 round. 3",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "GrayOoze Medium Ooze, Unaligned AC 9 Initiative -2 (13) HP 22 (3d8 + 9) Speed 10 ft., Climb 10 ft. MOD SAVE MOD SAVE MOD SAVE Str 12 +1 Dex 6 Con 16 +3 +1 -2 -2 +3 Int 1 Wis 6 Cha 2 -5 -5 -2 -2 -4 -4 Skills Stealth +2 Resistances Acid, Cold, Fire Immunities Blinded, Charmed, Deafened, Exhaustion, Frightened, Grappled, Prone, Restrained Senses Blindsight 60 ft.; Passive Perception 8 Languages None CR 1/2 (XP 100; PB +2) Traits Amorphous. The ooze can move through a space as narrow as 1 inch without expending extra movement to do so. Corrosive Form. Nonmagical ammunition is destroyed immediately after hitting the ooze and dealing any damage. Any nonmagical weapon takes a cumulative -1 penalty to attack rolls immediately after dealing damage to the ooze and coming into contact with it. The weapon is destroyed if the penalty reaches -5. The penalty can be removed by casting the Mending spell on the weapon. The ooze can eat through 2-inch-thick, nonmagical metal or wood in 1 round. 3 Actions Pseudopod. Melee Attack Roll: +3, reach 5 ft. Hit: 10 (2d8 + 1) Acid damage. Nonmagical armor worn by the target takes a -1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10. The penalty can be removed by casting the Mending spell on the armor. Green Dragons"
+  },
+  "tags": []
+}

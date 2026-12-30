@@ -7,12 +7,14 @@ from __future__ import annotations
 
 import copy
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 MONSTER_SCHEMA_FILE = Path(__file__).resolve().parent / "rules/schema/monster.schema.json"
 
 
+@lru_cache(maxsize=1)
 def monster_schema() -> dict[str, Any]:
     """Load the offline, versioned monster JSON Schema."""
     return json.loads(MONSTER_SCHEMA_FILE.read_text(encoding="utf-8"))

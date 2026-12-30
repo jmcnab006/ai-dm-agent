@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "owl",
+  "name": "Owl",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 358",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 358,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Owl",
+    "size": "Tiny",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 11,
+    "hp": 1,
+    "hit_dice": "1d4 - 1",
+    "ability_scores": {
+      "str": 3,
+      "dex": 13,
+      "con": 8,
+      "int": 2,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": -4,
+      "dex": 1,
+      "con": -1,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 5,
+      "stealth": 5
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 5,
+      "fly": 60
+    },
+    "speed_description": "5 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 15,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Flyby",
+        "description": "The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Owl Tiny Beast, Unaligned AC 11 Initiative +1 (11) HP 1 (1d4 - 1) Speed 5 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 3 Dex 13 +1 Con 8 -4 -4 +1 -1 -1 Int 2 Wis 12 +1 Cha 7 -4 -4 +1 -2 -2 Skills Perception +5, Stealth +5 Senses Darkvision 120 ft.; Passive Perception 15 Languages None CR 0 (XP 10; PB +2) Traits Flyby. The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach. Actions Talons.Melee Attack Roll: +3, reach 5 ft. Hit: 1 Slashing damage."
+  },
+  "tags": []
+}

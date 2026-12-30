@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "incubus",
+  "name": "Incubus",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 301",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 301,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Incubus",
+    "size": "Medium",
+    "creature_type": "Fiend",
+    "alignment": "Neutral Evil",
+    "ac": 15,
+    "hp": 66,
+    "hit_dice": "12d8 + 12",
+    "ability_scores": {
+      "str": 8,
+      "dex": 17,
+      "con": 13,
+      "int": 15,
+      "wis": 12,
+      "cha": 20
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 3,
+      "con": 1,
+      "int": 2,
+      "wis": 1,
+      "cha": 5
+    },
+    "skills": {
+      "deception": 9,
+      "insight": 5,
+      "perception": 5
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [
+      "Abyssal",
+      "Common",
+      "Infernal; telepathy 60 ft."
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "cold",
+      "fire",
+      "poison",
+      "psychic"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "The incubus makes two Restless Touch attacks. 1 Restless Touch.Melee Attack Roll: +7, reach 5 ft. Hit: 15 (3d6 + 5) Psychic damage, and the target is cursed for 24 hours or until the incubus dies. Until the curse ends, the target gains no benefit from finishing Short Rests.",
+        "damage": [
+          {
+            "dice": "3d6+5",
+            "damage_type": "psychic"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The incubus makes two Restless Touch attacks. 1 Restless Touch.Melee Attack Roll: +7, reach 5 ft. Hit: 15 (3d6 + 5) Psychic damage, and the target is cursed for 24 hours or until the incubus dies. Until the curse ends, the target gains no benefit from finishing Short Rests.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The incubus casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 15): At Will:Disguise Self, Etherealness 1/Day Each:Dream, Hypnotic Pattern",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Succubus Form",
+        "description": "When the incubus finishes a Long Rest, it can shape-shift into a Succubus, using that stat block instead of this one. Any equipment it is wearing or carrying isn’t transformed.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Nightmare (Recharge 6).Wisdom Saving Throw: DC"
+      },
+      {
+        "text": "15, one creature the incubus can see within 60 feet."
+      },
+      {
+        "text": "Failure: If the target has 20 Hit Points or fewer, it has"
+      },
+      {
+        "text": "the Unconscious condition for 1 hour, until it takes"
+      },
+      {
+        "text": "damage, or until a creature within 5 feet of it takes an"
+      },
+      {
+        "text": "action to wake it. Otherwise, the target takes 18 (4d8)"
+      },
+      {
+        "text": "Psychic damage."
+      },
+      {
+        "text": "Invisible Stalker"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Incubus Medium Fiend, Neutral Evil AC 15 Initiative +3 (13) HP 66 (12d8 + 12) Speed 30 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 8 Dex 17 +3 Con 13 +1 -1 -1 +3 +1 Int 15 +2 Wis 12 +1 Cha 20 +5 +2 +1 +5 Skills Deception +9, Insight +5, Perception +5, Persuasion +9, Stealth +7 Resistances Cold, Fire, Poison, Psychic Senses Darkvision 60 ft.; Passive Perception 15 Languages Abyssal, Common, Infernal; telepathy 60 ft. CR 4 (XP 1,100; PB +2) Traits Succubus Form. When the incubus finishes a Long Rest, it can shape-shift into a Succubus, using that stat block instead of this one. Any equipment it is wearing or carrying isn’t transformed. Actions Multiattack. The incubus makes two Restless Touch attacks. 1 Restless Touch.Melee Attack Roll: +7, reach 5 ft. Hit: 15 (3d6 + 5) Psychic damage, and the target is cursed for 24 hours or until the incubus dies. Until the curse ends, the target gains no benefit from finishing Short Rests. Spellcasting. The incubus casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 15): At Will:Disguise Self, Etherealness 1/Day Each:Dream, Hypnotic Pattern Bonus Actions Nightmare (Recharge 6).Wisdom Saving Throw: DC 15, one creature the incubus can see within 60 feet. Failure: If the target has 20 Hit Points or fewer, it has the Unconscious condition for 1 hour, until it takes damage, or until a creature within 5 feet of it takes an action to wake it. Otherwise, the target takes 18 (4d8) Psychic damage. Invisible Stalker"
+  },
+  "tags": []
+}

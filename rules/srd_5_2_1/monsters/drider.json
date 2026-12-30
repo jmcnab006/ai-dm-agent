@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "id": "drider",
+  "name": "Drider",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 281",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 281,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Drider",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Chaotic Evil",
+    "ac": 19,
+    "hp": 123,
+    "hit_dice": "13d10 + 52",
+    "ability_scores": {
+      "str": 16,
+      "dex": 19,
+      "con": 18,
+      "int": 13,
+      "wis": 16,
+      "cha": 12
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 4,
+      "con": 4,
+      "int": 1,
+      "wis": 3,
+      "cha": 1
+    },
+    "skills": {
+      "perception": 6,
+      "stealth": 10
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 16,
+    "languages": [
+      "Elvish",
+      "Undercommon"
+    ],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "foreleg",
+        "name": "Foreleg",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll:+7, reach 10 ft. Hit: 13 (2d8 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "2d8+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      },
+      {
+        "id": "poison_burst",
+        "name": "Poison Burst",
+        "kind": "ranged",
+        "attack_bonus": 6,
+        "description": "Ranged Attack Roll:+6, range 120 ft. Hit: 13 (3d6 + 3) Poison damage.",
+        "damage": [
+          {
+            "dice": "3d6+3",
+            "damage_type": "poison"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The drider makes three attacks, using Foreleg or Poison Burst in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Foreleg",
+        "text": "Melee Attack Roll:+7, reach 10 ft. Hit: 13 (2d8 + 4) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Poison Burst",
+        "text": "Ranged Attack Roll:+6, range 120 ft. Hit: 13 (3d6 + 3) Poison damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Spider Climb",
+        "description": "The drider can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Sunlight Sensitivity",
+        "description": "While in sunlight, the drider has",
+        "resolution": "manual"
+      },
+      {
+        "name": "Disadvantage on ability checks and attack rolls",
+        "description": "",
+        "resolution": "manual"
+      },
+      {
+        "name": "Web Walker",
+        "description": "The drider ignores movement restrictions caused by webs, and the drider knows the location of any other creature in contact with the same web.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Magic of the Spider Queen (Recharge 5–6). The drider"
+      },
+      {
+        "text": "casts Darkness, Faerie Fire, or Web, requiring no Mate-"
+      },
+      {
+        "text": "rial components and using Wisdom as the spellcasting"
+      },
+      {
+        "text": "ability (spell save DC 14)."
+      },
+      {
+        "text": "Druid"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Drider Large Monstrosity, Chaotic Evil AC 19 Initiative +4 (14) HP 123 (13d10 + 52) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 19 +4 Con 18 +4 +3 +4 +4 Int 13 +1 Wis 16 +3 Cha 12 +1 +1 +3 +1 Skills Perception +6, Stealth +10 Senses Darkvision 120 ft.; Passive Perception 16 Languages Elvish, Undercommon CR 6 (XP 2,300; PB +3) Traits Spider Climb. The drider can climb difficult surfaces, including along ceilings, without needing to make an ability check. Sunlight Sensitivity. While in sunlight, the drider has Disadvantage on ability checks and attack rolls. Web Walker. The drider ignores movement restrictions caused by webs, and the drider knows the location of any other creature in contact with the same web. Actions Multiattack. The drider makes three attacks, using Foreleg or Poison Burst in any combination. Foreleg. Melee Attack Roll:+7, reach 10 ft. Hit: 13 (2d8 + 4) Piercing damage. Poison Burst. Ranged Attack Roll:+6, range 120 ft. Hit: 13 (3d6 + 3) Poison damage. Bonus Actions Magic of the Spider Queen (Recharge 5–6). The drider casts Darkness, Faerie Fire, or Web, requiring no Material components and using Wisdom as the spellcasting ability (spell save DC 14). Druid"
+  },
+  "tags": []
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "copper_dragon_wyrmling",
+  "name": "Copper Dragon Wyrmling",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 275",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 275,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Copper Dragon Wyrmling",
+    "size": "Medium",
+    "creature_type": "Dragon (Metallic)",
+    "alignment": "Chaotic Good",
+    "ac": 16,
+    "hp": 22,
+    "hit_dice": "4d8 + 4",
+    "ability_scores": {
+      "str": 15,
+      "dex": 12,
+      "con": 13,
+      "int": 14,
+      "wis": 11,
+      "cha": 13
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 3,
+      "con": 1,
+      "int": 2,
+      "wis": 2,
+      "cha": 1
+    },
+    "skills": {
+      "perception": 4,
+      "stealth": 3
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30,
+      "climb": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Climb 30 ft., Fly 60 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      },
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Draconic"
+    ],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "acid"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rend",
+        "name": "Rend",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (1d10 + 2) Slashing damage. Acid Breath (Recharge 5–6).Dexterity Saving Throw: DC 11, each creature in a 20-foot-long, 5-foot- wide Line. Failure: 18 (4d8) Acid damage. Success: Half damage. Slowing Breath.Constitution Saving Throw: DC 11, each creature in a 15-foot Cone. Failure: The target can’t take Reactions; its Speed is halved; and it can take either an action or a Bonus Action on its turn, not both. This effect lasts until the end of its next turn.",
+        "damage": [
+          {
+            "dice": "1d10+2",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (1d10 + 2) Slashing damage. Acid Breath (Recharge 5–6).Dexterity Saving Throw: DC 11, each creature in a 20-foot-long, 5-foot- wide Line. Failure: 18 (4d8) Acid damage. Success: Half damage. Slowing Breath.Constitution Saving Throw: DC 11, each creature in a 15-foot Cone. Failure: The target can’t take Reactions; its Speed is halved; and it can take either an action or a Bonus Action on its turn, not both. This effect lasts until the end of its next turn.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Copper Dragon Wyrmling Medium Dragon (Metallic), Chaotic Good AC 16 Initiative +3 (13) HP 22 (4d8 + 4) Speed 30 ft., Climb 30 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 12 +1 Con 13 +1 +2 +3 +1 Int 14 +2 Wis 11 +0 +2 Cha 13 +1 +2 +1 Skills Perception +4, Stealth +3 Immunities Acid Senses Blindsight 10 ft., Darkvision 60 ft.; Passive Perception 14 Languages Draconic CR 1 (XP 200; PB +2) Actions Rend. Melee Attack Roll: +4, reach 5 ft. Hit: 7 (1d10 + 2) Slashing damage. Acid Breath (Recharge 5–6).Dexterity Saving Throw: DC 11, each creature in a 20-foot-long, 5-footwide Line. Failure: 18 (4d8) Acid damage. Success: Half damage. Slowing Breath.Constitution Saving Throw: DC 11, each creature in a 15-foot Cone. Failure: The target can’t take Reactions; its Speed is halved; and it can take either an action or a Bonus Action on its turn, not both. This effect lasts until the end of its next turn."
+  },
+  "tags": []
+}

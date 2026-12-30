@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "prismatic_spray",
+  "name": "Prismatic Spray",
+  "ruleset": "srd_5_2_1",
+  "level": 7,
+  "school": "Evocation",
+  "classes": [
+    "Bard",
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "Eight rays of light flash from you in a 60-foot Cone. Each creature in the Cone makes a Dexterity saving throw. For each target, roll 1d8 to determine which color ray affects it, consulting the Prismatic Rays table. Prismatic Rays 1d8 Ray Red. Failed Save: 12d6 Fire damage. Successful 1 Save: Half as much damage. Orange. Failed Save: 12d6 Acid damage. Successful 2 Save: Half as much damage. Yellow. Failed Save: 12d6 Lightning damage. Suc- 3 cessful Save: Half as much damage. Green. Failed Save: 12d6 Poison damage. Success- 4 ful Save: Half as much damage. 1d8 Ray Blue. Failed Save: 12d6 Cold damage. Successful 5 Save: Half as much damage. Indigo. Failed Save: The target has the Restrained 6 condition and makes a Constitution saving throw at the end of each of its turns. If it successfully saves three times, the condition ends. If it fails three times, it has the Petrified condition until it is freed by an effect like the Greater Restoration spell. The successes and failures needn’t be consecutive; keep track of both until the target collects three of a kind. Violet. Failed Save: The target has the Blinded 7 condition and makes a Wisdom saving throw at the start of your next turn. On a successful save, the condition ends. On a failed save, the condition ends, and the creature teleports to another plane of existence (GM’s choice). Special. The target is struck by two rays. Roll 8 twice, rerolling any 8.",
+  "higher_levels": "",
+  "rolls": [
+    "1d8",
+    "1d8",
+    "12d6",
+    "12d6",
+    "12d6",
+    "12d6",
+    "1d8",
+    "12d6"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "situational",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 154,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

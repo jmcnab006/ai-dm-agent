@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "satyr",
+  "name": "Satyr",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 321",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 321,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Satyr",
+    "size": "Medium",
+    "creature_type": "Fey",
+    "alignment": "Chaotic Neutral",
+    "ac": 13,
+    "hp": 31,
+    "hit_dice": "7d8",
+    "ability_scores": {
+      "str": 12,
+      "dex": 16,
+      "con": 11,
+      "int": 12,
+      "wis": 10,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 3,
+      "con": 0,
+      "int": 1,
+      "wis": 0,
+      "cha": 2
+    },
+    "skills": {
+      "perception": 2,
+      "performance": 6,
+      "stealth": 5
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {},
+    "passive_perception": 12,
+    "languages": [
+      "Common",
+      "Elvish",
+      "Sylvan"
+    ],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The satyr has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Satyr Medium Fey, Chaotic Neutral AC 13 Initiative +3 (13) HP 31 (7d8) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 12 +1 Dex 16 +3 Con 11 +0 +0 +1 +3 Int 12 +1 Wis 10 +0 +0 Cha 14 +2 +1 +2 Skills Perception +2, Performance +6, Stealth +5 Senses Passive Perception 12 Languages Common, Elvish, Sylvan CR 1/2 (XP 100; PB +2) Traits Magic Resistance. The satyr has Advantage on saving throws against spells and other magical effects. Actions Hooves.Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage. If the target is a Medium or smaller creature, the satyr pushes the target up to 10 feet straight away from itself. Mockery.Wisdom Saving Throw: DC 12, one creature the satyr can see within 90 feet. Failure: 5 (1d6 + 2) Psychic damage. Scout"
+  },
+  "tags": []
+}

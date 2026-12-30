@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "gnoll_warrior",
+  "name": "Gnoll Warrior",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 289",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 289,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Gnoll Warrior",
+    "size": "Medium",
+    "creature_type": "Fiend",
+    "alignment": "Chaotic Evil",
+    "ac": 15,
+    "hp": 27,
+    "hit_dice": "6d8",
+    "ability_scores": {
+      "str": 14,
+      "dex": 12,
+      "con": 11,
+      "int": 6,
+      "wis": 10,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 1,
+      "con": 0,
+      "int": -2,
+      "wis": 0,
+      "cha": -2
+    },
+    "skills": {},
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Gnoll"
+    ],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rend",
+        "name": "Rend",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "bone_bow",
+        "name": "Bone Bow",
+        "kind": "ranged",
+        "attack_bonus": 3,
+        "description": "Ranged Attack Roll: +3, range 150/600 ft. Hit: 6 (1d10 + 1) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d10+1",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bone Bow",
+        "text": "Ranged Attack Roll: +3, range 150/600 ft. Hit: 6 (1d10 + 1) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Rampage (1/Day). Immediately after dealing damage to"
+      },
+      {
+        "text": "a creature that is already Bloodied, the gnoll moves up"
+      },
+      {
+        "text": "to half its Speed, and it makes one Rend attack."
+      },
+      {
+        "text": "Goblins"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Gnoll Warrior Medium Fiend, Chaotic Evil AC 15 Initiative +1 (11) HP 27 (6d8) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 14 +2 Dex 12 +1 Con 11 +0 +0 +2 +1 Int 6 Wis 10 +0 +0 Cha 7 -2 -2 -2 -2 Senses Darkvision 60 ft.; Passive Perception 10 Languages Gnoll CR 1/2 (XP 100; PB +2) Actions Rend. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. Bone Bow. Ranged Attack Roll: +3, range 150/600 ft. Hit: 6 (1d10 + 1) Piercing damage. Bonus Actions Rampage (1/Day). Immediately after dealing damage to a creature that is already Bloodied, the gnoll moves up to half its Speed, and it makes one Rend attack. Goblins"
+  },
+  "tags": []
+}

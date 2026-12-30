@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "pass_without_trace",
+  "name": "Pass without Trace",
+  "ruleset": "srd_5_2_1",
+  "level": 2,
+  "school": "Abjuration",
+  "classes": [
+    "Druid",
+    "Ranger"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "V, S, M (ashes from burned mistletoe)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "ashes from burned mistletoe"
+  },
+  "duration": "Concentration, up to 1 hour",
+  "concentration": true,
+  "description": "You radiate a concealing aura in a 30-foot Emanation for the duration. While in the aura, you and each creature you choose have a +10 bonus to Dexterity (Stealth) checks and leave no tracks.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 151,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

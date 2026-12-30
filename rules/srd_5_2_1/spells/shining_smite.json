@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "shining_smite",
+  "name": "Shining Smite",
+  "ruleset": "srd_5_2_1",
+  "level": 2,
+  "school": "Transmutation",
+  "classes": [
+    "Paladin"
+  ],
+  "ritual": false,
+  "casting_time": "Bonus Action, which you take immedi-",
+  "range": "Self",
+  "components": "V",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to1 minute",
+  "concentration": true,
+  "description": "ately after hitting a creature with a Melee weapon or an Unarmed Strike The target hit by the strike takes an extra 2d6 Radiant damage from the attack. Until the spell ends, the target sheds Bright Light in a 5-foot radius, attack rolls against it have Advantage, and it can’t benefit from the Invisible condition.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 2.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 2.",
+  "rolls": [
+    "2d6",
+    "1d6"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "situational",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 162,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

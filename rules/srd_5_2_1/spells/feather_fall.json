@@ -1,12 +1,46 @@
 {
+  "schema_version": 1,
   "id": "feather_fall",
   "name": "Feather Fall",
+  "ruleset": "srd_5_2_1",
   "level": 1,
+  "school": "Transmutation",
+  "classes": [
+    "Bard",
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Reaction, which you take when you or a",
+  "range": "60 feet",
+  "components": "V, M (a small feather or piece of down)",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": true,
+    "material_text": "a small feather or piece of down"
+  },
+  "duration": "1 minute",
+  "concentration": false,
+  "description": "creature you can see within 60 feet of you falls Choose up to five falling creatures within range. A falling creature’s rate of descent slows to 60 feet per round until the spell ends. If a creature lands before the spell ends, the creature takes no damage from the fall, and the spell ends for that creature.",
+  "higher_levels": "",
+  "rolls": [],
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 130,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

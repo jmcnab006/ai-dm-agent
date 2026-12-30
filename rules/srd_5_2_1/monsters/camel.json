@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "camel",
+  "name": "Camel",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 346",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 346,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Camel",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 10,
+    "hp": 17,
+    "hit_dice": "2d10 + 6",
+    "ability_scores": {
+      "str": 15,
+      "dex": 8,
+      "con": 17,
+      "int": 2,
+      "wis": 11,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": -1,
+      "con": 5,
+      "int": -4,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {},
+    "initiative_bonus": -1,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Camel Large Beast, Unaligned AC 10 Initiative -1 (9) HP 17 (2d10 + 6) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 8 Con 17 +3 +2 -1 -1 +5 Int 2 Wis 11 +0 +0 Cha 5 -4 -4 -3 -3 Senses Darkvision 60 ft.; Passive Perception 10 Languages None CR 1/8 (XP 25; PB +2) Actions Bite.Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage."
+  },
+  "tags": []
+}

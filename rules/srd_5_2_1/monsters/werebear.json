@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "werebear",
+  "name": "Werebear",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 337",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 337,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Werebear",
+    "size": "Medium",
+    "creature_type": "or Small Monstrosity (Lycanthrope)",
+    "alignment": "Neutral Good",
+    "ac": 15,
+    "hp": 135,
+    "hit_dice": "18d8 + 54",
+    "ability_scores": {
+      "str": 19,
+      "dex": 10,
+      "con": 17,
+      "int": 11,
+      "wis": 12,
+      "cha": 12
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 0,
+      "con": 3,
+      "int": 0,
+      "wis": 1,
+      "cha": 1
+    },
+    "skills": {
+      "perception": 7
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., 40 ft. (bear form only), Climb 30 ft. (bear",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 17,
+    "languages": [
+      "Common (can’t speak in bear form)"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "handaxe_or_rend_in_any_combination",
+        "name": "Handaxe or Rend in any combination",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "It can replace one attack with a Bite attack. Bite (Bear or Hybrid Form Only).Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage. If the target is a Humanoid, it is subjected to the follow- ing effect. Constitution Saving Throw: DC 14. Failure:",
+        "damage": [
+          {
+            "dice": "2d12+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "the_target_is_cursed",
+        "name": "The target is cursed",
+        "kind": "ranged",
+        "attack_bonus": 7,
+        "description": "If the cursed target drops to 0 Hit Points, it instead becomes a Werebear under the GM’s control and has 10 Hit Points. Success: The target is im- mune to this werebear’s curse for 24 hours. Handaxe (Humanoid or Hybrid Form Only). Melee or Ranged Attack Roll: +7, reach 5 ft or range 20/60 ft. Hit: 14 (3d6 + 4) Slashing damage. Rend (Bear or Hybrid Form Only). Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Slashing damage.",
+        "damage": [
+          {
+            "dice": "3d6+4",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The werebear makes two attacks, using",
+        "resolution": "manual"
+      },
+      {
+        "name": "Handaxe or Rend in any combination",
+        "text": "It can replace one attack with a Bite attack. Bite (Bear or Hybrid Form Only).Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage. If the target is a Humanoid, it is subjected to the follow- ing effect. Constitution Saving Throw: DC 14. Failure:",
+        "resolution": "manual"
+      },
+      {
+        "name": "The target is cursed",
+        "text": "If the cursed target drops to 0 Hit Points, it instead becomes a Werebear under the GM’s control and has 10 Hit Points. Success: The target is im- mune to this werebear’s curse for 24 hours. Handaxe (Humanoid or Hybrid Form Only). Melee or Ranged Attack Roll: +7, reach 5 ft or range 20/60 ft. Hit: 14 (3d6 + 4) Slashing damage. Rend (Bear or Hybrid Form Only). Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Slashing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Shape-Shift. The werebear shape-shifts into a Large"
+      },
+      {
+        "text": "bear-humanoid hybrid form or a Large bear, or it re-"
+      },
+      {
+        "text": "turns to its true humanoid form. Its game statistics,"
+      },
+      {
+        "text": "other than its size, are the same in each form. Any"
+      },
+      {
+        "text": "equipment it is wearing or carrying isn’t transformed."
+      },
+      {
+        "text": "Wereboar"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Werebear Medium or Small Monstrosity (Lycanthrope), Neutral Good AC 15 Initiative +3 (13) HP 135 (18d8 + 54) Speed 30 ft., 40 ft. (bear form only), Climb 30 ft. (bear form only) MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex10 +0 +0 Con 17 +3 +4 +3 Int 11 +0 +0 Wis 12 +1 Cha 12 +1 +1 +1 Skills Perception +7 Gear Handaxes (4) Senses Darkvision 60 ft.; Passive Perception 17 Languages Common (can’t speak in bear form) CR 5 (XP 1,800; PB +3) Actions Multiattack. The werebear makes two attacks, using Handaxe or Rend in any combination. It can replace one attack with a Bite attack. Bite (Bear or Hybrid Form Only).Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving Throw: DC 14. Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Werebear under the GM’s control and has 10 Hit Points. Success: The target is immune to this werebear’s curse for 24 hours. Handaxe (Humanoid or Hybrid Form Only). Melee or Ranged Attack Roll: +7, reach 5 ft or range 20/60 ft. Hit: 14 (3d6 + 4) Slashing damage. Rend (Bear or Hybrid Form Only). Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Slashing damage. Bonus Actions Shape-Shift. The werebear shape-shifts into a Large bear-humanoid hybrid form or a Large bear, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed. Wereboar"
+  },
+  "tags": []
+}

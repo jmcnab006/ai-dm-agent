@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "treant",
+  "name": "Treant",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 333",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 333,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Treant",
+    "size": "Huge",
+    "creature_type": "Plant",
+    "alignment": "Chaotic Good",
+    "ac": 16,
+    "hp": 138,
+    "hit_dice": "12d12 + 60",
+    "ability_scores": {
+      "str": 23,
+      "dex": 8,
+      "con": 21,
+      "int": 12,
+      "wis": 16,
+      "cha": 12
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": -1,
+      "con": 5,
+      "int": 1,
+      "wis": 3,
+      "cha": 1
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 13,
+    "languages": [
+      "Common",
+      "Druidic",
+      "Elvish",
+      "Sylvan"
+    ],
+    "cr": "9",
+    "proficiency_bonus": 4,
+    "damage_resistances": [
+      "bludgeoning",
+      "piercing"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [
+      "fire"
+    ],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 10,
+        "description": "The treant makes two Slam attacks. Slam.Melee Attack Roll:+10, reach 5 ft. Hit: 16 (3d6 + 6) Bludgeoning damage. Hail of Bark.Ranged Attack Roll:+10, range 180 ft. Hit: 28 (4d10 + 6) Piercing damage. Animate Trees (1/Day). The treant magically animates up to two trees it can see within 60 feet of itself. Each tree uses the Treant stat block, except it has Intelligence and Charisma scores of 1, it can’t speak, and it lacks this action. The tree takes its turn immediately after the treant on the same Initiative count, and it obeys the tre- ant. A tree remains animate for 1 day or until it dies, the treant dies, or it is more than 120 feet from the treant. The tree then takes root if possible. Troll",
+        "damage": [
+          {
+            "dice": "3d6+6",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The treant makes two Slam attacks. Slam.Melee Attack Roll:+10, reach 5 ft. Hit: 16 (3d6 + 6) Bludgeoning damage. Hail of Bark.Ranged Attack Roll:+10, range 180 ft. Hit: 28 (4d10 + 6) Piercing damage. Animate Trees (1/Day). The treant magically animates up to two trees it can see within 60 feet of itself. Each tree uses the Treant stat block, except it has Intelligence and Charisma scores of 1, it can’t speak, and it lacks this action. The tree takes its turn immediately after the treant on the same Initiative count, and it obeys the tre- ant. A tree remains animate for 1 day or until it dies, the treant dies, or it is more than 120 feet from the treant. The tree then takes root if possible. Troll",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Siege Monster",
+        "description": "The treant deals double damage to objects and structures.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Treant Huge Plant, Chaotic Good AC 16 Initiative +3 (13) HP 138 (12d12 + 60) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 23 +6 Dex 8 Con 21 +5 +6 -1 -1 +5 Int 12 +1 Wis 16 +3 Cha 12 +1 +1 +3 +1 Vulnerabilities Fire Resistances Bludgeoning, Piercing Senses Passive Perception 13 Languages Common, Druidic, Elvish, Sylvan CR 9 (XP 5,000; PB +4) Traits Siege Monster. The treant deals double damage to objects and structures. Actions Multiattack. The treant makes two Slam attacks. Slam.Melee Attack Roll:+10, reach 5 ft. Hit: 16 (3d6 + 6) Bludgeoning damage. Hail of Bark.Ranged Attack Roll:+10, range 180 ft. Hit: 28 (4d10 + 6) Piercing damage. Animate Trees (1/Day). The treant magically animates up to two trees it can see within 60 feet of itself. Each tree uses the Treant stat block, except it has Intelligence and Charisma scores of 1, it can’t speak, and it lacks this action. The tree takes its turn immediately after the treant on the same Initiative count, and it obeys the treant. A tree remains animate for 1 day or until it dies, the treant dies, or it is more than 120 feet from the treant. The tree then takes root if possible. Troll"
+  },
+  "tags": []
+}

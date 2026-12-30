@@ -7,6 +7,28 @@ from rich.text import Text
 from state_manager import GameState
 from inventory import item_display
 
+def build_inventory_renderable(items) -> Text:
+    """Compact comma-separated inventory with equipped items highlighted.
+
+    Sort a copy, not the saved inventory. Stable sorting keeps item order within
+    each group. Text spans style only the item labels, never the separators.
+    """
+    rendered = Text()
+    ordered = sorted(items, key=lambda item: not item.equipped)
+    for index, item in enumerate(ordered):
+        if index:
+            rendered.append(", ")
+        label = item_display(item).strip()
+        # The legacy item formatter adds a verbose equipment label. Equipment
+        # is indicated visually here, but other item details remain intact.
+        if item.equipped and label.endswith(" [equipped]"):
+            label = label[:-len(" [equipped]")]
+        rendered.append(label, style="bold cyan" if item.equipped else "")
+    if not ordered:
+        rendered.append("—")
+    return rendered
+
+
 def build_hud_renderable(state: GameState):
     """Builds the Rich tables for Party and live Combat side-by-side at the top."""
     party_table = Table(
@@ -28,7 +50,7 @@ def build_hud_renderable(state: GameState):
             c.class_name,
             f"{c.hp}/{c.max_hp}",
             str(c.ac),
-            Text(", ".join(item_display(x).strip() for x in c.inventory) or "—"),
+            build_inventory_renderable(c.inventory),
         )
 
     if not state.party.combat.active:
@@ -80,12 +102,10 @@ def build_party_renderable(state: GameState):
     party.add_column("AC", no_wrap=True, justify="right")
     party.add_column("Coins (gp)", no_wrap=True, justify="right")
     party.add_column("Inventory", overflow="fold", ratio=5)
-    from inventory import item_display
     for character in state.party.characters:
         coins = character.currency.copper_value / 100
-        # A single comma-delimited Rich Text value wraps only as required by
-        # terminal width; Text also keeps '[equipped]' literal (not markup).
-        inventory = Text(", ".join(item_display(item).strip() for item in character.inventory) or "—")
+        # Rich Text retains style spans while wrapping naturally at the column edge.
+        inventory = build_inventory_renderable(character.inventory)
         party.add_row(character.full_name, character.race or "—", character.class_name,
                       f"{character.hp}/{character.max_hp}", str(character.ac),
                       f"{coins:.2f}", inventory)

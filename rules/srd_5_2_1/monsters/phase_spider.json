@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "phase_spider",
+  "name": "Phase Spider",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 313",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 313,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Phase Spider",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 14,
+    "hp": 45,
+    "hit_dice": "7d10 + 7",
+    "ability_scores": {
+      "str": 15,
+      "dex": 16,
+      "con": 12,
+      "int": 6,
+      "wis": 10,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 3,
+      "con": 1,
+      "int": -2,
+      "wis": 0,
+      "cha": -2
+    },
+    "skills": {
+      "stealth": 7
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The spider makes two Bite attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage plus 9 (2d8) Poison damage. If this damage reduces the target to 0 Hit Points, the target becomes Stable, and it has the Poisoned condition for 1 hour. While Poisoned, the target also has the Paralyzed condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Ethereal Sight",
+        "description": "The spider can see 60 feet into the Ethereal Plane while on the Material Plane and vice versa.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spider Climb",
+        "description": "The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Web Walker",
+        "description": "The spider ignores movement restrictions caused by webs, and the spider knows the location of any other creature in contact with the same web.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Ethereal Jaunt. The spider teleports from the Material"
+      },
+      {
+        "text": "Plane to the Ethereal Plane or vice versa."
+      },
+      {
+        "text": "Pirates"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Phase Spider Large Monstrosity, Unaligned AC 14 Initiative +3 (13) HP 45 (7d10 + 7) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 16 +3 Con 12 +1 +2 +3 +1 Int 6 Wis 10 +0 +0 Cha 6 -2 -2 -2 -2 Skills Stealth +7 Senses Darkvision 60 ft.; Passive Perception 10 Languages None CR 3 (XP 700; PB +2) Traits Ethereal Sight. The spider can see 60 feet into the Ethereal Plane while on the Material Plane and vice versa. Spider Climb. The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check. Web Walker. The spider ignores movement restrictions caused by webs, and the spider knows the location of any other creature in contact with the same web. Actions Multiattack. The spider makes two Bite attacks. Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage plus 9 (2d8) Poison damage. If this damage reduces the target to 0 Hit Points, the target becomes Stable, and it has the Poisoned condition for 1 hour. While Poisoned, the target also has the Paralyzed condition. Bonus Actions Ethereal Jaunt. The spider teleports from the Material Plane to the Ethereal Plane or vice versa. Pirates"
+  },
+  "tags": []
+}

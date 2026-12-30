@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "archelon",
+  "name": "Archelon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 344",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 344,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Archelon",
+    "size": "Huge",
+    "creature_type": "Beast (Dinosaur)",
+    "alignment": "Unaligned",
+    "ac": 17,
+    "hp": 90,
+    "hit_dice": "12d12 + 12",
+    "ability_scores": {
+      "str": 18,
+      "dex": 16,
+      "con": 13,
+      "int": 4,
+      "wis": 14,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 3,
+      "con": 1,
+      "int": -3,
+      "wis": 2,
+      "cha": -2
+    },
+    "skills": {
+      "stealth": 5
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 20,
+      "swim": 80
+    },
+    "speed_description": "20 ft., Swim 80 ft.",
+    "senses": {},
+    "passive_perception": 12,
+    "languages": [],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "The archelon makes two Bite attacks. Bite.Melee Attack Roll: +6, reach 5 ft. Hit: 14 (3d6 +4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "3d6+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The archelon makes two Bite attacks. Bite.Melee Attack Roll: +6, reach 5 ft. Hit: 14 (3d6 +4) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The archelon can breathe air and water.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Archelon Huge Beast (Dinosaur), Unaligned AC 17 Initiative +3 (13) HP 90 (12d12 + 12) Speed 20 ft., Swim 80 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 16 +3 Con 13 +1 +4 +3 +1 Int 4 Wis 14 +2 Cha 6 -3 -3 +2 -2 -2 Skills Stealth +5 Senses Passive Perception 12 Languages None CR 4 (XP 1,100; PB +2) Traits Amphibious. The archelon can breathe air and water. Actions Multiattack. The archelon makes two Bite attacks. Bite.Melee Attack Roll: +6, reach 5 ft. Hit: 14 (3d6 +4) Piercing damage."
+  },
+  "tags": []
+}

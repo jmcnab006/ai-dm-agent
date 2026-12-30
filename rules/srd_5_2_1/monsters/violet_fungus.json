@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "violet_fungus",
+  "name": "Violet Fungus",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 286",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 286,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Violet Fungus",
+    "size": "Medium",
+    "creature_type": "Plant",
+    "alignment": "Unaligned",
+    "ac": 5,
+    "hp": 18,
+    "hit_dice": "4d8",
+    "ability_scores": {
+      "str": 3,
+      "dex": 1,
+      "con": 10,
+      "int": 1,
+      "wis": 3,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": -4,
+      "dex": -5,
+      "con": 0,
+      "int": -5,
+      "wis": -4,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": -5,
+    "speed": {
+      "walk": 5
+    },
+    "speed_description": "5 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      }
+    },
+    "passive_perception": 6,
+    "languages": [],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "frightened"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rotting_touch",
+        "name": "Rotting Touch",
+        "kind": "melee",
+        "attack_bonus": 2,
+        "description": "Melee Attack Roll: +2, reach 10 ft. Hit: 4 (1d8) Necrotic damage. Gargoyle",
+        "damage": [
+          {
+            "dice": "1d8",
+            "damage_type": "necrotic"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The fungus makes two Rotting Touch attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rotting Touch",
+        "text": "Melee Attack Roll: +2, reach 10 ft. Hit: 4 (1d8) Necrotic damage. Gargoyle",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Violet Fungus Medium Plant, Unaligned AC 5 Initiative -5 (5) HP 18 (4d8) Speed 5 ft. 6 MOD SAVE MOD SAVE MOD SAVE Str 3 Dex 1 Con 10 +0 +0 -4 -4 -5 -5 Int 1 Wis 3 Cha 1 -5 -5 -4 -4 -5 -5 Immunities Blinded, Charmed, Deafened, Frightened Senses Blindsight 30 ft.; Passive Perception 6 Languages None CR 1/4 (XP 50; PB +2) Actions Multiattack. The fungus makes two Rotting Touch attacks. Rotting Touch. Melee Attack Roll: +2, reach 10 ft. Hit: 4 (1d8) Necrotic damage. Gargoyle"
+  },
+  "tags": []
+}

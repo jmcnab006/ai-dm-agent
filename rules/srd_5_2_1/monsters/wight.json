@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "wight",
+  "name": "Wight",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 341",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 341,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Wight",
+    "size": "Medium",
+    "creature_type": "Undead",
+    "alignment": "Neutral Evil",
+    "ac": 14,
+    "hp": 82,
+    "hit_dice": "11d8 + 33",
+    "ability_scores": {
+      "str": 15,
+      "dex": 14,
+      "con": 16,
+      "int": 10,
+      "wis": 13,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 2,
+      "con": 3,
+      "int": 0,
+      "wis": 1,
+      "cha": 2
+    },
+    "skills": {
+      "perception": 3,
+      "stealth": 4
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 13,
+    "languages": [
+      "Common plus one other language"
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "necrotic"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "exhaustion",
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The wight makes two attacks, using Ne- crotic Sword or Necrotic Bow in any combination. It can replace one attack with a use of Life Drain.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Necrotic Sword",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage plus 4 (1d8) Ne- crotic damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Necrotic Bow",
+        "text": "Ranged Attack Roll: +4, range 150/600 ft. Hit: 6 (1d8 + 2) Piercing damage plus 4 (1d8) Necrotic damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Life Drain",
+        "text": "Constitution Saving Throw: DC 13, one creature within 5 feet. Failure: 6 (1d8 + 2) Necrotic damage, and the target’s Hit Point maximum decreases by an amount equal to the damage taken. A Humanoid slain by this attack rises 24 hours later as a Zombie under the wight’s control, unless the Hu- manoid is restored to life or its body is destroyed. The wight can have no more than twelve zombies under its control at a time. Will-o’-Wisp",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Sunlight Sensitivity",
+        "description": "While in sunlight, the wight has",
+        "resolution": "manual"
+      },
+      {
+        "name": "Disadvantage on ability checks and attack rolls",
+        "description": "",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Wight Medium Undead, Neutral Evil AC 14 Initiative +4 (14) HP 82 (11d8 + 33) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str15 +2 Dex 14 +2 Con 16 +3 +2 +2 +3 Int 10 +0 +0 Wis 13 +1 Cha15 +2 +1 +2 Skills Perception +3, Stealth +4 Resistances Necrotic Immunities Poison; Exhaustion, Poisoned Gear Studded Leather Armor Senses Darkvision 60 ft.; Passive Perception 13 Languages Common plus one other language CR 3 (XP 700; PB +2) Traits Sunlight Sensitivity. While in sunlight, the wight has Disadvantage on ability checks and attack rolls. Actions Multiattack. The wight makes two attacks, using Necrotic Sword or Necrotic Bow in any combination. It can replace one attack with a use of Life Drain. Necrotic Sword. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage plus 4 (1d8) Necrotic damage. Necrotic Bow. Ranged Attack Roll: +4, range 150/600 ft. Hit: 6 (1d8 + 2) Piercing damage plus 4 (1d8) Necrotic damage. Life Drain. Constitution Saving Throw: DC 13, one creature within 5 feet. Failure: 6 (1d8 + 2) Necrotic damage, and the target’s Hit Point maximum decreases by an amount equal to the damage taken. A Humanoid slain by this attack rises 24 hours later as a Zombie under the wight’s control, unless the Humanoid is restored to life or its body is destroyed. The wight can have no more than twelve zombies under its control at a time. Will-o’-Wisp"
+  },
+  "tags": []
+}

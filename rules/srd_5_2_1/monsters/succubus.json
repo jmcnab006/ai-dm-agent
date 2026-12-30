@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "succubus",
+  "name": "Succubus",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 331",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 331,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Succubus",
+    "size": "Medium",
+    "creature_type": "Fiend",
+    "alignment": "Neutral Evil",
+    "ac": 15,
+    "hp": 71,
+    "hit_dice": "13d8 + 13",
+    "ability_scores": {
+      "str": 8,
+      "dex": 17,
+      "con": 13,
+      "int": 15,
+      "wis": 12,
+      "cha": 20
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 3,
+      "con": 1,
+      "int": 2,
+      "wis": 1,
+      "cha": 5
+    },
+    "skills": {
+      "deception": 9,
+      "insight": 5,
+      "perception": 5
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [
+      "Abyssal",
+      "Common",
+      "Infernal; telepathy 60 ft."
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "cold",
+      "fire",
+      "poison",
+      "psychic"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "fiendish_touch",
+        "name": "Fiendish Touch",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll: +7, reach 5 ft. Hit: 16 (2d10 + 5) Psychic damage. 1",
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "damage_type": "psychic"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The succubus makes one Fiendish Touch attack and uses Charm or Draining Kiss.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Fiendish Touch",
+        "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 16 (2d10 + 5) Psychic damage. 1",
+        "resolution": "manual"
+      },
+      {
+        "name": "Charm",
+        "text": "The succubus casts Dominate Person (level 8 version), requiring no spell components and using Cha- risma as the spellcasting ability (spell save DC 15).",
+        "resolution": "manual"
+      },
+      {
+        "name": "Draining Kiss",
+        "text": "Constitution Saving Throw: DC 15, one creature Charmed by the succubus within 5 feet. Fail- ure: 13 (3d8) Psychic damage. Success: Half damage. Failure or Success: The target’s Hit Point maximum de- creases by an amount equal to the damage taken.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Incubus Form",
+        "description": "When the succubus finishes a Long Rest, it can shape-shift into an Incubus, using that stat block instead of this one.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Shape-Shift. The succubus shape-shifts into a Medium"
+      },
+      {
+        "text": "or Small Humanoid, or it returns to its true form. Its"
+      },
+      {
+        "text": "game statistics are the same in each form, except its Fly"
+      },
+      {
+        "text": "Speed is available only in its true form. Any equipment"
+      },
+      {
+        "text": "it is wearing or carrying isn’t transformed."
+      },
+      {
+        "text": "Tarrasque"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Succubus Medium Fiend, Neutral Evil AC 15 Initiative +3 (13) HP 71 (13d8 + 13) Speed 30 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 8 Dex 17 +3 Con 13 +1 -1 -1 +3 +1 Int 15 +2 Wis 12 +1 Cha 20 +5 +2 +1 +5 Skills Deception +9, Insight +5, Perception +5, Persuasion +9, Stealth +7 Resistances Cold, Fire, Poison, Psychic Senses Darkvision 60 ft.; Passive Perception 15 Languages Abyssal, Common, Infernal; telepathy 60 ft. CR 4 (XP 1,100; PB +2) Traits Incubus Form. When the succubus finishes a Long Rest, it can shape-shift into an Incubus, using that stat block instead of this one. Actions Multiattack. The succubus makes one Fiendish Touch attack and uses Charm or Draining Kiss. Fiendish Touch. Melee Attack Roll: +7, reach 5 ft. Hit: 16 (2d10 + 5) Psychic damage. 1 Charm. The succubus casts Dominate Person (level 8 version), requiring no spell components and using Charisma as the spellcasting ability (spell save DC 15). Draining Kiss. Constitution Saving Throw: DC 15, one creature Charmed by the succubus within 5 feet. Failure: 13 (3d8) Psychic damage. Success: Half damage. Failure or Success: The target’s Hit Point maximum decreases by an amount equal to the damage taken. Bonus Actions Shape-Shift. The succubus shape-shifts into a Medium or Small Humanoid, or it returns to its true form. Its game statistics are the same in each form, except its Fly Speed is available only in its true form. Any equipment it is wearing or carrying isn’t transformed. Tarrasque"
+  },
+  "tags": []
+}

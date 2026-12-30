@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "dire_wolf",
+  "name": "Dire Wolf",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 347",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 347,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Dire Wolf",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 14,
+    "hp": 22,
+    "hit_dice": "3d10 + 6",
+    "ability_scores": {
+      "str": 17,
+      "dex": 15,
+      "con": 15,
+      "int": 3,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 2,
+      "con": 2,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 5,
+      "stealth": 4
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Piercing damage",
+        "text": "If the target is a Large or smaller crea- ture, it has the Prone condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The wolf has Advantage on an attack roll against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Dire Wolf Large Beast, Unaligned AC 14 Initiative +2 (12) HP 22 (3d10 + 6) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 15 +2 Con 15 +2 +3 +2 +2 Int 3 Wis 12 +1 Cha 7 -4 -4 +1 -2 -2 Skills Perception +5, Stealth +4 Senses Darkvision 60 ft.; Passive Perception 15 Languages None CR 1 (XP 200; PB +2) Traits Pack Tactics. The wolf has Advantage on an attack roll against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Bite.Melee Attack Roll:+5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage. If the target is a Large or smaller creature, it has the Prone condition."
+  },
+  "tags": []
+}

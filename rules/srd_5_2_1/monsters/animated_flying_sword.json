@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "animated_flying_sword",
+  "name": "Animated Flying Sword",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 259",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 259,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Animated Flying Sword",
+    "size": "Small",
+    "creature_type": "Construct",
+    "alignment": "Unaligned",
+    "ac": 17,
+    "hp": 14,
+    "hit_dice": "4d6",
+    "ability_scores": {
+      "str": 12,
+      "dex": 15,
+      "con": 11,
+      "int": 1,
+      "wis": 5,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 4,
+      "con": 0,
+      "int": -5,
+      "wis": -3,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 5,
+      "fly": 50
+    },
+    "speed_description": "5 ft., Fly 50 ft. (hover)",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 7,
+    "languages": [],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison",
+      "psychic"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "deafened"
+    ],
+    "attacks": [
+      {
+        "id": "slash",
+        "name": "Slash",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage.",
+        "damage": [
+          {
+            "dice": "1d8+2",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Slash",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Animated Flying Sword Small Construct, Unaligned AC 17 Initiative +4 (14) HP 14 (4d6) Speed 5 ft., Fly 50 ft. (hover) MOD SAVE MOD SAVE MOD SAVE Str 12 +1 Dex 15 +2 Con 11 +0 +0 +1 +4 Int 1 Wis 5 Cha 1 -5 -5 -3 -3 -5 -5 Immunities Poison, Psychic; Charmed, Deafened, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned Senses Blindsight 60 ft.; Passive Perception 7 Languages None CR 1/4 (XP 50; PB +2) Actions Slash. Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage."
+  },
+  "tags": []
+}

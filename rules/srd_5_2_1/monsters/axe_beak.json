@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "axe_beak",
+  "name": "Axe Beak",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 260",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 260,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Axe Beak",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 11,
+    "hp": 19,
+    "hit_dice": "3d10 + 3",
+    "ability_scores": {
+      "str": 14,
+      "dex": 12,
+      "con": 12,
+      "int": 2,
+      "wis": 10,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 1,
+      "con": 1,
+      "int": -4,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {},
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Axe Beak Large Monstrosity, Unaligned AC 11 Initiative +1 (11) HP 19 (3d10 + 3) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 14 +2 Dex 12 +1 Con 12 +1 +2 +1 +1 Int 2 Wis 10 +0 +0 Cha 5 -4 -4 -3 -3 Senses Passive Perception 10 Languages None CR 1/4 (XP 50; PB +2) Actions Beak.Melee Attack Roll:+4, reach 5 ft. Hit: 6 (1d8 + 2) Slashing damage. Azer"
+  },
+  "tags": []
+}

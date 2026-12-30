@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "spirit_naga",
+  "name": "Spirit Naga",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 329",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 329,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Spirit Naga",
+    "size": "Large",
+    "creature_type": "Fiend",
+    "alignment": "Chaotic Evil",
+    "ac": 17,
+    "hp": 135,
+    "hit_dice": "18d10 + 36",
+    "ability_scores": {
+      "str": 18,
+      "dex": 17,
+      "con": 14,
+      "int": 16,
+      "wis": 15,
+      "cha": 16
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 6,
+      "con": 5,
+      "int": 3,
+      "wis": 5,
+      "cha": 6
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 12,
+    "languages": [
+      "Abyssal",
+      "Common"
+    ],
+    "cr": "8",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The naga makes three attacks, using Bite or Necrotic Ray in any combination. Bite.Melee Attack Roll:+7, reach 10 ft. Hit: 7 (1d6 + 4) Piercing damage plus 14 (4d6) Poison damage. Necrotic Ray.Ranged Attack Roll: +6, range 60 ft. Hit: 21 (6d6) Necrotic damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The naga casts one of the following spells, requiring no Somatic or Material components and using Intelligence as the spellcasting ability (spell save DC 14): At Will:Detect Magic, Mage Hand, Minor Illusion, Wa- ter Breathing 2/Day Each:Detect Thoughts, Dimension Door, Hold Person (level 3 version), Lightning Bolt (level 4 version) Sprite",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Fiendish Restoration",
+        "description": "If it dies, the naga returns to life in 1d6 days and regains all its Hit Points. Only a Wish spell can prevent this trait from functioning.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Spirit Naga Large Fiend, Chaotic Evil AC 17 Initiative +3 (13) HP 135 (18d10 + 36) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 17 +3 Con 14 +2 +4 +6 +5 Int 16 +3 Wis 15 +2 Cha 16 +3 +3 +5 +6 Immunities Poison; Charmed, Poisoned Senses Darkvision 60 ft.; Passive Perception 12 Languages Abyssal, Common CR 8 (XP 3,900; PB +3) Traits Fiendish Restoration. If it dies, the naga returns to life in 1d6 days and regains all its Hit Points. Only a Wish spell can prevent this trait from functioning. Actions Multiattack. The naga makes three attacks, using Bite or Necrotic Ray in any combination. Bite.Melee Attack Roll:+7, reach 10 ft. Hit: 7 (1d6 + 4) Piercing damage plus 14 (4d6) Poison damage. Necrotic Ray.Ranged Attack Roll: +6, range 60 ft. Hit: 21 (6d6) Necrotic damage. Spellcasting. The naga casts one of the following spells, requiring no Somatic or Material components and using Intelligence as the spellcasting ability (spell save DC 14): At Will:Detect Magic, Mage Hand, Minor Illusion, Water Breathing 2/Day Each:Detect Thoughts, Dimension Door, Hold Person (level 3 version), Lightning Bolt (level 4 version) Sprite"
+  },
+  "tags": []
+}

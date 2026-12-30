@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "nightmare",
+  "name": "Nightmare",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 311",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 311,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Nightmare",
+    "size": "Large",
+    "creature_type": "Fiend",
+    "alignment": "NeutralEvil",
+    "ac": 13,
+    "hp": 68,
+    "hit_dice": "8d10 + 24",
+    "ability_scores": {
+      "str": 18,
+      "dex": 15,
+      "con": 16,
+      "int": 10,
+      "wis": 13,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 3,
+      "int": 0,
+      "wis": 1,
+      "cha": 2
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 60,
+      "fly": 90
+    },
+    "speed_description": "60 ft., Fly 90 ft. (hover)",
+    "senses": {},
+    "passive_perception": 11,
+    "languages": [
+      "Understands Abyssal",
+      "Common",
+      "and Infernal"
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "fire"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Ethereal Stride",
+        "text": "The nightmare and up to three willing creatures within 5 feet of it teleport to the Ethereal Plane from the Material Plane or vice versa. Noble",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Confer Fire Resistance",
+        "description": "The nightmare can grant Resistance to Fire damage to a rider while it is on the nightmare.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Illumination",
+        "description": "The nightmare sheds Bright Light in a 10foot radius and Dim Light for an additional 10 feet.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Nightmare Large Fiend, NeutralEvil AC 13 Initiative +2 (12) HP 68 (8d10 + 24) Speed 60 ft., Fly 90 ft. (hover) MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 15 +2 Con 16 +3 +4 +2 +3 Int 10 +0 +0 Wis 13 +1 Cha 15 +2 +1 +2 Immunities Fire Senses Passive Perception 11 Languages Understands Abyssal, Common, and Infernal but can’t speak CR 3 (XP 700; PB +2) Traits Confer Fire Resistance. The nightmare can grant Resistance to Fire damage to a rider while it is on the nightmare. Illumination. The nightmare sheds Bright Light in a 10foot radius and Dim Light for an additional 10 feet. Actions Hooves.Melee Attack Roll:+6, reach 5 ft. Hit: 13 (2d8 + 4) Bludgeoning damage plus 10 (3d6) Fire damage. Ethereal Stride. The nightmare and up to three willing creatures within 5 feet of it teleport to the Ethereal Plane from the Material Plane or vice versa. Noble"
+  },
+  "tags": []
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "behir",
+  "name": "Behir",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 263",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 263,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Behir",
+    "size": "Huge",
+    "creature_type": "Monstrosity",
+    "alignment": "Neutral Evil",
+    "ac": 17,
+    "hp": 168,
+    "hit_dice": "16d12 + 64",
+    "ability_scores": {
+      "str": 23,
+      "dex": 16,
+      "con": 18,
+      "int": 7,
+      "wis": 14,
+      "cha": 12
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": 3,
+      "con": 4,
+      "int": -2,
+      "wis": 2,
+      "cha": 1
+    },
+    "skills": {
+      "perception": 6,
+      "stealth": 7
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 50,
+      "climb": 50
+    },
+    "speed_description": "50 ft., Climb 50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 90
+      }
+    },
+    "passive_perception": 16,
+    "languages": [
+      "Draconic"
+    ],
+    "cr": "11",
+    "proficiency_bonus": 4,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "lightning"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The behir makes one Bite attack and uses Constrict. Bite.Melee Attack Roll:+10, reach 10 ft. Hit: 19 (2d12 + 6) Piercing damage plus 11 (2d10) Lightning damage. Constrict.Strength Saving Throw:DC 18, one Large or smaller creature the behir can see within 5 feet. Failure: 28 (5d8 + 6) Bludgeoning damage. The target has the Grappled condition (escape DC 16), and it has the Re- strained condition until the grapple ends. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 16, each creature in a 90-foot-long, 5-foot- wide Line. Failure: 66 (12d10) Lightning damage. Suc- cess: Half damage. 3",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Swallow. Dexterity Saving Throw:DC 18, one Large or"
+      },
+      {
+        "text": "smaller creature Grappled by the behir (the behir can"
+      },
+      {
+        "text": "have only one creature swallowed at a time). Failure:"
+      },
+      {
+        "text": "The behir swallows the target, which is no longer Grap-"
+      },
+      {
+        "text": "pled. While swallowed, a creature has the Blinded and"
+      },
+      {
+        "text": "Restrained conditions, has Total Cover against attacks"
+      },
+      {
+        "text": "and other effects outside the behir, and takes 21 (6d6)"
+      },
+      {
+        "text": "Acid damage at the start of each of the behir’s turns."
+      },
+      {
+        "text": "If the behir takes 30 damage or more on a single turn"
+      },
+      {
+        "text": "from the swallowed creature, the behir must succeed"
+      },
+      {
+        "text": "on a DC 14 Constitution saving throw at the end of that"
+      },
+      {
+        "text": "turn or regurgitate the creature, which falls in a space"
+      },
+      {
+        "text": "within 10 feet of the behir and has the Prone condition."
+      },
+      {
+        "text": "If the behir dies, a swallowed creature is no longer Re-"
+      },
+      {
+        "text": "strained and can escape from the corpse by using 15"
+      },
+      {
+        "text": "feet of movement, exiting Prone."
+      },
+      {
+        "text": "Berserker"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Behir Huge Monstrosity, Neutral Evil AC 17 Initiative +3 (13) HP 168 (16d12 + 64) Speed 50 ft., Climb 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 23 +6 Dex 16 +3 Con 18 +4 +6 +3 +4 Int 7 Wis 14 +2 Cha 12 +1 -2 -2 +2 +1 Skills Perception +6, Stealth +7 Immunities Lightning Senses Darkvision 90 ft.; Passive Perception 16 Languages Draconic CR 11 (XP 7,200; PB +4) Actions Multiattack. The behir makes one Bite attack and uses Constrict. Bite.Melee Attack Roll:+10, reach 10 ft. Hit: 19 (2d12 + 6) Piercing damage plus 11 (2d10) Lightning damage. Constrict.Strength Saving Throw:DC 18, one Large or smaller creature the behir can see within 5 feet. Failure: 28 (5d8 + 6) Bludgeoning damage. The target has the Grappled condition (escape DC 16), and it has the Restrained condition until the grapple ends. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 16, each creature in a 90-foot-long, 5-footwide Line. Failure: 66 (12d10) Lightning damage. Success: Half damage. 3 Bonus Actions Swallow. Dexterity Saving Throw:DC 18, one Large or smaller creature Grappled by the behir (the behir can have only one creature swallowed at a time). Failure: The behir swallows the target, which is no longer Grappled. While swallowed, a creature has the Blinded and Restrained conditions, has Total Cover against attacks and other effects outside the behir, and takes 21 (6d6) Acid damage at the start of each of the behir’s turns. If the behir takes 30 damage or more on a single turn from the swallowed creature, the behir must succeed on a DC 14 Constitution saving throw at the end of that turn or regurgitate the creature, which falls in a space within 10 feet of the behir and has the Prone condition. If the behir dies, a swallowed creature is no longer Restrained and can escape from the corpse by using 15 feet of movement, exiting Prone. Berserker"
+  },
+  "tags": []
+}

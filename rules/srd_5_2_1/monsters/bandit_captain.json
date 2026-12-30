@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "bandit_captain",
+  "name": "Bandit Captain",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 261",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 261,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Bandit Captain",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 15,
+    "hp": 52,
+    "hit_dice": "8d8 + 16",
+    "ability_scores": {
+      "str": 15,
+      "dex": 16,
+      "con": 14,
+      "int": 14,
+      "wis": 11,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 5,
+      "con": 2,
+      "int": 2,
+      "wis": 2,
+      "cha": 2
+    },
+    "skills": {
+      "athletics": 4,
+      "deception": 4
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [
+      "Common",
+      "Thieves’ Cant"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "The bandit makes two attacks, using Scim- itar and Pistol in any combination. Scimitar.Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage.",
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "pistol",
+        "name": "Pistol",
+        "kind": "ranged",
+        "attack_bonus": 5,
+        "description": "Ranged Attack Roll: +5, range 30/90 ft. Hit: 8 (1d10 + 3) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d10+3",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The bandit makes two attacks, using Scim- itar and Pistol in any combination. Scimitar.Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Pistol",
+        "text": "Ranged Attack Roll: +5, range 30/90 ft. Hit: 8 (1d10 + 3) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [
+      {
+        "text": "Parry. Trigger: The bandit is hit by a melee attack roll"
+      },
+      {
+        "text": "while holding a weapon. Response: The bandit adds 2"
+      },
+      {
+        "text": "to its AC against that attack, possibly causing it to miss."
+      },
+      {
+        "text": "Barbed Devil"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Bandit Captain Medium or Small Humanoid, Neutral AC 15 Initiative +3 (13) HP 52 (8d8 + 16) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 16 +3 Con 14 +2 +4 +5 +2 Int 14 +2 Wis 11 +0 +2 Cha 14 +2 +2 +2 Skills Athletics +4, Deception +4 Gear Pistol, Scimitar, Studded Leather Armor Senses Passive Perception 10 Languages Common, Thieves’ Cant CR 2 (XP 450; PB +2) Actions Multiattack. The bandit makes two attacks, using Scimitar and Pistol in any combination. Scimitar.Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage. Pistol. Ranged Attack Roll: +5, range 30/90 ft. Hit: 8 (1d10 + 3) Piercing damage. Reactions Parry. Trigger: The bandit is hit by a melee attack roll while holding a weapon. Response: The bandit adds 2 to its AC against that attack, possibly causing it to miss. Barbed Devil"
+  },
+  "tags": []
+}

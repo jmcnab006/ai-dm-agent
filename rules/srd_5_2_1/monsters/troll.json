@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "troll",
+  "name": "Troll",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 333",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 333,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Troll",
+    "size": "Large",
+    "creature_type": "Giant",
+    "alignment": "Chaotic Evil",
+    "ac": 15,
+    "hp": 94,
+    "hit_dice": "9d10 + 45",
+    "ability_scores": {
+      "str": 18,
+      "dex": 13,
+      "con": 20,
+      "int": 7,
+      "wis": 9,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 1,
+      "con": 5,
+      "int": -2,
+      "wis": -1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 5
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [
+      "Giant"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rend",
+        "name": "Rend",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The troll makes three Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Loathsome Limbs (4/Day)",
+        "description": "If the troll ends any turn Bloodied and took 15+ Slashing damage during that turn, one of the troll’s limbs is severed, falls into the troll’s space, and becomes a Troll Limb. The limb acts immediately after the troll’s turn. The troll has 1 Exhaustion level for each missing limb, and it grows replacement limbs the next time it regains Hit Points.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Regeneration",
+        "description": "The troll regains 15 Hit Points at the start of each of its turns. If the troll takes Acid or Fire damage, this trait doesn’t function on the troll’s next turn. The troll dies only if it starts its turn with 0 Hit Points and doesn’t regenerate.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Charge. The troll moves up to half its Speed straight"
+      },
+      {
+        "text": "toward an enemy it can see."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Troll Large Giant, Chaotic Evil AC 15 Initiative +1 (11) HP 94 (9d10 + 45) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 13 +1 Con 20 +5 +4 +1 +5 Int 7 Wis 9 Cha 7 -2 -2 -1 -1 -2 -2 Skills Perception +5 Senses Darkvision 60 ft.; Passive Perception 15 Languages Giant CR 5 (XP 1,800; PB +3) 3 Traits Loathsome Limbs (4/Day). If the troll ends any turn Bloodied and took 15+ Slashing damage during that turn, one of the troll’s limbs is severed, falls into the troll’s space, and becomes a Troll Limb. The limb acts immediately after the troll’s turn. The troll has 1 Exhaustion level for each missing limb, and it grows replacement limbs the next time it regains Hit Points. Regeneration. The troll regains 15 Hit Points at the start of each of its turns. If the troll takes Acid or Fire damage, this trait doesn’t function on the troll’s next turn. The troll dies only if it starts its turn with 0 Hit Points and doesn’t regenerate. Actions Multiattack. The troll makes three Rend attacks. Rend. Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage. Bonus Actions Charge. The troll moves up to half its Speed straight toward an enemy it can see."
+  },
+  "tags": []
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "id": "tyrannosaurus_rex",
+  "name": "Tyrannosaurus Rex",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 363",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 363,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Tyrannosaurus Rex",
+    "size": "Huge",
+    "creature_type": "Beast (Dinosaur)",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 136,
+    "hit_dice": "13d12 + 52",
+    "ability_scores": {
+      "str": 25,
+      "dex": 10,
+      "con": 19,
+      "int": 2,
+      "wis": 12,
+      "cha": 9
+    },
+    "saving_throws": {
+      "str": 10,
+      "dex": 0,
+      "con": 4,
+      "int": -4,
+      "wis": 4,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 4
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {},
+    "passive_perception": 14,
+    "languages": [],
+    "cr": "8",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "melee",
+        "attack_bonus": 10,
+        "description": "Melee Attack Roll:+10, reach 10 ft. Hit: 33 (4d12 +7) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition and can’t be targeted by the tyrannosaurus’s Tail.",
+        "damage": [
+          {
+            "dice": "4d12+7",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      },
+      {
+        "id": "tail",
+        "name": "Tail",
+        "kind": "melee",
+        "attack_bonus": 10,
+        "description": "Melee Attack Roll:+10, reach 15 ft. Hit: 25 (4d8 + 7) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition.",
+        "damage": [
+          {
+            "dice": "4d8+7",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 15
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The tyrannosaurus makes one Bite attack and one Tail attack.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll:+10, reach 10 ft. Hit: 33 (4d12 +7) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition and can’t be targeted by the tyrannosaurus’s Tail.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Tail",
+        "text": "Melee Attack Roll:+10, reach 15 ft. Hit: 25 (4d8 + 7) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Tyrannosaurus Rex Huge Beast (Dinosaur), Unaligned AC 13 Initiative +3 (13) HP 136 (13d12 + 52) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 25 +7 Dex 10 +0 +0 Con 19 +4 +10 +4 Int 2 Wis 12 +1 Cha 9 -4 -4 +4 -1 -1 Skills Perception +4 Senses Passive Perception 14 Languages None CR 8 (XP 3,900; PB +3) Actions Multiattack. The tyrannosaurus makes one Bite attack and one Tail attack. Bite. Melee Attack Roll:+10, reach 10 ft. Hit: 33 (4d12 +7) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition and can’t be targeted by the tyrannosaurus’s Tail. Tail. Melee Attack Roll:+10, reach 15 ft. Hit: 25 (4d8 + 7) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition."
+  },
+  "tags": []
+}

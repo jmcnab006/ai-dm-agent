@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "illusory_script",
+  "name": "Illusory Script",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Illusion",
+  "classes": [
+    "Bard",
+    "Warlock",
+    "Wizard"
+  ],
+  "ritual": true,
+  "casting_time": "1 minute or Ritual",
+  "range": "Touch",
+  "components": "S, M (ink worth 10+ GP, which the spell",
+  "component_details": {
+    "verbal": false,
+    "somatic": true,
+    "material": true,
+    "material_text": ""
+  },
+  "duration": "10 days",
+  "concentration": false,
+  "description": "consumes) You write on parchment, paper, or another suitable material and imbue it with an illusion that lasts for the duration. To you and any creatures you designate when you cast the spell, the writing appears normal, seems to be written in your hand, and conveys whatever meaning you intended when you wrote the text. To all others, the writing appears as if it were written in an unknown or magical script that is unintelligible. Alternatively, the illusion can alter the meaning, handwriting, and language of the text, though the language must be one you know. If the spell is dispelled, the original script and the illusion both disappear. A creature that has Truesight can read the hidden message.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 142,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

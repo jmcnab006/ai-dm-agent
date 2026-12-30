@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "saber_toothed_tiger",
+  "name": "Saber-Toothed Tiger",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 360",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 360,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Saber-Toothed Tiger",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 52,
+    "hit_dice": "7d10 + 14",
+    "ability_scores": {
+      "str": 18,
+      "dex": 17,
+      "con": 15,
+      "int": 3,
+      "wis": 12,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": 5,
+      "con": 2,
+      "int": -4,
+      "wis": 1,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 5,
+      "stealth": 7
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "The tiger makes two Rend attacks. Rend.Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The tiger makes two Rend attacks. Rend.Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Running Leap",
+        "description": "With a 10-foot running start, the tiger can Long Jump up to 25 feet.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Nimble Escape. The tiger takes the Disengage or Hide"
+      },
+      {
+        "text": "action."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Saber-Toothed Tiger Large Beast, Unaligned AC 13 Initiative +3 (13) HP 52 (7d10 + 14) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 17 +3 Con 15 +2 +6 +5 +2 Int 3 Wis 12 +1 Cha 8 -4 -4 +1 -1 -1 Skills Perception +5, Stealth +7 Senses Darkvision 60 ft.; Passive Perception 15 Languages None CR 2 (XP 450; PB +2) Traits Running Leap. With a 10-foot running start, the tiger can Long Jump up to 25 feet. Actions Multiattack. The tiger makes two Rend attacks. Rend.Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage. Bonus Actions Nimble Escape. The tiger takes the Disengage or Hide action."
+  },
+  "tags": []
+}

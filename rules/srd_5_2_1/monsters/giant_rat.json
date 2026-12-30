@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "giant_rat",
+  "name": "Giant Rat",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 353",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 353,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Rat",
+    "size": "Small",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 7,
+    "hit_dice": "2d6",
+    "ability_scores": {
+      "str": 7,
+      "dex": 16,
+      "con": 11,
+      "int": 2,
+      "wis": 10,
+      "cha": 4
+    },
+    "saving_throws": {
+      "str": -2,
+      "dex": 5,
+      "con": 0,
+      "int": -4,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {
+      "perception": 2
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 12,
+    "languages": [],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The rat has Advantage on an attack roll against a creature if at least one of the rat’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Rat Small Beast, Unaligned AC 13 Initiative +3 (13) HP 7 (2d6) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 7 Dex 16 +3 Con 11 +0 +0 -2 -2 +5 Int 2 Wis 10 +0 +0 Cha 4 -4 -4 -3 -3 Skills Perception +2 Senses Darkvision 60 ft.; Passive Perception 12 Languages None CR 1/8 (XP 25; PB +2) Traits Pack Tactics. The rat has Advantage on an attack roll against a creature if at least one of the rat’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Bite.Melee Attack Roll: +5, reach 5 feet. Hit: 5 (1d4 + 3) Piercing damage."
+  },
+  "tags": []
+}

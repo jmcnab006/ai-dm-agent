@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "light",
+  "name": "Light",
+  "ruleset": "srd_5_2_1",
+  "level": 0,
+  "school": "Evocation",
+  "classes": [
+    "Bard",
+    "Cleric",
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "V, M (a firefly or phosphorescent moss)",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": true,
+    "material_text": "a firefly or phosphorescent moss"
+  },
+  "duration": "1 hour",
+  "concentration": false,
+  "description": "You touch one Large or smaller object that isn’t being worn or carried by someone else. Until the spell ends, the object sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. The light can be colored as you like. Covering the object with something opaque blocks the light. The spell ends if you cast it again.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 144,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

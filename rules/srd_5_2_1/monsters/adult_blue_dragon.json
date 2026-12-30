@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "id": "adult_blue_dragon",
+  "name": "Adult Blue Dragon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 266",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 266,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Adult Blue Dragon",
+    "size": "Huge",
+    "creature_type": "Dragon (Chromatic)",
+    "alignment": "Lawful Evil",
+    "ac": 19,
+    "hp": 212,
+    "hit_dice": "17d12 + 102",
+    "ability_scores": {
+      "str": 25,
+      "dex": 10,
+      "con": 23,
+      "int": 16,
+      "wis": 15,
+      "cha": 20
+    },
+    "saving_throws": {
+      "str": 7,
+      "dex": 5,
+      "con": 6,
+      "int": 3,
+      "wis": 7,
+      "cha": 5
+    },
+    "skills": {
+      "perception": 12,
+      "stealth": 5
+    },
+    "initiative_bonus": 10,
+    "speed": {
+      "walk": 40,
+      "burrow": 30,
+      "fly": 80
+    },
+    "speed_description": "40 ft., Burrow 30 ft., Fly 80 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      },
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "cr": "16",
+    "proficiency_bonus": 5,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "lightning"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Shatter.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +12, reach 10 ft. Hit: 16 (2d8 + 7) Slashing damage plus 5 (1d10) Lightning damage. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 19, each creature in a 90-foot-long, 5-foot- wide Line. Failure: 60 (11d10) Lightning damage. Suc- cess: Half damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 18): At Will:Detect Magic, Invisibility, Mage Hand, Shatter 1/Day Each:Scrying, Sending",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [
+      {
+        "text": "Legendary Action Uses: 3 (4 in Lair). Immediately after"
+      },
+      {
+        "text": "another creature’s turn, the dragon can expend a use to"
+      },
+      {
+        "text": "take one of the following actions. The dragon regains all"
+      },
+      {
+        "text": "expended uses at the start of each of its turns."
+      },
+      {
+        "text": "Cloaked Flight. The dragon uses Spellcasting to cast In-"
+      },
+      {
+        "text": "visibility on itself, and it can fly up to half its Fly Speed."
+      },
+      {
+        "text": "The dragon can’t take this action again until the start of"
+      },
+      {
+        "text": "its next turn."
+      },
+      {
+        "text": "Sonic Boom. The dragon uses Spellcasting to cast Shat-"
+      },
+      {
+        "text": "ter. The dragon can’t take this action again until the"
+      },
+      {
+        "text": "start of its next turn."
+      },
+      {
+        "text": "Tail Swipe. The dragon makes one Rend attack."
+      }
+    ],
+    "stat_block_text": "Adult Blue Dragon Huge Dragon (Chromatic), Lawful Evil AC 19 Initiative +10 (20) HP 212 (17d12 + 102) Speed 40 ft., Burrow 30 ft., Fly 80 ft. MOD SAVE MOD SAVE MOD SAVE Str 25 +7 Dex 10 +0 +5 Con 23 +6 +7 +6 Int 16 +3 Wis 15 +2 Cha 20 +5 +3 +7 +5 Skills Perception +12, Stealth +5 Immunities Lightning Senses Blindsight 60 ft., Darkvision 120 ft.; Passive Perception 22 Languages Common, Draconic CR 16 (XP 15,000, or 18,000 in lair; PB +5) Traits Legendary Resistance (3/Day, or 4/Day in Lair). If the dragon fails a saving throw, it can choose to succeed instead. Actions Multiattack. The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Shatter. Rend. Melee Attack Roll: +12, reach 10 ft. Hit: 16 (2d8 + 7) Slashing damage plus 5 (1d10) Lightning damage. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 19, each creature in a 90-foot-long, 5-footwide Line. Failure: 60 (11d10) Lightning damage. Success: Half damage. Spellcasting. The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 18): At Will:Detect Magic, Invisibility, Mage Hand, Shatter 1/Day Each:Scrying, Sending Legendary Actions Legendary Action Uses: 3 (4 in Lair). Immediately after another creature’s turn, the dragon can expend a use to take one of the following actions. The dragon regains all expended uses at the start of each of its turns. Cloaked Flight. The dragon uses Spellcasting to cast Invisibility on itself, and it can fly up to half its Fly Speed. The dragon can’t take this action again until the start of its next turn. Sonic Boom. The dragon uses Spellcasting to cast Shatter. The dragon can’t take this action again until the start of its next turn. Tail Swipe. The dragon makes one Rend attack."
+  },
+  "tags": []
+}

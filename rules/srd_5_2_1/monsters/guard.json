@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "guard",
+  "name": "Guard",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 296",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 296,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Guard",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 16,
+    "hp": 11,
+    "hit_dice": "2d8 + 2",
+    "ability_scores": {
+      "str": 13,
+      "dex": 12,
+      "con": 12,
+      "int": 10,
+      "wis": 11,
+      "cha": 10
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 1,
+      "con": 1,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 2
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 12,
+    "languages": [
+      "Common"
+    ],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "spear",
+        "name": "Spear",
+        "kind": "ranged",
+        "attack_bonus": 3,
+        "description": "Melee or Ranged Attack Roll: +3, reach 5 ft. or range 20/60 ft. Hit: 4 (1d6 + 1) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d6+1",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Spear",
+        "text": "Melee or Ranged Attack Roll: +3, reach 5 ft. or range 20/60 ft. Hit: 4 (1d6 + 1) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Guard Medium or Small Humanoid, Neutral AC 16 Initiative +1 (11) HP 11 (2d8 + 2) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 13 +1 Dex 12 +1 Con 12 +1 +1 +1 +1 Int 10 +0 +0 Wis 11 +0 +0 Cha 10 +0 +0 Skills Perception +2 Gear Chain Shirt, Shield, Spear Senses Passive Perception 12 Languages Common CR 1/8 (XP 25; PB +2) Actions Spear. Melee or Ranged Attack Roll: +3, reach 5 ft. or range 20/60 ft. Hit: 4 (1d6 + 1) Piercing damage."
+  },
+  "tags": []
+}

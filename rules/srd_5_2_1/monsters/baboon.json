@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "baboon",
+  "name": "Baboon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 345",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 345,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Baboon",
+    "size": "Small",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 3,
+    "hit_dice": "1d6",
+    "ability_scores": {
+      "str": 8,
+      "dex": 14,
+      "con": 11,
+      "int": 4,
+      "wis": 12,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 2,
+      "con": 0,
+      "int": -3,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {},
+    "passive_perception": 11,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The baboon has Advantage on an attack roll against a creature if at least one of the baboon’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Baboon Small Beast, Unaligned AC 12 Initiative +2 (12) HP 3 (1d6) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 8 Dex 14 +2 Con 11 +0 +0 -1 -1 +2 Int 4 Wis 12 +1 Cha 6 -3 -3 +1 -2 -2 Senses Passive Perception 11 Languages None CR 0 (XP 10; PB +2) Traits Pack Tactics. The baboon has Advantage on an attack roll against a creature if at least one of the baboon’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Bite.Melee Attack Roll:+1, reach 5 ft. Hit: 1 (1d4 - 1) Piercing damage."
+  },
+  "tags": []
+}

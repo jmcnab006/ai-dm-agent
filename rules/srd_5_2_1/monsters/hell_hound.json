@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "hell_hound",
+  "name": "Hell Hound",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 297",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 297,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Hell Hound",
+    "size": "Medium",
+    "creature_type": "Fiend",
+    "alignment": "Lawful Evil",
+    "ac": 15,
+    "hp": 58,
+    "hit_dice": "9d8 + 18",
+    "ability_scores": {
+      "str": 17,
+      "dex": 12,
+      "con": 14,
+      "int": 6,
+      "wis": 13,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 1,
+      "con": 2,
+      "int": -2,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 5
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [
+      "Understands Infernal but can’t speak"
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "fire"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The hound makes two Bite attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 3 (1d6) Fire damage. Fire Breath (Recharge 5–6). Dexterity Saving Throw: DC 12, each creature in a 15-foot Cone. Failure: 17 (5d6) Fire damage. Success: Half damage. Hezrou",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The hound has Advantage on an attack roll against a creature if at least one of the hound’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Hell Hound Medium Fiend, Lawful Evil AC 15 Initiative +1 (11) HP 58 (9d8 + 18) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 12 +1 Con 14 +2 +3 +1 +2 Int 6 Wis 13 +1 Cha 6 -2 -2 +1 -2 -2 Skills Perception +5 Immunities Fire Senses Darkvision 60 ft.; Passive Perception 15 Languages Understands Infernal but can’t speak CR 3 (XP 700; PB +2) Traits Pack Tactics. The hound has Advantage on an attack roll against a creature if at least one of the hound’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Multiattack. The hound makes two Bite attacks. Bite. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 3 (1d6) Fire damage. Fire Breath (Recharge 5–6). Dexterity Saving Throw: DC 12, each creature in a 15-foot Cone. Failure: 17 (5d6) Fire damage. Success: Half damage. Hezrou"
+  },
+  "tags": []
+}

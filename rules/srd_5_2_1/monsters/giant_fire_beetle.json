@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "giant_fire_beetle",
+  "name": "Giant Fire Beetle",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 351",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 351,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Fire Beetle",
+    "size": "Small",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 4,
+    "hit_dice": "1d6 + 1",
+    "ability_scores": {
+      "str": 8,
+      "dex": 10,
+      "con": 12,
+      "int": 1,
+      "wis": 7,
+      "cha": 3
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 0,
+      "con": 1,
+      "int": -5,
+      "wis": -2,
+      "cha": -4
+    },
+    "skills": {},
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      }
+    },
+    "passive_perception": 8,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "fire"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Illumination",
+        "description": "The beetle sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Fire Beetle Small Beast, Unaligned AC 13 Initiative +0 (10) HP 4 (1d6 + 1) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 8 Dex 10 +0 +0 Con 12 +1 -1 -1 +1 Int 1 Wis 7 Cha 3 -5 -5 -2 -2 -4 -4 Resistances Fire Senses Blindsight 30 ft.; Passive Perception 8 Languages None CR 0 (XP 10; PB +2) Traits Illumination. The beetle sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet. Actions Bite.Melee Attack Roll: +1, reach 5 ft. Hit: 1 Fire damage."
+  },
+  "tags": []
+}

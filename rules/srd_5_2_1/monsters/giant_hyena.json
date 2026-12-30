@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "giant_hyena",
+  "name": "Giant Hyena",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 352",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 352,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Hyena",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 45,
+    "hit_dice": "6d10 + 12",
+    "ability_scores": {
+      "str": 16,
+      "dex": 14,
+      "con": 14,
+      "int": 2,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 2,
+      "con": 2,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 3
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 13,
+    "languages": [],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Rampage (1/Day). Immediately after dealing damage"
+      },
+      {
+        "text": "to a creature that was already Bloodied, the hyena can"
+      },
+      {
+        "text": "move up to half its Speed, and it makes one Bite attack."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Hyena Large Beast, Unaligned AC 12 Initiative +2 (12) HP 45 (6d10 + 12) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 14 +2 Con 14 +2 +3 +2 +2 Int 2 Wis 12 +1 Cha 7 -4 -4 +1 -2 -2 Skills Perception +3 Senses Darkvision 60 ft.; Passive Perception 13 Languages None CR 1 (XP 200; PB +2) Actions Bite.Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage. Bonus Actions Rampage (1/Day). Immediately after dealing damage to a creature that was already Bloodied, the hyena can move up to half its Speed, and it makes one Bite attack."
+  },
+  "tags": []
+}

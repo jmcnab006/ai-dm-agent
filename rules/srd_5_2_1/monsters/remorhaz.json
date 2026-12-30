@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "remorhaz",
+  "name": "Remorhaz",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 319",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 319,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Remorhaz",
+    "size": "Huge",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 17,
+    "hp": 195,
+    "hit_dice": "17d12 + 85",
+    "ability_scores": {
+      "str": 24,
+      "dex": 13,
+      "con": 21,
+      "int": 4,
+      "wis": 10,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 7,
+      "dex": 1,
+      "con": 5,
+      "int": -3,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {},
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 40,
+      "burrow": 30
+    },
+    "speed_description": "40 ft., Burrow 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      },
+      "tremorsense": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [],
+    "cr": "11",
+    "proficiency_bonus": 4,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold",
+      "fire"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Heat Aura",
+        "description": "At the end of each of the remorhaz’s turns, each creature in a 5-foot Emanation originating from the remorhaz takes 16 (3d10) Fire damage.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Swallow.Strength Saving Throw: DC 19, one Large or"
+      },
+      {
+        "text": "smaller creature Grappled by the remorhaz (it can have"
+      },
+      {
+        "text": "up to two creatures swallowed at a time). Failure: The"
+      },
+      {
+        "text": "target is swallowed by the remorhaz, and the Grappled"
+      },
+      {
+        "text": "condition ends. A swallowed creature has the Blinded"
+      },
+      {
+        "text": "and Restrained conditions, it has Total Cover against"
+      },
+      {
+        "text": "attacks and other effects outside the remorhaz, and it"
+      },
+      {
+        "text": "takes 10 (3d6) Acid damage plus 10 (3d6) Fire damage"
+      },
+      {
+        "text": "at the start of each of the remorhaz’s turns."
+      },
+      {
+        "text": "If the remorhaz takes 30 damage or more on a single"
+      },
+      {
+        "text": "turn from a creature inside it, the remorhaz must suc-"
+      },
+      {
+        "text": "ceed on a DC 15 Constitution saving throw at the end"
+      },
+      {
+        "text": "of that turn or regurgitate all swallowed creatures, each"
+      },
+      {
+        "text": "of which falls in a space within 5 feet of the remorhaz"
+      },
+      {
+        "text": "and has the Prone condition. If the remorhaz dies, any"
+      },
+      {
+        "text": "swallowed creature no longer has the Restrained condi-"
+      },
+      {
+        "text": "tion and can escape from the corpse by using 15 feet of"
+      },
+      {
+        "text": "movement, exiting Prone."
+      },
+      {
+        "text": "Roc"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Remorhaz Huge Monstrosity, Unaligned AC 17 Initiative +5 (15) HP 195 (17d12 + 85) Speed 40 ft., Burrow 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 24 +7 Dex 13 +1 Con 21 +5 +7 +1 +5 Int 4 Wis 10 +0 +0 Cha 5 -3 -3 -3 -3 Immunities Cold, Fire Senses Darkvision 60 ft., Tremorsense 60 ft.; Passive Perception 10 Languages None CR 11 (XP 7,200; PB +4) Traits Heat Aura. At the end of each of the remorhaz’s turns, each creature in a 5-foot Emanation originating from the remorhaz takes 16 (3d10) Fire damage. Actions Bite.Melee Attack Roll:+11, reach 10 ft. Hit: 18 (2d10 + 7) Piercing damage plus 14 (4d6) Fire damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17), and it has the Restrained condition until the grapple ends. Bonus Actions Swallow.Strength Saving Throw: DC 19, one Large or smaller creature Grappled by the remorhaz (it can have up to two creatures swallowed at a time). Failure: The target is swallowed by the remorhaz, and the Grappled condition ends. A swallowed creature has the Blinded and Restrained conditions, it has Total Cover against attacks and other effects outside the remorhaz, and it takes 10 (3d6) Acid damage plus 10 (3d6) Fire damage at the start of each of the remorhaz’s turns. If the remorhaz takes 30 damage or more on a single turn from a creature inside it, the remorhaz must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, each of which falls in a space within 5 feet of the remorhaz and has the Prone condition. If the remorhaz dies, any swallowed creature no longer has the Restrained condition and can escape from the corpse by using 15 feet of movement, exiting Prone. Roc"
+  },
+  "tags": []
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "couatl",
+  "name": "Couatl",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 277",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 277,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Couatl",
+    "size": "Medium",
+    "creature_type": "Celestial",
+    "alignment": "Lawful Good",
+    "ac": 19,
+    "hp": 60,
+    "hit_dice": "8d8 + 24",
+    "ability_scores": {
+      "str": 16,
+      "dex": 20,
+      "con": 17,
+      "int": 18,
+      "wis": 20,
+      "cha": 18
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 5,
+      "con": 5,
+      "int": 4,
+      "wis": 7,
+      "cha": 4
+    },
+    "skills": {},
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 30,
+      "fly": 90
+    },
+    "speed_description": "30 ft., Fly 90 ft.",
+    "senses": {
+      "truesight": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 15,
+    "languages": [
+      "All; telepathy 120 ft."
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+    ],
+    "damage_immunities": [
+      "psychic",
+      "radiant"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "bite",
+        "name": "Bite",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "Melee Attack Roll: +7, reach 5 ft. Hit: 11 (1d12 + 5) Piercing damage, and the target has the Poisoned condition until the end of the couatl’s next turn.",
+        "damage": [
+          {
+            "dice": "1d12+5",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 11 (1d12 + 5) Piercing damage, and the target has the Poisoned condition until the end of the couatl’s next turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Constrict",
+        "text": "Strength Saving Throw: DC 15, one Medium or smaller creature the couatl can see within 5 feet. Failure: 8 (1d6 + 5) Bludgeoning damage. The target has the Grappled condition (escape DC 13), and it has the Restrained condition until the grapple ends.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The couatl casts one of the following spells, requiring no spell components and using Wis- dom as the spellcasting ability (spell save DC 15): At Will:Detect Evil and Good, Detect Magic, Detect Thoughts, Shapechange (Beast or Humanoid form only, no Temporary Hit Points gained from the spell, and no Concentration or Temporary Hit Points re- quired to maintain the spell) 1/Day Each:Create Food and Water, Dream, Greater Restoration, Scrying, Sleep",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Shielded Mind",
+        "description": "The couatl’s thoughts can’t be read by any means, and other creatures can communicate with it telepathically only if it allows them.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Divine Aid (2/Day). The couatl casts Bless, Lesser Res-"
+      },
+      {
+        "text": "toration, or Sanctuary, requiring no spell components"
+      },
+      {
+        "text": "and using the same spellcasting ability as Spellcasting."
+      },
+      {
+        "text": "Crawling Claw"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Couatl Medium Celestial, Lawful Good AC 19 Initiative +5 (15) HP 60 (8d8 + 24) Speed 30 ft., Fly 90 ft. MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 20 +5 Con 17 +3 +3 +5 +5 Int 18 +4 Wis 20 +5 Cha 18 +4 +4 +7 +4 Resistances Bludgeoning, Piercing, Slashing Immunities Psychic, Radiant Senses Truesight 120 ft.; Passive Perception 15 Languages All; telepathy 120 ft. CR 4 (XP 1,100; PB +2) Traits Shielded Mind. The couatl’s thoughts can’t be read by any means, and other creatures can communicate with it telepathically only if it allows them. Actions Bite. Melee Attack Roll: +7, reach 5 ft. Hit: 11 (1d12 + 5) Piercing damage, and the target has the Poisoned condition until the end of the couatl’s next turn. Constrict. Strength Saving Throw: DC 15, one Medium or smaller creature the couatl can see within 5 feet. Failure: 8 (1d6 + 5) Bludgeoning damage. The target has the Grappled condition (escape DC 13), and it has the Restrained condition until the grapple ends. Spellcasting. The couatl casts one of the following spells, requiring no spell components and using Wisdom as the spellcasting ability (spell save DC 15): At Will:Detect Evil and Good, Detect Magic, Detect Thoughts, Shapechange (Beast or Humanoid form only, no Temporary Hit Points gained from the spell, and no Concentration or Temporary Hit Points required to maintain the spell) 1/Day Each:Create Food and Water, Dream, Greater Restoration, Scrying, Sleep Bonus Actions Divine Aid (2/Day). The couatl casts Bless, Lesser Restoration, or Sanctuary, requiring no spell components and using the same spellcasting ability as Spellcasting. Crawling Claw"
+  },
+  "tags": []
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "shrieker_fungus",
+  "name": "Shrieker Fungus",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 286",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 286,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Shrieker Fungus",
+    "size": "Medium",
+    "creature_type": "Plant",
+    "alignment": "Unaligned",
+    "ac": 5,
+    "hp": 13,
+    "hit_dice": "3d8",
+    "ability_scores": {
+      "str": 1,
+      "dex": 1,
+      "con": 10,
+      "int": 1,
+      "wis": 3,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": -5,
+      "dex": -5,
+      "con": 0,
+      "int": -5,
+      "wis": -4,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": -5,
+    "speed": {
+      "walk": 5
+    },
+    "speed_description": "5 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      }
+    },
+    "passive_perception": 6,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "frightened"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [
+      {
+        "text": "Shriek.Trigger: A creature or a source of Bright Light"
+      },
+      {
+        "text": "moves within 30 feet of the shrieker. Response: The"
+      },
+      {
+        "text": "shrieker emits a shriek audible within 300 feet of itself"
+      },
+      {
+        "text": "for 1 minute or until the shrieker dies."
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Shrieker Fungus Medium Plant, Unaligned AC 5 Initiative -5 (5) HP 13 (3d8) Speed 5 ft. MOD SAVE MOD SAVE MOD SAVE Str 1 Dex 1 Con 10 +0 +0 -5 -5 -5 -5 Int 1 Wis 3 Cha 1 -5 -5 -4 -4 -5 -5 Immunities Blinded, Charmed, Deafened, Frightened Senses Blindsight 30 ft.; Passive Perception 6 Languages None CR 0 (XP 0; PB +2) Reactions Shriek.Trigger: A creature or a source of Bright Light moves within 30 feet of the shrieker. Response: The shrieker emits a shriek audible within 300 feet of itself for 1 minute or until the shrieker dies."
+  },
+  "tags": []
+}

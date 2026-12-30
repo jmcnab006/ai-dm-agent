@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "giant_constrictor_snake",
+  "name": "Giant Constrictor Snake",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 350",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 350,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Constrictor Snake",
+    "size": "Huge",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 60,
+    "hit_dice": "8d12 + 8",
+    "ability_scores": {
+      "str": 19,
+      "dex": 14,
+      "con": 12,
+      "int": 1,
+      "wis": 10,
+      "cha": 3
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 1,
+      "int": -5,
+      "wis": 0,
+      "cha": -4
+    },
+    "skills": {
+      "perception": 2
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "swim": 30
+    },
+    "speed_description": "30 ft., Swim 30 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      }
+    },
+    "passive_perception": 12,
+    "languages": [],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "The snake makes one Bite attack and uses Constrict. Bite.Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The snake makes one Bite attack and uses Constrict. Bite.Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Constrict",
+        "text": "Strength Saving Throw: DC 14, one Large or smaller creature the snake can see within 10 feet. Fail- ure: 13 (2d8 + 4) Bludgeoning damage, and the target has the Grappled condition (escape DC 14).",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Constrictor Snake Huge Beast, Unaligned AC 12 Initiative +2 (12) HP 60 (8d12 + 8) Speed 30 ft., Swim 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 14 +2 Con 12 +1 +4 +2 +1 Int 1 Wis 10 +0 +0 Cha 3 -5 -5 -4 -4 Skills Perception +2 Senses Blindsight 10 ft.; Passive Perception 12 Languages None CR 2 (XP 450; PB +2) Actions Multiattack. The snake makes one Bite attack and uses Constrict. Bite.Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage. Constrict. Strength Saving Throw: DC 14, one Large or smaller creature the snake can see within 10 feet. Failure: 13 (2d8 + 4) Bludgeoning damage, and the target has the Grappled condition (escape DC 14)."
+  },
+  "tags": []
+}

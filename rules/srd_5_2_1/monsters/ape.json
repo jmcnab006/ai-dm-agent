@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "ape",
+  "name": "Ape",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 344",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 344,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ape",
+    "size": "Medium",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 19,
+    "hit_dice": "3d8 + 6",
+    "ability_scores": {
+      "str": 16,
+      "dex": 14,
+      "con": 14,
+      "int": 6,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 2,
+      "con": 2,
+      "int": -2,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "athletics": 5,
+      "perception": 3
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {},
+    "passive_perception": 13,
+    "languages": [],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "The ape makes two Fist attacks. Fist.Melee Attack Roll:+5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage. Rock (Recharge 6).Ranged Attack Roll:+5, range 25/50 ft. Hit: 10 (2d6 + 3) Bludgeoning damage.",
+        "damage": [
+          {
+            "dice": "1d4+3",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The ape makes two Fist attacks. Fist.Melee Attack Roll:+5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage. Rock (Recharge 6).Ranged Attack Roll:+5, range 25/50 ft. Hit: 10 (2d6 + 3) Bludgeoning damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Ape Medium Beast, Unaligned AC 12 Initiative +2 (12) HP 19 (3d8 + 6) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 14 +2 Con 14 +2 +3 +2 +2 Int 6 Wis 12 +1 Cha 7 -2 -2 +1 -2 -2 Skills Athletics +5, Perception +3 Senses Passive Perception 13 Languages None CR 1/2 (XP 100; PB +2) Actions Multiattack. The ape makes two Fist attacks. Fist.Melee Attack Roll:+5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage. Rock (Recharge 6).Ranged Attack Roll:+5, range 25/50 ft. Hit: 10 (2d6 + 3) Bludgeoning damage."
+  },
+  "tags": []
+}

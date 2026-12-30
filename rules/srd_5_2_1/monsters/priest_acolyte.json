@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "priest_acolyte",
+  "name": "Priest Acolyte",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 316",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 316,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Priest Acolyte",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid (Cleric)",
+    "alignment": "Neutral",
+    "ac": 13,
+    "hp": 11,
+    "hit_dice": "2d8 + 2",
+    "ability_scores": {
+      "str": 14,
+      "dex": 10,
+      "con": 12,
+      "int": 10,
+      "wis": 14,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 0,
+      "con": 1,
+      "int": 0,
+      "wis": 2,
+      "cha": 0
+    },
+    "skills": {
+      "medicine": 4,
+      "religion": 2
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 12,
+    "languages": [
+      "Common"
+    ],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Mace",
+        "text": "Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage plus 2 (1d4) Radiant damage. Radiant Flame.Ranged Attack Roll: +4, range 60 ft. Hit: 7 (2d6) Radiant damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The priest casts one of the following spells, using Wisdom as the spellcasting ability: At Will:Light, Thaumaturgy",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Divine Aid (1/Day). The priest casts Bless, Healing"
+      },
+      {
+        "text": "Word, or Sanctuary, using the same spellcasting ability"
+      },
+      {
+        "text": "as Spellcasting."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Priest Acolyte Medium or Small Humanoid (Cleric), Neutral AC 13 Initiative +0 (10) HP 11 (2d8 + 2) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 14 +2 Dex 10 +0 +0 Con 12 +1 +2 +1 Int 10 +0 +0 Wis 14 +2 Cha 11 +0 +0 +2 Skills Medicine +4, Religion +2 Gear Chain Shirt, Holy Symbol, Mace Senses Passive Perception 12 Languages Common CR 1/4 (XP 50; PB +2) Actions Mace. Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage plus 2 (1d4) Radiant damage. Radiant Flame.Ranged Attack Roll: +4, range 60 ft. Hit: 7 (2d6) Radiant damage. Spellcasting. The priest casts one of the following spells, using Wisdom as the spellcasting ability: At Will:Light, Thaumaturgy Bonus Actions Divine Aid (1/Day). The priest casts Bless, Healing Word, or Sanctuary, using the same spellcasting ability as Spellcasting."
+  },
+  "tags": []
+}

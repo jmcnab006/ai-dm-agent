@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import copy
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 SPELL_SCHEMA_FILE = Path(__file__).resolve().parent / 'rules' / 'schema' / 'spell.schema.json'
 
 
+@lru_cache(maxsize=1)
 def spell_schema() -> dict[str, Any]:
     """Read the version-controlled JSON contract (offline)."""
     return json.loads(SPELL_SCHEMA_FILE.read_text(encoding='utf-8'))

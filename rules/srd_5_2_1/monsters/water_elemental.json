@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "water_elemental",
+  "name": "Water Elemental",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 337",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 337,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Water Elemental",
+    "size": "Large",
+    "creature_type": "Elemental",
+    "alignment": "Neutral",
+    "ac": 14,
+    "hp": 114,
+    "hit_dice": "12d10 + 48",
+    "ability_scores": {
+      "str": 18,
+      "dex": 14,
+      "con": 18,
+      "int": 5,
+      "wis": 10,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 4,
+      "int": -3,
+      "wis": 0,
+      "cha": -1
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "swim": 90
+    },
+    "speed_description": "30 ft., Swim 90 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Primordial (Aquan)"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [
+      "acid",
+      "fire"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "exhaustion",
+      "grappled",
+      "paralyzed"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The elemental makes two Slam attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Slam",
+        "text": "MeleeAttack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition. Whelm (Recharge 4–6).Strength Saving Throw: DC 15, each creature in the elemental’s space. Failure: 22 (4d8 + 4) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14). Until the grapple ends, the target has the Re- strained condition, is suffocating unless it can breathe water, and takes 9 (2d8) Bludgeoning damage at the start of each of the elemental’s turns. The elemental can grapple one Large creature or up to two Medium or smaller creatures at a time with Whelm. As an ac- tion, a creature within 5 feet of the elemental can pull a creature out of it by succeeding on a DC 14 Strength (Athletics) check. Success: Half damage only. Werebear",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Freeze",
+        "description": "If the elemental takes Cold damage, its Speed decreases by 20 feet until the end of its next turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Water Form",
+        "description": "The elemental can enter an enemy’s space and stop there. It can move through a space as narrow as 1 inch without expending extra movement to do so.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Water Elemental Large Elemental, Neutral AC 14 Initiative +2 (12) HP 114 (12d10 + 48) Speed 30 ft., Swim 90 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 14 +2 Con 18 +4 +4 +2 +4 Int 5 Wis 10 +0 +0 Cha 8 -3 -3 -1 -1 Resistances Acid, Fire Immunities Poison;Exhaustion, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, Unconscious Senses Darkvision 60 ft.; Passive Perception 10 Languages Primordial (Aquan) CR 5 (XP 1,800; PB +3) 7 Traits Freeze. If the elemental takes Cold damage, its Speed decreases by 20 feet until the end of its next turn. Water Form. The elemental can enter an enemy’s space and stop there. It can move through a space as narrow as 1 inch without expending extra movement to do so. Actions Multiattack. The elemental makes two Slam attacks. Slam. MeleeAttack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition. Whelm (Recharge 4–6).Strength Saving Throw: DC 15, each creature in the elemental’s space. Failure: 22 (4d8 + 4) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 14). Until the grapple ends, the target has the Restrained condition, is suffocating unless it can breathe water, and takes 9 (2d8) Bludgeoning damage at the start of each of the elemental’s turns. The elemental can grapple one Large creature or up to two Medium or smaller creatures at a time with Whelm. As an action, a creature within 5 feet of the elemental can pull a creature out of it by succeeding on a DC 14 Strength (Athletics) check. Success: Half damage only. Werebear"
+  },
+  "tags": []
+}

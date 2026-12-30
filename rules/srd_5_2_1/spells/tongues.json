@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "tongues",
+  "name": "Tongues",
+  "ruleset": "srd_5_2_1",
+  "level": 3,
+  "school": "Divination",
+  "classes": [],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "V, M (a miniature ziggurat)",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": true,
+    "material_text": "a miniature ziggurat"
+  },
+  "duration": "1 hour",
+  "concentration": false,
+  "description": "This spell grants the creature you touch the ability to understand any spoken or signed language that it hears or sees. Moreover, when the target communicates by speaking or signing, any creature that knows at least one language can understand it if that creature can hear the speech or see the signing.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 169,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

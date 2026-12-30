@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "gladiator",
+  "name": "Gladiator",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 289",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 289,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Gladiator",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 16,
+    "hp": 112,
+    "hit_dice": "15d8 + 45",
+    "ability_scores": {
+      "str": 18,
+      "dex": 15,
+      "con": 16,
+      "int": 10,
+      "wis": 12,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 7,
+      "dex": 5,
+      "con": 6,
+      "int": 0,
+      "wis": 4,
+      "cha": 2
+    },
+    "skills": {
+      "athletics": 10,
+      "performance": 5
+    },
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 11,
+    "languages": [
+      "Common"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "spear",
+        "name": "Spear",
+        "kind": "ranged",
+        "attack_bonus": 7,
+        "description": "Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The gladiator makes three Spear attacks. It can replace one attack with a use of Shield Bash.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spear",
+        "text": "Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Shield Bash",
+        "text": "Strength Saving Throw:DC 15, one crea- ture within 5 feet that the gladiator can see. Failure: 9 (2d4 + 4) Bludgeoning damage. If the target is a Me- dium or smaller creature, it has the Prone condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [
+      {
+        "text": "Parry. Trigger: The gladiator is hit by a melee attack"
+      },
+      {
+        "text": "roll while holding a weapon. Response: The gladiator"
+      },
+      {
+        "text": "adds 3 to its AC against that attack, possibly causing"
+      },
+      {
+        "text": "it to miss."
+      },
+      {
+        "text": "Gnoll"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Gladiator Medium or Small Humanoid, Neutral AC 16 Initiative +5 (15) HP 112 (15d8 + 45) Speed 30 ft. 9 MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 15 +2 Con 16 +3 +7 +5 +6 Int 10 +0 +0 Wis 12 +1 Cha 15 +2 +4 +2 Skills Athletics +10, Performance +5 Gear Shield, Spears (3), Studded Leather Armor Senses Passive Perception 11 Languages Common CR 5 (XP 1,800; PB +3) Actions Multiattack. The gladiator makes three Spear attacks. It can replace one attack with a use of Shield Bash. Spear. Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage. Shield Bash. Strength Saving Throw:DC 15, one creature within 5 feet that the gladiator can see. Failure: 9 (2d4 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition. Reactions Parry. Trigger: The gladiator is hit by a melee attack roll while holding a weapon. Response: The gladiator adds 3 to its AC against that attack, possibly causing it to miss. Gnoll"
+  },
+  "tags": []
+}

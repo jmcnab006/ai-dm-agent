@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "blue_dragon_wyrmling",
+  "name": "Blue Dragon Wyrmling",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 266",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 266,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Blue Dragon Wyrmling",
+    "size": "Medium",
+    "creature_type": "Dragon (Chromatic)",
+    "alignment": "Lawful Evil",
+    "ac": 17,
+    "hp": 65,
+    "hit_dice": "10d8 + 20",
+    "ability_scores": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 12,
+      "wis": 11,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 2,
+      "con": 2,
+      "int": 1,
+      "wis": 2,
+      "cha": 2
+    },
+    "skills": {
+      "perception": 4,
+      "stealth": 2
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "burrow": 15,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Burrow 15 ft., Fly 60 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      },
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Draconic"
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "lightning"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes two Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage plus 3 (1d6) Lightning damage. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 12, each creature in a 30-foot-long, 5-foot- wide Line. Failure: 21 (6d6) Lightning damage. Success: Half damage. 6",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Blue Dragon Wyrmling Medium Dragon (Chromatic), Lawful Evil AC 17 Initiative +2 (12) HP 65 (10d8 + 20) Speed 30 ft., Burrow 15 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 10 +0 +2 Con 15 +2 +3 +2 Int 12 +1 Wis 11 +0 +2 Cha 15 +2 +1 +2 Skills Perception +4, Stealth +2 Immunities Lightning Senses Blindsight 10 ft., Darkvision 60 ft.; Passive Perception 14 Languages Draconic CR 3 (XP 700; PB +2) Actions Multiattack. The dragon makes two Rend attacks. Rend. Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage plus 3 (1d6) Lightning damage. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 12, each creature in a 30-foot-long, 5-footwide Line. Failure: 21 (6d6) Lightning damage. Success: Half damage. 6"
+  },
+  "tags": []
+}

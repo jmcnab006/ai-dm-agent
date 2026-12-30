@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "ochre_jelly",
+  "name": "Ochre Jelly",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 312",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 312,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ochre Jelly",
+    "size": "Large",
+    "creature_type": "Ooze",
+    "alignment": "Unaligned",
+    "ac": 8,
+    "hp": 52,
+    "hit_dice": "7d10 + 14",
+    "ability_scores": {
+      "str": 15,
+      "dex": 6,
+      "con": 14,
+      "int": 2,
+      "wis": 6,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": -2,
+      "con": 2,
+      "int": -4,
+      "wis": -2,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": -2,
+    "speed": {
+      "walk": 20,
+      "climb": 20
+    },
+    "speed_description": "20 ft., Climb 20 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 8,
+    "languages": [],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "acid"
+    ],
+    "damage_immunities": [
+      "lightning",
+      "slashing"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "deafened"
+    ],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Amorphous",
+        "description": "The jelly can move through a space as narrow as 1 inch without expending extra movement to do so.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spider Climb",
+        "description": "The jelly can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [
+      {
+        "text": "Split. Trigger: While the jelly is Large or Medium and"
+      },
+      {
+        "text": "has 10+ Hit Points, it becomes Bloodied or is subjected"
+      },
+      {
+        "text": "to Lightning or Slashing damage. Response: The jelly"
+      },
+      {
+        "text": "splits into two new Ochre Jellies. Each new jelly is one"
+      },
+      {
+        "text": "size smaller than the original jelly and acts on its Initia-"
+      },
+      {
+        "text": "tive. The original jelly’s Hit Points are divided evenly"
+      },
+      {
+        "text": "between the new jellies (round down)."
+      },
+      {
+        "text": "Ogre"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Ochre Jelly Large Ooze, Unaligned AC 8 Initiative -2 (8) HP 52 (7d10 + 14) Speed 20 ft., Climb 20 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 6 Con 14 +2 +2 -2 -2 +2 Int 2 Wis 6 Cha 1 -4 -4 -2 -2 -5 -5 Resistances Acid Immunities Lightning, Slashing;Charmed, Deafened, Exhaustion, Frightened, Grappled, Prone, Restrained Senses Blindsight 60 ft.; Passive Perception 8 Languages None CR 2 (XP 450; PB +2) Traits Amorphous.The jelly can move through a space as narrow as 1 inch without expending extra movement to do so. Spider Climb. The jelly can climb difficult surfaces, including along ceilings, without needing to make an ability check. Actions Pseudopod.Melee Attack Roll: +4, reach 5 ft. Hit: 12 (3d6 + 2) Acid damage. 2 Reactions Split. Trigger: While the jelly is Large or Medium and has 10+ Hit Points, it becomes Bloodied or is subjected to Lightning or Slashing damage. Response: The jelly splits into two new Ochre Jellies. Each new jelly is one size smaller than the original jelly and acts on its Initiative. The original jelly’s Hit Points are divided evenly between the new jellies (round down). Ogre"
+  },
+  "tags": []
+}

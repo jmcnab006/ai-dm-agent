@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "young_blue_dragon",
+  "name": "Young Blue Dragon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 266",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 266,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Young Blue Dragon",
+    "size": "Large",
+    "creature_type": "Dragon (Chromatic)",
+    "alignment": "Lawful Evil",
+    "ac": 18,
+    "hp": 152,
+    "hit_dice": "16d10 + 64",
+    "ability_scores": {
+      "str": 21,
+      "dex": 10,
+      "con": 19,
+      "int": 14,
+      "wis": 13,
+      "cha": 17
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": 4,
+      "con": 4,
+      "int": 2,
+      "wis": 5,
+      "cha": 3
+    },
+    "skills": {
+      "perception": 9,
+      "stealth": 4
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 40,
+      "burrow": 20,
+      "fly": 80
+    },
+    "speed_description": "40 ft., Burrow 20 ft., Fly 80 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      },
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "cr": "9",
+    "proficiency_bonus": 4,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "lightning"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes three Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +9, reach 10 ft. Hit: 12 (2d6 + 5) Slashing damage plus 5 (1d10) Lightning damage. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 16, each creature in a 60-foot-long, 5-foot- wide Line. Failure: 55 (10d10) Lightning damage. Suc- cess: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Young Blue Dragon Large Dragon (Chromatic), Lawful Evil AC 18 Initiative +4 (14) HP 152 (16d10 + 64) Speed 40 ft., Burrow 20 ft., Fly 80 ft. MOD SAVE MOD SAVE MOD SAVE Str 21 +5 Dex 10 +0 +4 Con 19 +4 +5 +4 Int 14 +2 Wis 13 +1 Cha 17 +3 +2 +5 +3 Skills Perception +9, Stealth +4 Immunities Lightning Senses Blindsight 30 ft., Darkvision 120 ft.; Passive Perception 19 Languages Common, Draconic CR 9 (XP 5,000; PB +4) Actions Multiattack. The dragon makes three Rend attacks. Rend. Melee Attack Roll: +9, reach 10 ft. Hit: 12 (2d6 + 5) Slashing damage plus 5 (1d10) Lightning damage. Lightning Breath (Recharge 5–6). Dexterity Saving Throw: DC 16, each creature in a 60-foot-long, 5-footwide Line. Failure: 55 (10d10) Lightning damage. Success: Half damage."
+  },
+  "tags": []
+}

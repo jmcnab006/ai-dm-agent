@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "lion",
+  "name": "Lion",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 356",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 356,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Lion",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 22,
+    "hit_dice": "4d10",
+    "ability_scores": {
+      "str": 17,
+      "dex": 15,
+      "con": 11,
+      "int": 3,
+      "wis": 12,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 2,
+      "con": 0,
+      "int": -4,
+      "wis": 1,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 3,
+      "stealth": 4
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 13,
+    "languages": [],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "The lion makes two Rend attacks. It can replace one attack with a use of Roar. Rend.Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage. Roar.Wisdom Saving Throw: DC 11, one creature within 15 feet. Failure: The target has the Frightened condition until the start of the lion’s next turn.",
+        "damage": [
+          {
+            "dice": "1d8+3",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The lion makes two Rend attacks. It can replace one attack with a use of Roar. Rend.Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage. Roar.Wisdom Saving Throw: DC 11, one creature within 15 feet. Failure: The target has the Frightened condition until the start of the lion’s next turn.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The lion has Advantage on an attack roll against a creature if at least one of the lion’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Running Leap",
+        "description": "With a 10-foot running start, the lion can Long Jump up to 25 feet.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Lion Large Beast, Unaligned AC 12 Initiative +2 (12) HP 22 (4d10) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 15 +2 Con 11 +0 +0 +3 +2 Int 3 Wis 12 +1 Cha 8 -4 -4 +1 -1 -1 Skills Perception +3, Stealth +4 Senses Darkvision 60 ft.; Passive Perception 13 Languages None CR 1 (XP 200; PB +2) Traits Pack Tactics. The lion has Advantage on an attack roll against a creature if at least one of the lion’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Running Leap. With a 10-foot running start, the lion can Long Jump up to 25 feet. Actions Multiattack. The lion makes two Rend attacks. It can replace one attack with a use of Roar. Rend.Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage. Roar.Wisdom Saving Throw: DC 11, one creature within 15 feet. Failure: The target has the Frightened condition until the start of the lion’s next turn."
+  },
+  "tags": []
+}

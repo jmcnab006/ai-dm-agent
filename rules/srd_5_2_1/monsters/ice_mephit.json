@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "ice_mephit",
+  "name": "Ice Mephit",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 307",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 307,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ice Mephit",
+    "size": "Small",
+    "creature_type": "Elemental",
+    "alignment": "Neutral Evil",
+    "ac": 11,
+    "hp": 21,
+    "hit_dice": "6d6",
+    "ability_scores": {
+      "str": 7,
+      "dex": 13,
+      "con": 10,
+      "int": 9,
+      "wis": 11,
+      "cha": 12
+    },
+    "saving_throws": {
+      "str": -2,
+      "dex": 1,
+      "con": 0,
+      "int": -1,
+      "wis": 0,
+      "cha": 1
+    },
+    "skills": {
+      "perception": 2,
+      "stealth": 3
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30,
+      "fly": 30
+    },
+    "speed_description": "30 ft., Fly 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 12,
+    "languages": [
+      "Primordial (Aquan",
+      "Auran)"
+    ],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold",
+      "poison"
+    ],
+    "damage_vulnerabilities": [
+      "fire"
+    ],
+    "condition_immunities": [
+      "exhaustion",
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Cold damage",
+        "text": "Success: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Death Burst",
+        "description": "The mephit explodes when it dies. Constitution Saving Throw: DC 10, each creature in a 5-foot",
+        "resolution": "manual"
+      },
+      {
+        "name": "Emanation originating from the mephit",
+        "description": "Failure: 5 (2d4)",
+        "resolution": "manual"
+      },
+      {
+        "name": "Cold damage",
+        "description": "Success: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Ice Mephit Small Elemental, Neutral Evil AC 11 Initiative +1 (11) HP 21 (6d6) Speed 30 ft., Fly 30 ft. 7 MOD SAVE MOD SAVE MOD SAVE Str 7 Dex 13 +1 Con 10 +0 +0 -2 -2 +1 Int 9 Wis 11 +0 +0 Cha 12 +1 -1 -1 +1 Skills Perception +2, Stealth +3 Vulnerabilities Fire Immunities Cold, Poison; Exhaustion, Poisoned Senses Darkvision 60 ft.; Passive Perception 12 Languages Primordial (Aquan, Auran) CR 1/2 (XP 100; PB +2) Traits Death Burst. The mephit explodes when it dies. Constitution Saving Throw: DC 10, each creature in a 5-foot Emanation originating from the mephit. Failure: 5 (2d4) Cold damage. Success: Half damage. Actions Claw.Melee Attack Roll: +3, reach 5 ft. Hit: 3 (1d4 + 1) Slashing damage plus 2 (1d4) Cold damage. Fog Cloud (1/Day). The mephit casts Fog Cloud, requiring no spell components and using Charisma as the spellcasting ability. Frost Breath (Recharge 6). Constitution Saving Throw: DC 10, each creature in a 15-foot Cone. Failure: 7 (3d4) Cold damage. Success: Half damage."
+  },
+  "tags": []
+}

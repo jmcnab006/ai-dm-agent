@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "searing_smite",
+  "name": "Searing Smite",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Evocation",
+  "classes": [
+    "Paladin"
+  ],
+  "ritual": false,
+  "casting_time": "Bonus Action, which you take immedi-",
+  "range": "Self",
+  "components": "V",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "1 minute",
+  "concentration": false,
+  "description": "ately after hitting a target with a Melee weapon or an Unarmed Strike As you hit the target, it takes an extra 1d6 Fire damage from the attack. At the start of each of its turns until the spell ends, the target takes 1d6 Fire damage and then makes a Constitution saving throw. On a failed save, the spell continues. On a successful save, the spell ends.\n\nUsing a Higher-Level Spell Slot. All the damage increases by 1d6 for each spell slot level above 1. 0",
+  "higher_levels": "Using a Higher-Level Spell Slot. All the damage increases by 1d6 for each spell slot level above 1. 0",
+  "rolls": [
+    "1d6",
+    "1d6",
+    "1d6"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "con",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 160,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

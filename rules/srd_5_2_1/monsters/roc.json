@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "roc",
+  "name": "Roc",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 320",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 320,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Roc",
+    "size": "Gargantuan",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 15,
+    "hp": 248,
+    "hit_dice": "16d20 + 80",
+    "ability_scores": {
+      "str": 28,
+      "dex": 10,
+      "con": 20,
+      "int": 3,
+      "wis": 10,
+      "cha": 9
+    },
+    "saving_throws": {
+      "str": 9,
+      "dex": 4,
+      "con": 5,
+      "int": -4,
+      "wis": 4,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 8
+    },
+    "initiative_bonus": 8,
+    "speed": {
+      "walk": 20,
+      "fly": 120
+    },
+    "speed_description": "20 ft., Fly 120 ft.",
+    "senses": {},
+    "passive_perception": 18,
+    "languages": [],
+    "cr": "11",
+    "proficiency_bonus": 4,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 13,
+        "description": "The roc makes two Beak attacks. It can replace one attack with a Talons attack. Beak.Melee Attack Roll:+13, reach 10 ft. Hit: 28 (3d12 + 9) Piercing damage. Talons.Melee Attack Roll:+13, reach 5 ft. Hit: 23 (4d6 + 9) Slashing damage. If the target is a Huge or smaller creature, it has the Grappled condition (escape DC 19) from both talons, and it has the Restrained condition until the grapple ends.",
+        "damage": [
+          {
+            "dice": "3d12+9",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The roc makes two Beak attacks. It can replace one attack with a Talons attack. Beak.Melee Attack Roll:+13, reach 10 ft. Hit: 28 (3d12 + 9) Piercing damage. Talons.Melee Attack Roll:+13, reach 5 ft. Hit: 23 (4d6 + 9) Slashing damage. If the target is a Huge or smaller creature, it has the Grappled condition (escape DC 19) from both talons, and it has the Restrained condition until the grapple ends.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Swoop (Recharge 5–6). If the roc has a creature Grap-"
+      },
+      {
+        "text": "pled, the roc flies up to half its Fly Speed without pro-"
+      },
+      {
+        "text": "voking Opportunity Attacks and drops that creature."
+      },
+      {
+        "text": "Roper"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Roc Gargantuan Monstrosity, Unaligned AC 15 Initiative +8 (18) HP 248 (16d20 + 80) Speed 20 ft., Fly 120 ft. MOD SAVE MOD SAVE MOD SAVE Str 28 +9 Dex 10 +0 +4 Con 20 +5 +9 +5 Int 3 Wis 10 +0 +4 Cha 9 -4 -4 -1 -1 Skills Perception +8 Senses Passive Perception 18 Languages None CR 11 (XP 7,200; PB +4) Actions Multiattack. The roc makes two Beak attacks. It can replace one attack with a Talons attack. Beak.Melee Attack Roll:+13, reach 10 ft. Hit: 28 (3d12 + 9) Piercing damage. Talons.Melee Attack Roll:+13, reach 5 ft. Hit: 23 (4d6 + 9) Slashing damage. If the target is a Huge or smaller creature, it has the Grappled condition (escape DC 19) from both talons, and it has the Restrained condition until the grapple ends. Bonus Actions Swoop (Recharge 5–6). If the roc has a creature Grappled, the roc flies up to half its Fly Speed without provoking Opportunity Attacks and drops that creature. Roper"
+  },
+  "tags": []
+}

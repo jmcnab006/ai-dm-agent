@@ -1,13 +1,48 @@
 {
+  "schema_version": 1,
   "id": "spiritual_weapon",
   "name": "Spiritual Weapon",
+  "ruleset": "srd_5_2_1",
   "level": 2,
+  "school": "Evocation",
+  "classes": [
+    "Cleric"
+  ],
+  "ritual": false,
+  "casting_time": "Bonus Action",
+  "range": "60 feet",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Concentration, up to 1 minute",
+  "concentration": true,
+  "description": "You create a floating, spectral force that resembles a weapon of your choice and lasts for the duration. The force appears within range in a space of your choice, and you can immediately make one melee spell attack against one creature within 5 feet of the force. On a hit, the target takes Force damage equal to 1d8 plus your spellcasting ability modifier. As a Bonus Action on your later turns, you can move the force up to 20 feet and repeat the attack against a creature within 5 feet of it.\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d8 for every slot level above 2.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d8 for every slot level above 2.",
+  "rolls": [
+    "1d8",
+    "1d8"
+  ],
   "resolution": "manual",
-  "notes": "Summon and repeat bonus-action attacks.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
     "damage_type": "force",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 165,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Summon and repeat bonus-action attacks."
 }

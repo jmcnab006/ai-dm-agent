@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "mage",
+  "name": "Mage",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 305",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 305,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Mage",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid (Wizard)",
+    "alignment": "Neutral",
+    "ac": 15,
+    "hp": 81,
+    "hit_dice": "18d8",
+    "ability_scores": {
+      "str": 9,
+      "dex": 14,
+      "con": 11,
+      "int": 17,
+      "wis": 12,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": -1,
+      "dex": 2,
+      "con": 0,
+      "int": 6,
+      "wis": 4,
+      "cha": 0
+    },
+    "skills": {
+      "arcana": 6,
+      "history": 6,
+      "perception": 4
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 14,
+    "languages": [
+      "Common plus three other languages"
+    ],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "arcane_burst",
+        "name": "Arcane Burst",
+        "kind": "ranged",
+        "attack_bonus": 6,
+        "description": "Melee or Ranged Attack Roll: +6, reach 5 ft. or range 120 ft. Hit: 16 (3d8 + 3) Force damage.",
+        "damage": [
+          {
+            "dice": "3d8+3",
+            "damage_type": "force"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The mage makes three Arcane Burst attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Arcane Burst",
+        "text": "Melee or Ranged Attack Roll: +6, reach 5 ft. or range 120 ft. Hit: 16 (3d8 + 3) Force damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Spellcasting",
+        "text": "The mage casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 14): At Will:Detect Magic, Light, Mage Armor (included in AC), Mage Hand, Prestidigitation 2/Day Each:Fireball (level 4 version), Invisibility 1/Day Each:Cone of Cold, Fly",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Misty Step (3/Day). The mage casts Misty Step, using"
+      },
+      {
+        "text": "the same spellcasting ability as Spellcasting."
+      }
+    ],
+    "reactions": [
+      {
+        "text": "Protective Magic (3/Day). The mage casts Counterspell"
+      },
+      {
+        "text": "or Shield in response to the spell’s trigger, using the"
+      },
+      {
+        "text": "same spellcasting ability as Spellcasting."
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Mage Medium or Small Humanoid (Wizard), Neutral AC 15 Initiative +2 (12) HP 81 (18d8) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 9 Dex 14 +2 Con 11 +0 +0 -1 -1 +2 Int 17 +3 Wis 12 +1 Cha 11 +0 +0 +6 +4 Skills Arcana +6, History +6, Perception +4 Gear Wand Senses Passive Perception 14 Languages Common plus three other languages CR 6 (XP 2,300; PB +3) Actions Multiattack. The mage makes three Arcane Burst attacks. Arcane Burst. Melee or Ranged Attack Roll: +6, reach 5 ft. or range 120 ft. Hit: 16 (3d8 + 3) Force damage. Spellcasting. The mage casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 14): At Will:Detect Magic, Light, Mage Armor (included in AC), Mage Hand, Prestidigitation 2/Day Each:Fireball (level 4 version), Invisibility 1/Day Each:Cone of Cold, Fly Bonus Actions Misty Step (3/Day). The mage casts Misty Step, using the same spellcasting ability as Spellcasting. Reactions Protective Magic (3/Day). The mage casts Counterspell or Shield in response to the spell’s trigger, using the same spellcasting ability as Spellcasting."
+  },
+  "tags": []
+}

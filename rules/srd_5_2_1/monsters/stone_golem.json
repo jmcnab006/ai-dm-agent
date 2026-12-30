@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "id": "stone_golem",
+  "name": "Stone Golem",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 330",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 330,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Stone Golem",
+    "size": "Large",
+    "creature_type": "Construct",
+    "alignment": "Unaligned",
+    "ac": 18,
+    "hp": 220,
+    "hit_dice": "21d10 + 105",
+    "ability_scores": {
+      "str": 22,
+      "dex": 9,
+      "con": 20,
+      "int": 3,
+      "wis": 11,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": -1,
+      "con": 5,
+      "int": -4,
+      "wis": 0,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Understands Common plus two other"
+    ],
+    "cr": "10",
+    "proficiency_bonus": 4,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison",
+      "psychic"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "exhaustion"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The golem makes two attacks, using Slam or Force Bolt in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Slam",
+        "text": "Melee Attack Roll:+10, reach 5 ft. Hit: 15 (2d8 + 6) Bludgeoning damage plus 9 (2d8) Force damage. Force Bolt.Ranged Attack Roll: +9, range 120 ft. Hit: 22 (4d10) Force damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Immutable Form",
+        "description": "The golem can’t shape-shift.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The golem has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Slow (Recharge 5–6). The golem casts the Slow spell,"
+      },
+      {
+        "text": "requiring no spell components and using Constitution"
+      },
+      {
+        "text": "as the spellcasting ability (spell save DC 17)."
+      },
+      {
+        "text": "Storm Giant"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Stone Golem Large Construct, Unaligned AC 18 Initiative +3 (13) HP 220 (21d10 + 105) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 22 +6 Dex 9 Con 20 +5 +6 -1 -1 +5 Int 3 Wis 11 +0 +0 Cha 1 -4 -4 -5 -5 Immunities Poison, Psychic;Charmed, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned Senses Darkvision 120 ft.; Passive Perception 10 Languages Understands Common plus two other languages but can’t speak CR 10 (XP 5,900; PB +4) Traits Immutable Form. The golem can’t shape-shift. Magic Resistance. The golem has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The golem makes two attacks, using Slam or Force Bolt in any combination. Slam. Melee Attack Roll:+10, reach 5 ft. Hit: 15 (2d8 + 6) Bludgeoning damage plus 9 (2d8) Force damage. Force Bolt.Ranged Attack Roll: +9, range 120 ft. Hit: 22 (4d10) Force damage. Bonus Actions Slow (Recharge 5–6). The golem casts the Slow spell, requiring no spell components and using Constitution as the spellcasting ability (spell save DC 17). Storm Giant"
+  },
+  "tags": []
+}

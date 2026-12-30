@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "jump",
+  "name": "Jump",
+  "ruleset": "srd_5_2_1",
+  "level": 1,
+  "school": "Transmutation",
+  "classes": [],
+  "ritual": false,
+  "casting_time": "Bonus Action",
+  "range": "Touch",
+  "components": "V, S, M (a grasshopper’s hind leg)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a grasshopper’s hind leg"
+  },
+  "duration": "1 minute",
+  "concentration": false,
+  "description": "You touch a willing creature. Once on each of its turns until the spell ends, that creature can jump up to 30 feet by spending 10 feet of movement.\n\nUsing a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 143,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

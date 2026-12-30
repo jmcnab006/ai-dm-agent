@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "frost_giant",
+  "name": "Frost Giant",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 285",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 285,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Frost Giant",
+    "size": "Huge",
+    "creature_type": "Giant",
+    "alignment": "Neutral Evil",
+    "ac": 15,
+    "hp": 149,
+    "hit_dice": "13d12 + 65",
+    "ability_scores": {
+      "str": 23,
+      "dex": 9,
+      "con": 21,
+      "int": 9,
+      "wis": 10,
+      "cha": 12
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": -1,
+      "con": 8,
+      "int": -1,
+      "wis": 3,
+      "cha": 4
+    },
+    "skills": {
+      "athletics": 9,
+      "perception": 3
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {},
+    "passive_perception": 13,
+    "languages": [
+      "Giant"
+    ],
+    "cr": "8",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The giant makes two attacks, using Frost Axe or Great Bow in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Frost Axe",
+        "text": "Melee Attack Roll:+9, reach 10 ft. Hit: 19 (2d12 + 6) Slashing damage plus 9 (2d8) Cold damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Great Bow",
+        "text": "Ranged Attack Roll:+9, range 150/600 ft. Hit: 17 (2d10 + 6) Piercing damage plus 7 (2d6) Cold damage, and the target’s Speed decreases by 10 feet until the end of its next turn.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "War Cry (Recharge 5–6). The giant or one creature of"
+      },
+      {
+        "text": "its choice that can see or hear it gains 16 (2d10 + 5)"
+      },
+      {
+        "text": "Temporary Hit Points and has Advantage on attack rolls"
+      },
+      {
+        "text": "until the start of the giant’s next turn."
+      },
+      {
+        "text": "Fungi"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Frost Giant Huge Giant, Neutral Evil AC 15 Initiative +2 (12) HP 149 (13d12 + 65) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 23 +6 Dex 9 Con 21 +5 +6 -1 -1 +8 Int 9 Wis 10 +0 +3 Cha 12 +1 -1 -1 +4 Skills Athletics +9, Perception +3 Immunities Cold Senses Passive Perception 13 Languages Giant CR 8 (XP 3,900; PB +3) Actions Multiattack. The giant makes two attacks, using Frost Axe or Great Bow in any combination. Frost Axe. Melee Attack Roll:+9, reach 10 ft. Hit: 19 (2d12 + 6) Slashing damage plus 9 (2d8) Cold damage. Great Bow. Ranged Attack Roll:+9, range 150/600 ft. Hit: 17 (2d10 + 6) Piercing damage plus 7 (2d6) Cold damage, and the target’s Speed decreases by 10 feet until the end of its next turn. Bonus Actions War Cry (Recharge 5–6). The giant or one creature of its choice that can see or hear it gains 16 (2d10 + 5) Temporary Hit Points and has Advantage on attack rolls until the start of the giant’s next turn. Fungi"
+  },
+  "tags": []
+}

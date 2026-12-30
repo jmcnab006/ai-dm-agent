@@ -59,9 +59,10 @@ class MonsterSchemaTests(unittest.TestCase):
             self.skipTest('jsonschema is optional')
         schema = monster_schema()
         jsonschema.Draft202012Validator.check_schema(schema)
+        validator = jsonschema.Draft202012Validator(schema)
         for path in (CATALOG / 'monsters').glob('*.json'):
-            value = load_entry('monsters',path.stem)
-            jsonschema.validate(value, schema)
+            value = load_entry('monsters', path.stem)
+            validator.validate(value)
 
 if __name__ == '__main__':
     unittest.main()

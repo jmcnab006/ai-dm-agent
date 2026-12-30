@@ -1,13 +1,48 @@
 {
+  "schema_version": 1,
   "id": "spike_growth",
   "name": "Spike Growth",
+  "ruleset": "srd_5_2_1",
   "level": 2,
+  "school": "Transmutation",
+  "classes": [
+    "Druid",
+    "Ranger"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "150 feet",
+  "components": "V, S, M (seven thorns)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "seven thorns"
+  },
+  "duration": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "description": "The ground in a 20-foot-radius Sphere centered on a point within range sprouts hard spikes and thorns. The area becomes Difficult Terrain for the duration. When a creature moves into or within the area, it takes 2d4 Piercing damage for every 5 feet it travels. The transformation of the ground is camouflaged to look natural. Any creature that can’t see the area when the spell is cast must take a Search action and succeed on a Wisdom (Perception or Survival) check against your spell save DC to recognize the terrain as hazardous before entering it.",
+  "higher_levels": "",
+  "rolls": [
+    "2d4"
+  ],
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
     "damage_type": "piercing",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 164,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

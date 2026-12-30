@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "scorpion",
+  "name": "Scorpion",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 360",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 360,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Scorpion",
+    "size": "Tiny",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 11,
+    "hp": 1,
+    "hit_dice": "1d4 - 1",
+    "ability_scores": {
+      "str": 2,
+      "dex": 11,
+      "con": 8,
+      "int": 1,
+      "wis": 8,
+      "cha": 2
+    },
+    "saving_throws": {
+      "str": -4,
+      "dex": 0,
+      "con": -1,
+      "int": -5,
+      "wis": -1,
+      "cha": -4
+    },
+    "skills": {},
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 10
+    },
+    "speed_description": "10 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      }
+    },
+    "passive_perception": 9,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Sting",
+        "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage plus 3 (1d6) Poison damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Scorpion Tiny Beast, Unaligned AC 11 Initiative +0 (10) HP 1 (1d4 - 1) Speed 10 ft. MOD SAVE MOD SAVE MOD SAVE Str 2 Dex 11 +0 +0 Con 8 -4 -4 -1 -1 Int 1 Wis 8 Cha 2 -5 -5 -1 -1 -4 -4 Senses Blindsight 10 ft.; Passive Perception 9 Languages None CR 0 (XP 10; PB +2) Actions Sting. Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage plus 3 (1d6) Poison damage."
+  },
+  "tags": []
+}

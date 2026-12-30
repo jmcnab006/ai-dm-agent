@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "mammoth",
+  "name": "Mammoth",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 357",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 357,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Mammoth",
+    "size": "Huge",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 126,
+    "hit_dice": "11d12 + 55",
+    "ability_scores": {
+      "str": 24,
+      "dex": 9,
+      "con": 21,
+      "int": 3,
+      "wis": 11,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 10,
+      "dex": -1,
+      "con": 8,
+      "int": -4,
+      "wis": 0,
+      "cha": -2
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 10,
+        "description": "The mammoth makes two Gore attacks. 7 Gore.Melee Attack Roll:+10, reach 10 ft. Hit: 18 (2d10 + 7) Piercing damage. If the target is a Huge or smaller creature and the mammoth moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+        "damage": [
+          {
+            "dice": "2d10+7",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The mammoth makes two Gore attacks. 7 Gore.Melee Attack Roll:+10, reach 10 ft. Hit: 18 (2d10 + 7) Piercing damage. If the target is a Huge or smaller creature and the mammoth moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Trample.Dexterity Saving Throw: DC 18, one creature"
+      },
+      {
+        "text": "within 5 feet that has the Prone condition. Failure: 29"
+      },
+      {
+        "text": "(4d10 + 7) Bludgeoning damage. Success: Half damage."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Mammoth Huge Beast, Unaligned AC 13 Initiative +2 (12) HP 126 (11d12 + 55) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 24 +7 Dex 9 Con 21 +5 +10 -1 -1 +8 Int 3 Wis 11 +0 +0 Cha 6 -4 -4 -2 -2 Senses Passive Perception 10 Languages None CR 6 (XP 2,300; PB +3) Actions Multiattack. The mammoth makes two Gore attacks. 7 Gore.Melee Attack Roll:+10, reach 10 ft. Hit: 18 (2d10 + 7) Piercing damage. If the target is a Huge or smaller creature and the mammoth moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition. Bonus Actions Trample.Dexterity Saving Throw: DC 18, one creature within 5 feet that has the Prone condition. Failure: 29 (4d10 + 7) Bludgeoning damage. Success: Half damage."
+  },
+  "tags": []
+}

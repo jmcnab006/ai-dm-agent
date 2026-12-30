@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "commoner",
+  "name": "Commoner",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 275",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 275,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Commoner",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 10,
+    "hp": 4,
+    "hit_dice": "1d8",
+    "ability_scores": {
+      "str": 10,
+      "dex": 10,
+      "con": 10,
+      "int": 10,
+      "wis": 10,
+      "cha": 10
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "skills": {},
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [
+      "Common"
+    ],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "club",
+        "name": "Club",
+        "kind": "melee",
+        "attack_bonus": 2,
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Bludgeoning damage. Copper Dragons",
+        "damage": [
+          {
+            "dice": "1d4",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Club",
+        "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Bludgeoning damage. Copper Dragons",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Training",
+        "description": "The commoner has proficiency in one skill of the GM’s choice and has Advantage whenever it makes an ability check using that skill.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Commoner Medium or Small Humanoid, Neutral AC 10 Initiative +0 (10) HP 4 (1d8) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 10 +0 +0 Dex 10 +0 +0 Con 10 +0 +0 Int 10 +0 +0 Wis 10 +0 +0 Cha 10 +0 +0 Gear Club Senses Passive Perception 10 Languages Common CR 0 (XP 10; PB +2) Traits Training. The commoner has proficiency in one skill of the GM’s choice and has Advantage whenever it makes an ability check using that skill. Actions Club. Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Bludgeoning damage. Copper Dragons"
+  },
+  "tags": []
+}

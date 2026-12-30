@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "medusa",
+  "name": "Medusa",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 306",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 306,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Medusa",
+    "size": "Medium",
+    "creature_type": "Monstrosity",
+    "alignment": "Lawful Evil",
+    "ac": 15,
+    "hp": 127,
+    "hit_dice": "17d8 + 51",
+    "ability_scores": {
+      "str": 10,
+      "dex": 17,
+      "con": 16,
+      "int": 12,
+      "wis": 13,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 3,
+      "con": 3,
+      "int": 1,
+      "wis": 4,
+      "cha": 2
+    },
+    "skills": {
+      "deception": 5,
+      "perception": 4,
+      "stealth": 6
+    },
+    "initiative_bonus": 6,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 150
+      }
+    },
+    "passive_perception": 14,
+    "languages": [
+      "Common plus one other language"
+    ],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll:+6, reach 5 ft. Hit: 10 (2d6 + 3) Slashing damage.",
+        "damage": [
+          {
+            "dice": "2d6+3",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "poison_ray",
+        "name": "Poison Ray",
+        "kind": "ranged",
+        "attack_bonus": 5,
+        "description": "Ranged Attack Roll: +5, range 150 ft. Hit: 11 (2d8 + 2) Poison damage.",
+        "damage": [
+          {
+            "dice": "2d8+2",
+            "damage_type": "poison"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The medusa makes two Claw attacks and one Snake Hair attack, or it makes three Poison Ray attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll:+6, reach 5 ft. Hit: 10 (2d6 + 3) Slashing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Snake Hair",
+        "text": "Melee Attack Roll:+6, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 14 (4d6) Poi- son damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Poison Ray",
+        "text": "Ranged Attack Roll: +5, range 150 ft. Hit: 11 (2d8 + 2) Poison damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Petrifying Gaze (Recharge5–6).Constitution Saving"
+      },
+      {
+        "text": "Throw: DC 13, each creature in a 30-foot Cone. If the"
+      },
+      {
+        "text": "medusa sees its reflection in the Cone, the medusa"
+      },
+      {
+        "text": "must make this save. First Failure: The target has the"
+      },
+      {
+        "text": "Restrained condition and repeats the save at the end of"
+      },
+      {
+        "text": "its next turn if it is still Restrained, ending the effect on"
+      },
+      {
+        "text": "itself on a success. Second Failure: The target has the"
+      },
+      {
+        "text": "Petrified condition instead of the Restrained condition."
+      },
+      {
+        "text": "Mephits"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Medusa Medium Monstrosity, Lawful Evil AC 15 Initiative +6 (16) HP 127 (17d8 + 51) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 10 +0 +0 Dex 17 +3 Con 16 +3 +3 +3 Int 12 +1 Wis 13 +1 Cha 15 +2 +1 +4 +2 Skills Deception +5, Perception +4, Stealth +6 Senses Darkvision 150 ft.; Passive Perception 14 Languages Common plus one other language CR 6 (XP 2,300; PB +3) Actions Multiattack. The medusa makes two Claw attacks and one Snake Hair attack, or it makes three Poison Ray attacks. Claw. Melee Attack Roll:+6, reach 5 ft. Hit: 10 (2d6 + 3) Slashing damage. Snake Hair. Melee Attack Roll:+6, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 14 (4d6) Poison damage. Poison Ray. Ranged Attack Roll: +5, range 150 ft. Hit: 11 (2d8 + 2) Poison damage. Bonus Actions Petrifying Gaze (Recharge5–6).Constitution Saving Throw: DC 13, each creature in a 30-foot Cone. If the medusa sees its reflection in the Cone, the medusa must make this save. First Failure: The target has the Restrained condition and repeats the save at the end of its next turn if it is still Restrained, ending the effect on itself on a success. Second Failure: The target has the Petrified condition instead of the Restrained condition. Mephits"
+  },
+  "tags": []
+}

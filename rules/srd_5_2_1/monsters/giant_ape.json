@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "giant_ape",
+  "name": "Giant Ape",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 349",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 349,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Ape",
+    "size": "Huge",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 12,
+    "hp": 168,
+    "hit_dice": "16d12 + 64",
+    "ability_scores": {
+      "str": 23,
+      "dex": 14,
+      "con": 18,
+      "int": 5,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": 2,
+      "con": 4,
+      "int": -3,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "athletics": 9,
+      "perception": 4,
+      "survival": 4
+    },
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 40,
+      "climb": 40
+    },
+    "speed_description": "40 ft., Climb 40 ft.",
+    "senses": {},
+    "passive_perception": 14,
+    "languages": [],
+    "cr": "7",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 9,
+        "description": "The ape makes two Fist attacks. Fist.Melee Attack Roll:+9, reach 10 ft. Hit: 22 (3d10 + 6) Bludgeoning damage. Boulder Toss (Recharge 6). The ape hurls a boulder at a point it can see within 90 feet. Dexterity Saving Throw: DC 17, each creature in a 5-foot-radius Sphere centered on that point. Failure: 24 (7d6) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Success: Half damage only.",
+        "damage": [
+          {
+            "dice": "3d10+6",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The ape makes two Fist attacks. Fist.Melee Attack Roll:+9, reach 10 ft. Hit: 22 (3d10 + 6) Bludgeoning damage. Boulder Toss (Recharge 6). The ape hurls a boulder at a point it can see within 90 feet. Dexterity Saving Throw: DC 17, each creature in a 5-foot-radius Sphere centered on that point. Failure: 24 (7d6) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Success: Half damage only.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Leap. The ape jumps up to 30 feet by spending 10 feet"
+      },
+      {
+        "text": "of movement."
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Ape Huge Beast, Unaligned AC 12 Initiative +5 (15) HP 168 (16d12 + 64) Speed 40 ft., Climb 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 23 +6 Dex 14 +2 Con 18 +4 +6 +2 +4 Int 5 Wis 12 +1 Cha 7 -3 -3 +1 -2 -2 Skills Athletics +9, Perception +4, Survival +4 Senses Passive Perception 14 Languages None CR 7 (XP 2,900; PB +3) Actions Multiattack. The ape makes two Fist attacks. Fist.Melee Attack Roll:+9, reach 10 ft. Hit: 22 (3d10 + 6) Bludgeoning damage. Boulder Toss (Recharge 6). The ape hurls a boulder at a point it can see within 90 feet. Dexterity Saving Throw: DC 17, each creature in a 5-foot-radius Sphere centered on that point. Failure: 24 (7d6) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Success: Half damage only. Bonus Actions Leap. The ape jumps up to 30 feet by spending 10 feet of movement."
+  },
+  "tags": []
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "silver_dragon_wyrmling",
+  "name": "Silver Dragon Wyrmling",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 324",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 324,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Silver Dragon Wyrmling",
+    "size": "Medium",
+    "creature_type": "Dragon (Metallic)",
+    "alignment": "Lawful Good",
+    "ac": 17,
+    "hp": 45,
+    "hit_dice": "6d8 + 18",
+    "ability_scores": {
+      "str": 19,
+      "dex": 10,
+      "con": 17,
+      "int": 12,
+      "wis": 11,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 2,
+      "con": 3,
+      "int": 1,
+      "wis": 2,
+      "cha": 2
+    },
+    "skills": {
+      "perception": 4,
+      "stealth": 2
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "fly": 60
+    },
+    "speed_description": "30 ft., Fly 60 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      },
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Draconic"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "rend",
+        "name": "Rend",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 9 (1d10 + 4) Piercing damage. Cold Breath (Recharge 5–6).Constitution Saving Throw: DC 13, each creature in a 15-foot Cone. Failure: 18 (4d8) Cold damage. Success: Half damage. Paralyzing Breath.Constitution Saving Throw: DC 13, each creature in a 15-foot Cone. First Failure: The target has the Incapacitated condition until the end of its next turn, when it repeats the save. Second Failure: The tar- get has the Paralyzed condition, and it repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically.",
+        "damage": [
+          {
+            "dice": "1d10+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes two Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 9 (1d10 + 4) Piercing damage. Cold Breath (Recharge 5–6).Constitution Saving Throw: DC 13, each creature in a 15-foot Cone. Failure: 18 (4d8) Cold damage. Success: Half damage. Paralyzing Breath.Constitution Saving Throw: DC 13, each creature in a 15-foot Cone. First Failure: The target has the Incapacitated condition until the end of its next turn, when it repeats the save. Second Failure: The tar- get has the Paralyzed condition, and it repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Silver Dragon Wyrmling Medium Dragon (Metallic), Lawful Good AC 17 Initiative +2 (12) HP 45 (6d8 + 18) Speed 30 ft., Fly 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 10 +0 +2 Con 17 +3 +4 +3 Int 12 +1 Wis 11 +0 +2 Cha 15 +2 +1 +2 Skills Perception +4, Stealth +2 Immunities Cold Senses Blindsight 10 ft., Darkvision 60 ft.; Passive Perception 14 Languages Draconic CR 2 (450 XP; PB +2) Actions Multiattack. The dragon makes two Rend attacks. Rend. Melee Attack Roll: +6, reach 5 ft. Hit: 9 (1d10 + 4) Piercing damage. Cold Breath (Recharge 5–6).Constitution Saving Throw: DC 13, each creature in a 15-foot Cone. Failure: 18 (4d8) Cold damage. Success: Half damage. Paralyzing Breath.Constitution Saving Throw: DC 13, each creature in a 15-foot Cone. First Failure: The target has the Incapacitated condition until the end of its next turn, when it repeats the save. Second Failure: The target has the Paralyzed condition, and it repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically."
+  },
+  "tags": []
+}

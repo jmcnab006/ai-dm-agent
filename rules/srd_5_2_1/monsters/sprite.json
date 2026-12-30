@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "sprite",
+  "name": "Sprite",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 329",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 329,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Sprite",
+    "size": "Tiny",
+    "creature_type": "Fey",
+    "alignment": "Neutral Good",
+    "ac": 15,
+    "hp": 10,
+    "hit_dice": "4d4",
+    "ability_scores": {
+      "str": 3,
+      "dex": 18,
+      "con": 10,
+      "int": 14,
+      "wis": 13,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": -4,
+      "dex": 4,
+      "con": 0,
+      "int": 2,
+      "wis": 1,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 3,
+      "stealth": 8
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 10,
+      "fly": 40
+    },
+    "speed_description": "10 ft., Fly 40 ft.",
+    "senses": {},
+    "passive_perception": 13,
+    "languages": [
+      "Common",
+      "Elvish",
+      "Sylvan"
+    ],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "needle_sword",
+        "name": "Needle Sword",
+        "kind": "melee",
+        "attack_bonus": 6,
+        "description": "Melee Attack Roll:+6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d4+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Needle Sword",
+        "text": "Melee Attack Roll:+6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Enchanting Bow",
+        "text": "Ranged Attack Roll:+6, range 40/160 ft. Hit: 1 Piercing damage, and the target has the Charmed condition until the start of the sprite’s next turn. Heart Sight.Charisma Saving Throw: DC 10, one crea- ture within 5 feet the sprite can see (Celestials, Fiends, and Undead automatically fail the save). Failure: The sprite knows the target’s emotions and alignment.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Invisibility",
+        "text": "The sprite casts Invisibility on itself, requir- ing no spell components and using Charisma as the spellcasting ability. Spy",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Sprite Tiny Fey, Neutral Good AC 15 Initiative +4 (14) HP 10 (4d4) Speed 10 ft., Fly 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 3 Dex 18 +4 Con10 +0 +0 -4 -4 +4 Int 14 +2 Wis 13 +1 Cha11 +0 +0 +2 +1 Skills Perception +3, Stealth +8 Senses Passive Perception 13 Languages Common, Elvish, Sylvan CR 1/4 (XP 50; PB +2) 9 Actions Needle Sword. Melee Attack Roll:+6, reach 5 ft. Hit: 6 (1d4 + 4) Piercing damage. Enchanting Bow. Ranged Attack Roll:+6, range 40/160 ft. Hit: 1 Piercing damage, and the target has the Charmed condition until the start of the sprite’s next turn. Heart Sight.Charisma Saving Throw: DC 10, one creature within 5 feet the sprite can see (Celestials, Fiends, and Undead automatically fail the save). Failure: The sprite knows the target’s emotions and alignment. Invisibility. The sprite casts Invisibility on itself, requiring no spell components and using Charisma as the spellcasting ability. Spy"
+  },
+  "tags": []
+}

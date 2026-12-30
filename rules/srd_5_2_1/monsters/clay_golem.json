@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "clay_golem",
+  "name": "Clay Golem",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 274",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 274,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Clay Golem",
+    "size": "Large",
+    "creature_type": "Construct",
+    "alignment": "Unaligned",
+    "ac": 14,
+    "hp": 123,
+    "hit_dice": "13d10 + 52",
+    "ability_scores": {
+      "str": 20,
+      "dex": 9,
+      "con": 18,
+      "int": 3,
+      "wis": 8,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": -1,
+      "con": 4,
+      "int": -4,
+      "wis": -1,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 9,
+    "languages": [
+      "Common plus one other language"
+    ],
+    "cr": "9",
+    "proficiency_bonus": 4,
+    "damage_resistances": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+    ],
+    "damage_immunities": [
+      "acid",
+      "poison",
+      "psychic"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "exhaustion"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The golem makes two Slam attacks, or it makes three Slam attacks if it used Hasten this turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Slam",
+        "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 10 (1d10 + 5) Bludgeoning damage plus 6 (1d12) Acid damage, and the target’s Hit Point maximum decreases by an amount equal to the Acid damage taken.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Acid Absorption",
+        "description": "Whenever the golem is subjected to Acid damage, it takes no damage and instead regains a number of Hit Points equal to the Acid damage dealt.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Berserk",
+        "description": "Whenever the golem starts its turn Bloodied, roll 1d6. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object. Once the golem goes berserk, it continues to be berserk until it is destroyed or it is no longer Bloodied.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Immutable Form",
+        "description": "The golem can’t shape-shift.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The golem has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Hasten (Recharge 5–6). The golem takes the Dash and"
+      },
+      {
+        "text": "Disengage actions."
+      },
+      {
+        "text": "4"
+      },
+      {
+        "text": "Cloaker"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Clay Golem Large Construct, Unaligned AC 14 Initiative +3 (13) HP 123 (13d10 + 52) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 20 +5 Dex 9 Con 18 +4 +5 -1 -1 +4 Int 3 Wis 8 Cha 1 -4 -4 -1 -1 -5 -5 Resistances Bludgeoning, Piercing, Slashing Immunities Acid, Poison, Psychic; Charmed, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned Senses Darkvision 60 ft.; Passive Perception 9 Languages Common plus one other language CR 9 (XP 5,000; PB +4) Traits Acid Absorption. Whenever the golem is subjected to Acid damage, it takes no damage and instead regains a number of Hit Points equal to the Acid damage dealt. Berserk. Whenever the golem starts its turn Bloodied, roll 1d6. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object. Once the golem goes berserk, it continues to be berserk until it is destroyed or it is no longer Bloodied. Immutable Form. The golem can’t shape-shift. Magic Resistance. The golem has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The golem makes two Slam attacks, or it makes three Slam attacks if it used Hasten this turn. Slam. Melee Attack Roll: +9, reach 5 ft. Hit: 10 (1d10 + 5) Bludgeoning damage plus 6 (1d12) Acid damage, and the target’s Hit Point maximum decreases by an amount equal to the Acid damage taken. Bonus Actions Hasten (Recharge 5–6). The golem takes the Dash and Disengage actions. 4 Cloaker"
+  },
+  "tags": []
+}

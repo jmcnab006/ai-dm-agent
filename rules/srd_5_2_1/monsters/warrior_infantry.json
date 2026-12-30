@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "warrior_infantry",
+  "name": "Warrior Infantry",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 336",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 336,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Warrior Infantry",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 13,
+    "hp": 9,
+    "hit_dice": "2d8",
+    "ability_scores": {
+      "str": 13,
+      "dex": 11,
+      "con": 11,
+      "int": 8,
+      "wis": 11,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 0,
+      "con": 0,
+      "int": -1,
+      "wis": 0,
+      "cha": -1
+    },
+    "skills": {},
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [
+      "Common"
+    ],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "spear",
+        "name": "Spear",
+        "kind": "ranged",
+        "attack_bonus": 3,
+        "description": "Melee or Ranged Attack Roll: +3, reach 5 ft. or range 20/60 ft. Hit: 4 (1d6 + 1) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d6+1",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Spear",
+        "text": "Melee or Ranged Attack Roll: +3, reach 5 ft. or range 20/60 ft. Hit: 4 (1d6 + 1) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The warrior has Advantage on an attack roll against a creature if at least one of the warrior’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Warrior Infantry Medium or Small Humanoid, Neutral AC 13 Initiative +0 (10) HP 9 (2d8) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 13 +1 Dex 11 +0 +0 Con 11 +0 +0 +1 Int 8 Wis 11 +0 +0 Cha 8 -1 -1 -1 -1 Gear Chain Shirt, Spear Senses Passive Perception 10 Languages Common CR 1/8 (XP 25; PB +2) Traits Pack Tactics. The warrior has Advantage on an attack roll against a creature if at least one of the warrior’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Spear. Melee or Ranged Attack Roll: +3, reach 5 ft. or range 20/60 ft. Hit: 4 (1d6 + 1) Piercing damage."
+  },
+  "tags": []
+}

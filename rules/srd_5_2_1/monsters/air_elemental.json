@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "air_elemental",
+  "name": "Air Elemental",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 258",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 258,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Air Elemental",
+    "size": "Large",
+    "creature_type": "Elemental",
+    "alignment": "Neutral",
+    "ac": 15,
+    "hp": 90,
+    "hit_dice": "12d10 + 24",
+    "ability_scores": {
+      "str": 14,
+      "dex": 20,
+      "con": 14,
+      "int": 6,
+      "wis": 10,
+      "cha": 6
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 5,
+      "con": 2,
+      "int": -2,
+      "wis": 0,
+      "cha": -2
+    },
+    "skills": {},
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 10,
+      "fly": 90
+    },
+    "speed_description": "10 ft., Fly 90 ft. (hover)",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [
+      "Primordial (Auran)"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [
+      "bludgeoning",
+      "lightning",
+      "piercing",
+      "slashing"
+    ],
+    "damage_immunities": [
+      "poison",
+      "thunder"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "exhaustion",
+      "grappled"
+    ],
+    "attacks": [
+      {
+        "id": "thunderous_slam",
+        "name": "Thunderous Slam",
+        "kind": "melee",
+        "attack_bonus": 8,
+        "description": "Melee Attack Roll: +8, reach 10 ft. Hit: 14 (2d8 + 5) Thunder damage. Whirlwind (Recharge 4–6).Strength Saving Throw: DC 13, one Medium or smaller creature in the elemental’s space. Failure: 24 (4d10 + 2) Thunder damage, and the target is pushed up to 20 feet straight away from the elemental and has the Prone condition. Success: Half damage only. Animated Objects",
+        "damage": [
+          {
+            "dice": "2d8+5",
+            "damage_type": "thunder"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The elemental makes two Thunderous Slam attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Thunderous Slam",
+        "text": "Melee Attack Roll: +8, reach 10 ft. Hit: 14 (2d8 + 5) Thunder damage. Whirlwind (Recharge 4–6).Strength Saving Throw: DC 13, one Medium or smaller creature in the elemental’s space. Failure: 24 (4d10 + 2) Thunder damage, and the target is pushed up to 20 feet straight away from the elemental and has the Prone condition. Success: Half damage only. Animated Objects",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Air Form",
+        "description": "The elemental can enter a creature’s space and stop there. It can move through a space as narrow as 1 inch without expending extra movement to do so.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Air Elemental Large Elemental, Neutral AC 15 Initiative +5 (15) HP 90 (12d10 + 24) Speed 10 ft., Fly 90 ft. (hover) MOD SAVE MOD SAVE MOD SAVE Str 14 +2 Dex 20 +5 Con 14 +2 +2 +5 +2 Int 6 Wis 10 +0 +0 Cha 6 -2 -2 -2 -2 Resistances Bludgeoning, Lightning, Piercing, Slashing Immunities Poison, Thunder; Exhaustion, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, Unconscious Senses Darkvision 60 ft.; Passive Perception 10 Languages Primordial (Auran) CR 5 (XP 1,800; PB +3) Traits Air Form. The elemental can enter a creature’s space and stop there. It can move through a space as narrow as 1 inch without expending extra movement to do so. Actions Multiattack. The elemental makes two Thunderous Slam attacks. Thunderous Slam. Melee Attack Roll: +8, reach 10 ft. Hit: 14 (2d8 + 5) Thunder damage. Whirlwind (Recharge 4–6).Strength Saving Throw: DC 13, one Medium or smaller creature in the elemental’s space. Failure: 24 (4d10 + 2) Thunder damage, and the target is pushed up to 20 feet straight away from the elemental and has the Prone condition. Success: Half damage only. Animated Objects"
+  },
+  "tags": []
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "winter_wolf",
+  "name": "Winter Wolf",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 342",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 342,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Winter Wolf",
+    "size": "Large",
+    "creature_type": "Monstrosity",
+    "alignment": "Neutral Evil",
+    "ac": 13,
+    "hp": 75,
+    "hit_dice": "10d10 + 20",
+    "ability_scores": {
+      "str": 18,
+      "dex": 13,
+      "con": 14,
+      "int": 7,
+      "wis": 12,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 1,
+      "con": 2,
+      "int": -2,
+      "wis": 1,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 5,
+      "stealth": 5
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {},
+    "passive_perception": 15,
+    "languages": [
+      "Common",
+      "Giant"
+    ],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "cold"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Piercing damage",
+        "text": "If the target is a Large or smaller crea- ture, it has the Prone condition. Cold Breath (Recharge 5–6).Constitution Saving Throw: DC 12, each creature in a 15-foot Cone. Failure: 18 (4d8) Cold damage. Success: Half damage. Worg",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The wolf has Advantage on an attack roll against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Winter Wolf Large Monstrosity, Neutral Evil AC 13 Initiative +1 (11) HP 75 (10d10 + 20) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 18 +4 Dex 13 +1 Con 14 +2 +4 +1 +2 Int 7 Wis 12 +1 Cha 8 -2 -2 +1 -1 -1 Skills Perception +5, Stealth +5 Immunities Cold Senses Passive Perception 15 Languages Common, Giant CR 3 (XP 700; PB +2) 2 Traits Pack Tactics.The wolf has Advantage on an attack roll against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Bite.Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Piercing damage. If the target is a Large or smaller creature, it has the Prone condition. Cold Breath (Recharge 5–6).Constitution Saving Throw: DC 12, each creature in a 15-foot Cone. Failure: 18 (4d8) Cold damage. Success: Half damage. Worg"
+  },
+  "tags": []
+}

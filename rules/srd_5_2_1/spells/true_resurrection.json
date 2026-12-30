@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "true_resurrection",
+  "name": "True Resurrection",
+  "ruleset": "srd_5_2_1",
+  "level": 9,
+  "school": "Necromancy",
+  "classes": [
+    "Cleric",
+    "Druid"
+  ],
+  "ritual": false,
+  "casting_time": "1 hour",
+  "range": "Touch",
+  "components": "V, S, M (diamonds worth 25,000+ GP, which the spell consumes)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "diamonds worth 25,000+ GP, which the spell consumes"
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "You touch a creature that has been dead for no longer than 200 years and that died for any reason except old age. The creature is revived with all its Hit Points. This spell closes all wounds, neutralizes any poison, cures all magical contagions, and lifts any curses affecting the creature when it died. The spell replaces damaged or missing organs and limbs. If the creature was Undead, it is restored to its non-Undead form. The spell can provide a new body if the original no longer exists, in which case you must speak the creature’s name. The creature then appears in an unoccupied space you choose within 10 feet of you.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 170,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

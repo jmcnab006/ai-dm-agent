@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "cultist",
+  "name": "Cultist",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 278",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 278,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Cultist",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 12,
+    "hp": 9,
+    "hit_dice": "2d8",
+    "ability_scores": {
+      "str": 11,
+      "dex": 12,
+      "con": 10,
+      "int": 10,
+      "wis": 11,
+      "cha": 10
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 1,
+      "con": 0,
+      "int": 0,
+      "wis": 2,
+      "cha": 0
+    },
+    "skills": {
+      "deception": 2,
+      "religion": 2
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [
+      "Common"
+    ],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "ritual_sickle",
+        "name": "Ritual Sickle",
+        "kind": "melee",
+        "attack_bonus": 3,
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 3 (1d4 + 1) Slashing damage plus 1 Necrotic damage.",
+        "damage": [
+          {
+            "dice": "1d4+1",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ritual Sickle",
+        "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 3 (1d4 + 1) Slashing damage plus 1 Necrotic damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Cultist Medium or Small Humanoid, Neutral AC 12 Initiative +1 (11) HP 9 (2d8) Speed 30 ft. 8 MOD SAVE MOD SAVE MOD SAVE Str 11 +0 +0 Dex 12 +1 Con 10 +0 +0 +1 Int 10 +0 +0 Wis 11 +0 +2 Cha 10 +0 +0 Skills Deception +2, Religion +2 Gear Leather Armor, Sickle Senses Passive Perception 10 Languages Common CR 1/8 (XP 25; PB +2) Actions Ritual Sickle. Melee Attack Roll: +3, reach 5 ft. Hit: 3 (1d4 + 1) Slashing damage plus 1 Necrotic damage."
+  },
+  "tags": []
+}

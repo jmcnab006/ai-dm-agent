@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "vrock",
+  "name": "Vrock",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 336",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 336,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Vrock",
+    "size": "Large",
+    "creature_type": "Fiend (Demon)",
+    "alignment": "Chaotic Evil",
+    "ac": 15,
+    "hp": 152,
+    "hit_dice": "16d10 + 64",
+    "ability_scores": {
+      "str": 17,
+      "dex": 15,
+      "con": 18,
+      "int": 8,
+      "wis": 13,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 5,
+      "con": 4,
+      "int": -1,
+      "wis": 4,
+      "cha": 2
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 40,
+      "fly": 60
+    },
+    "speed_description": "40 ft., Fly 60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 11,
+    "languages": [
+      "Abyssal; telepathy 120 ft."
+    ],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [
+      "cold",
+      "fire",
+      "lightning"
+    ],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The vrock makes two Shred attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Shred",
+        "text": "Melee Attack Roll:+6, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage plus 10 (3d6) Poison damage. Spores (Recharge 6). Constitution Saving Throw: DC 15, each creature in a 20-foot Emanation originating from the vrock. Failure: The target has the Poisoned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success. While Poisoned, the target takes 5 (1d10) Poison damage at the start of each of its turns. Emptying a flask of Holy Water on the target ends the effect early. Stunning Screech (1/Day).Constitution Saving Throw: DC 15, each creature in a 20-foot Emanation originating from the vrock (demons succeed automatically). Fail- ure: 10 (3d6) Thunder damage, and the target has the Stunned condition until the end of the vrock’s next turn. Warriors",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Demonic Restoration",
+        "description": "If the vrock dies outside the Abyss, its body dissolves into ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Abyss.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The vrock has Advantage on saving throws against spells and other magical effects.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Vrock Large Fiend (Demon), Chaotic Evil AC 15 Initiative +2 (12) HP 152 (16d10 + 64) Speed 40 ft., Fly 60 ft. 6 MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 15 +2 Con 18 +4 +3 +5 +4 Int 8 Wis 13 +1 Cha 8 -1 -1 +4 -1 +2 Resistances Cold, Fire, Lightning Immunities Poison; Poisoned Senses Darkvision 120 ft.; Passive Perception 11 Languages Abyssal; telepathy 120 ft. CR 6 (XP 2,300; PB +3) Traits Demonic Restoration. If the vrock dies outside the Abyss, its body dissolves into ichor, and it gains a new body instantly, reviving with all its Hit Points somewhere in the Abyss. Magic Resistance. The vrock has Advantage on saving throws against spells and other magical effects. Actions Multiattack. The vrock makes two Shred attacks. Shred. Melee Attack Roll:+6, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage plus 10 (3d6) Poison damage. Spores (Recharge 6). Constitution Saving Throw: DC 15, each creature in a 20-foot Emanation originating from the vrock. Failure: The target has the Poisoned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success. While Poisoned, the target takes 5 (1d10) Poison damage at the start of each of its turns. Emptying a flask of Holy Water on the target ends the effect early. Stunning Screech (1/Day).Constitution Saving Throw: DC 15, each creature in a 20-foot Emanation originating from the vrock (demons succeed automatically). Failure: 10 (3d6) Thunder damage, and the target has the Stunned condition until the end of the vrock’s next turn. Warriors"
+  },
+  "tags": []
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "half_dragon",
+  "name": "Half-Dragon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 297",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 297,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Half-Dragon",
+    "size": "Medium",
+    "creature_type": "Dragon",
+    "alignment": "Neutral",
+    "ac": 18,
+    "hp": 105,
+    "hit_dice": "14d8 + 42",
+    "ability_scores": {
+      "str": 19,
+      "dex": 14,
+      "con": 16,
+      "int": 10,
+      "wis": 15,
+      "cha": 14
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 5,
+      "con": 3,
+      "int": 0,
+      "wis": 5,
+      "cha": 2
+    },
+    "skills": {
+      "athletics": 7,
+      "perception": 5,
+      "stealth": 5
+    },
+    "initiative_bonus": 5,
+    "speed": {
+      "walk": 40
+    },
+    "speed_description": "40 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      },
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [
+      "damage type chosen for the draconic origin"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The half-dragon makes two Claw attacks. Claw.Melee Attack Roll: +7, reach 10 ft. Hit: 6 (1d4 + 4) Slashing damage plus 7 (2d6) damage of the type chosen for the Draconic Origin trait. Dragon’s Breath (Recharge 5–6).Dexterity Saving Throw: DC 14, each creature in a 30-foot Cone. Failure: 28 (8d6) damage of the type chosen for the Draconic",
+        "resolution": "manual"
+      },
+      {
+        "name": "Origin trait",
+        "text": "Success: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Draconic Origin",
+        "description": "The half-dragon is related to a type of dragon associated with one of the following damage types (GM’s choice): Acid, Cold, Fire, Lightning, or Poison. This choice affects other aspects of the stat block.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Leap. The half-dragon jumps up to 30 feet by spending"
+      },
+      {
+        "text": "10 feet of movement."
+      },
+      {
+        "text": "Harpy"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Half-Dragon Medium Dragon, Neutral AC 18 Initiative +5 (15) HP 105 (14d8 + 42) Speed 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 14 +2 Con 16 +3 +4 +5 +3 Int 10 +0 +0 Wis 15 +2 Cha 14 +2 +5 +2 Skills Athletics +7, Perception +5, Stealth +5 Resistances Damage type chosen for the Draconic Origin trait below Senses Blindsight 10 ft., Darkvision 60 ft.; Passive Perception 15 Languages Common, Draconic CR 5 (XP 1,800; PB +3) Traits Draconic Origin. The half-dragon is related to a type of dragon associated with one of the following damage types (GM’s choice): Acid, Cold, Fire, Lightning, or Poison. This choice affects other aspects of the stat block. Actions Multiattack. The half-dragon makes two Claw attacks. Claw.Melee Attack Roll: +7, reach 10 ft. Hit: 6 (1d4 + 4) Slashing damage plus 7 (2d6) damage of the type chosen for the Draconic Origin trait. Dragon’s Breath (Recharge 5–6).Dexterity Saving Throw: DC 14, each creature in a 30-foot Cone. Failure: 28 (8d6) damage of the type chosen for the Draconic Origin trait. Success: Half damage. Bonus Actions Leap. The half-dragon jumps up to 30 feet by spending 10 feet of movement. Harpy"
+  },
+  "tags": []
+}

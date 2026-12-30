@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "tough",
+  "name": "Tough",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 332",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 332,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Tough",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 12,
+    "hp": 32,
+    "hit_dice": "5d8 + 10",
+    "ability_scores": {
+      "str": 15,
+      "dex": 12,
+      "con": 14,
+      "int": 10,
+      "wis": 10,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 1,
+      "con": 2,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "skills": {},
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [
+      "Common"
+    ],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "mace",
+        "name": "Mace",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage. Heavy Crossbow.Ranged Attack Roll:+3, range 100/400 ft. Hit: 6 (1d10 + 1) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Mace",
+        "text": "Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage. Heavy Crossbow.Ranged Attack Roll:+3, range 100/400 ft. Hit: 6 (1d10 + 1) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The tough has Advantage on an attack roll against a creature if at least one of the tough’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Tough Medium or Small Humanoid, Neutral AC 12 Initiative +1 (11) HP 32 (5d8 + 10) Speed 30 ft. 2 MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 12 +1 Con 14 +2 +2 +1 +2 Int 10 +0 +0 Wis 10 +0 +0 Cha 11 +0 +0 Gear Heavy Crossbow, Leather Armor, Mace Senses Passive Perception 10 Languages Common CR 1/2 (XP 100; PB +2) Traits Pack Tactics. The tough has Advantage on an attack roll against a creature if at least one of the tough’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Mace. Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage. Heavy Crossbow.Ranged Attack Roll:+3, range 100/400 ft. Hit: 6 (1d10 + 1) Piercing damage."
+  },
+  "tags": []
+}

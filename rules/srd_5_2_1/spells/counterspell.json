@@ -1,12 +1,46 @@
 {
+  "schema_version": 1,
   "id": "counterspell",
   "name": "Counterspell",
+  "ruleset": "srd_5_2_1",
   "level": 3,
+  "school": "Abjuration",
+  "classes": [
+    "Sorcerer",
+    "Warlock",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Reaction, which you take when you see a",
+  "range": "60 feet",
+  "components": "S",
+  "component_details": {
+    "verbal": false,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "creature within 60 feet of yourself casting a spell with Verbal, Somatic, or Material components You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted. If that spell was cast with a spell slot, the slot isn’t expended.",
+  "higher_levels": "",
+  "rolls": [],
   "resolution": "manual",
-  "notes": "Reaction timing and spellcasting contest.",
+  "effects": [],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "con",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 120,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "notes": "Reaction timing and spellcasting contest."
 }

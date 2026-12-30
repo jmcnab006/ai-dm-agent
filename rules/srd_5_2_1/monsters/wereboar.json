@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "wereboar",
+  "name": "Wereboar",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 338",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 338,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Wereboar",
+    "size": "Medium",
+    "creature_type": "or Small Monstrosity (Lycanthrope)",
+    "alignment": "Neutral Evil",
+    "ac": 15,
+    "hp": 97,
+    "hit_dice": "15d8 + 30",
+    "ability_scores": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 10,
+      "wis": 11,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 0,
+      "con": 2,
+      "int": 0,
+      "wis": 0,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 2
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft., 40 ft. (boar form only)",
+    "senses": {},
+    "passive_perception": 12,
+    "languages": [
+      "Common (can’t speak in boar form)"
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "javelin_or_tusk_in_any_combination",
+        "name": "Javelin or Tusk in any combination",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "It can replace one attack with a Gore attack. Gore (Boar or Hybrid Form Only). Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the follow- ing effect. Constitution Saving Throw: DC 12. Failure:",
+        "damage": [
+          {
+            "dice": "2d8+3",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "the_target_is_cursed",
+        "name": "The target is cursed",
+        "kind": "ranged",
+        "attack_bonus": 5,
+        "description": "If the cursed target drops to 0 Hit Points, it instead becomes a Wereboar under the GM’s control and has 10 Hit Points. Success: The target is im- mune to this wereboar’s curse for 24 hours. Javelin (Humanoid or Hybrid Form Only).Melee or Ranged Attack Roll: +5, reach 5 ft. or range 30/120 ft. Hit: 13 (3d6 + 3) Piercing damage. Tusk (Boar or Hybrid Form Only). Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage. If the target is a Medium or smaller creature and the were- boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition. 8",
+        "damage": [
+          {
+            "dice": "3d6+3",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The wereboar makes two attacks, using",
+        "resolution": "manual"
+      },
+      {
+        "name": "Javelin or Tusk in any combination",
+        "text": "It can replace one attack with a Gore attack. Gore (Boar or Hybrid Form Only). Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the follow- ing effect. Constitution Saving Throw: DC 12. Failure:",
+        "resolution": "manual"
+      },
+      {
+        "name": "The target is cursed",
+        "text": "If the cursed target drops to 0 Hit Points, it instead becomes a Wereboar under the GM’s control and has 10 Hit Points. Success: The target is im- mune to this wereboar’s curse for 24 hours. Javelin (Humanoid or Hybrid Form Only).Melee or Ranged Attack Roll: +5, reach 5 ft. or range 30/120 ft. Hit: 13 (3d6 + 3) Piercing damage. Tusk (Boar or Hybrid Form Only). Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage. If the target is a Medium or smaller creature and the were- boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition. 8",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Shape-Shift. The wereboar shape-shifts into a Medium"
+      },
+      {
+        "text": "boar-humanoid hybrid or a Small boar, or it returns to"
+      },
+      {
+        "text": "its true humanoid form. Its game statistics, other than"
+      },
+      {
+        "text": "its size, are the same in each form. Any equipment it is"
+      },
+      {
+        "text": "wearing or carrying isn’t transformed."
+      },
+      {
+        "text": "Wererat"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Wereboar Medium or Small Monstrosity (Lycanthrope), Neutral Evil AC 15 Initiative +2 (12) HP 97 (15d8 + 30) Speed 30 ft., 40 ft. (boar form only) MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 10 +0 +0 Con15 +2 +3 +2 Int10 +0 +0 Wis 11 +0 +0 Cha8 -1 -1 Skills Perception +2 Gear Javelins (6) Senses Passive Perception 12 Languages Common (can’t speak in boar form) CR 4 (XP 1,100; PB +2) Actions Multiattack. The wereboar makes two attacks, using Javelin or Tusk in any combination. It can replace one attack with a Gore attack. Gore (Boar or Hybrid Form Only). Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving Throw: DC 12. Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Wereboar under the GM’s control and has 10 Hit Points. Success: The target is immune to this wereboar’s curse for 24 hours. Javelin (Humanoid or Hybrid Form Only).Melee or Ranged Attack Roll: +5, reach 5 ft. or range 30/120 ft. Hit: 13 (3d6 + 3) Piercing damage. Tusk (Boar or Hybrid Form Only). Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage. If the target is a Medium or smaller creature and the wereboar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition. 8 Bonus Actions Shape-Shift. The wereboar shape-shifts into a Medium boar-humanoid hybrid or a Small boar, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed. Wererat"
+  },
+  "tags": []
+}

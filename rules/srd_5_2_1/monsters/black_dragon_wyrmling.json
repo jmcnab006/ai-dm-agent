@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "black_dragon_wyrmling",
+  "name": "Black Dragon Wyrmling",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 263",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 263,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Black Dragon Wyrmling",
+    "size": "Medium",
+    "creature_type": "Dragon (Chromatic)",
+    "alignment": "Chaotic Evil",
+    "ac": 17,
+    "hp": 33,
+    "hit_dice": "6d8 + 6",
+    "ability_scores": {
+      "str": 15,
+      "dex": 14,
+      "con": 13,
+      "int": 10,
+      "wis": 11,
+      "cha": 13
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 4,
+      "con": 1,
+      "int": 0,
+      "wis": 2,
+      "cha": 1
+    },
+    "skills": {
+      "perception": 4,
+      "stealth": 4
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 30,
+      "fly": 60,
+      "swim": 30
+    },
+    "speed_description": "30 ft., Fly 60 ft., Swim 30 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      },
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Draconic"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "acid"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes two Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage plus 2 (1d4) Acid damage. Acid Breath (Recharge 5–6). Dexterity Saving Throw: DC 11, each creature in a 15-foot-long, 5-foot- wide Line. Failure: 22 (5d8) Acid damage. Success: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Black Dragon Wyrmling Medium Dragon (Chromatic), Chaotic Evil AC 17 Initiative +4 (14) HP 33 (6d8 + 6) Speed 30 ft., Fly 60 ft., Swim 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 14 +2 Con 13 +1 +2 +4 +1 Int 10 +0 +0 Wis 11 +0 +2 Cha 13 +1 +1 Skills Perception +4, Stealth +4 Immunities Acid Senses Blindsight 10 ft., Darkvision 60 ft.; Passive Perception 14 Languages Draconic CR 2 (XP 450; PB +2) Traits Amphibious. The dragon can breathe air and water. Actions Multiattack. The dragon makes two Rend attacks. Rend. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage plus 2 (1d4) Acid damage. Acid Breath (Recharge 5–6). Dexterity Saving Throw: DC 11, each creature in a 15-foot-long, 5-footwide Line. Failure: 22 (5d8) Acid damage. Success: Half damage."
+  },
+  "tags": []
+}

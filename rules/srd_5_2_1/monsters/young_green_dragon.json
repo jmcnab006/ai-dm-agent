@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "young_green_dragon",
+  "name": "Young Green Dragon",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 293",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 293,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Young Green Dragon",
+    "size": "Large",
+    "creature_type": "Dragon (Chromatic)",
+    "alignment": "Lawful Evil",
+    "ac": 18,
+    "hp": 136,
+    "hit_dice": "16d10 + 48",
+    "ability_scores": {
+      "str": 19,
+      "dex": 12,
+      "con": 17,
+      "int": 16,
+      "wis": 13,
+      "cha": 15
+    },
+    "saving_throws": {
+      "str": 4,
+      "dex": 4,
+      "con": 3,
+      "int": 3,
+      "wis": 4,
+      "cha": 2
+    },
+    "skills": {
+      "deception": 5,
+      "perception": 7,
+      "stealth": 4
+    },
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 40,
+      "fly": 80,
+      "swim": 40
+    },
+    "speed_description": "40 ft., Fly 80 ft., Swim 40 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      },
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "cr": "8",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The dragon makes three Rend attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage plus 7 (2d6) Poison damage. Poison Breath (Recharge 5–6). Constitution Saving Throw: DC 14, each creature in a 30-foot Cone. Failure: 42 (12d6) Poison damage. Success: Half damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Young Green Dragon Large Dragon (Chromatic), Lawful Evil AC 18 Initiative +4 (14) HP 136 (16d10 + 48) Speed 40 ft., Fly 80 ft., Swim 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 12 +1 Con 17 +3 +4 +4 +3 Int 16 +3 Wis 13 +1 Cha 15 +2 +3 +4 +2 Skills Deception +5, Perception +7, Stealth +4 Immunities Poison; Poisoned Senses Blindsight 30 ft., Darkvision 120 ft.; Passive Perception 17 Languages Common, Draconic CR 8 (XP 3,900; PB +3) Traits Amphibious. The dragon can breathe air and water. Actions Multiattack. The dragon makes three Rend attacks. Rend. Melee Attack Roll: +7, reach 10 ft. Hit: 11 (2d6 + 4) Slashing damage plus 7 (2d6) Poison damage. Poison Breath (Recharge 5–6). Constitution Saving Throw: DC 14, each creature in a 30-foot Cone. Failure: 42 (12d6) Poison damage. Success: Half damage."
+  },
+  "tags": []
+}

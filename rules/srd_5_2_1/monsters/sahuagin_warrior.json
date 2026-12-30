@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "sahuagin_warrior",
+  "name": "Sahuagin Warrior",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 321",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 321,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Sahuagin Warrior",
+    "size": "Medium",
+    "creature_type": "Fiend",
+    "alignment": "Lawful Evil",
+    "ac": 12,
+    "hp": 22,
+    "hit_dice": "4d8 + 4",
+    "ability_scores": {
+      "str": 13,
+      "dex": 11,
+      "con": 12,
+      "int": 12,
+      "wis": 13,
+      "cha": 9
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 0,
+      "con": 1,
+      "int": 1,
+      "wis": 1,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 5
+    },
+    "initiative_bonus": 0,
+    "speed": {
+      "walk": 30,
+      "swim": 40
+    },
+    "speed_description": "30 ft., Swim 40 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 120
+      }
+    },
+    "passive_perception": 15,
+    "languages": [
+      "Sahuagin"
+    ],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "acid",
+      "cold"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 3,
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Slashing damage.",
+        "damage": [
+          {
+            "dice": "1d6+1",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The sahuagin makes two Claw attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Slashing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Blood Frenzy",
+        "description": "The sahuagin has Advantage on attack rolls against any creature that doesn’t have all its",
+        "resolution": "manual"
+      },
+      {
+        "name": "Hit Points",
+        "description": "",
+        "resolution": "manual"
+      },
+      {
+        "name": "Limited Amphibiousness",
+        "description": "The sahuagin can breathe air and water, but it must be submerged at least once every 4 hours to avoid suffocating outside water.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Shark Telepathy",
+        "description": "The sahuagin can magically control sharks within 120 feet of itself, using a special telepathy.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Aquatic Charge. The sahuagin swims up to its Swim"
+      },
+      {
+        "text": "Speed straight toward an enemy it can see."
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "Salamander"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Sahuagin Warrior Medium Fiend, Lawful Evil AC 12 Initiative +0 (10) HP 22 (4d8 + 4) Speed 30 ft., Swim 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 13 +1 Dex 11 +0 +0 Con 12 +1 +1 +1 Int 12 +1 Wis 13 +1 Cha 9 +1 +1 -1 -1 Skills Perception +5 Resistances Acid, Cold Senses Darkvision 120 ft.; Passive Perception 15 Languages Sahuagin CR 1/2 (XP 100; PB +2) Traits Blood Frenzy. The sahuagin has Advantage on attack rolls against any creature that doesn’t have all its Hit Points. Limited Amphibiousness.The sahuagin can breathe air and water, but it must be submerged at least once every 4 hours to avoid suffocating outside water. Shark Telepathy. The sahuagin can magically control sharks within 120 feet of itself, using a special telepathy. Actions Multiattack. The sahuagin makes two Claw attacks. Claw. Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Slashing damage. Bonus Actions Aquatic Charge. The sahuagin swims up to its Swim Speed straight toward an enemy it can see. 1 Salamander"
+  },
+  "tags": []
+}

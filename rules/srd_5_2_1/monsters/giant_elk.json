@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "giant_elk",
+  "name": "Giant Elk",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 351",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 351,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Elk",
+    "size": "Huge",
+    "creature_type": "Celestial",
+    "alignment": "Neutral Good",
+    "ac": 14,
+    "hp": 42,
+    "hit_dice": "5d12 + 10",
+    "ability_scores": {
+      "str": 19,
+      "dex": 18,
+      "con": 14,
+      "int": 7,
+      "wis": 14,
+      "cha": 10
+    },
+    "saving_throws": {
+      "str": 6,
+      "dex": 6,
+      "con": 2,
+      "int": -2,
+      "wis": 2,
+      "cha": 0
+    },
+    "skills": {
+      "perception": 4
+    },
+    "initiative_bonus": 6,
+    "speed": {
+      "walk": 60
+    },
+    "speed_description": "60 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 90
+      }
+    },
+    "passive_perception": 14,
+    "languages": [
+      "Celestial; understands Common",
+      "Elvish",
+      "and"
+    ],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [
+      "necrotic",
+      "radiant"
+    ],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Elk Huge Celestial, Neutral Good AC 14 Initiative +6 (16) HP 42 (5d12 + 10) Speed 60 ft. MOD SAVE MOD SAVE MOD SAVE Str 19 +4 Dex 18 +4 Con 14 +2 +6 +6 +2 Int 7 Wis 14 +2 Cha 10 +0 +0 -2 -2 +2 Skills Perception +4 Resistances Necrotic, Radiant Senses Darkvision 90 ft.; Passive Perception 14 Languages Celestial; understands Common, Elvish, and Sylvan but can’t speak them CR 2 (XP 450; PB +2) Actions Ram.Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Bludgeoning damage plus 5 (2d4) Radiant damage. If the target is a Huge or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition."
+  },
+  "tags": []
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "resurrection",
+  "name": "Resurrection",
+  "ruleset": "srd_5_2_1",
+  "level": 7,
+  "school": "Necromancy",
+  "classes": [
+    "Bard",
+    "Cleric"
+  ],
+  "ritual": false,
+  "casting_time": "1 hour",
+  "range": "Touch",
+  "components": "V, S, M (a diamond worth 1,000+ GP, which the spell consumes)",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_text": "a diamond worth 1,000+ GP, which the spell consumes"
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "With a touch, you revive a dead creature that has been dead for no more than a century, didn’t die of old age, and wasn’t Undead when it died. The creature returns to life with all its Hit Points. This spell also neutralizes any poisons that affected the creature at the time of death. This spell closes all mortal wounds and restores any missing body parts. Coming back from the dead is an ordeal. The target takes a -4 penalty to D20 Tests. Every time the target finishes a Long Rest, the penalty is reduced by 1 until it becomes 0. Casting this spell to revive a creature that has been dead for 365 days or longer taxes you. Until you finish a Long Rest, you can’t cast spells again, and you have Disadvantage on D20 Tests.",
+  "higher_levels": "",
+  "rolls": [],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 158,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

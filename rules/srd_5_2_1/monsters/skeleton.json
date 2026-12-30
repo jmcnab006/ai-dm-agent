@@ -1,21 +1,115 @@
 {
+  "schema_version": 1,
   "id": "skeleton",
   "name": "Skeleton",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 325",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 325,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
   "monster": {
     "name": "Skeleton",
-    "ac": 13,
+    "size": "Medium",
+    "creature_type": "Undead",
+    "alignment": "Lawful Evil",
+    "ac": 14,
     "hp": 13,
-    "dex_mod": 2,
-    "attack_bonus": 4,
-    "damage_dice": "1d6+2",
-    "damage_vulnerabilities": [
-      "bludgeoning"
+    "hit_dice": "2d8 + 4",
+    "ability_scores": {
+      "str": 10,
+      "dex": 16,
+      "con": 15,
+      "int": 6,
+      "wis": 8,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 3,
+      "con": 2,
+      "int": -2,
+      "wis": -1,
+      "cha": -3
+    },
+    "skills": {},
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 9,
+    "languages": [
+      "Understands Common plus one other language"
     ],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
     "damage_immunities": [
       "poison"
     ],
+    "damage_vulnerabilities": [
+      "bludgeoning"
+    ],
     "condition_immunities": [
+      "exhaustion",
       "poisoned"
-    ]
-  }
+    ],
+    "attacks": [
+      {
+        "id": "shortsword",
+        "name": "Shortsword",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      },
+      {
+        "id": "shortbow",
+        "name": "Shortbow",
+        "kind": "ranged",
+        "attack_bonus": 5,
+        "description": "Ranged Attack Roll:+5, range 80/320 ft. Hit: 6 (1d6 + 3) Piercing damage.",
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Shortsword",
+        "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Shortbow",
+        "text": "Ranged Attack Roll:+5, range 80/320 ft. Hit: 6 (1d6 + 3) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Skeleton Medium Undead, Lawful Evil AC 14 Initiative +3 (13) HP 13 (2d8 + 4) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 10 +0 +0 Dex 16 +3 Con 15 +2 +3 +2 Int 6 Wis 8 Cha 5 -2 -2 -1 -1 -3 -3 Vulnerabilities Bludgeoning Immunities Poison; Exhaustion, Poisoned Gear Shortbow, Shortsword Senses Darkvision 60 ft.; Passive Perception 9 Languages Understands Common plus one other language but can’t speak CR 1/4 (XP 50; PB +2) Actions Shortsword. Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage. Shortbow. Ranged Attack Roll:+5, range 80/320 ft. Hit: 6 (1d6 + 3) Piercing damage."
+  },
+  "tags": []
 }

@@ -1,16 +1,35 @@
 {
+  "schema_version": 1,
   "id": "thunderwave",
   "name": "Thunderwave",
+  "ruleset": "srd_5_2_1",
   "level": 1,
-  "casting_time": "action",
-  "resolution": "effects",
-  "targeting": {
-    "shape": "15-foot cube",
-    "range_feet": 0,
-    "requires_dm_target_validation": true
+  "school": "Evocation",
+  "classes": [
+    "Bard",
+    "Druid",
+    "Sorcerer",
+    "Wizard"
+  ],
+  "ritual": false,
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "V, S",
+  "component_details": {
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_text": ""
   },
-  "upcast": "DM adjudication: 1d8 per slot level",
-  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication.",
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "You unleash a wave of thunderous energy. Each creature in a 15-foot Cube originating from you makes a Constitution saving throw. On a failed save, a creature takes 2d8 Thunder damage and is pushed 10 feet away from you. On a successful save, a creature takes half as much damage only. In addition, unsecured objects that are entirely within the Cube are pushed 10 feet away from you, and a thunderous boom is audible within 300 feet. 9\n\nUsing a Higher-Level Spell Slot. The damage increases by 1d8 for each spell slot level above 1.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The damage increases by 1d8 for each spell slot level above 1.",
+  "rolls": [
+    "2d8",
+    "1d8"
+  ],
+  "resolution": "effects",
   "effects": [
     {
       "op": "set_damage",
@@ -42,5 +61,22 @@
     "saving_throw": "con",
     "damage_type": "thunder",
     "automatic_hit": false
-  }
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 169,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "upcast": "DM adjudication: 1d8 per slot level",
+  "targeting": {
+    "shape": "15-foot cube",
+    "range_feet": 0,
+    "requires_dm_target_validation": true
+  },
+  "notes": "Only primary damage/save modeled; secondary environmental/forced-movement rules require DM adjudication."
 }

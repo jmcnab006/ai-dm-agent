@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "giant_venomous_snake",
+  "name": "Giant Venomous Snake",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 354",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 354,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Venomous Snake",
+    "size": "Medium",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 14,
+    "hp": 11,
+    "hit_dice": "2d8 + 2",
+    "ability_scores": {
+      "str": 10,
+      "dex": 18,
+      "con": 13,
+      "int": 2,
+      "wis": 10,
+      "cha": 3
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 4,
+      "con": 1,
+      "int": -4,
+      "wis": 0,
+      "cha": -4
+    },
+    "skills": {},
+    "initiative_bonus": 4,
+    "speed": {
+      "walk": 40,
+      "swim": 40
+    },
+    "speed_description": "40 ft., Swim 40 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 10
+      }
+    },
+    "passive_perception": 12,
+    "languages": [],
+    "cr": "1/4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Venomous Snake Medium Beast, Unaligned AC 14 Initiative +4 (14) HP 11 (2d8 + 2) Speed 40 ft., Swim 40 ft. MOD SAVE MOD SAVE MOD SAVE Str 10 +0 +0 Dex 18 +4 Con 13 +1 +4 +1 Int 2 Wis 10 +0 +0 Cha 3 -4 -4 -4 -4 SkillsPerception +2 Senses Blindsight 10 ft.; Passive Perception 12 Languages None CR 1/4 (XP 50; PB +2) Actions Bite.Melee Attack Roll:+6, reach 10 ft. Hit: 6 (1d4 +4) Piercing damage plus 4 (1d8) Poison damage."
+  },
+  "tags": []
+}

@@ -270,7 +270,12 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
                 'catalog': definition.model_dump() if definition else None,
                 'automatically_added': added}
     if operation in {'equip', 'unequip'}:
+        from ac_manager import equipped_ac_bonus, apply_equipment_ac_delta
+        previous_bonus = equipped_ac_bonus(character.inventory)
         result = equip_item(character.inventory, instance.name, operation == 'equip', item_id=instance.id)
+        result.pop('armor_class_preview_only', None)
+        result['ac_delta'] = apply_equipment_ac_delta(state, character, previous_bonus)
+        result['new_ac'] = character.ac
         result.update({'armor_preview': armor_class_preview(character),
                        'automatically_added': added})
         state.save_party()

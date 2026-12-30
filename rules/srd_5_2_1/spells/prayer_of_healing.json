@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "prayer_of_healing",
+  "name": "Prayer of Healing",
+  "ruleset": "srd_5_2_1",
+  "level": 2,
+  "school": "Abjuration",
+  "classes": [
+    "Cleric",
+    "Paladin"
+  ],
+  "ritual": false,
+  "casting_time": "10 minutes",
+  "range": "30 feet",
+  "components": "V",
+  "component_details": {
+    "verbal": true,
+    "somatic": false,
+    "material": false,
+    "material_text": ""
+  },
+  "duration": "Instantaneous",
+  "concentration": false,
+  "description": "Up to five creatures of your choice who remain within range for the spell’s entire casting gain the benefits of a Short Rest and also regain 2d8 Hit Points. A creature can’t be affected by this spell again until that creature finishes a Long Rest. 4\n\nUsing a Higher-Level Spell Slot. The healing increases by 1d8 for each spell slot level above 2.",
+  "higher_levels": "Using a Higher-Level Spell Slot. The healing increases by 1d8 for each spell slot level above 2.",
+  "rolls": [
+    "2d8",
+    "1d8"
+  ],
+  "resolution": "manual",
+  "effects": [],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  },
+  "tags": [
+    "requires_rules_review"
+  ],
+  "source": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 154,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  }
+}

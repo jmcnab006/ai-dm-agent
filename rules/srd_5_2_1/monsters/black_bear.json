@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "black_bear",
+  "name": "Black Bear",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 345",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 345,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Black Bear",
+    "size": "Medium",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 11,
+    "hp": 19,
+    "hit_dice": "3d8 + 6",
+    "ability_scores": {
+      "str": 15,
+      "dex": 12,
+      "con": 14,
+      "int": 2,
+      "wis": 12,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 1,
+      "con": 2,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "skills": {
+      "perception": 5
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30,
+      "climb": 30,
+      "swim": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft., Swim 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 15,
+    "languages": [],
+    "cr": "1/2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "The bear makes two Rend attacks. Rend.Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage.",
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The bear makes two Rend attacks. Rend.Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Black Bear Medium Beast, Unaligned AC 11 Initiative +1 (11) HP 19 (3d8 + 6) Speed 30 ft., Climb 30 ft., Swim 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 12 +1 Con 14 +2 +2 +1 +2 Int 2 Wis 12 +1 Cha 7 -4 -4 +1 -2 -2 Skills Perception +5 Senses Darkvision 60 ft.; Passive Perception 15 Languages None CR 1/2 (XP 100; PB +2) Actions Multiattack. The bear makes two Rend attacks. Rend.Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage."
+  },
+  "tags": []
+}

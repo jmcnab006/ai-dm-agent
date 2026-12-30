@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "earth_elemental",
+  "name": "Earth Elemental",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 282",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 282,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Earth Elemental",
+    "size": "Large",
+    "creature_type": "Elemental",
+    "alignment": "Neutral",
+    "ac": 17,
+    "hp": 147,
+    "hit_dice": "14d10 + 70",
+    "ability_scores": {
+      "str": 20,
+      "dex": 8,
+      "con": 20,
+      "int": 5,
+      "wis": 10,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": -1,
+      "con": 5,
+      "int": -3,
+      "wis": 0,
+      "cha": -3
+    },
+    "skills": {},
+    "initiative_bonus": -1,
+    "speed": {
+      "walk": 30,
+      "burrow": 30
+    },
+    "speed_description": "30 ft., Burrow 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      },
+      "tremorsense": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": null,
+    "languages": [
+      "Primordial (Terran)"
+    ],
+    "cr": "5",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_vulnerabilities": [
+      "thunder"
+    ],
+    "condition_immunities": [
+      "exhaustion",
+      "paralyzed",
+      "petrified"
+    ],
+    "attacks": [
+      {
+        "id": "slam",
+        "name": "Slam",
+        "kind": "melee",
+        "attack_bonus": 8,
+        "description": "Melee Attack Roll:+8, reach 10 ft. Hit: 14 (2d8 +5) Bludgeoning damage. Rock Launch.Ranged Attack Roll: +8, range 60 ft. Hit: 8 (1d6 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Efreeti",
+        "damage": [
+          {
+            "dice": "2d8+5",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 10
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The elemental makes two attacks, using Slam or Rock Launch in any combination.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Slam",
+        "text": "Melee Attack Roll:+8, reach 10 ft. Hit: 14 (2d8 +5) Bludgeoning damage. Rock Launch.Ranged Attack Roll: +8, range 60 ft. Hit: 8 (1d6 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Efreeti",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Earth Glide",
+        "description": "The elemental can burrow through nonmagical, unworked earth and stone. While doing so, the elemental doesn’t disturb the material it moves through.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Siege Monster",
+        "description": "The elemental deals double damage to objects and structures.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Earth Elemental Large Elemental, Neutral AC 17 Initiative -1 (9) HP 147 (14d10 + 70) Speed 30 ft., Burrow 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 20 +5 Dex8 Con 20 +5 +5 -1 -1 +5 Int 5 Wis 10 +0 +0 Cha 5 -3 -3 -3 -3 Vulnerabilities Thunder Immunities Poison; Exhaustion, Paralyzed, Petrified, Poisoned, Unconscious Senses Darkvision 60 ft., Tremorsense 60 ft.; Passive Perception 10 Languages Primordial (Terran) CR 5 (XP 1,800; PB +3) Traits Earth Glide. The elemental can burrow through nonmagical, unworked earth and stone. While doing so, the elemental doesn’t disturb the material it moves through. Siege Monster. The elemental deals double damage to objects and structures. Actions Multiattack. The elemental makes two attacks, using Slam or Rock Launch in any combination. Slam. Melee Attack Roll:+8, reach 10 ft. Hit: 14 (2d8 +5) Bludgeoning damage. Rock Launch.Ranged Attack Roll: +8, range 60 ft. Hit: 8 (1d6 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Efreeti"
+  },
+  "tags": []
+}

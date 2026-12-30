@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "deer",
+  "name": "Deer",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 347",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 347,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Deer",
+    "size": "Medium",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 13,
+    "hp": 4,
+    "hit_dice": "1d8",
+    "ability_scores": {
+      "str": 11,
+      "dex": 16,
+      "con": 11,
+      "int": 2,
+      "wis": 14,
+      "cha": 5
+    },
+    "saving_throws": {
+      "str": 0,
+      "dex": 3,
+      "con": 0,
+      "int": -4,
+      "wis": 2,
+      "cha": -3
+    },
+    "skills": {
+      "perception": 4
+    },
+    "initiative_bonus": 3,
+    "speed": {
+      "walk": 50
+    },
+    "speed_description": "50 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 14,
+    "languages": [],
+    "cr": "0",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [
+      {
+        "name": "Agile",
+        "description": "The deer doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Deer Medium Beast, Unaligned AC 13 Initiative +3 (13) HP 4 (1d8) Speed 50 ft. MOD SAVE MOD SAVE MOD SAVE Str 11 +0 +0 Dex 16 +3 Con 11 +0 +0 +3 Int 2 Wis 14 +2 Cha 5 -4 -4 +2 -3 -3 Skills Perception +4 Senses Darkvision 60 ft.; Passive Perception 14 Languages None CR 0 (XP 10; PB +2) Traits Agile. The deer doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach. Actions Ram.Melee Attack Roll:+2, reach 5 ft. Hit: 2 (1d4) Bludgeoning damage."
+  },
+  "tags": []
+}

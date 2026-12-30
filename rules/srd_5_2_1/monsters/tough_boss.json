@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "tough_boss",
+  "name": "Tough Boss",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 332",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 332,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Tough Boss",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 16,
+    "hp": 82,
+    "hit_dice": "11d8 + 33",
+    "ability_scores": {
+      "str": 17,
+      "dex": 14,
+      "con": 16,
+      "int": 11,
+      "wis": 10,
+      "cha": 11
+    },
+    "saving_throws": {
+      "str": 5,
+      "dex": 2,
+      "con": 5,
+      "int": 0,
+      "wis": 0,
+      "cha": 2
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 10,
+    "languages": [
+      "Common plus one other language"
+    ],
+    "cr": "4",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 5,
+        "description": "The tough makes two attacks, using War- hammer or Heavy Crossbow in any combination. Warhammer.Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Bludgeoning damage. If the target is a Large or smaller creature, the tough pushes the target up to 10 feet straight away from itself. Heavy Crossbow.Ranged Attack Roll: +4, range 100/400 ft. Hit: 13 (2d10 + 2) Piercing damage. Treant",
+        "damage": [
+          {
+            "dice": "2d8+3",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The tough makes two attacks, using War- hammer or Heavy Crossbow in any combination. Warhammer.Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Bludgeoning damage. If the target is a Large or smaller creature, the tough pushes the target up to 10 feet straight away from itself. Heavy Crossbow.Ranged Attack Roll: +4, range 100/400 ft. Hit: 13 (2d10 + 2) Piercing damage. Treant",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The tough has Advantage on an attack roll against a creature if at least one of the tough’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Tough Boss Medium or Small Humanoid, Neutral AC 16 Initiative +2 (12) HP 82 (11d8 + 33) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 17 +3 Dex 14 +2 Con16 +3 +5 +2 +5 Int11 +0 +0 Wis10 +0 +0 Cha11 +0 +2 Gear Chain Mail, Heavy Crossbow, Warhammer Senses Passive Perception 10 Languages Common plus one other language CR 4 (XP 1,100; PB +2) Traits Pack Tactics. The tough has Advantage on an attack roll against a creature if at least one of the tough’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition. Actions Multiattack. The tough makes two attacks, using Warhammer or Heavy Crossbow in any combination. Warhammer.Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Bludgeoning damage. If the target is a Large or smaller creature, the tough pushes the target up to 10 feet straight away from itself. Heavy Crossbow.Ranged Attack Roll: +4, range 100/400 ft. Hit: 13 (2d10 + 2) Piercing damage. Treant"
+  },
+  "tags": []
+}

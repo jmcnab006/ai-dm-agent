@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "animated_armor",
+  "name": "Animated Armor",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 259",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 259,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Animated Armor",
+    "size": "Medium",
+    "creature_type": "Construct",
+    "alignment": "Unaligned",
+    "ac": 18,
+    "hp": 33,
+    "hit_dice": "6d8 + 6",
+    "ability_scores": {
+      "str": 14,
+      "dex": 11,
+      "con": 13,
+      "int": 1,
+      "wis": 3,
+      "cha": 1
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 0,
+      "con": 1,
+      "int": -5,
+      "wis": -4,
+      "cha": -5
+    },
+    "skills": {},
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 25
+    },
+    "speed_description": "25 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 6,
+    "languages": [],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [
+      "poison",
+      "psychic"
+    ],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "deafened"
+    ],
+    "attacks": [
+      {
+        "id": "slam",
+        "name": "Slam",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage.",
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "damage_type": "bludgeoning"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The armor makes two Slam attacks.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Slam",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Animated Armor Medium Construct, Unaligned AC 18 Initiative +2 (12) HP 33 (6d8 + 6) Speed 25 ft. MOD SAVE MOD SAVE MOD SAVE Str 14 +2 Dex 11 +0 +0 Con 13 +1 +2 +1 Int 1 Wis 3 Cha 1 -5 -5 -4 -4 -5 -5 Immunities Poison, Psychic; Charmed, Deafened, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned Senses Blindsight 60 ft.; Passive Perception 6 Languages None CR 1 (XP 200; PB +2) Actions Multiattack. The armor makes two Slam attacks. Slam. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Bludgeoning damage."
+  },
+  "tags": []
+}

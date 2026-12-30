@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "basilisk",
+  "name": "Basilisk",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 262",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 262,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Basilisk",
+    "size": "Medium",
+    "creature_type": "Monstrosity",
+    "alignment": "Unaligned",
+    "ac": 15,
+    "hp": 52,
+    "hit_dice": "8d8 + 16",
+    "ability_scores": {
+      "str": 16,
+      "dex": 8,
+      "con": 15,
+      "int": 2,
+      "wis": 8,
+      "cha": 7
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": -1,
+      "con": 2,
+      "int": -4,
+      "wis": -1,
+      "cha": -2
+    },
+    "skills": {},
+    "initiative_bonus": -1,
+    "speed": {
+      "walk": 20
+    },
+    "speed_description": "20 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 9,
+    "languages": [],
+    "cr": "3",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Petrifying Gaze (Recharge 4–6). Constitution Saving"
+      },
+      {
+        "text": "Throw: DC 12, each creature in a 30-foot Cone. If"
+      },
+      {
+        "text": "the basilisk sees its reflection in the Cone, the basilisk"
+      },
+      {
+        "text": "must make this save. First Failure: The target has the"
+      },
+      {
+        "text": "Restrained condition and repeats the save at the end of"
+      },
+      {
+        "text": "its next turn if it is still Restrained, ending the effect on"
+      },
+      {
+        "text": "itself on a success. Second Failure: The target has the"
+      },
+      {
+        "text": "Petrified condition instead of the Restrained condition."
+      },
+      {
+        "text": "Bearded Devil"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Basilisk Medium Monstrosity, Unaligned AC 15 Initiative -1 (9) HP 52 (8d8 + 16) Speed 20 ft. MOD SAVE MOD SAVE MOD SAVE Str 16 +3 Dex 8 Con 15 +2 +3 -1 -1 +2 Int 2 Wis 8 Cha 7 -4 -4 -1 -1 -2 -2 Senses Darkvision 60 ft.; Passive Perception 9 Languages None CR 3 (XP 700; PB +2) Actions Bite.Melee Attack Roll:+5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage plus 7 (2d6) Poison damage. Bonus Actions Petrifying Gaze (Recharge 4–6). Constitution Saving Throw: DC 12, each creature in a 30-foot Cone. If the basilisk sees its reflection in the Cone, the basilisk must make this save. First Failure: The target has the Restrained condition and repeats the save at the end of its next turn if it is still Restrained, ending the effect on itself on a success. Second Failure: The target has the Petrified condition instead of the Restrained condition. Bearded Devil"
+  },
+  "tags": []
+}

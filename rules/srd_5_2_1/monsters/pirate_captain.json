@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "pirate_captain",
+  "name": "Pirate Captain",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 314",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 314,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Pirate Captain",
+    "size": "Medium",
+    "creature_type": "or Small Humanoid",
+    "alignment": "Neutral",
+    "ac": 17,
+    "hp": 84,
+    "hit_dice": "13d8 + 26",
+    "ability_scores": {
+      "str": 10,
+      "dex": 18,
+      "con": 14,
+      "int": 10,
+      "wis": 14,
+      "cha": 17
+    },
+    "saving_throws": {
+      "str": 3,
+      "dex": 7,
+      "con": 2,
+      "int": 0,
+      "wis": 5,
+      "cha": 6
+    },
+    "skills": {
+      "acrobatics": 7,
+      "perception": 5
+    },
+    "initiative_bonus": 7,
+    "speed": {
+      "walk": 30
+    },
+    "speed_description": "30 ft.",
+    "senses": {},
+    "passive_perception": 15,
+    "languages": [
+      "Common plus one other language"
+    ],
+    "cr": "6",
+    "proficiency_bonus": 3,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "multiattack",
+        "name": "Multiattack",
+        "kind": "melee",
+        "attack_bonus": 7,
+        "description": "The pirate makes three attacks, using Rapier or Pistol in any combination. Rapier.Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Piercing damage, and the pirate has Advantage on the next attack roll it makes before the end of this turn. Pistol.Ranged Attack Roll: +7, range 30/90 ft. Hit: 15 (2d10 + 4) Piercing damage.",
+        "damage": [
+          {
+            "dice": "2d8+4",
+            "damage_type": "piercing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The pirate makes three attacks, using Rapier or Pistol in any combination. Rapier.Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Piercing damage, and the pirate has Advantage on the next attack roll it makes before the end of this turn. Pistol.Ranged Attack Roll: +7, range 30/90 ft. Hit: 15 (2d10 + 4) Piercing damage.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [],
+    "bonus_actions": [
+      {
+        "text": "Captain’s Charm.Wisdom Saving Throw: DC 14, one"
+      },
+      {
+        "text": "creature the pirate can see within 30 feet. Failure: The"
+      },
+      {
+        "text": "target has the Charmed condition until the start of the"
+      },
+      {
+        "text": "pirate’s next turn."
+      }
+    ],
+    "reactions": [
+      {
+        "text": "Riposte. Trigger: The pirate is hit by a melee attack roll"
+      },
+      {
+        "text": "while holding a weapon. Response: The pirate adds 3"
+      },
+      {
+        "text": "to its AC against that attack, possibly causing it to miss."
+      },
+      {
+        "text": "On a miss, the pirate makes one Rapier attack against"
+      },
+      {
+        "text": "the triggering creature if within range."
+      },
+      {
+        "text": "Pit Fiend"
+      }
+    ],
+    "legendary_actions": [],
+    "stat_block_text": "Pirate Captain Medium or Small Humanoid, Neutral AC 17 Initiative +7 (17) HP 84 (13d8 + 26) Speed 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 10 +0 +3 Dex 18 +4 Con 14 +2 +7 +2 Int 10 +0 +0 Wis 14 +2 Cha 17 +3 +5 +6 Skills Acrobatics +7, Perception +5 Gear Pistol, Rapier Senses Passive Perception 15 Languages Common plus one other language CR 6 (XP 2,300; PB +3) Actions Multiattack. The pirate makes three attacks, using Rapier or Pistol in any combination. Rapier.Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Piercing damage, and the pirate has Advantage on the next attack roll it makes before the end of this turn. Pistol.Ranged Attack Roll: +7, range 30/90 ft. Hit: 15 (2d10 + 4) Piercing damage. Bonus Actions Captain’s Charm.Wisdom Saving Throw: DC 14, one creature the pirate can see within 30 feet. Failure: The target has the Charmed condition until the start of the pirate’s next turn. Reactions Riposte. Trigger: The pirate is hit by a melee attack roll while holding a weapon. Response: The pirate adds 3 to its AC against that attack, possibly causing it to miss. On a miss, the pirate makes one Rapier attack against the triggering creature if within range. Pit Fiend"
+  },
+  "tags": []
+}

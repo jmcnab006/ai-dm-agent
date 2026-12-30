@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "giant_crab",
+  "name": "Giant Crab",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 350",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 350,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Crab",
+    "size": "Medium",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 15,
+    "hp": 13,
+    "hit_dice": "3d8",
+    "ability_scores": {
+      "str": 13,
+      "dex": 13,
+      "con": 11,
+      "int": 1,
+      "wis": 9,
+      "cha": 3
+    },
+    "saving_throws": {
+      "str": 1,
+      "dex": 1,
+      "con": 0,
+      "int": -5,
+      "wis": -1,
+      "cha": -4
+    },
+    "skills": {
+      "stealth": 3
+    },
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30,
+      "swim": 30
+    },
+    "speed_description": "30 ft., Swim 30 ft.",
+    "senses": {
+      "blindsight": {
+        "range_ft": 30
+      }
+    },
+    "passive_perception": 9,
+    "languages": [],
+    "cr": "1/8",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1)",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bludgeoning damage",
+        "text": "If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11) from one of two claws.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The crab can breathe air and water. 0",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Crab Medium Beast, Unaligned AC 15 Initiative +1 (11) HP 13 (3d8) Speed 30 ft., Swim 30 ft. MOD SAVE MOD SAVE MOD SAVE Str13 +1 Dex13 +1 Con11 +0 +0 +1 +1 Int1 Wis9 Cha3 -5 -5 -1 -1 -4 -4 Skills Stealth +3 Senses Blindsight 30 ft.; Passive Perception 9 Languages None CR 1/8 (XP 25; PB +2) Traits Amphibious. The crab can breathe air and water. 0 Actions Claw. Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11) from one of two claws."
+  },
+  "tags": []
+}

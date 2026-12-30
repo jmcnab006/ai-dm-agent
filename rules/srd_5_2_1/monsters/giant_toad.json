@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "giant_toad",
+  "name": "Giant Toad",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 354",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 354,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Giant Toad",
+    "size": "Large",
+    "creature_type": "Beast",
+    "alignment": "Unaligned",
+    "ac": 11,
+    "hp": 39,
+    "hit_dice": "6d10 + 6",
+    "ability_scores": {
+      "str": 15,
+      "dex": 13,
+      "con": 13,
+      "int": 2,
+      "wis": 10,
+      "cha": 3
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 1,
+      "con": 1,
+      "int": -4,
+      "wis": 0,
+      "cha": -4
+    },
+    "skills": {},
+    "initiative_bonus": 1,
+    "speed": {
+      "walk": 30,
+      "swim": 30
+    },
+    "speed_description": "30 ft., Swim 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 10,
+    "languages": [],
+    "cr": "1",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [],
+    "actions": [
+      {
+        "name": "Swallow",
+        "text": "The toad swallows a Medium or smaller target it is grappling. While swallowed, the target isn’t Grap- pled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the toad. In addition, the target takes 10 (3d6)",
+        "resolution": "manual"
+      },
+      {
+        "name": "Acid damage at the end of each of the toad’s turns",
+        "text": "The 4 toad can have only one target swallowed at a time, and it can’t use Bite while it has a swallowed target. If the toad dies, a swallowed creature is no longer Restrained and can escape from the corpse using 5 feet of move- ment, exiting with the Prone condition.",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Amphibious",
+        "description": "The toad can breathe air and water.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Standing Leap",
+        "description": "The toad’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Giant Toad Large Beast, Unaligned AC 11 Initiative +1 (11) HP 39 (6d10 + 6) Speed 30 ft., Swim 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 15 +2 Dex 13 +1 Con 13 +1 +2 +1 +1 Int 2 Wis 10 +0 +0 Cha 3 -4 -4 -4 -4 Senses Darkvision 60 ft.; Passive Perception 10 Languages None CR 1 (XP 200; PB +2) Traits Amphibious. The toad can breathe air and water. Standing Leap. The toad’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start. Actions Bite.Melee Attack Roll:+4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 5 (2d4) Poison damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12). Swallow. The toad swallows a Medium or smaller target it is grappling. While swallowed, the target isn’t Grappled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the toad. In addition, the target takes 10 (3d6) Acid damage at the end of each of the toad’s turns. The 4 toad can have only one target swallowed at a time, and it can’t use Bite while it has a swallowed target. If the toad dies, a swallowed creature is no longer Restrained and can escape from the corpse using 5 feet of movement, exiting with the Prone condition."
+  },
+  "tags": []
+}

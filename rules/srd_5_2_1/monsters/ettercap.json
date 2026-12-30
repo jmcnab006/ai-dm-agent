@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "ettercap",
+  "name": "Ettercap",
+  "ruleset": "srd_5_2_1",
+  "source": "System Reference Document 5.2.1, p. 284",
+  "license": "CC BY 4.0",
+  "provenance": {
+    "ruleset": "srd_5_2_1",
+    "book": "System Reference Document 5.2.1",
+    "page": 284,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "monster": {
+    "name": "Ettercap",
+    "size": "Medium",
+    "creature_type": "Monstrosity",
+    "alignment": "Neutral Evil",
+    "ac": 13,
+    "hp": 44,
+    "hit_dice": "8d8 + 8",
+    "ability_scores": {
+      "str": 14,
+      "dex": 15,
+      "con": 13,
+      "int": 7,
+      "wis": 12,
+      "cha": 8
+    },
+    "saving_throws": {
+      "str": 2,
+      "dex": 2,
+      "con": 1,
+      "int": -2,
+      "wis": 1,
+      "cha": -1
+    },
+    "skills": {
+      "perception": 3,
+      "stealth": 4,
+      "survival": 3
+    },
+    "initiative_bonus": 2,
+    "speed": {
+      "walk": 30,
+      "climb": 30
+    },
+    "speed_description": "30 ft., Climb 30 ft.",
+    "senses": {
+      "darkvision": {
+        "range_ft": 60
+      }
+    },
+    "passive_perception": 13,
+    "languages": [],
+    "cr": "2",
+    "proficiency_bonus": 2,
+    "damage_resistances": [],
+    "damage_immunities": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [],
+    "attacks": [
+      {
+        "id": "claw",
+        "name": "Claw",
+        "kind": "melee",
+        "attack_bonus": 4,
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Slashing damage. Web Strand (Recharge 5–6). Dexterity Saving Throw: DC 12, one Large or smaller creature the ettercap can see within 30 feet. Failure: The target has the Restrained condition until the web is destroyed (AC 10; HP 5; Vulnerability to Fire damage; Immunity to Bludgeoning, Poison, and Psychic damage).",
+        "damage": [
+          {
+            "dice": "2d4+2",
+            "damage_type": "slashing"
+          }
+        ],
+        "reach_ft": 5
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The ettercap makes one Bite attack and one Claw attack.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Bite",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 2 (1d4) Poison damage, and the target has the Poisoned condition until the start of the ettercap’s next turn.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Claw",
+        "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Slashing damage. Web Strand (Recharge 5–6). Dexterity Saving Throw: DC 12, one Large or smaller creature the ettercap can see within 30 feet. Failure: The target has the Restrained condition until the web is destroyed (AC 10; HP 5; Vulnerability to Fire damage; Immunity to Bludgeoning, Poison, and Psychic damage).",
+        "resolution": "manual"
+      }
+    ],
+    "notable_traits": [
+      {
+        "name": "Spider Climb",
+        "description": "The ettercap can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "resolution": "manual"
+      },
+      {
+        "name": "Web Walker",
+        "description": "The ettercap ignores movement restrictions caused by webs, and the ettercap knows the location of any other creature in contact with the same web.",
+        "resolution": "manual"
+      }
+    ],
+    "bonus_actions": [
+      {
+        "text": "Reel. The ettercap pulls one creature within 30 feet of"
+      },
+      {
+        "text": "itself that is Restrained by its Web Strand up to 25 feet"
+      },
+      {
+        "text": "straight toward itself."
+      },
+      {
+        "text": "Ettin"
+      }
+    ],
+    "reactions": [],
+    "legendary_actions": [],
+    "stat_block_text": "Ettercap Medium Monstrosity, Neutral Evil AC 13 Initiative +2 (12) HP 44 (8d8 + 8) Speed 30 ft., Climb 30 ft. MOD SAVE MOD SAVE MOD SAVE Str 14 +2 Dex 15 +2 Con 13 +1 +2 +2 +1 Int 7 Wis 12 +1 Cha 8 -2 -2 +1 -1 -1 Skills Perception +3, Stealth +4, Survival +3 Senses Darkvision 60 ft.; Passive Perception 13 Languages None CR 2 (XP 450; PB +2) Traits Spider Climb. The ettercap can climb difficult surfaces, including along ceilings, without needing to make an ability check. Web Walker. The ettercap ignores movement restrictions caused by webs, and the ettercap knows the location of any other creature in contact with the same web. Actions Multiattack. The ettercap makes one Bite attack and one Claw attack. Bite. Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 2 (1d4) Poison damage, and the target has the Poisoned condition until the start of the ettercap’s next turn. Claw. Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Slashing damage. Web Strand (Recharge 5–6). Dexterity Saving Throw: DC 12, one Large or smaller creature the ettercap can see within 30 feet. Failure: The target has the Restrained condition until the web is destroyed (AC 10; HP 5; Vulnerability to Fire damage; Immunity to Bludgeoning, Poison, and Psychic damage). Bonus Actions Reel. The ettercap pulls one creature within 30 feet of itself that is Restrained by its Web Strand up to 25 feet straight toward itself. Ettin"
+  },
+  "tags": []
+}
