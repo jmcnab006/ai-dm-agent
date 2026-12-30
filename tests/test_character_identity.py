@@ -10,6 +10,7 @@ class CharacterIdentityTests(unittest.TestCase):
     def test_minimal_character_uses_class_alias(self):
         char = Character.model_validate({"name": "Lyra", "class": "Wizard", "hp": 8, "max_hp": 8, "ac": 12})
         self.assertEqual(char.class_name, "Wizard")
+        self.assertEqual(char.full_name, "Lyra")
         self.assertEqual((char.race, char.sex, char.alignment), ("", "", ""))
         dumped = char.model_dump(by_alias=True)
         self.assertEqual(dumped["class"], "Wizard")
@@ -18,6 +19,20 @@ class CharacterIdentityTests(unittest.TestCase):
     def test_identity_roundtrip(self):
         fields = {"name": "Lyra", "class": "Fighter", "race": "Human", "sex": "Female", "alignment": "Lawful Neutral", "hp": 24, "max_hp": 24, "ac": 15}
         self.assertEqual(Character.model_validate(fields).model_dump(by_alias=True)["alignment"], "Lawful Neutral")
+
+    def test_short_and_full_names_roundtrip(self):
+        character = Character.model_validate({
+            "name": "Lyra", "full_name": "Lyra Brightblade", "class": "Rogue",
+            "race": "Elf", "hp": 20, "max_hp": 20, "ac": 15,
+        })
+        self.assertEqual(character.name, "Lyra")
+        self.assertEqual(character.full_name, "Lyra Brightblade")
+        self.assertTrue(character.matches_name("lyra"))
+        self.assertTrue(character.matches_name("LYRA BRIGHTBLADE"))
+        self.assertFalse(character.matches_name("Brightblade"))
+        restored = Character.model_validate(character.model_dump(by_alias=True))
+        self.assertEqual(restored.full_name, "Lyra Brightblade")
+        self.assertEqual(restored.name, "Lyra")
 
     def test_old_class_name_rejected(self):
         with self.assertRaises(ValidationError):

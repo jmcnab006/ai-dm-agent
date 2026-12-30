@@ -6,6 +6,17 @@ A stateful, AI-assisted Dungeon Master for playing Dungeons & Dragons in a termi
 >
 > **Implementation scope:** This is an experimental DM assistant, not a comprehensive implementation of every 2024 D&D rule or spell. Unsupported effects fall back to narrative adjudication; the agent must not claim a mechanical roll occurred if it did not.
 
+## Orchestrated engine architecture (current)
+
+The agent now has a **single orchestrator** and **focused engine prompts** rather than one monolithic system message. `main.py` is a Textual UI entry point; `agent/orchestrator.py` owns model requests, contextual prompt selection, model tool-call loops, state refresh and history persistence. `engines/narrative`, `engines/rules`, and `engines/combat` own tool execution and prompting. `catalogs/registry.py` exposes the versioned JSON catalog. Existing `tools.execute_tool` remains a backward-compatible facade.
+
+- The model receives only the active domain prompts and relevant party/scene/combat state (never the entire spell/monster catalog).
+- Player rolls use inline `hit=`, `damage=`, `initiative=` and `save=` declarations; administrative `/debug` and `/newgame` remain available.
+- Pending encounters block premature movement. The DM asks for player initiative when combat begins; the combat engine rolls monster initiative.
+- Unknown player capabilities remain narratively possible and never become invented official rules.
+
+See **[Architecture and migration guide](docs/architecture.md)** for the detailed flow, module boundaries, known limitations and extension rules.
+
 ## Contents
 
 - [Install and launch](#install-and-launch)
@@ -152,6 +163,7 @@ The character sheet uses the Pydantic `Character` model in `state_manager.py`. F
 ```json
 {
   "name": "Valen",
+  "full_name": "Valen Brightshield",
   "class": "Fighter",
   "race": "Human",
   "sex": "Female",
@@ -175,6 +187,8 @@ The character sheet uses the Pydantic `Character` model in `state_manager.py`. F
 }
 ```
 
+`name` is the short, stable identifier for inline declarations, tool calls and combat state (for example `"Lyra"`). `full_name` is the complete displayed name (for example `"Lyra Brightblade"`); when omitted in older saves it defaults to `name`. Both forms are accepted when identifying a character. The party HUD displays full names and a Race column. Its Inventory column displays one item per line to avoid long comma-joined strings wrapping awkwardly.
+
 `race`, `sex`, and `alignment` are optional, free-text character descriptors. Character JSON must use `"class"`; Python code accesses the value via `character.class_name`. No `char_class` alias is accepted.
 
 `spell_save_dc` is optional for spellcasters, e.g., `"spell_save_dc": 14`. The engine can use that DC to roll **monster** saving throws for supported spells. The player can report a different DC when appropriate. The sheet is a record, not an ability or spell allowlist.
@@ -191,6 +205,10 @@ Inventory is **one list of objects**, not string stacks and not a separate `valu
 - Coins remain in the separate `currency` object; gems and valuables belong in `inventory`.
 
 The AI has two inventory tool interfaces: `modify_inventory` for quantity/charge bookkeeping, and `item_action` for inspect/equip/unequip/attack/use. Known executable effects, such as a healing potion, can update HP and consume the item. Unknown or narrative-only effects remain for DM adjudication. A declared ranged attack is not rejected just because arrows were not recorded; tracked ammunition can be deducted for confirmed shots.
+
+Inventory is persisted through tools, not by text appearing in the chat transcript. The orchestrator always exposes `modify_inventory` and `item_action` in narrative turns, even when the player simply opens a chest or receives an item as a reward. The narrative prompt instructs the DM to commit an actual pickup, drop, gift, transfer, or purchase with the inventory tool **before** claiming it happened. Seeing or investigating an item is not automatically acquiring it. Draw/stow declarations that match a character explicitly are applied immediately, and the HUD refreshes without waiting for a model reply.
+
+If the HUD has not changed after the DM says something was picked up, launch with `python main.py --debug` (or toggle `/debug`), and look for `TOOL CALL: modify_inventory(...)` plus a `status: ok` result. The saved authority is `data/party.json`. If no tool call was made, the model narrated a change without committing it; if the tool returned an error, the item was not saved. Tools are made available and prompted, but the LLM is not guaranteed to choose a particular tool on every turn.
 
 See [Unified inventory](docs/unified-inventory.md) and [Narrative-first gameplay](docs/narrative-first.md).
 

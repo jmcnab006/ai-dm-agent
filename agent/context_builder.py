@@ -1,0 +1,39 @@
+"""Minimum relevant structured context for the selected engine set."""
+from __future__ import annotations
+import json
+
+
+def _json(value) -> str:
+    return json.dumps(value, indent=2, ensure_ascii=False, default=str)
+
+
+class ContextBuilder:
+    """Build private model context without embedding the entire catalog."""
+
+    def build(self, state, intent) -> str:
+        party = state.party
+        node = state.active_node
+        # Only include player sheets and scene information necessary for this
+        # turn. Full JSON catalogs are retrieved by tools on demand.
+        characters = [c.model_dump(by_alias=True, exclude_none=True) for c in party.characters]
+        sections = [
+            "PLAYER CHARACTERS (private model context):\n" + _json(characters),
+            "CURRENT SCENE (private DM information):\n" + _json({
+                "node_id": party.current_node,
+                "name": node.name,
+                "read_aloud": node.read_aloud,
+                "dm_secrets": node.dm_secrets,
+                "checks": [c.model_dump() for c in node.checks],
+                "exits": node.exits,
+                "items": [x.model_dump() for x in node.items],
+                "monsters": [x.model_dump() for x in node.monsters],
+            }),
+            "OBSERVABLE ENVIRONMENT:\n" + _json(party.environment.model_dump()),
+        ]
+        if "narrative" in intent.engines:
+            sections.append("STORY OVERVIEW (DM-only):\n" + _json(state.module.overview.model_dump()))
+            sections.append("PASSIVE PERCEPTION TOTALS:\n" + _json({c.name: c.passive_perception_score for c in party.characters}))
+            sections.append("RESOLVED ENCOUNTER NODES:\n" + _json(party.resolved_encounter_nodes))
+        if "combat" in intent.engines:
+            sections.append("ACTIVE COMBAT STATE:\n" + _json(party.combat.model_dump()))
+        return "\n\n".join(sections)

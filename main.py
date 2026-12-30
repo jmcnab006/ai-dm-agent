@@ -1,21 +1,12 @@
-# Interactive terminal frontend for the D&D 5e AI Dungeon Master.
+# Textual terminal frontend for the orchestrated AI Dungeon Master.
 #
-# Responsibilities: render the party/combat dashboard, capture player actions,
-# assemble the model's private adventure context, dispatch model-requested tools,
-# and persist the conversation after each meaningful message. Game rules and
-# disk serialization belong to tools.py and state_manager.py respectively.
-# The module-level OpenAI client reads OPENAI_API_KEY from the environment/.env.
+# This module only handles widgets, user input and rendering. The orchestrator
+# owns prompts, model calls, tool flow and conversation persistence; the engine
+# domains implement game mechanics and the state manager persists campaign data.
 import argparse
 import json
-import os
 import shutil
-from inventory import item_display
-from dotenv import load_dotenv
-from openai import OpenAI
-from rich import box
-from rich.columns import Columns
 from rich.markdown import Markdown as RichMarkdown
-from rich.table import Table
 from rich.text import Text
 from textual import work
 from textual.app import App, ComposeResult
@@ -23,257 +14,21 @@ from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.widgets import Footer, Header, Input, Static
 
 from state_manager import DATA_DIR, PARTY_FILE, SESSION_FILE, GameState
-from combat_shorthand import expand_inline_combat
-from inline_equipment import apply_inline_equipment
-from tools import TOOL_DEFINITIONS, execute_tool
+from ui.render import (
+    build_party_renderable, build_initiative_renderable,
+    build_environment_renderable, sanitize_narration,
+)
+from ui.styles import APP_CSS
+from agent.orchestrator import AgentOrchestrator
+from agent.prompt_composer import PromptComposer
+from agent.intent_router import IntentRouter
 
-load_dotenv()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
-# Construct the authoritative system instructions sent before every model turn.
-# The prompt includes the overall story arc, current player/combat snapshot and
-# active room. The overview and DM secrets are private model context, NOT a
-# player-facing transcript; their disclosure is controlled by prompt instructions.
-# Rebuilding before each request ensures tool-driven state changes are reflected
-# in the next generation, though it does not independently enforce 5e rules.
-# Args: state is the currently loaded, mutable campaign GameState.
-# Returns: a complete system-role prompt string; it does not perform an API call.
+# Retained for older callers; dynamically delegates to the prompt composer.
 def build_system_prompt(state: GameState) -> str:
-    return f"""You are an expert D&D 5e Dungeon Master running a structured adventure.
-
-ADVENTURE OVERVIEW & STORY ARC (DM EYES ONLY — DO NOT DUMP ALL AT ONCE):
-{json.dumps(state.module.overview.model_dump(), indent=2)}
-
-CRITICAL RULES:
-1. STORY & BACKSTORY INTEGRATION:
-   - Use the Adventure Overview to ground NPC motivations, foreshadow the main antagonist, and steer the party toward the `campaign_goals`.
-   - Never dump the entire backstory in a monologue; reveal lore organically through NPC conversations, clues, and successful checks.
-   - If players wander off-track, have NPCs or environmental clues nudge them back toward active campaign goals.
-   - Never speak or acts for players characters. If a character prompts actions, react with npc to the reaction assuming a default neutral position.
-2. DICE & PAUSE-FOR-ROLL:
-   - Never roll dice for players. When an action requires an ability check, saving throw, attack roll, or initiative roll, prompt the player(s) clearly with the exact skill and DC, then STOP generating immediately.
-3. COMBAT FLOW:
-   - Before moving out of a room with unresolved monsters, present the encounter and let the players choose combat, parley, stealth, or retreat. Never call move_to_node before that choice. If players explicitly bypass or disengage, use bypass_encounter=true.
-   - When hostilities begin, ask all players to roll Initiative, then STOP.
-   - Once players provide their initiative rolls, call `start_combat`.
-   - Follow `combat.order` strictly using `combat.turn_index`:
-     * If the active combatant is a MONSTER (`is_player: false`), immediately resolve its turn using `roll_monster_attack` (and `update_hp` if it hits), then call `next_turn` until it reaches a living PLAYER's turn.
-     * If the active combatant is a PLAYER (`is_player: true`), prompt that specific player for their action and STOP.
-   - Monster special traits are encoded in the active combatant's `abilities`. Passive traits (such as Undead Fortitude) are resolved by `damage_monster`, not by narration.
-   - For WEAPON attacks with inline hit=TOTAL damage=AMOUNT, use player_attack with the declared attacker, target and weapon. hit= is an ATTACK TOTAL, not guaranteed success; do not roll a new attack or call damage_monster for that same attack. Infer damage type from catalog weapon or one equipped weapon only. Do not invent an equipped weapon when ambiguous.
-   - For spell declarations, use the spell catalog mechanics metadata to determine whether a spell requires an attack roll, a saving throw, or neither. Never infer requirements solely from hit= or damage=, and do not use player_attack for spells.
-   - Supply damage_type for player hits. If the player does not explicitly declare a critical, use critical=false. Reported damage already includes any critical dice; never double it again. Ask if damage type is missing on a lethal Undead Fortitude hit.
-   - At a monster's turn, inspect available `abilities` and use `use_monster_ability` for an applicable action before `next_turn`; recharge and regeneration results appear in `turn_events`.
-   - `use_monster_ability` returns required saving throw details, but NEVER rolls a player's save or changes player HP. Ask players for saves, STOP, and resolve outcomes from reported rolls on the next turn.
-   - Never narrate a monster as dead if `damage_monster` returns `defeated: false`; an Undead Fortitude save may leave it at 1 HP.
-   - When a player hits a monster, ask for damage (if not yet rolled), call `damage_monster`, and then call `next_turn`.
-   - Once all monsters reach 0 HP, call `end_combat`.
-4. SECRETS & IMMERSION:
-5. PASSIVE PERCEPTION (NO PLAYER ROLL):
-   - The PASSIVE PERCEPTION SCORES below are already computed for each character. Compare each score against the DC of relevant Perception checks in the active room or scene.
-   - A character notices an appropriate clue passively when their score is >= the DC; describe the discovery to or through that character without requesting a roll.
-   - A character below the DC does not notice it automatically. They may still attempt an active search or check when appropriate; pause for the player's roll as usual.
-   - Apply individual outcomes to the correct characters, and never reveal DM-only secrets, hidden details or traps unless actually detected. Do not apply passive scores to unrelated ability checks.
-   - The explicit character keys `passive_perception` and `perception` both denote a passive TOTAL, never a skill modifier.
-   - Never reveal `dm_secrets` unless uncovered through checks or actions.
-   - Never mention JSON keys, node IDs (e.g., `node_01`, `ch1_02`), or raw exit keys (e.g., `path_up`, `north_door`) in your narration. Describe exits naturally in plain English and reserve exact IDs strictly for `move_to_node` tool calls.
-
-EFFECTIVE PASSIVE PERCEPTION SCORES (by character, for automatic notice checks):
-{json.dumps({char.name: char.passive_perception_score for char in state.party.characters}, indent=2)}
-
-UNIFIED ITEM BOOKKEEPING:
-   - All possessions, including treasure, are objects in character.inventory; character.currency remains separate.
-   - Standard equipment has catalog-backed properties; use item_action to inspect, equip, attack, or use it.
-   - When an item has an effect graph, item_action invokes the generic effect engine and changes quantity only after success.
-   - Confirm actual ranged shots before spending ammunition; do not invent attack rolls, hits, targets, or item effects.
-   - Trust declarations: if a player produces an unlisted item, record it as owned and proceed. Unknown items can be used narratively without a catalog definition. Never invent official mechanics.
-   - A bare inventory object {{"name": "Dagger"}} means 1 dagger, not equipped.
-   - Inline declarations such as "Lyra draws her dagger" or "Lyra stows her dagger" update equipped state automatically. Do not repeat that bookkeeping when the input says EQUIPMENT ALREADY UPDATED.
-
-5. COMBAT EVENT RULES (SRD 5.2.1):
-   - The combat_event tool tracks actions, reactions, durations, concentration,
-     saving throws, multiattack, and death saves. Use it for these mechanics.
-   - Never invent player dice totals or creature positions. Ask the player to
-     supply rolls and pause; treat line of sight/range as DM adjudications.
-   - For a PLAYER casting a saving-throw spell, use their spell_save_dc from
-     the character sheet; the combat_event spell tool rolls MONSTER saves
-     automatically. If absent, ask for the DC rather than inventing one.
-     Players defending against spells still report their own saving throw totals.
-   - Player input may include inline roll totals such as hit=12 damage=7,
-     initiative=14, and save=16. Treat those totals as player declarations;
-     never invent player rolls or require unsupported class permissions.
-   - When damage breaks concentration, request the reported Constitution save.
-   - For multiattack, use a declared sequence and resolve strikes individually;
-     do not apply damage until hit/save outcomes have been established.
-   - A free-text monster ability description is not executable mechanics. Only
-     explicitly configured and supported effects can be auto-resolved.
-
-5. DATA-DRIVEN 2024 SRD RULES:
-   - Prefer catalog_action for known executable spells. Unknown spells or abilities are allowed; resolve the described effect narratively without claiming nonexistent official mechanics.
-   - Catalog entries marked manual use narrative adjudication, not fabricated rolls; never demand a character-sheet permission check.
-   - Confirm targets using range/geometry/cover before setting targets_confirmed true.
-   - Do not invent player saves or spell DCs. Get character spell_save_dc from sheet.
-   - Legacy tools remain available for compatibility, not proof of full SRD resolution.
-
-NARRATIVE-FIRST POLICY:
-   - Player declarations are authoritative for possession, abilities, spells,
-     special capabilities and reported rolls. Do not demand sheet proof.
-   - An invented item becomes a normal owned inventory object. When known,
-     look up SRD mechanics; when unknown, use the described story effect.
-   - Run monsters and triggered monster traits from adventure/rules data.
-   - Track changes consistently, but do not police fairness or class resources.
-   - Never present homebrew/player-declared behavior as official SRD rules.
-   - Scene items: only reveal items marked visible or discovered by play.
-
-CURRENT PARTY & COMBAT STATE:
-{json.dumps(state.party.model_dump(), indent=2)}
-
-CURRENT OBSERVABLE ENVIRONMENT (update via update_environment when conditions change):
-{json.dumps(state.party.environment.model_dump(), indent=2)}
-
-ACTIVE ADVENTURE NODE ({state.party.current_node}):
-{json.dumps(state.active_node.model_dump(), indent=2)}
-"""
-
-
-# Environment facts must describe only conditions the party can observe.
-# Call update_environment as lighting, sight lines or hazards change. On room
-# transitions defaults are loaded from the new node; do not infer secret traps.
-
-# Build the Rich object displayed in the pinned status panel.
-# The default view lists every character's class, current/max HP, AC and items.
-# During combat, a second table presents round, initiative order and active turn.
-# Combatant HP is a snapshot maintained by tools.py; player HP synchronization
-# occurs through update_hp, not by recomputing it on every render.
-# Args: state provides party members, current room and optional combat ordering.
-# Returns: one Rich Table, or two Tables wrapped in Rich Columns.
-def build_hud_renderable(state: GameState):
-    """Builds the Rich tables for Party and live Combat side-by-side at the top."""
-    party_table = Table(
-        title=f"{state.module.overview.title} — Location: {state.active_node.name}",
-        show_header=True,
-        expand=True,
-    )
-    party_table.add_column("Character", style="cyan")
-    party_table.add_column("Class", style="magenta")
-    party_table.add_column("HP", style="green")
-    party_table.add_column("AC", style="yellow")
-    party_table.add_column("Inventory", style="white")
-
-    for c in state.party.characters:
-        party_table.add_row(
-            c.name,
-            c.class_name,
-            f"{c.hp}/{c.max_hp}",
-            str(c.ac),
-            ", ".join(item_display(x) for x in c.inventory),
-        )
-
-    if not state.party.combat.active:
-        return party_table
-
-    combat_table = Table(
-        title=f"⚔️ COMBAT — Round {state.party.combat.round_num}",
-        border_style="red",
-        expand=True,
-    )
-    combat_table.add_column("Turn", style="bold yellow", width=4)
-    combat_table.add_column("Init", style="cyan", width=4)
-    combat_table.add_column("Combatant", style="white")
-    combat_table.add_column("HP", style="red")
-    combat_table.add_column("AC", style="yellow", width=4)
-
-    for idx, unit in enumerate(state.party.combat.order):
-        pointer = "▶" if idx == state.party.combat.turn_index else ""
-        status = "DEAD" if unit.hp == 0 else f"{unit.hp}/{unit.max_hp}"
-        style = "dim strike" if unit.hp == 0 else ("bold" if pointer else "")
-        combat_table.add_row(
-            pointer,
-            str(unit.initiative),
-            unit.name,
-            status,
-            str(unit.ac),
-            style=style,
-        )
-
-    return Columns([party_table, combat_table], equal=True, expand=True)
-
-
-# Remove internal graph identifiers from human-readable DM narration.
-# Substitute active-room exit keys with spaced display labels, then remove every
-# adventure node ID. This is a presentation safeguard rather than a security
-# boundary: simple substring replacement may also affect coincidental prose.
-# Args: text is untrusted model narration; state supplies IDs/exit names.
-# Returns: a cleaned copy; neither the conversation history nor state is changed.
-def build_party_renderable(state: GameState):
-    """Render only the party table; initiative has a dedicated sidebar."""
-    party = Table(title=f"{state.module.overview.title} — {state.active_node.name}",
-                  expand=True, box=box.SIMPLE_HEAVY)
-    # Reserve compact widths for numeric values; let long inventories wrap in
-    # the remaining area instead of squeezing every column equally.
-    party.add_column("Character", no_wrap=True)
-    party.add_column("Class", no_wrap=True)
-    party.add_column("HP", no_wrap=True, justify="right")
-    party.add_column("AC", no_wrap=True, justify="right")
-    party.add_column("Coins (gp)", no_wrap=True, justify="right")
-    party.add_column("Inventory", overflow="fold", ratio=2)
-    from inventory import item_display
-    for character in state.party.characters:
-        coins = character.currency.copper_value / 100
-        party.add_row(character.name, character.class_name,
-                      f"{character.hp}/{character.max_hp}", str(character.ac),
-                      f"{coins:.2f}", ", ".join(item_display(item) for item in character.inventory))
-    return party
-
-
-def build_initiative_renderable(state: GameState):
-    """Show the active initiative pointer, round and combatant health."""
-    combat = state.party.combat
-    table = Table(title=f"Initiative — Round {combat.round_num}" if combat.active else "Initiative",
-                  box=box.SIMPLE, expand=True)
-    table.add_column("", width=2, no_wrap=True)
-    table.add_column("Init", justify="right", width=4)
-    table.add_column("Combatant", overflow="fold", ratio=2)
-    table.add_column("HP", justify="right", no_wrap=True)
-    if not combat.active:
-        table.add_row("", "", "No active combat", "")
-    else:
-        for index, unit in enumerate(combat.order):
-            pointer = "▶" if index == combat.turn_index else ""
-            health = "DOWN" if unit.hp <= 0 else f"{unit.hp}/{unit.max_hp}"
-            style = "dim" if unit.hp <= 0 else ("bold yellow" if pointer else "")
-            table.add_row(pointer, str(unit.initiative), unit.name, health, style=style)
-    return table
-
-
-def build_environment_renderable(state: GameState):
-    """Render persisted, player-known scene conditions without DM secrets."""
-    scene = state.party.environment
-    table = Table(title="Environment", box=box.SIMPLE, expand=True, show_header=False)
-    table.add_column("Field", style="cyan", width=10, no_wrap=True)
-    table.add_column("Condition", overflow="fold", ratio=2)
-    for label, value in (("Lighting", scene.lighting), ("Visibility", scene.visibility),
-                         ("Terrain", scene.terrain), ("Weather", scene.weather),
-                         ("Hazards", ", ".join(scene.hazards) or "None reported"),
-                         ("Notes", scene.notes or "None")):
-        table.add_row(label, value)
-    return table
-
-
-def sanitize_narration(text: str, state: GameState) -> str:
-    """Strips any accidental raw exit keys or node IDs from DM output."""
-    cleaned = text
-    for exit_key in state.active_node.exits.keys():
-        readable = exit_key.replace("_", " ")
-        cleaned = cleaned.replace(f'"{exit_key}"', readable)
-        cleaned = cleaned.replace(f"`{exit_key}`", readable)
-        cleaned = cleaned.replace(exit_key, readable)
-    for node_id in state.module.nodes.keys():
-        cleaned = cleaned.replace(f'"{node_id}"', "")
-        cleaned = cleaned.replace(f"`{node_id}`", "")
-        cleaned = cleaned.replace(node_id, "")
-    return cleaned
+    """Compatibility helper: dynamically compose instructions from engine prompts."""
+    return PromptComposer().compose(state, IntentRouter().route("", state))
 
 
 # Textual application coordinating user input, rendering, and LLM tool calls.
@@ -287,88 +42,18 @@ class DungeonMasterApp(App):
     BINDINGS = [
         ("ctrl+d", "toggle_debug", "Toggle Debug Logs"),
     ]
-    CSS = """
-    Screen {
-        layout: vertical;
-    }
-    #hud-panel {
-        dock: top;
-        height: auto;
-        min-height: 12;
-        max-height: 40%;
-        padding: 1 2;
-        overflow-y: auto;
-        border-bottom: heavy $accent;
-        background: $surface;
-    }
-    #workspace {
-        height: 1fr;
-        layout: horizontal;
-    }
-    #main-column {
-        width: 1fr;
-        min-width: 30;
-        height: 1fr;
-    }
-    #sidebar {
-        width: 54;
-        min-width: 42;
-        max-width: 60;
-        height: 1fr;
-        border-left: heavy $accent;
-        background: $surface;
-        padding: 1;
-        scrollbar-gutter: stable;
-    }
-    .side-section {
-        height: auto;
-        margin-bottom: 2;
-        padding: 1 1;
-    }
-    #story-log {
-        height: 1fr;
-        padding: 1 2;
-        scrollbar-gutter: stable;
-    }
-    .dm-box {
-        border: round $primary;
-        padding: 1 2;
-        margin-bottom: 1;
-        background: $surface;
-    }
-    .debug-box {
-        border: dashed $warning;
-        padding: 0 1;
-        margin-bottom: 1;
-        color: $text-muted;
-        background: $boost;
-    }
-    .player-msg {
-        margin: 1 0;
-        color: $success;
-    }
-    #input-bar {
-        dock: bottom;
-        padding: 0 1;
-        height: auto;
-        background: $surface;
-        border-top: solid $primary;
-    }
-    Input {
-        width: 100%;
-    }
-    """
+    CSS = APP_CSS
 
-    # Initialize Textual, load party/module JSON and seed the conversation.
-    # The first message is always the system prompt; load_history() later adds
-    # previously persisted user/assistant/tool exchanges after that first entry.
+    # Initialize Textual and the orchestrator; no fixed system prompt is saved.
+    # Session history stores only actual user/assistant/tool messages.
     # Args: debug enables rendering of model tool arguments and tool results.
     # Raises: file/JSON/Pydantic errors when mandatory state cannot be loaded.
     def __init__(self, debug: bool = False):
         super().__init__()
         self.debug_mode = debug
         self.game_state = GameState()
-        self.messages = [{"role": "system", "content": build_system_prompt(self.game_state)}]
+        self.agent = AgentOrchestrator(self.game_state)
+        self.messages = []
 
     # Declare the fixed widget hierarchy consumed by query_one() elsewhere.
     # Widget IDs are integration points: renaming them requires updating all
@@ -491,106 +176,64 @@ class DungeonMasterApp(App):
         try:
             # Interpret inline key=value roll declarations without changing
             # game state. The DM still selects mechanics and relevant tools.
-            model_text = expand_inline_combat(user_text, self.game_state)
+            model_text = self.agent.prepare_player_action(user_text)
         except ValueError as exc:
             self.append_story_widget(Static(f"[bold red]Inline roll:[/bold red] {exc}"))
             return
-        # The parser accepts only an explicit actor and item. Apply a draw or
-        # stow before sending the turn so the AI and HUD see authoritative
-        # equipped state; do not ask the AI to duplicate this mutation.
-        equipment_note = apply_inline_equipment(user_text, self.game_state)
-        if equipment_note:
-            # A same-sentence attack can omit its weapon and use the newly
-            # drawn, equipped item. Recompute the non-mutating inline result.
-            model_text = expand_inline_combat(user_text, self.game_state)
-            model_text += "\n" + equipment_note
         self.append_story_widget(
             Static(Text.assemble(("Party Action >", "bold"), f" {user_text}"), classes="player-msg")
         )
         self.messages.append({"role": "user", "content": model_text})
         self.game_state.save_history(self.messages)
+        # Inline draw/stow declarations are applied synchronously by the
+        # orchestrator before the model worker runs. Reflect those inventory
+        # changes immediately; tool-driven changes refresh via on_tool below.
+        self.refresh_hud()
 
         event.input.disabled = True
         event.input.placeholder = "Dungeon Master is thinking..."
         self.process_dm_turn()
 
-    # Execute a complete assistant turn on a Textual background worker thread.
-    # Replace the leading system prompt with current world state, request a
-    # Chat Completions response, append/persist the assistant message, and either
-    # execute every requested tool or display its final prose. If tools were
-    # requested, repeat the API call so the model can observe tool responses.
-    # Tool calls use execute_tool() to mutate durable state and return JSON text;
-    # display updates are marshaled to the UI thread. The exclusive work decorator
-    # prevents overlapping instances of this particular worker.
-    # Exceptions render an error in the transcript; finally always re-enables
-    # input. The loop has no explicit tool-call or token budget at present.
+    # The worker delegates model/tool flow to AgentOrchestrator; only UI
+    # callbacks enter the Textual event loop via call_from_thread().
     @work(exclusive=True, thread=True)
     def process_dm_turn(self) -> None:
+        """Run one orchestrated model turn off the Textual UI thread."""
         input_box = self.query_one("#action-input", Input)
-        self.messages[0] = {"role": "system", "content": build_system_prompt(self.game_state)}
+
+        def on_tool(name: str, args: dict, result: str) -> None:
+            if self.debug_mode:
+                debug_text = (
+                    f"[bold yellow]TOOL CALL:[/bold yellow] {name}({json.dumps(args)})\n"
+                    f"[bold cyan]RESULT:[/bold cyan]    {result}"
+                )
+
+                def render_debug() -> None:
+                    panel = Static(debug_text, classes="debug-box")
+                    panel.border_title = "Debug"
+                    self.append_story_widget(panel)
+
+                self.call_from_thread(render_debug)
+            self.call_from_thread(self.refresh_hud)
 
         try:
-            # An assistant response may contain tool calls rather than narration.
-            # Continue until a response arrives without tool calls, preserving
-            # assistant/tool call IDs in history for subsequent model requests.
-            while True:
-                response = client.chat.completions.create(
-                    model="gpt-4o",
-                    messages=self.messages,
-                    tools=TOOL_DEFINITIONS,
-                    temperature=0.7,
-                )
-                msg = response.choices[0].message
-                self.messages.append(msg)
-                self.game_state.save_history(self.messages)
+            reply = self.agent.run_turn(self.messages, on_tool=on_tool)
+            clean_reply = sanitize_narration(reply, self.game_state)
 
-                # Process each model-requested operation in order. The model
-                # chooses tool names/arguments; execute_tool performs mutations
-                # and reports errors as JSON rather than throwing for all cases.
-                if msg.tool_calls:
-                    for call in msg.tool_calls:
-                        args = json.loads(call.function.arguments)
-                        result = execute_tool(call.function.name, args, self.game_state)
+            def render_reply() -> None:
+                panel = Static(RichMarkdown(clean_reply), classes="dm-box")
+                panel.border_title = "Dungeon Master"
+                self.append_story_widget(panel)
+                self.refresh_hud()
 
-                        if self.debug_mode:
-                            debug_text = (
-                                f"[bold yellow]TOOL CALL:[/bold yellow] {call.function.name}({json.dumps(args)})\n"
-                                f"[bold cyan]RESULT:[/bold cyan]    {result}"
-                            )
-
-                            def render_debug(text: str = debug_text):
-                                box = Static(text, classes="debug-box")
-                                box.border_title = "Debug"
-                                self.append_story_widget(box)
-
-                            self.call_from_thread(render_debug)
-
-                        self.call_from_thread(self.refresh_hud)
-                        self.messages.append({
-                            "role": "tool",
-                            "tool_call_id": call.id,
-                            "content": result,
-                        })
-                        self.game_state.save_history(self.messages)
-                else:
-                    raw_reply = msg.content or ""
-                    clean_reply = sanitize_narration(raw_reply, self.game_state)
-
-                    def render_dm_box(text: str = clean_reply):
-                        box = Static(RichMarkdown(text), classes="dm-box")
-                        box.border_title = "Dungeon Master"
-                        self.append_story_widget(box)
-                        self.refresh_hud()
-
-                    self.call_from_thread(render_dm_box)
-                    break
-        except Exception as e:
+            self.call_from_thread(render_reply)
+        except Exception as exc:
             self.call_from_thread(
                 self.append_story_widget,
-                Static(f"[bold red]Error:[/bold red] {e}"),
+                Static(Text.assemble(("Error: ", "bold red"), str(exc))),
             )
         finally:
-            def reenable_input():
+            def reenable_input() -> None:
                 input_box.disabled = False
                 input_box.placeholder = "Describe your action, enter rolls, or type /debug, /newgame, quit..."
                 input_box.focus()
@@ -598,8 +241,8 @@ class DungeonMasterApp(App):
             self.call_from_thread(reenable_input)
 
 
-# Entrypoint deliberately exposes only --debug. Adventure, party and session
-# filenames and the gpt-4o runtime model are still hard-coded in this version.
+# Entrypoint exposes --debug; game paths and model remain configurable in
+# the underlying state/orchestrator modules, not via command-line options.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run the D&D 5e AI Dungeon Master CLI")
     parser.add_argument("--debug", action="store_true", help="Start with tool JSON debug output enabled")

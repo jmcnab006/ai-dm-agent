@@ -163,19 +163,24 @@ def expand_inline_combat(message: str, state=None) -> str:
 
     characters = state.party.characters
     combatants = state.party.combat.order
-    attacker = _find_named_entity(message, [c.name for c in characters])
+    # Match the formal name as well as the gameplay shorthand, but always
+    # return the canonical short identifier used by tools and combat state.
+    spoken_attacker = _find_named_entity(
+        message, [alias for c in characters for alias in {c.name, c.full_name}]
+    )
+    actor = next((c for c in characters if c.matches_name(spoken_attacker)), None) if spoken_attacker else None
+    attacker = actor.name if actor else None
     # Remove matched attacker text so names shared by a player and monster do not
     # incorrectly designate the player as the target.
     target_text = message
-    if attacker:
-        target_text = re.sub(r'(?<!\w)' + re.escape(attacker) + r'(?!\w)', '', message, count=1, flags=re.I)
+    if spoken_attacker:
+        target_text = re.sub(r'(?<!\w)' + re.escape(spoken_attacker) + r'(?!\w)', '', message, count=1, flags=re.I)
     monsters = [c.name for c in combatants if not c.is_player]
     target = _find_named_entity(target_text, monsters)
     # A single hostile participant removes ambiguity from 'a zombie', but
     # multiple zombies must be distinguished before changing state.
     if target is None and len(monsters) == 1 and re.search(r'\b(?:attack|attacks|hit|hits|strike|strikes|stab|stabs)\b', message, re.I):
         target = monsters[0]
-    actor = next((c for c in characters if c.name == attacker), None)
     weapon = _declared_weapon(message, actor.inventory) if actor else None
     from inventory import catalog
     definition = catalog().get(weapon) if weapon else None

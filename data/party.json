@@ -1,8 +1,6 @@
 {
-  "current_node": "trial_04_drowned_watch",
-  "resolved_encounter_nodes": [
-    "trial_04_drowned_watch"
-  ],
+  "current_node": "trial_02_gearroom",
+  "resolved_encounter_nodes": [],
   "combat": {
     "active": false,
     "encounter_node_id": null,
@@ -11,18 +9,17 @@
     "order": []
   },
   "environment": {
-    "lighting": "Dim light",
-    "visibility": "Mist over ankle-deep water",
-    "terrain": "Shallow flooded floor",
+    "lighting": "Normal light",
+    "visibility": "Clear",
+    "terrain": "Normal",
     "weather": "None",
-    "hazards": [
-      "Slippery stones"
-    ],
+    "hazards": [],
     "notes": ""
   },
   "characters": [
     {
       "name": "Lyra",
+      "full_name": "Lyra",
       "class": "Rogue",
       "race": "Elf",
       "sex": "Female",
@@ -35,7 +32,7 @@
       "inventory": [
         {
           "name": "Dagger",
-          "quantity": 3,
+          "quantity": 5,
           "equipped": false,
           "uses_remaining": null,
           "id": null,
@@ -44,7 +41,7 @@
         },
         {
           "name": "Arrows",
-          "quantity": 25,
+          "quantity": 45,
           "equipped": false,
           "uses_remaining": null,
           "id": null,
@@ -52,7 +49,7 @@
           "description": ""
         },
         {
-          "name": "Potion of Healing",
+          "name": "Longbow",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,
@@ -61,8 +58,8 @@
           "description": ""
         },
         {
-          "name": "Crowbar",
-          "quantity": 1,
+          "name": "Torch",
+          "quantity": 4,
           "equipped": false,
           "uses_remaining": null,
           "id": null,
@@ -70,16 +67,7 @@
           "description": ""
         },
         {
-          "name": "bow",
-          "quantity": 1,
-          "equipped": true,
-          "uses_remaining": null,
-          "id": null,
-          "value_gp": null,
-          "description": ""
-        },
-        {
-          "name": "Tarnished Silver Locket",
+          "name": "Sea-Glass Key",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,
@@ -108,6 +96,7 @@
     },
     {
       "name": "Mara",
+      "full_name": "Mara",
       "class": "Fighter",
       "race": "Human",
       "sex": "Female",
@@ -119,7 +108,7 @@
       "speed": 30,
       "inventory": [
         {
-          "name": "Mace",
+          "name": "Longsword",
           "quantity": 1,
           "equipped": true,
           "uses_remaining": null,
@@ -129,7 +118,7 @@
         },
         {
           "name": "Shield",
-          "quantity": 2,
+          "quantity": 1,
           "equipped": true,
           "uses_remaining": null,
           "id": null,
@@ -155,25 +144,7 @@
           "description": ""
         },
         {
-          "name": "Torch",
-          "quantity": 3,
-          "equipped": false,
-          "uses_remaining": null,
-          "id": null,
-          "value_gp": null,
-          "description": ""
-        },
-        {
           "name": "Rope",
-          "quantity": 1,
-          "equipped": false,
-          "uses_remaining": null,
-          "id": null,
-          "value_gp": null,
-          "description": ""
-        },
-        {
-          "name": "Potion of Healing",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,
@@ -202,6 +173,7 @@
     },
     {
       "name": "Eryn",
+      "full_name": "Eryn",
       "class": "Wizard",
       "race": "Human",
       "sex": "Nonbinary",
@@ -231,7 +203,7 @@
           "description": ""
         },
         {
-          "name": "Potion of Healing",
+          "name": "Arcane focus",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,
@@ -241,15 +213,6 @@
         },
         {
           "name": "Hooded Lantern",
-          "quantity": 1,
-          "equipped": false,
-          "uses_remaining": null,
-          "id": null,
-          "value_gp": null,
-          "description": ""
-        },
-        {
-          "name": "Sea-Glass Key",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,

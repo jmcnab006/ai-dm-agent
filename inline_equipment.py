@@ -50,8 +50,11 @@ def parse_inline_equipment(message: str, state) -> EquipmentDeclaration | None:
     for character in characters:
         # Require the actor's name immediately before the action, optionally
         # separated by an adverb (e.g. 'Lyra quickly draws her dagger').
-        name = re.escape(character.name)
-        actor = re.compile(r'(?<!\w)' + name + r'\s+(?:(?:quickly|slowly|carefully)\s+)?', re.I)
+        names = {character.name, character.full_name}
+        actor = re.compile(
+            r'(?<!\w)(?:' + '|'.join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+            + r')\s+(?:(?:quickly|slowly|carefully)\s+)?', re.I
+        )
         for prefix in actor.finditer(message):
             verb = _VERB.match(message, prefix.end())
             if not verb:

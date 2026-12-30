@@ -48,7 +48,11 @@ class Currency(BaseModel):
 class Character(BaseModel):
     model_config = ConfigDict(extra="allow", validate_by_name=True)
 
+    # `name` is the stable, concise gameplay identifier used for tools,
+    # combatants and inline declarations; it need not be the character's
+    # formal name.  An omitted full_name defaults to that identifier.
     name: str
+    full_name: str = ""
     # The character sheet uses the JSON key "class"; Python uses class_name.
     # No legacy char_class input is accepted.
     class_name: str = Field(alias="class")
@@ -87,6 +91,18 @@ class Character(BaseModel):
         if isinstance(value, dict) and "char_class" in value:
             raise ValueError("Use the character JSON key 'class', not 'char_class'")
         return value
+
+    @model_validator(mode="after")
+    def default_full_name(self):
+        """Allow existing saves without full_name and keep identifiers stable."""
+        self.full_name = self.full_name.strip() or self.name
+        return self
+
+    def matches_name(self, value: str) -> bool:
+        """Accept short and full names without changing combat roster keys."""
+        return isinstance(value, str) and value.strip().casefold() in {
+            self.name.casefold(), self.full_name.casefold()
+        }
 
     @field_validator("ability_scores")
     @classmethod

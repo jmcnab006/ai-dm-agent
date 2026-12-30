@@ -1,0 +1,1 @@
+MONSTER TURN: inspect active combatant and abilities. Resolve executable attacks, reactions or special effects using tools, then advance initiative until the next living player's turn. Stop for player-reported saves when required.

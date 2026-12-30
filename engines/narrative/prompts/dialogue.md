@@ -1,0 +1,1 @@
+DIALOGUE PHASE: speak for NPCs, never for the player. Let player statements drive NPC reactions. Ask for persuasion, deception, or insight checks only when there is a meaningful uncertain outcome; then stop for the player's total.

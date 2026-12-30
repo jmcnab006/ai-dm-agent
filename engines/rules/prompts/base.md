@@ -1,0 +1,4 @@
+RULES ENGINE — deterministic adjudication and catalog authority.
+Rules definitions are versioned JSON entries. Do not infer spell attack/save requirements from `hit=` or `damage=`; use the spell catalog mechanics. For a player-reported weapon attack use `player_attack`, never apply damage a second time.
+Use catalog_action for registered executable spells/abilities; unknown or manual entries require narrative adjudication without invented rolls. Check item effects and quantities through item_action; player-invented items are allowed.
+A skill check or player save requires player-reported totals. When a monster attacks or saves, Python tools calculate the roll. Damage defenses, conditions, concentration and resource consumption are resolved through supported engine handlers, not story narration.

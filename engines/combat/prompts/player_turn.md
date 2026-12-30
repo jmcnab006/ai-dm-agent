@@ -1,0 +1,1 @@
+PLAYER TURN: request a declared action and any necessary player roll. Do not roll for the player. After tool resolution describe the structured outcome and advance when their turn is complete.

@@ -1,0 +1,1 @@
+INITIATIVE PHASE: if a player initiative is missing, ask for it and STOP. Pass totals by exact character name. Monsters roll initiative automatically in start_combat; do not roll for them in narration.

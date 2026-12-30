@@ -6,7 +6,7 @@ from inline_equipment import apply_inline_equipment, parse_inline_equipment
 
 
 def session(items=None):
-    hero = Character(name='Lyra', class_name='Fighter', hp=18, max_hp=18, ac=14,
+    hero = Character(name='Lyra', full_name='Lyra Brightblade', class_name='Fighter', hp=18, max_hp=18, ac=14,
                      inventory=items if items is not None else [{'name': 'Dagger'}])
     saved = []
     state = SimpleNamespace(party=PartyState(current_node='test', characters=[hero]),
@@ -24,6 +24,12 @@ class InlineEquipmentTests(unittest.TestCase):
         apply_inline_equipment('Lyra stows her dagger.', state)
         self.assertFalse(state.party.characters[0].inventory[0].equipped)
         self.assertEqual(len(saved), 2)
+
+    def test_full_name_draw(self):
+        state, saved = session()
+        apply_inline_equipment('Lyra Brightblade draws her dagger.', state)
+        self.assertTrue(state.party.characters[0].inventory[0].equipped)
+        self.assertEqual(len(saved), 1)
 
     def test_synonyms_and_case(self):
         state, _ = session()

@@ -31,7 +31,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     # Player declarations need not be represented in character data or catalog.
     # Unknown NPC abilities are NOT granted by the narrative fallback.
     player_sheet = next((c for c in state.party.characters
-                         if c.name.casefold() == actor_name.casefold()), None)
+                         if c.matches_name(actor_name)), None)
     try:
         entry = load_entry("spells" if kind == "spell" else "abilities", key)
     except ValueError as exc:

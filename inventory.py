@@ -240,7 +240,7 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
     if operation not in {'inspect', 'equip', 'unequip', 'attack', 'use'}:
         raise ValueError('Unsupported item operation')
     actor_name = str(args.get('character_name', ''))
-    character = next((c for c in state.party.characters if c.name.casefold() == actor_name.casefold()), None)
+    character = next((c for c in state.party.characters if c.matches_name(actor_name)), None)
     if character is None:
         raise ValueError('Character not found')
     name = str(args.get('item', '')).strip()
@@ -330,7 +330,7 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
                 'consumed':consumed, 'automatically_added':added}
 
     target_name = str(args.get('target',character.name))
-    target = next((c for c in state.party.characters if c.name.casefold() == target_name.casefold()),None)
+    target = next((c for c in state.party.characters if c.matches_name(target_name)),None)
     if target is None:
         raise ValueError('Item target must be a player character for the supported effect')
     from state_manager import Combatant
