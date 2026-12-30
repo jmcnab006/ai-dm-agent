@@ -102,15 +102,14 @@ The agent should accept player descriptions and declared outcomes. It need not c
 
 | Input | Purpose |
 | --- | --- |
-| `/combat` or `/combat help` | Show combat shorthand syntax. |
 | `/debug` or `Ctrl+D` | Toggle model tool-call diagnostics. |
 | `/newgame` | Clear conversation; optionally restore `party_template.json`; exit. |
 | `quit`, `exit` | Exit the application. |
 | Empty Enter | No operation. |
 
-### Combat shorthand
+### Inline combat roll declarations
 
-### Inline attack results (recommended)
+#### Attack results
 
 Type attack totals and damage directly into the story text:
 
@@ -127,24 +126,20 @@ Lyra attacks Zombie 1 with her dagger hit=20 damage=11 crit
 - A stated `crit` or `critical hit` sets `critical=true`; otherwise it is **false**. The reported `damage=` should already include critical dice.
 - If a custom weapon is declared but missing from inventory, the engine records it. For homebrew damage not in the SRD catalog, specify `type=...` when needed.
 - The parser uses named characters and active-combat monster names (or the sole monster in combat). If multiple monsters are present, name the target explicitly (for example `Zombie 1`).
-- This is still a narrative-first interface: the AI chooses the `player_attack` tool, and the engine handles AC, resistance, and triggered monster abilities. Slash commands remain supported for older workflows.
+- This is still a narrative-first interface: the AI chooses the `player_attack` tool, and the engine handles AC, resistance, and triggered monster abilities. No slash combat commands are needed.
 
-Shorthand is expanded into **a player declaration sent to the AI**, not executed as a direct tool call. Use quotes for multiword names:
+You can also report saving throws and initiative inline, or just write them
+in plain English:
 
 ```text
-/hit "Zombie 1" 12 slashing
-/hit "Zombie 1" 17 radiant crit
-/save "Valen" con 16
-/init "Valen"=14 "Lyra"=18
-/endturn
-/cast "Lyra" "Burning Hands" "Zombie 1,Zombie 2" dex 3d6 fire half
+Lyra initiative=14
+Valen con save=16
+I end my turn
+Lyra casts Magic Missile at Zombie 1 damage=11
 ```
 
-- `/hit TARGET DAMAGE TYPE [crit]` means the player **already confirmed a hit** and reported damage. The default is **not critical**, unless `crit` or `critical` is explicitly supplied. The damage is not rolled again or doubled by the shorthand.
-- `/save CHARACTER ABILITY TOTAL` supplies a **total** player saving throw result; the AI must not replace it with a new roll.
-- `/init NAME=TOTAL ...` supplies player initiative totals; the engine rolls monster initiative.
-- `/endturn` tells the DM to advance initiative.
-- `/cast CASTER SPELL TARGETS SAVE_ABILITY DAMAGE_DICE DAMAGE_TYPE [half]` requires those explicit arguments. `half` means half damage on a successful saving throw. This shorthand does **not** automatically fetch missing spell parameters from the catalog. For ordinary catalog-based casting, natural language and the `catalog_action` tool are also available.
+The spell catalog determines whether an attack roll, saving throw, or automatic
+effect is appropriate. No slash combat shortcuts are required or supported.
 
 The parser is implemented in `combat_shorthand.py`. Non-shorthand natural language continues to work as usual. Player dice remain player-reported unless the player explicitly delegates them; monster saves and other implemented NPC rolls are resolved by Python.
 

@@ -3,5 +3,10 @@
   "name": "Counterspell",
   "level": 3,
   "resolution": "manual",
-  "notes": "Reaction timing and spellcasting contest."
+  "notes": "Reaction timing and spellcasting contest.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "con",
+    "automatic_hit": false
+  }
 }

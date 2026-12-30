@@ -3,5 +3,11 @@
   "name": "Spike Growth",
   "level": 2,
   "resolution": "manual",
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "damage_type": "piercing",
+    "automatic_hit": false
+  }
 }

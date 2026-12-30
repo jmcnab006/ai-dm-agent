@@ -4,7 +4,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 from pydantic import ValidationError
-from combat_shorthand import expand_combat_shorthand
+from combat_shorthand import expand_inline_combat
 from state_manager import Character, Combatant, CombatState
 from combat_engine import apply_monster_damage
 from tools import execute_tool
@@ -16,18 +16,20 @@ def player(**kwargs):
 
 
 class ShorthandTests(unittest.TestCase):
-    def test_hit_ordinary_and_critical(self):
-        self.assertIn('critical=false', expand_combat_shorthand('/hit "Zombie 1" 12 slashing'))
-        self.assertIn('critical=true', expand_combat_shorthand('/hit "Zombie 1" 14 radiant crit'))
-        with self.assertRaises(ValueError):
-            expand_combat_shorthand('/hit Goblin twelve piercing')
+    def test_natural_language_and_inline_rolls(self):
+        self.assertEqual(expand_inline_combat('I search the chamber'), 'I search the chamber')
+        initiative = expand_inline_combat('Lyra initiative=14')
+        self.assertIn('INLINE PLAYER INITIATIVE', initiative)
+        self.assertIn('reported_total=14', initiative)
+        saving = expand_inline_combat('Valen con save=16')
+        self.assertIn('INLINE PLAYER SAVE', saving)
+        self.assertIn("ability='con'", saving)
+        self.assertIn('reported_total=16', saving)
+        self.assertEqual(expand_inline_combat('I end my turn'), 'I end my turn')
 
-    def test_save_init_cast_and_normal_text(self):
-        self.assertIn('TOTAL 15', expand_combat_shorthand('/save "Valen" wis 15'))
-        self.assertIn("'Valen': 14", expand_combat_shorthand('/init Valen=14 Lyra=18'))
-        self.assertIn('half_on_success=true', expand_combat_shorthand('/cast Lyra "Burning Hands" "Zombie 1,Zombie 2" dex 3d6 fire half'))
-        self.assertEqual(expand_combat_shorthand('I search the chamber'), 'I search the chamber')
-        self.assertIn('next_turn', expand_combat_shorthand('/endturn'))
+    def test_multiple_inline_totals_are_rejected(self):
+        with self.assertRaises(ValueError):
+            expand_inline_combat('Lyra init=14 initiative=16')
 
     def test_spell_dc_optional_and_validated(self):
         self.assertEqual(player().spell_save_dc, 14)

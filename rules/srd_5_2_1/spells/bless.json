@@ -3,5 +3,10 @@
   "name": "Bless",
   "level": 1,
   "resolution": "manual",
-  "notes": "Concentration, d4 bonus to attack rolls and saves, tracked duration."
+  "notes": "Concentration, d4 bonus to attack rolls and saves, tracked duration.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  }
 }

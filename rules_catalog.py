@@ -40,6 +40,22 @@ def load_entry(kind: str, entry_id: str, root: Path | None = None) -> dict[str, 
     return copy.deepcopy(data)
 
 
+def find_spell_in_text(text: str, root: Path | None = None) -> dict[str, Any] | None:
+    """Find an unambiguous catalog spell name in narrative text.
+
+    Spell names and mechanics come only from JSON. This is deliberately a
+    dictionary lookup, not a spell-specific parser or a guess about rules.
+    Multiple distinct matches are left to narrative adjudication.
+    """
+    entries = []
+    for path in (root or CATALOG).joinpath("spells").glob("*.json"):
+        entry = load_entry("spells", path.stem, root)
+        name = entry["name"]
+        if re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", text, re.I):
+            entries.append(entry)
+    return entries[0] if len(entries) == 1 else None
+
+
 def validate_spell(data: dict[str, Any]) -> None:
     """Reject unsupported spells rather than narrating an unimplemented effect."""
     if not isinstance(data.get("name"), str) or not data["name"]:
@@ -48,6 +64,21 @@ def validate_spell(data: dict[str, Any]) -> None:
         raise ValueError("Spell level must be 0-9")
     if data.get("resolution") not in {"effects", "manual"}:
         raise ValueError("Spell resolution must be effects or manual")
+    mechanics = data.get("mechanics")
+    if not isinstance(mechanics, dict):
+        raise ValueError("Spell must declare mechanics: attack_roll and saving_throw")
+    if mechanics.get("attack_roll") not in {"none", "spell", "situational"}:
+        raise ValueError("attack_roll must be none, spell, or situational")
+    if mechanics.get("saving_throw") not in {
+        "none", "str", "dex", "con", "int", "wis", "cha", "situational"
+    }:
+        raise ValueError("saving_throw must be none, a saving ability, or situational")
+    if type(mechanics.get("automatic_hit", False)) is not bool:
+        raise ValueError("automatic_hit must be true or false")
+    if mechanics.get("automatic_hit") and (mechanics["attack_roll"] != "none" or mechanics["saving_throw"] != "none"):
+        raise ValueError("Automatic-hit spells cannot require attack rolls or saves")
+    if "damage_type" in mechanics and not isinstance(mechanics["damage_type"], str):
+        raise ValueError("damage_type must be a string")
     if data["resolution"] == "effects":
         from effect_handlers import validate_effects
         validate_effects(data.get("effects"))

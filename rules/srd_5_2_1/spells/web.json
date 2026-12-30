@@ -3,5 +3,10 @@
   "name": "Web",
   "level": 2,
   "resolution": "manual",
-  "notes": "Persistent area, terrain, repeated saves and escape actions."
+  "notes": "Persistent area, terrain, repeated saves and escape actions.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "dex",
+    "automatic_hit": false
+  }
 }

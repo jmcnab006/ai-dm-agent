@@ -48,7 +48,7 @@ class InlineEquipmentTests(unittest.TestCase):
     def test_not_a_declaration(self):
         state, saved = session()
         for text in ['Lyra draws attention.', 'The zombie draws a sword.',
-                     'Lyra searches the crypt.', '/hit Zombie 7 piercing',
+                     'Lyra searches the crypt.', 'The captain describes a weapon.',
                      'Lyra draws her dagger and stows her dagger']:
             self.assertIsNone(apply_inline_equipment(text, state), text)
         self.assertFalse(state.party.characters[0].inventory[0].equipped)

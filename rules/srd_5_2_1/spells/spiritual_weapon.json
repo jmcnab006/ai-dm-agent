@@ -3,5 +3,11 @@
   "name": "Spiritual Weapon",
   "level": 2,
   "resolution": "manual",
-  "notes": "Summon and repeat bonus-action attacks."
+  "notes": "Summon and repeat bonus-action attacks.",
+  "mechanics": {
+    "attack_roll": "spell",
+    "saving_throw": "none",
+    "damage_type": "force",
+    "automatic_hit": false
+  }
 }

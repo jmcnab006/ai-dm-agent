@@ -1,90 +1,9 @@
-"""Parse optional player shorthand without bypassing encounter validation.
+"""Translate player-reported inline dice totals into structured DM declarations.
 
-These slash commands expand into precise natural-language declarations sent to
-our AI DM. They never directly mutate state, invent dice rolls, or claim success.
-Use shell-like quoting (shlex) for names that include whitespace.
+Players speak naturally and supply optional ``key=value`` totals.  This
+module does not execute actions or enforce player permissions; the DM and
+combat engine decide how to resolve the declared results.
 """
-
-import shlex
-
-
-def expand_combat_shorthand(message: str, state=None) -> str:
-    """Return a structured player declaration, or leave ordinary prose alone.
-
-    /hit TARGET DAMAGE TYPE [crit]
-    /save CHARACTER ABILITY TOTAL
-    /init NAME=TOTAL [NAME=TOTAL ...]  (quote names with spaces)
-    /endturn
-    /cast CASTER SPELL TARGETS SAVE_ABILITY DAMAGE_DICE DAMAGE_TYPE [half]
-      TARGETS is a comma-separated list (quote when containing spaces).
-
-    The /cast shorthand provides declared spell parameters, but the model and
-    engine still must validate eligibility and spell effects. Its damage dice
-    must be explicitly supplied rather than guessed from a spell name.
-    """
-    if not message.strip().startswith("/"):
-        return expand_inline_combat(message, state)
-    try:
-        parts = shlex.split(message)
-    except ValueError as exc:
-        raise ValueError(f"Unbalanced quotes: {exc}") from exc
-    if not parts:
-        return message
-    command, *args = parts
-    command = command.casefold()
-    if command == "/hit":
-        if len(args) not in {3, 4} or (len(args) == 4 and args[3].casefold() not in {"crit", "critical"}):
-            raise ValueError('Usage: /hit "Zombie 1" 12 slashing [crit]')
-        target, value, dtype = args[:3]
-        if not value.isdecimal():
-            raise ValueError("Damage must be a nonnegative integer")
-        critical = len(args) == 4
-        return (f"Player reports a confirmed hit against {target!r}, {int(value)} "
-                f"damage of type {dtype.casefold()}, critical={str(critical).lower()}. "
-                "Use damage_monster; do not roll another attack or double damage.")
-    if command == "/save":
-        if len(args) != 3 or args[1].casefold() not in {"str", "dex", "con", "int", "wis", "cha"}:
-            raise ValueError('Usage: /save "Valen" dex 16')
-        try:
-            total = int(args[2])
-        except ValueError as exc:
-            raise ValueError("Save total must be an integer") from exc
-        return (f"Player reports {args[0]!r} {args[1].casefold().upper()} "
-                f"saving throw TOTAL {total}; use this result, do not roll for player.")
-    if command == "/init":
-        if not args:
-            raise ValueError('Usage: /init "Valen"=14 "Lyra"=18')
-        results = []
-        for arg in args:
-            name, sep, value = arg.rpartition("=")
-            if not sep or not name.strip():
-                raise ValueError('Usage: /init "Valen"=14 "Lyra"=18')
-            try:
-                total = int(value)
-            except ValueError as exc:
-                raise ValueError("Initiative totals must be integers") from exc
-            results.append(f"{name.strip()!r}: {total}")
-        return "Player-reported initiative totals (do not roll for players): " + ", ".join(results)
-    if command == "/endturn":
-        if args:
-            raise ValueError("Usage: /endturn")
-        return "The player ends their turn; proceed with the next combatant using next_turn."
-    if command == "/cast":
-        if len(args) not in {6, 7} or (len(args) == 7 and args[6].casefold() != "half"):
-            raise ValueError('Usage: /cast "Lyra" "Burning Hands" "Zombie 1,Zombie 2" dex 3d6 fire [half]')
-        caster, spell, target_text, ability, dice, damage_type = args[:6]
-        if ability.casefold() not in {"str", "dex", "con", "int", "wis", "cha"}:
-            raise ValueError("Save ability must be str, dex, con, int, wis, or cha")
-        targets = [name.strip() for name in target_text.split(",")]
-        if not all(targets):
-            raise ValueError("One or more spell targets are blank")
-        return (f"Player declares {caster!r} casts {spell!r}, targets={targets!r}, "
-                f"save_ability={ability.casefold()}, damage_dice={dice!r}, "
-                f"damage_type={damage_type.casefold()!r}, half_on_success={str(len(args)==7).lower()}. "
-                "Use the character's spell_save_dc and roll monster saves via combat_event spell. "
-                "Confirm range, resources and spell-specific rules; no player saves invented.")
-    return message
-
 
 # Inline totals are declarations embedded in otherwise ordinary player prose.
 # A number after hit= is the COMPLETE attack roll, not damage or a d20 face.
@@ -92,9 +11,15 @@ def expand_combat_shorthand(message: str, state=None) -> str:
 # arbitrary combat prose without both numbers.
 import re
 
+_INLINE_ROLL = re.compile(
+    r'(?<![\w])(?P<key>initiative|init|save)\s*=\s*(?P<value>[+-]?\d+)(?![\w])', re.I
+)
 _INLINE_TOTAL = re.compile(r'(?<![\w])(?P<key>hit|damage)\s*=\s*(?P<value>[+-]?\d+)(?![\w])', re.I)
 _INLINE_TYPE = re.compile(r'(?<![\w])(?:type|damage_type)\s*=\s*(?P<value>[a-z]+)(?![\w])', re.I)
 _INLINE_CRIT = re.compile(r'(?<!\w)(?:crit|critical)\s*=\s*(?:true|yes|1)(?!\w)|(?<!\w)(?:critical hit|crit)(?![\w=])', re.I)
+# Cast declarations are resolved against versioned spell metadata, not
+# against hardcoded spell names. Non-catalog spells remain narrative-first.
+_INLINE_SPELL_CAST = re.compile(r'\b(?:cast|casts|casting)\b', re.I)
 
 
 def _find_named_entity(text: str, names: list[str]) -> str | None:
@@ -145,17 +70,87 @@ def expand_inline_combat(message: str, state=None) -> str:
     type wins; otherwise use catalog data. The DM receives both the original
     story text and a precise, optional tool call for deterministic resolution.
     """
-    if message.lstrip().startswith('/'):
-        return message
     found = list(_INLINE_TOTAL.finditer(message))
+    roll_fields = list(_INLINE_ROLL.finditer(message))
+    if not found and roll_fields:
+        if len(roll_fields) != 1:
+            raise ValueError("Report one initiative or saving throw result per declaration")
+        roll = roll_fields[0]
+        key = roll.group("key").casefold()
+        total = int(roll.group("value"))
+        if key in {"initiative", "init"}:
+            return (f"{message}\n[INLINE PLAYER INITIATIVE: reported_total={total}. "
+                    "Use this as the player's total initiative; do not roll for them. "
+                    "Start combat with player-reported initiative totals when needed.]")
+        before = message[:roll.start()]
+        abilities = [m.group(0).casefold() for m in re.finditer(
+            r'\b(?:str|dex|con|int|wis|cha|strength|dexterity|constitution|intelligence|wisdom|charisma)\b', before, re.I
+        )]
+        ability = abilities[-1] if abilities else None
+        return (f"{message}\n[INLINE PLAYER SAVE: ability={ability!r}; "
+                f"reported_total={total}. This is a player-reported saving "
+                "throw total; do not reroll. If the saving throw ability or "
+                "character is unclear, ask for that information.]")
     if not found:
         return message
+    if roll_fields:
+        raise ValueError("Separate the attack from initiative or saving throw totals")
     numbers = {}
     for match in found:
         key = match.group('key').casefold()
         if key in numbers:
             raise ValueError(f"Multiple {key}= values; describe one attack at a time")
         numbers[key] = int(match.group('value'))
+    # Only attack-roll weapon declarations use the paired hit= / damage= rule.
+    # Spell hit/save requirements live with each spell's catalog definition.
+    if _INLINE_SPELL_CAST.search(message):
+        if 'damage' in numbers and numbers['damage'] < 0:
+            raise ValueError('Damage must be nonnegative')
+        from rules_catalog import find_spell_in_text
+        spell = find_spell_in_text(message)
+        if spell is None:
+            return (f"{message}\n[INLINE PLAYER SPELL: no unambiguous catalog spell "
+                    f"matched; reported_damage={numbers.get('damage')!r}; "
+                    f"reported_attack_total={numbers.get('hit')!r}. "
+                    "Honor the declared spell. Do not assume an attack roll "
+                    "or saving throw and do not use player_attack.]")
+        mechanics = spell['mechanics']
+        attack = mechanics['attack_roll']
+        save = mechanics['saving_throw']
+        dtype_match = _INLINE_TYPE.search(message)
+        dtype = (dtype_match.group('value').casefold() if dtype_match
+                 else mechanics.get('damage_type'))
+        target = None
+        if state is not None:
+            monsters = [c.name for c in state.party.combat.order if not c.is_player]
+            target = _find_named_entity(message, monsters)
+            if target is None and len(monsters) == 1:
+                target = monsters[0]
+        # Metadata governs the mechanical expectations. A player can still
+        # describe an exception without the engine policing their story.
+        outcome = (f"{message}\n[INLINE PLAYER SPELL: spell={spell['name']!r}; "
+                   f"spell_id={spell['id']!r}; monster_target={target!r}; "
+                   f"reported_total_damage={numbers.get('damage')!r}; "
+                   f"reported_attack_total={numbers.get('hit')!r}; "
+                   f"damage_type={dtype!r}; "
+                   f"attack_roll_required={str(attack == 'spell').lower()}; "
+                   f"saving_throw_required={str(save not in ('none', 'situational')).lower()}; "
+                   f"save_ability={save!r}; "
+                   f"automatic_hit={str(mechanics.get('automatic_hit', False)).lower()}; "
+                   f"resolution={spell['resolution']!r}. "
+                   "Use spell catalog mechanics and player-provided totals; "
+                   "never reroll player dice or treat this as a weapon attack. "
+                   "For catalog effects, resolve saves through catalog_action "
+                   "when supported, but do not reroll damage the player already "
+                   "declared; use the reported amount for adjudication. "
+                   "If damage was reported for an automatic "
+                   "effect with one clear target, apply it once with its catalog "
+                   "damage type through damage_monster, after checking special "
+                   "defenses; do not apply damage a second time. "
+                   "For a multi-projectile or manual spell, adjudicate declared "
+                   "target allocation and exceptional effects narratively. "
+                   "Do NOT use player_attack for this spell.]")
+        return outcome
     if set(numbers) != {'hit', 'damage'}:
         raise ValueError('Inline attack requires both hit=TOTAL and damage=AMOUNT')
     if numbers['damage'] < 0:

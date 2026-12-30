@@ -23,7 +23,7 @@ from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.widgets import Footer, Header, Input, Static
 
 from state_manager import DATA_DIR, PARTY_FILE, SESSION_FILE, GameState
-from combat_shorthand import expand_combat_shorthand
+from combat_shorthand import expand_inline_combat
 from inline_equipment import apply_inline_equipment
 from tools import TOOL_DEFINITIONS, execute_tool
 
@@ -61,7 +61,8 @@ CRITICAL RULES:
      * If the active combatant is a MONSTER (`is_player: false`), immediately resolve its turn using `roll_monster_attack` (and `update_hp` if it hits), then call `next_turn` until it reaches a living PLAYER's turn.
      * If the active combatant is a PLAYER (`is_player: true`), prompt that specific player for their action and STOP.
    - Monster special traits are encoded in the active combatant's `abilities`. Passive traits (such as Undead Fortitude) are resolved by `damage_monster`, not by narration.
-   - When inline hit=TOTAL damage=AMOUNT is supplied, use player_attack with the declared attacker, target and weapon. hit= is an ATTACK TOTAL, not guaranteed success; do not roll a new attack or call damage_monster for that same attack. Infer damage type from catalog weapon or one equipped weapon only. Do not invent an equipped weapon when ambiguous.
+   - For WEAPON attacks with inline hit=TOTAL damage=AMOUNT, use player_attack with the declared attacker, target and weapon. hit= is an ATTACK TOTAL, not guaranteed success; do not roll a new attack or call damage_monster for that same attack. Infer damage type from catalog weapon or one equipped weapon only. Do not invent an equipped weapon when ambiguous.
+   - For spell declarations, use the spell catalog mechanics metadata to determine whether a spell requires an attack roll, a saving throw, or neither. Never infer requirements solely from hit= or damage=, and do not use player_attack for spells.
    - Supply damage_type for player hits. If the player does not explicitly declare a critical, use critical=false. Reported damage already includes any critical dice; never double it again. Ask if damage type is missing on a lethal Undead Fortitude hit.
    - At a monster's turn, inspect available `abilities` and use `use_monster_ability` for an applicable action before `next_turn`; recharge and regeneration results appear in `turn_events`.
    - `use_monster_ability` returns required saving throw details, but NEVER rolls a player's save or changes player HP. Ask players for saves, STOP, and resolve outcomes from reported rolls on the next turn.
@@ -99,9 +100,9 @@ UNIFIED ITEM BOOKKEEPING:
      the character sheet; the combat_event spell tool rolls MONSTER saves
      automatically. If absent, ask for the DC rather than inventing one.
      Players defending against spells still report their own saving throw totals.
-   - Player input may contain expanded shorthand reports for /hit, /save,
-     /init, /endturn, and /cast. Treat them as player declarations, never
-     as permission to invent hit rolls, spell range, or spell resources.
+   - Player input may include inline roll totals such as hit=12 damage=7,
+     initiative=14, and save=16. Treat those totals as player declarations;
+     never invent player rolls or require unsupported class permissions.
    - When damage breaks concentration, request the reported Constitution save.
    - For multiattack, use a declared sequence and resolve strikes individually;
      do not apply damage until hit/save outcomes have been established.
@@ -478,22 +479,6 @@ class DungeonMasterApp(App):
             self.action_toggle_debug()
             return
 
-        if cmd in {"/combat", "/combat help"}:
-            self.append_story_widget(Static(
-                "[bold]Combat shorthand[/bold]\n"
-                'Lyra attacks Zombie 1 with her dagger hit=12 damage=7\n'
-                'Valen attacks Zombie 1 hit=18 damage=10 crit\n'
-                '/hit "Zombie 1" 12 slashing [crit] (confirmed hit, damage only)\n'
-                '/save "Valen" dex 16\n'
-                '/init "Valen"=14 "Lyra"=18\n'
-                '/endturn\n'
-                '/cast "Lyra" "Burning Hands" "Zombie 1,Zombie 2" dex 3d6 fire [half]\n'
-                "Lyra draws her dagger (equips it)\n"
-                "Lyra stows her dagger (unequips it)\n"
-                "Names with spaces must be quoted. Critical defaults to false."
-            ))
-            return
-
         if cmd == "/newgame":
             template = DATA_DIR / "party_template.json"
             if template.exists():
@@ -504,11 +489,11 @@ class DungeonMasterApp(App):
             return
 
         try:
-            # Parse supported slash shorthand to a precise player declaration,
-            # not a direct tool call: the model still applies combat rules.
-            model_text = expand_combat_shorthand(user_text, self.game_state)
+            # Interpret inline key=value roll declarations without changing
+            # game state. The DM still selects mechanics and relevant tools.
+            model_text = expand_inline_combat(user_text, self.game_state)
         except ValueError as exc:
-            self.append_story_widget(Static(f"[bold red]Combat shorthand:[/bold red] {exc}"))
+            self.append_story_widget(Static(f"[bold red]Inline roll:[/bold red] {exc}"))
             return
         # The parser accepts only an explicit actor and item. Apply a draw or
         # stow before sending the turn so the AI and HUD see authoritative
@@ -516,8 +501,8 @@ class DungeonMasterApp(App):
         equipment_note = apply_inline_equipment(user_text, self.game_state)
         if equipment_note:
             # A same-sentence attack can omit its weapon and use the newly
-            # drawn, equipped item. Recompute the non-mutating shorthand.
-            model_text = expand_combat_shorthand(user_text, self.game_state)
+            # drawn, equipped item. Recompute the non-mutating inline result.
+            model_text = expand_inline_combat(user_text, self.game_state)
             model_text += "\n" + equipment_note
         self.append_story_widget(
             Static(Text.assemble(("Party Action >", "bold"), f" {user_text}"), classes="player-msg")

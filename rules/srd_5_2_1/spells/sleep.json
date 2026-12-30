@@ -3,5 +3,10 @@
   "name": "Sleep",
   "level": 1,
   "resolution": "manual",
-  "notes": "2024 saving throw and sleep condition sequence."
+  "notes": "2024 saving throw and sleep condition sequence.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "wis",
+    "automatic_hit": false
+  }
 }

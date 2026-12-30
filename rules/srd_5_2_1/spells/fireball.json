@@ -36,5 +36,11 @@
         }
       ]
     }
-  ]
+  ],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "dex",
+    "damage_type": "fire",
+    "automatic_hit": false
+  }
 }

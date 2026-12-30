@@ -3,5 +3,10 @@
   "name": "Healing Word",
   "level": 1,
   "resolution": "manual",
-  "notes": "Requires caster modifier and slot tracking."
+  "notes": "Requires caster modifier and slot tracking.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  }
 }

@@ -3,5 +3,10 @@
   "name": "Shield",
   "level": 1,
   "resolution": "manual",
-  "notes": "Reaction +5 AC including triggering hit and Magic Missile immunity."
+  "notes": "Reaction +5 AC including triggering hit and Magic Missile immunity.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "automatic_hit": false
+  }
 }

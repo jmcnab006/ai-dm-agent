@@ -36,5 +36,11 @@
         }
       ]
     }
-  ]
+  ],
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "con",
+    "damage_type": "cold",
+    "automatic_hit": false
+  }
 }

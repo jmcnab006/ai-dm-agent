@@ -1,6 +1,8 @@
 {
-  "current_node": "trial_01_breakwater",
-  "resolved_encounter_nodes": [],
+  "current_node": "trial_04_drowned_watch",
+  "resolved_encounter_nodes": [
+    "trial_04_drowned_watch"
+  ],
   "combat": {
     "active": false,
     "encounter_node_id": null,
@@ -9,12 +11,14 @@
     "order": []
   },
   "environment": {
-    "lighting": "Normal light",
-    "visibility": "Clear",
-    "terrain": "Normal",
-    "weather": "Light rain and sea wind",
-    "hazards": [],
-    "notes": "Exterior approach; wet stone"
+    "lighting": "Dim light",
+    "visibility": "Mist over ankle-deep water",
+    "terrain": "Shallow flooded floor",
+    "weather": "None",
+    "hazards": [
+      "Slippery stones"
+    ],
+    "notes": ""
   },
   "characters": [
     {
@@ -31,7 +35,7 @@
       "inventory": [
         {
           "name": "Dagger",
-          "quantity": 1,
+          "quantity": 3,
           "equipped": false,
           "uses_remaining": null,
           "id": null,
@@ -40,7 +44,7 @@
         },
         {
           "name": "Arrows",
-          "quantity": 5,
+          "quantity": 25,
           "equipped": false,
           "uses_remaining": null,
           "id": null,
@@ -49,6 +53,33 @@
         },
         {
           "name": "Potion of Healing",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Crowbar",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "bow",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Tarnished Silver Locket",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,
@@ -81,7 +112,7 @@
       "race": "Human",
       "sex": "Female",
       "alignment": "Lawful Neutral",
-      "hp": 31,
+      "hp": 23,
       "max_hp": 31,
       "ac": 17,
       "level": 3,
@@ -98,7 +129,7 @@
         },
         {
           "name": "Shield",
-          "quantity": 1,
+          "quantity": 2,
           "equipped": true,
           "uses_remaining": null,
           "id": null,
@@ -110,6 +141,42 @@
           "quantity": 1,
           "equipped": false,
           "uses_remaining": 7,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Rations",
+          "quantity": 3,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Torch",
+          "quantity": 3,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Rope",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Potion of Healing",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
           "id": null,
           "value_gp": null,
           "description": ""
@@ -165,6 +232,24 @@
         },
         {
           "name": "Potion of Healing",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Hooded Lantern",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Sea-Glass Key",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,

@@ -10,19 +10,24 @@ Add an optional integer `spell_save_dc` to a spellcaster in `data/party.json`:
 
 This is the **total spell saving throw DC**; it is not an attack bonus. It is optional for noncasters. If omitted and a spell requires a save DC, the AI must ask for it. A conflicting DC supplied in an AI tool call is rejected. When a player casts a supported save-based spell against monsters, monster saves are automatically rolled by the engine. **Player saving throws remain player-reported.**
 
-## Input shorthand
+## Inline roll declarations
+
+Use ordinary narration with `key=value` totals. There are no slash combat
+shortcuts; the AI Dungeon Master accepts your natural-language declarations.
 
 | Input | Meaning |
 | --- | --- |
-| `/combat` | Show in-app command help |
-| `/hit "Zombie 1" 12 slashing` | Confirm 12 slashing damage from a normal hit |
-| `/hit "Zombie 1" 17 radiant crit` | Confirm a critical hit; 17 already includes critical dice |
-| `/save "Valen" con 14` | Report a player saving throw total of 14 |
-| `/init "Valen"=14 "Lyra"=18` | Report player initiative totals |
-| `/endturn` | End the current player turn |
-| `/cast "Lyra" "Burning Hands" "Zombie 1,Zombie 2" dex 3d6 fire half` | Declare a simple area spell with half damage on a successful save |
+| `Lyra attacks Zombie 1 with her dagger hit=12 damage=7` | Player attack-roll TOTAL 12 and reported damage 7 |
+| `Valen swings at Zombie 1 hit=20 damage=14 crit` | Critical attack; damage already includes extra dice |
+| `Lyra initiative=14` | Player-reported initiative total 14 |
+| `Valen con save=16` | Player-reported Constitution saving throw total 16 |
+| `Lyra casts Magic Missile at Zombie 1 damage=11` | Spell declaration; catalog decides whether a roll is needed |
+| `I end my turn` | Ordinary narration; DM advances combat when appropriate |
 
-Use quotes around names with spaces. The `/cast` shorthand is **not** a complete spell rules parser: the DM must establish target validity, components, range, spell slots, and any exceptional mechanics before resolving the effect. The model still chooses the appropriate tool and the engine validates it. These shortcuts do not modify game state directly.
+Attack, save, and initiative totals are player declarations, not dice rolled by
+the AI. For monster rolls, saving throw requirements, and spell damage, use the
+available rules catalog and deterministic engine. You can also report roll
+results in ordinary English without any shorthand.
 
 ## Critical hits
 
@@ -30,7 +35,7 @@ Missing `critical` on `damage_monster` is treated as `false`. The flag must be `
 
 ## Inline attack totals in normal prose
 
-You no longer need `/hit` for ordinary attacks. Examples:
+Enter reported attack totals directly in the narration. Examples:
 
 ```text
 Lyra attacks a zombie with her dagger hit=12 damage=7
@@ -49,7 +54,3 @@ weapon in the sentence, a single equipped item supplies the default. Explicit
 `type=...` takes precedence, and unknown improvised items are accepted as
 narrative possessions. If multiple weapons are equipped, the DM must not guess
 which weapon was used. Multiple monsters need an identifiable target name.
-
-The old `/hit` command is still supported, but it has different semantics:
-`/hit "Zombie 1" 12 slashing` reports **12 points of confirmed damage**,
-whereas `hit=12 damage=7` reports **an attack total of 12** and **7 damage**.

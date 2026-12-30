@@ -3,5 +3,10 @@
   "name": "Hold Person",
   "level": 2,
   "resolution": "manual",
-  "notes": "Concentration, Humanoid targeting and repeat saves each turn."
+  "notes": "Concentration, Humanoid targeting and repeat saves each turn.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "wis",
+    "automatic_hit": false
+  }
 }

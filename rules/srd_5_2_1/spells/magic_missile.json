@@ -3,5 +3,17 @@
   "name": "Magic Missile",
   "level": 1,
   "resolution": "manual",
-  "notes": "Multiple darts and Shield interaction not automated."
+  "notes": "Three darts at level 1, plus one per slot level above 1; each dart hits automatically, dealing 1d4+1 force damage. Targets and Shield defense require adjudication when applicable. The catalog executor does not yet automate dart allocation.",
+  "mechanics": {
+    "attack_roll": "none",
+    "saving_throw": "none",
+    "damage_type": "force",
+    "automatic_hit": true,
+    "damage_dice_per_dart": "1d4+1",
+    "darts_at_base_level": 3,
+    "additional_darts_per_slot_level": 1,
+    "special_defenses": [
+      "shield"
+    ]
+  }
 }
