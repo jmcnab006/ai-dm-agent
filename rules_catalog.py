@@ -45,10 +45,14 @@ def load_entry(kind: str, entry_id: str, root: Path | None = None) -> dict[str, 
     else:
         if not isinstance(data.get("monster"), dict):
             raise ValueError("Monster template lacks 'monster' object")
-        # Validate rich compendium records while retaining legacy templates.
+        # Existing rich stat-block validation remains authoritative; defaults
+        # are added afterward so missing save/initiative values can still be
+        # derived from ability scores rather than falsely read as zero.
         if "ruleset" in data:
             from monster_compendium import validate_monster_entry
             validate_monster_entry(data)
+            from monster_schema import normalize_monster_entry
+            data = normalize_monster_entry(data)
     return copy.deepcopy(data)
 
 
