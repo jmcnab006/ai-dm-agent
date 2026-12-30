@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from combat_shorthand import expand_inline_combat
-from rules_catalog import find_spell_in_text, load_entry, validate_catalog, validate_spell
+from rules_catalog import find_spell_in_text, resolve_spell_id, load_entry, validate_catalog, validate_spell
 
 
 class SpellRequirementsTests(unittest.TestCase):
@@ -27,6 +27,18 @@ class SpellRequirementsTests(unittest.TestCase):
             output = expand_inline_combat('Lyra casts Magic Missile damage=9')
         self.assertIn('attack_roll_required=true', output)
         self.assertIn("damage_type='cold'", output)
+
+    def test_spacing_insensitive_spell_name_and_tool_id(self):
+        for form in ('Fire Bolt', 'Firebolt', 'fire-bolt', 'fire_bolt'):
+            with self.subTest(form=form):
+                self.assertEqual(resolve_spell_id(form), 'fire_bolt')
+                spell = find_spell_in_text(f'Eryn casts {form} at a sailor')
+                self.assertIsNotNone(spell)
+                self.assertEqual(spell['id'], 'fire_bolt')
+                expanded = expand_inline_combat(f'Eryn casts {form} hit=10 damage=8')
+                self.assertIn("spell_id='fire_bolt'", expanded)
+                self.assertIn('attack_roll_required=true', expanded)
+        self.assertIsNone(resolve_spell_id('fireblast is made up'))
 
     def test_unknown_spell_still_accepted(self):
         output = expand_inline_combat('Lyra casts Glitterblast damage=13')

@@ -60,6 +60,14 @@ class NarrativeItemTests(unittest.TestCase):
             self.assertEqual(out['status'], 'narrative_adjudication')
             self.assertIn('spectral', out['description'])
 
+    def test_spelling_variant_reaches_canonical_catalog_entry(self):
+        # A spelling variant is a catalog lookup, not an invented spell.
+        result = self.tool('catalog_action', actor='Valen', kind='spell',
+                           id='firebolt', targets=['Skeleton'])
+        self.assertEqual(result['status'], 'narrative_adjudication')
+        self.assertEqual(result['id'], 'fire_bolt')
+        self.assertEqual(result['reason'], 'Catalog spell requires narrative adjudication.')
+
     def test_unknown_npc_ability_not_autogranted(self):
         out = self.tool('catalog_action', actor='Unknown Dragon', kind='ability',
                         id='infinite_fire', targets=['Valen'])

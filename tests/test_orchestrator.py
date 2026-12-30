@@ -59,6 +59,20 @@ class OrchestrationTests(unittest.TestCase):
         # exposed, not the entire rules/combat catalog.
         self.assertEqual(names, NARRATIVE_TOOLS | {"modify_inventory", "item_action"})
 
+    def test_unopened_container_contents_are_dm_only(self):
+        from state_manager import AdventureItemPlacement
+        self.state.module.nodes['beach'].items = [
+            AdventureItemPlacement(name='Potion of Healing',
+                                   location='Inside waterproof chest',
+                                   container='Waterproof chest'),
+            AdventureItemPlacement(name='Broken Rope', location='Floor'),
+        ]
+        prompt = PromptComposer().compose(self.state, self.router.route('Lyra checks the chest for traps', self.state))
+        self.assertIn('"name": "Broken Rope"', prompt)
+        self.assertIn('UNREVEALED SCENE ITEMS (DM-ONLY', prompt)
+        self.assertIn('"container": "Waterproof chest"', prompt)
+        self.assertIn('checking it for traps', prompt)
+
     def test_item_acquisition_phrases_route_to_rules(self):
         for action in (
             "Lyra picks up the rusty dagger",

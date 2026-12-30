@@ -260,7 +260,8 @@
           "location": "Waterproof chest by the south wall",
           "quantity": 1,
           "hidden": false,
-          "description": ""
+          "description": "",
+          "container": "Waterproof chest"
         },
         {
           "name": "Tarnished Silver Locket",

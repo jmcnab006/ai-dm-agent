@@ -16,6 +16,8 @@ class ContextBuilder:
         # Only include player sheets and scene information necessary for this
         # turn. Full JSON catalogs are retrieved by tools on demand.
         characters = [c.model_dump(by_alias=True, exclude_none=True) for c in party.characters]
+        visible_items = [x.model_dump() for x in node.items if not x.hidden and not x.container]
+        concealed_items = [x.model_dump() for x in node.items if x.hidden or x.container]
         sections = [
             "PLAYER CHARACTERS (private model context):\n" + _json(characters),
             "CURRENT SCENE (private DM information):\n" + _json({
@@ -25,10 +27,11 @@ class ContextBuilder:
                 "dm_secrets": node.dm_secrets,
                 "checks": [c.model_dump() for c in node.checks],
                 "exits": node.exits,
-                "items": [x.model_dump() for x in node.items],
+                "visible_items": visible_items,
                 "monsters": [x.model_dump() for x in node.monsters],
             }),
             "OBSERVABLE ENVIRONMENT:\n" + _json(party.environment.model_dump()),
+            "UNREVEALED SCENE ITEMS (DM-ONLY, NEVER REVEAL BEFORE DISCOVERY OR OPENING THE CONTAINER):\n" + _json(concealed_items),
         ]
         if "narrative" in intent.engines:
             sections.append("STORY OVERVIEW (DM-only):\n" + _json(state.module.overview.model_dump()))

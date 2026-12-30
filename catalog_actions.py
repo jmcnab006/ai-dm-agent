@@ -10,7 +10,7 @@ from typing import Any
 from combat_engine import roll_damage
 from combat_events import find_unit, spend_budget
 from effect_handlers import EffectContext, execute_effects, validate_effects
-from rules_catalog import load_entry
+from rules_catalog import load_entry, resolve_spell_id
 from state_manager import GameState
 
 
@@ -32,6 +32,8 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     # Unknown NPC abilities are NOT granted by the narrative fallback.
     player_sheet = next((c for c in state.party.characters
                          if c.matches_name(actor_name)), None)
+    if kind == "spell":
+        key = resolve_spell_id(key) or key
     try:
         entry = load_entry("spells" if kind == "spell" else "abilities", key)
     except ValueError as exc:

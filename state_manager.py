@@ -338,6 +338,7 @@ class AdventureItemPlacement(BaseModel):
     quantity: int = Field(default=1, ge=1)
     description: str = ""
     location: str = ""
+    container: str = ""  # Contents remain secret until this container is opened.
     hidden: bool = False
 
 

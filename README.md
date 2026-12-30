@@ -423,3 +423,9 @@ mechanics. See [`docs/item-schema-srd-5.2.1.md`](docs/item-schema-srd-5.2.1.md)
 for compatibility, coverage, CC BY 4.0 attribution, and manual-adjudication
 boundaries. Reproduce from the official local PDF with
 `python import_srd_521_items.py ~/Downloads/SRD_CC_v5.2.1.pdf`.
+
+### Spell name aliases and hidden containers
+
+Spell lookups ignore word separators and punctuation: `Firebolt`, `Fire Bolt`, and `fire-bolt` resolve to the same `fire_bolt` JSON ID. This also applies to `catalog_action` tool IDs. The spell still follows its catalog's executable/manual resolution status; spelling normalization by itself does **not** automate manual effects.
+
+Adventure items can include `container` (e.g., `"container": "Waterproof chest"`). The narrative context marks those items as DM-only until characters open or otherwise see inside that container. Inspecting a chest for traps does not reveal its contents or automatically pass an active check. The game still relies on the model to honor disclosure rules; comprehensive persistent discovery states are a future improvement.

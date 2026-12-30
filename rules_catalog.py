@@ -56,19 +56,45 @@ def load_entry(kind: str, entry_id: str, root: Path | None = None) -> dict[str, 
     return copy.deepcopy(data)
 
 
-def find_spell_in_text(text: str, root: Path | None = None) -> dict[str, Any] | None:
-    """Find an unambiguous catalog spell name in narrative text.
+def _spell_key(value: str) -> str:
+    """Treat spaces, punctuation, and underscores alike in spell names."""
+    return re.sub(r"[^a-z0-9]+", "", value.casefold())
 
-    Spell names and mechanics come only from JSON. This is deliberately a
-    dictionary lookup, not a spell-specific parser or a guess about rules.
-    Multiple distinct matches are left to narrative adjudication.
+
+def resolve_spell_id(spoken: str, root: Path | None = None) -> str | None:
+    """Resolve a spell name or ID uniquely, without spell-specific aliases.
+
+    Used for AI tool IDs such as 'firebolt', when the canonical ID is
+    'fire_bolt'. Never guess if normalized names collide.
+    """
+    key = _spell_key(spoken)
+    if not key:
+        return None
+    matches = set()
+    for path in (root or CATALOG).joinpath("spells").glob("*.json"):
+        if _spell_key(path.stem) == key:
+            matches.add(path.stem)
+            continue
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(raw.get("name"), str) and _spell_key(raw["name"]) == key:
+            matches.add(path.stem)
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
+def find_spell_in_text(text: str, root: Path | None = None) -> dict[str, Any] | None:
+    """Find an unambiguous spell even when players omit word separators.
+
+    'Fire Bolt', 'Firebolt', and 'fire-bolt' match the same JSON entry.
+    Distinct mentioned spells remain ambiguous.
     """
     entries = []
     for path in (root or CATALOG).joinpath("spells").glob("*.json"):
-        entry = load_entry("spells", path.stem, root)
-        name = entry["name"]
-        if re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", text, re.I):
-            entries.append(entry)
+        # Optional spacing/punctuation between the words of a catalog name.
+        entry_name = path.stem.replace("_", " ")
+        name_parts = re.findall(r"[a-z0-9]+", entry_name.casefold())
+        pattern = r"(?<!\w)" + r"[\s_-]*".join(map(re.escape, name_parts)) + r"(?!\w)"
+        if re.search(pattern, text, re.I):
+            entries.append(load_entry("spells", path.stem, root))
     return entries[0] if len(entries) == 1 else None
 
 
