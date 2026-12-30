@@ -352,6 +352,7 @@
       "description": "Existing catalog upcast metadata; future structured scaling supported"
     },
     "effects": {
+      "description": "Executable effect steps. A dm_adjudication step must have only op, category and instruction; narrative-only spells currently use that step alone. Engine validation enforces this contract and allowed categories. See docs/dm-spell-adjudication.md.",
       "type": "array",
       "items": {
         "type": "object",
@@ -468,6 +469,16 @@
       },
       "default": [],
       "description": "Related spells, conditions, items, rule IDs"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "default": [],
+      "description": "Explicit alternate spell names or common misspellings; normalized lookup must be unambiguous."
     }
   },
   "additionalProperties": false

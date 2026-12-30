@@ -40,6 +40,27 @@ class SpellRequirementsTests(unittest.TestCase):
                 self.assertIn('attack_roll_required=true', expanded)
         self.assertIsNone(resolve_spell_id('fireblast is made up'))
 
+    def test_declared_aliases_and_schema(self):
+        import jsonschema
+        from spell_schema import spell_schema
+        entry = load_entry("spells", "fire_bolt")
+        self.assertIn("Firebolt", entry["aliases"])
+        self.assertEqual(entry["resolution"], "effects")
+        jsonschema.validate(entry, spell_schema())
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "spells").mkdir()
+            custom = {"id": "arcane_bolt", "name": "Arcane Bolt", "level": 0,
+                      "aliases": ["magic zapp"], "resolution": "manual",
+                      "effects": [], "mechanics": {"attack_roll": "spell",
+                      "saving_throw": "none", "automatic_hit": False}}
+            (root / "spells" / "arcane_bolt.json").write_text(json.dumps(custom))
+            self.assertEqual(resolve_spell_id("Magic Zapp", root), "arcane_bolt")
+            self.assertEqual(find_spell_in_text("I cast magic zapp", root)["id"], "arcane_bolt")
+            custom["aliases"] = ["magic-zapp", "magic zapp"]
+            with self.assertRaisesRegex(ValueError, "Duplicate normalized"):
+                validate_spell(custom)
+
     def test_unknown_spell_still_accepted(self):
         output = expand_inline_combat('Lyra casts Glitterblast damage=13')
         self.assertIn('no unambiguous catalog spell', output)

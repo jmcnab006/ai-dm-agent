@@ -21,8 +21,14 @@
   "description": "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell’s school of magic. The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "dm_adjudication",
+      "category": "discovery",
+      "instruction": "Determine magical effects within 30 feet and whether any visible aura may be examined. Enforce material barriers and do not reveal hidden objects or magic not established in scene facts."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
@@ -38,5 +44,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "Narrative-only DM adjudication; mechanical saves, concentration, duration and discovery changes are not automated. Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
 }

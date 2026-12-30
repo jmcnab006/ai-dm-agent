@@ -9,6 +9,8 @@ from typing import Any, Dict, List, Optional
 from pydantic import ConfigDict, field_validator, model_validator
 from pydantic import BaseModel, Field
 from inventory import InventoryItem
+from engines.rules.resolution import D20Request, D20Outcome
+from engines.rules.adjudication import AdjudicationRequest, AdjudicationDecision
 
 DATA_DIR = Path(__file__).parent / "data"
 PARTY_FILE = DATA_DIR / "party.json"
@@ -83,6 +85,8 @@ class Character(BaseModel):
     # Monster saving throws are rolled by the engine; player saves still require
     # their player's reported total (honor-system handling).
     spell_save_dc: Optional[int] = Field(default=None, ge=1, le=40)
+    # Optional casting stat for multiclass characters and class-feature overrides.
+    spellcasting_ability: Optional[str] = Field(default=None, pattern=r"^(str|dex|con|int|wis|cha)$")
 
     @model_validator(mode="before")
     @classmethod
@@ -313,6 +317,12 @@ class PartyState(BaseModel):
     combat: CombatState = CombatState()
     environment: EnvironmentState = Field(default_factory=EnvironmentState)
     characters: List[Character]
+    # One player-facing pending roll, persisted across restarts (phase 2).
+    pending_resolution: Optional[D20Request] = None
+    last_resolution: Optional[D20Outcome] = None
+    # One outstanding bounded DM judgment; never grants arbitrary state writes.
+    pending_adjudication: Optional[AdjudicationRequest] = None
+    last_adjudication: Optional[AdjudicationDecision] = None
 
 
 # Structured ability/skill check text for a node. The DM prompt interprets the DC and success/failure narrative; this model does not roll checks.

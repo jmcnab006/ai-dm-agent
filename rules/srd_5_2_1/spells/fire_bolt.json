@@ -30,21 +30,40 @@
     "3d10",
     "4d10"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "1d10"
+    },
+    {
+      "op": "apply_damage",
+      "damage_type": "fire"
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "damage_type": "fire",
+    "damage_dice": "1d10",
+    "damage_dice_by_level": {
+      "1": "1d10",
+      "5": "2d10",
+      "11": "3d10",
+      "17": "4d10"
+    }
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 132,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "aliases": [
+    "Firebolt"
+  ],
+  "notes": "Spell attack; the caller supplies a player attack total. Objects igniting requires DM adjudication. Damage scales by character level."
 }

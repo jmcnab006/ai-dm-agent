@@ -25,6 +25,9 @@ class IntentRouter:
             return Intent(frozenset({"narrative", "rules", "combat"}), phase)
 
         engines = {"narrative"}
+        # Searching, checks and saves use the shared rules resolver in any phase.
+        if re.search(r"\b(?:check|checks|search|searches|investigate|investigates|inspect|inspects|perception|stealth|athletics|acrobatics|persuasion|insight|save|saving throw)\b", text):
+            engines.add("rules")
         if re.search(r"\b(?:attack|attacks|strike|strikes|initiative|combat|fight|cast|casts|spell|shoot|saving throw)\b|(?<!\w)(?:init|hit|damage|save)\s*=", text):
             engines.update({"rules", "combat"})
         # A player may describe taking or giving objects without ever using

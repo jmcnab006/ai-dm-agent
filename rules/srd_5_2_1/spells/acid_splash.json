@@ -30,12 +30,36 @@
     "3d6",
     "4d6"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "1d6"
+    },
+    {
+      "op": "saving_throw",
+      "ability": "dex",
+      "on_failure": [
+        {
+          "op": "apply_damage",
+          "damage_type": "acid"
+        }
+      ],
+      "on_success": []
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "dex",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "damage_type": "acid",
+    "damage_dice": "1d6",
+    "damage_dice_by_level": {
+      "1": "1d6",
+      "5": "2d6",
+      "11": "3d6",
+      "17": "4d6"
+    }
   },
   "tags": [
     "requires_rules_review"
@@ -46,5 +70,6 @@
     "page": 107,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Immediate damage is executable. Verify targets and spell-slot usage before execution; higher-level slots require manual adjudication."
 }

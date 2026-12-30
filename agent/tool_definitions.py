@@ -4,6 +4,46 @@ TOOL_DEFINITIONS = [
     {
         "type": "function",
         "function": {
+            "name": "request_check",
+            "description": "Ask a player for one SRD D20 test. Persists an awaiting-roll request; do not invent their roll or a DC. Use only when a test and DC are established, otherwise ask for GM adjudication. For skill checks, select ability and skill separately.",
+            "parameters": {"type": "object", "properties": {
+                "actor": {"type": "string"},
+                "kind": {"type": "string", "enum": ["ability_check", "saving_throw", "attack_roll"]},
+                "ability": {"type": "string", "enum": ["str", "dex", "con", "int", "wis", "cha"]},
+                "skill": {"type": "string"}, "dc": {"type": "integer"},
+                "target": {"type": "string"}, "description": {"type": "string"},
+                "modifier": {"type": "integer"}, "advantage": {"type": "boolean"},
+                "disadvantage": {"type": "boolean"}, "expertise": {"type": "boolean"},
+                "proficient": {"type": "boolean"}
+            }, "required": ["actor", "kind", "ability", "dc"], "additionalProperties": False}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "submit_check",
+            "description": "Resolve the persisted player D20 request from the player's reported total. Never roll or invent a player total. Natural d20 value is optional, but needed for attack auto-hit/miss.",
+            "parameters": {"type": "object", "properties": {
+                "total": {"type": "integer"}, "natural": {"type": "integer", "minimum": 1, "maximum": 20},
+                "resolution_id": {"type": "string"}
+            }, "required": ["total"], "additionalProperties": False}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "submit_dm_adjudication",
+            "description": "Complete ONE persisted spell DM-adjudication request with a short scene-grounded narrative ruling. No arbitrary state changes, new treasures, or unverified discoveries. Use the exact request_id from catalog_action. If facts are unavailable, choose uncertain and ask the GM.",
+            "parameters": {"type": "object", "properties": {
+                "request_id": {"type": "string"},
+                "outcome": {"type": "string", "enum": ["no_effect", "partial", "success", "uncertain"]},
+                "summary": {"type": "string", "description": "Concise factual result supported by established adventure state, or uncertainty"}
+            }, "required": ["request_id", "outcome", "summary"], "additionalProperties": False}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "catalog_action",
             "description": "Resolve known SRD spell/ability effects; unregistered player abilities/spells are accepted for narrative adjudication. Character spell DC is a default, not a permission gate. Monster saves are automated; players report their own rolls.",
             "parameters": {
@@ -17,6 +57,12 @@ TOOL_DEFINITIONS = [
                     "description": {"type": "string", "description": "Player-described effect for an unregistered ability/spell"},
                     "save_dc": {"type": "integer"},
                     "player_saves": {"type": "object", "additionalProperties": {"type": "integer"}},
+                    "hit_total": {"type": "integer", "description": "Player-reported complete spell attack total, e.g. hit=10; compare against target AC"},
+                    "natural": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Optional actual d20 face for natural-1/20 rules"},
+                    "damage": {"type": "integer", "minimum": 0, "description": "Optional player-reported damage total; never reroll this number"},
+                    "slot_level": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Player-declared slot level; never deducted; supported healing formulas scale automatically"},
+                    "healing": {"type": "integer", "minimum": 0, "description": "Optional player-reported total healing for each affected target"},
+                    "components_confirmed": {"type": "boolean", "description": "Player confirmed required components, including costly/consumed items; do not invent confirmation"},
                 },
                 "required": ["kind", "id", "actor"],
                 "additionalProperties": False,

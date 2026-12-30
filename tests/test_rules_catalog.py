@@ -64,6 +64,45 @@ class RulesCatalogTests(unittest.TestCase):
         self.assertEqual(self.player.hp, 24)
         self.assertFalse(self.zombie.action_used)
 
+    def test_fire_bolt_reported_hit_applies_damage_once(self):
+        args = dict(kind="spell", id="firebolt", actor="Lyra",
+                    targets=["Zombie 1"], hit_total=10, damage=8)
+        with patch("catalog_actions.roll_damage", side_effect=AssertionError("player damage was rerolled")):
+            outcome = resolve_catalog_action(self.state, args)
+        self.assertEqual(outcome["id"], "fire_bolt")
+        self.assertTrue(outcome["targets"][0]["hit"])
+        self.assertEqual(self.zombie.hp, 14)
+
+    def test_fire_bolt_miss_does_not_roll_or_apply_damage(self):
+        args = dict(kind="spell", id="fire_bolt", actor="Lyra",
+                    targets=["Zombie 1"], hit_total=7, damage=8)
+        with patch("catalog_actions.roll_damage", side_effect=AssertionError("miss rolled damage")):
+            outcome = resolve_catalog_action(self.state, args)
+        self.assertFalse(outcome["targets"][0]["hit"])
+        self.assertEqual(self.zombie.hp, 22)
+
+    def test_fire_bolt_requires_attack_total(self):
+        outcome = resolve_catalog_action(self.state, dict(
+            kind="spell", id="fire_bolt", actor="Lyra", targets=["Zombie 1"]))
+        self.assertEqual(outcome["status"], "pending_attack")
+        self.assertEqual(self.zombie.hp, 22)
+
+    def test_fire_bolt_level_scaling(self):
+        self.party.characters[0].level = 11
+        with patch("catalog_actions.roll_damage", return_value=13) as roller:
+            resolve_catalog_action(self.state, dict(
+                kind="spell", id="fire_bolt", actor="Lyra", targets=["Zombie 1"],
+                hit_total=12))
+        roller.assert_called_once_with("3d10")
+        self.assertEqual(self.zombie.hp, 9)
+
+    def test_fire_bolt_natural_one_misses(self):
+        result = resolve_catalog_action(self.state, dict(
+            kind="spell", id="fire_bolt", actor="Lyra", targets=["Zombie 1"],
+            hit_total=30, natural=1, damage=8))
+        self.assertFalse(result["targets"][0]["hit"])
+        self.assertEqual(self.zombie.hp, 22)
+
     def test_manual_spell_fails_closed(self):
         result = json.loads(execute_tool("catalog_action", {
             "kind":"spell", "id":"shield", "actor":"Lyra",

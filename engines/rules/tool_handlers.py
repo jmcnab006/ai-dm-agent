@@ -32,6 +32,20 @@ from combat_engine import (
 from engines.combat.event_ops import _combat_event
 
 def execute_tool(name: str, args: dict, state: GameState) -> str:
+    if name in {"request_check", "submit_check"}:
+        from engines.rules.resolution import D20Request, request_check, submit_check
+        try:
+            if name == "request_check":
+                return json.dumps(request_check(state, D20Request.model_validate(args)))
+            return json.dumps(submit_check(state, **args))
+        except (ValueError, TypeError, KeyError) as exc:
+            return json.dumps({"error": str(exc)})
+    if name == "submit_dm_adjudication":
+        from engines.rules.adjudication import submit_adjudication
+        try:
+            return json.dumps(submit_adjudication(state, **args))
+        except (ValueError, TypeError, KeyError) as exc:
+            return json.dumps({"error": str(exc)})
     if name == "catalog_action":
         original = state.party.model_copy(deep=True)
         try:

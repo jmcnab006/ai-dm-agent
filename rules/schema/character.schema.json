@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D&D Character (SRD 5.2.1)",
+  "$comment": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "class": {
+      "enum": [
+        "Barbarian",
+        "Bard",
+        "Cleric",
+        "Druid",
+        "Fighter",
+        "Monk",
+        "Paladin",
+        "Ranger",
+        "Rogue",
+        "Sorcerer",
+        "Warlock",
+        "Wizard",
+        null
+      ]
+    },
+    "subclass": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Chosen at level 3."
+    },
+    "multiclass": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "class": {
+            "enum": [
+              "Barbarian",
+              "Bard",
+              "Cleric",
+              "Druid",
+              "Fighter",
+              "Monk",
+              "Paladin",
+              "Ranger",
+              "Rogue",
+              "Sorcerer",
+              "Warlock",
+              "Wizard",
+              null
+            ]
+          },
+          "subclass": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "class",
+          "level"
+        ]
+      },
+      "description": "Only for multiclass characters. 'level' stays the total."
+    },
+    "race": {
+      "enum": [
+        "Dragonborn",
+        "Dwarf",
+        "Elf",
+        "Gnome",
+        "Goliath",
+        "Halfling",
+        "Human",
+        "Orc",
+        "Tiefling",
+        null
+      ],
+      "description": "The SRD 5.2.1 calls this 'species'."
+    },
+    "lineage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Species option, e.g. Wood Elf."
+    },
+    "background": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Acolyte",
+        "Criminal",
+        "Sage",
+        "Soldier"
+      ]
+    },
+    "size": {
+      "enum": [
+        "Small",
+        "Medium",
+        null
+      ]
+    },
+    "sex": {
+      "type": "string"
+    },
+    "alignment": {
+      "enum": [
+        "Lawful Good",
+        "Neutral Good",
+        "Chaotic Good",
+        "Lawful Neutral",
+        "Neutral",
+        "Chaotic Neutral",
+        "Lawful Evil",
+        "Neutral Evil",
+        "Chaotic Evil",
+        null
+      ]
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "xp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_hp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "temp_hp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hit_dice": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "die": {
+            "enum": [
+              "d6",
+              "d8",
+              "d10",
+              "d12"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "spent": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "die",
+          "total",
+          "spent"
+        ]
+      }
+    },
+    "death_saves": {
+      "type": "object",
+      "properties": {
+        "successes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "heroic_inspiration": {
+      "type": "boolean"
+    },
+    "ac": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "speed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "initiative": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "ability_scores": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "strength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "dexterity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "constitution": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "intelligence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "wisdom": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "charisma": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        }
+      ]
+    },
+    "proficiency_bonus": {
+      "enum": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        null
+      ]
+    },
+    "saves": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Saving throw proficiencies."
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "enum": [
+              "Acrobatics",
+              "Animal Handling",
+              "Arcana",
+              "Athletics",
+              "Deception",
+              "History",
+              "Insight",
+              "Intimidation",
+              "Investigation",
+              "Medicine",
+              "Nature",
+              "Perception",
+              "Performance",
+              "Persuasion",
+              "Religion",
+              "Sleight of Hand",
+              "Stealth",
+              "Survival"
+            ]
+          },
+          "proficiency": {
+            "enum": [
+              "proficient",
+              "expertise"
+            ]
+          },
+          "modifier": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "proficiency"
+        ]
+      }
+    },
+    "passive_perception": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "10 + Wisdom (Perception) modifier."
+    },
+    "perception": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Legacy field. Prefer passive_perception."
+    },
+    "armor_training": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "Light",
+          "Medium",
+          "Heavy",
+          "Shield"
+        ]
+      }
+    },
+    "weapon_proficiencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tool_proficiencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "weapon_masteries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Weapons whose mastery property you can use."
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "senses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "feats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feature"
+      },
+      "description": "Class and species features."
+    },
+    "attacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "attack_bonus": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "damage": {
+            "type": "string"
+          },
+          "damage_type": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "mastery": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "Blinded",
+          "Charmed",
+          "Deafened",
+          "Frightened",
+          "Grappled",
+          "Incapacitated",
+          "Invisible",
+          "Paralyzed",
+          "Petrified",
+          "Poisoned",
+          "Prone",
+          "Restrained",
+          "Stunned",
+          "Unconscious"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "exhaustion": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+    },
+    "spellcasting_ability": {
+      "enum": [
+        "intelligence",
+        "wisdom",
+        "charisma",
+        null
+      ]
+    },
+    "spell_save_dc": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "spell_attack_bonus": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "spell_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "used": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "level",
+          "total",
+          "used"
+        ]
+      }
+    },
+    "spells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "prepared": {
+            "type": "boolean"
+          },
+          "concentration": {
+            "type": "boolean"
+          },
+          "ritual": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "level"
+        ]
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "attuned_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 3
+    },
+    "currency": {
+      "type": "object",
+      "properties": {
+        "pp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ep": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cp": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "pp",
+        "gp",
+        "ep",
+        "sp",
+        "cp"
+      ]
+    },
+    "personality": {
+      "type": "string"
+    },
+    "flaw": {
+      "type": "string"
+    },
+    "ideal": {
+      "type": "string"
+    },
+    "bond": {
+      "type": "string"
+    },
+    "appearance": {
+      "type": "string"
+    },
+    "backstory": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "class",
+    "race",
+    "level",
+    "hp",
+    "max_hp",
+    "ac",
+    "speed",
+    "inventory",
+    "currency"
+  ],
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "equipped": {
+          "type": "boolean"
+        },
+        "uses_remaining": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value_gp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "quantity",
+        "equipped"
+      ]
+    },
+    "feature": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "uses_max": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "uses_remaining": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "recharge": {
+          "enum": [
+            "Short Rest",
+            "Long Rest",
+            null
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ]
+    }
+  }
+}

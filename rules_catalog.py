@@ -72,11 +72,9 @@ def resolve_spell_id(spoken: str, root: Path | None = None) -> str | None:
         return None
     matches = set()
     for path in (root or CATALOG).joinpath("spells").glob("*.json"):
-        if _spell_key(path.stem) == key:
-            matches.add(path.stem)
-            continue
         raw = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(raw.get("name"), str) and _spell_key(raw["name"]) == key:
+        names = [path.stem, raw.get("name", ""), *(raw.get("aliases") or [])]
+        if any(isinstance(name, str) and _spell_key(name) == key for name in names):
             matches.add(path.stem)
     return next(iter(matches)) if len(matches) == 1 else None
 
@@ -87,15 +85,21 @@ def find_spell_in_text(text: str, root: Path | None = None) -> dict[str, Any] | 
     'Fire Bolt', 'Firebolt', and 'fire-bolt' match the same JSON entry.
     Distinct mentioned spells remain ambiguous.
     """
-    entries = []
+    matched = set()
     for path in (root or CATALOG).joinpath("spells").glob("*.json"):
-        # Optional spacing/punctuation between the words of a catalog name.
-        entry_name = path.stem.replace("_", " ")
-        name_parts = re.findall(r"[a-z0-9]+", entry_name.casefold())
-        pattern = r"(?<!\w)" + r"[\s_-]*".join(map(re.escape, name_parts)) + r"(?!\w)"
-        if re.search(pattern, text, re.I):
-            entries.append(load_entry("spells", path.stem, root))
-    return entries[0] if len(entries) == 1 else None
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        names = [path.stem.replace("_", " "), raw.get("name", ""), *(raw.get("aliases") or [])]
+        for name in names:
+            if not isinstance(name, str) or not name.strip():
+                continue
+            parts = re.findall(r"[a-z0-9]+", name.casefold())
+            if not parts:
+                continue
+            pattern = r"(?<!\w)" + r"[\s_-]*".join(map(re.escape, parts)) + r"(?!\w)"
+            if re.search(pattern, text, re.I):
+                matched.add(path.stem)
+                break
+    return load_entry("spells", next(iter(matched)), root) if len(matched) == 1 else None
 
 
 def validate_spell(data: dict[str, Any]) -> None:
@@ -104,6 +108,11 @@ def validate_spell(data: dict[str, Any]) -> None:
         raise ValueError("Spell must have a name")
     if not isinstance(data.get("level"), int) or data["level"] not in range(10):
         raise ValueError("Spell level must be 0-9")
+    aliases = data.get("aliases", [])
+    if not isinstance(aliases, list) or any(not isinstance(a, str) or not a.strip() for a in aliases):
+        raise ValueError("Spell aliases must be a list of nonempty strings")
+    if len({_spell_key(a) for a in aliases}) != len(aliases):
+        raise ValueError("Duplicate normalized spell aliases")
     if data.get("resolution") not in {"effects", "manual"}:
         raise ValueError("Spell resolution must be effects or manual")
     mechanics = data.get("mechanics")

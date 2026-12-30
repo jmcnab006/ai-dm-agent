@@ -16,7 +16,7 @@ https://creativecommons.org/licenses/by/4.0/legalcode.
 Source document: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 
 * All JSON in `rules/srd_5_2_1` is editable and extensible.
-* The `spells/` directory contains **executable** primary save-for-damage
+* The `spells/` directory contains **executable** primary save-for-damage and spell-attack
   examples and **manual** entries for spells needing unique adjudication.
 * The `monsters/` directory contains reusable stat-block templates.
 * The `abilities/` directory demonstrates triggerable abilities; homebrew
@@ -165,3 +165,29 @@ triggers remain reserved and are rejected rather than pretending to execute.
 
 Do not claim SRD-complete gameplay from this patch. It is intentionally
 incremental, fail-closed, and backed by validation tests.
+
+## Spell attacks with player-reported rolls
+
+Fire Bolt is now an executable spell-attack example rather than manual-only.
+The following applies 8 fire damage only if the reported 10 meets the target's
+AC (and after any resistance/immunity/monster abilities):
+
+```json
+{"kind":"spell", "id":"firebolt", "actor":"Eryn",
+ "targets":["Drowned Sailor 2"], "hit_total":10, "damage":8}
+```
+
+`hit_total` is a complete attack total, not a d20 face. Include optional
+`natural` to distinguish a natural 1 or 20. A missing `hit_total` yields a
+`pending_attack` result without changing HP. Missing `damage` is rolled by
+Python using the catalog's `set_damage` step and cantrip scaling metadata.
+Do not invoke `damage_monster` after a successful `catalog_action` or the
+damage will be counted twice.
+
+Spell aliases are data-defined in `aliases` and share the canonical catalog
+identity; `resolve_spell_id` and inline detection both accept them. Other
+manual-only spell entries are unchanged.
+
+### Safe SRD spell-effect promotion
+
+The expanded executable set, exact limitations, examples, and recommended next handlers are documented in [spell-effect-expansion.md](spell-effect-expansion.md). The complete list of remaining `manual` spells is maintained in [the coverage report](../reports/spell_effect_coverage.md). A `range: Self` spell is not necessarily self-targeted; for example, cones originate from Self. Only `mechanics.self_only: true` enforces caster-only targeting. `slot_level` must not silently bypass an entry's `executable_base_level_only` restriction.

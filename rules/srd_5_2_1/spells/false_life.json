@@ -26,12 +26,19 @@
   "rolls": [
     "2d4 + 4"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "grant_temp_hp",
+      "dice": "2d4+4"
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "executable_base_level_only": true,
+    "self_only": true
   },
   "tags": [
     "requires_rules_review"
@@ -42,5 +49,6 @@
     "page": 129,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Self-only; grants temporary hit points that do not stack. Higher-level slot scaling requires manual adjudication."
 }

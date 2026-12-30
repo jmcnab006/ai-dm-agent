@@ -66,7 +66,7 @@ def _amount(ctx: EffectContext, effect: Effect) -> int:
         return roll_damage(effect["dice"])
     value = effect.get("amount", 0)
     if isinstance(value, str):
-        if value not in {"damage", "last_damage", "save_dc"}:
+        if value not in {"damage", "last_damage", "save_dc", "healing"}:
             raise ValueError(f"Unsupported context value: {value}")
         value = ctx.values.get(value)
     return _integer(value, "amount", 0)
@@ -87,6 +87,9 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
             import re
             if not isinstance(item["dice"], str) or not re.fullmatch(r"(?:[1-9]\d?)d(?:[2-9]|[1-9]\d{1,2})(?:[+-]\d+)?", item["dice"]):
                 raise ValueError(f"Invalid damage dice: {item['dice']}")
+        if item["op"] == "dm_adjudication":
+            from engines.rules.adjudication import validate_spec
+            validate_spec(item)
         for key in ("effects", "on_success", "on_failure", "on_zero", "on_nonzero"):
             if key in item:
                 validate_effects(item[key], depth + 1)
@@ -598,3 +601,12 @@ def set_speed(ctx: EffectContext, spec: Effect):
 @handler("get_speed")
 def get_speed(ctx: EffectContext, spec: Effect):
     return ctx.emit("get_speed", speed_feet=ctx.target.speed)
+
+
+@handler("dm_adjudication")
+def dm_adjudication(ctx: EffectContext, spec: Effect):
+    """Emit a bounded request. No LLM call or world mutation inside effects."""
+    from engines.rules.adjudication import validate_spec
+    validate_spec(spec)
+    return ctx.emit("dm_adjudication", category=spec["category"],
+                    instruction=spec["instruction"], status="requires_dm_adjudication")

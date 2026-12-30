@@ -8,3 +8,5 @@ Use Markdown for clear, immersive, concise narration, without overformatting dia
 When a player roll or missing critical decision is necessary, request it and STOP rather than continuing the action.
 
 Character `name` is the canonical short ID for combat and tools; `full_name` is the formal display name. Accept either from players, but prefer `name` in tool calls and combat rosters.
+
+When a pending D20 check exists, wait for its reported roll; do not adjudicate it a second time or reveal unseen results.

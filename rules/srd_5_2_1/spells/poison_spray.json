@@ -27,12 +27,29 @@
     "3d12",
     "4d12"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "1d12"
+    },
+    {
+      "op": "apply_damage",
+      "damage_type": "poison"
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "damage_type": "poison",
+    "damage_dice": "1d12",
+    "damage_dice_by_level": {
+      "1": "1d12",
+      "5": "2d12",
+      "11": "3d12",
+      "17": "4d12"
+    }
   },
   "tags": [
     "requires_rules_review"
@@ -43,5 +60,6 @@
     "page": 153,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Immediate damage is executable. Verify targets and spell-slot usage before execution; higher-level slots require manual adjudication."
 }

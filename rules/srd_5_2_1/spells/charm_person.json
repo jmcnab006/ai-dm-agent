@@ -21,8 +21,14 @@
   "description": "One Humanoid you can see within range makes a Wisdom saving throw. It does so with Advantage if you or your allies are fighting it. On a failed save, the target has the Charmed condition until the spell ends or until you or your allies damage it. The Charmed creature is Friendly to you. When the spell ends, the target knows it was Charmed by you.\n\nUsing a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
   "higher_levels": "Using a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 1.",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "dm_adjudication",
+      "category": "social",
+      "instruction": "Adjudicate the Wisdom saving throw and target eligibility before describing any social reaction. Do not silently apply Charmed, invent a saving throw, or ignore post-spell awareness and duration."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "wis",
@@ -37,5 +43,6 @@
     "page": 115,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Narrative-only DM adjudication; mechanical saves, concentration, duration and discovery changes are not automated. "
 }

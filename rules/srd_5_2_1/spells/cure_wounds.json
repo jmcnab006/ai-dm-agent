@@ -24,16 +24,26 @@
     "2d8",
     "2d8"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "restore_hp",
+      "amount": "healing"
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "healing": {
+      "kind": "dice_plus_modifier",
+      "base_dice": 2,
+      "die_size": 8,
+      "per_slot_dice": 2,
+      "max_targets": 1
+    }
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",

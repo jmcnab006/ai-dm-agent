@@ -6,6 +6,7 @@ an independent authoritative game-state copy or separate conversation.
 """
 from __future__ import annotations
 import json
+import re
 from typing import Callable
 from agent.intent_router import IntentRouter
 from agent.prompt_composer import PromptComposer
@@ -54,15 +55,51 @@ class AgentOrchestrator:
         if not messages or messages[-1].get("role") != "user":
             raise ValueError("run_turn requires a most-recent user message")
         user_text = str(messages[-1].get("content") or "")
+        # A player-reported roll answering a persisted check is a local, fully
+        # deterministic continuation. No LLM call or full scene prompt needed.
+        match = re.fullmatch(
+            r"\s*(?:check|roll)\s*=\s*([+-]?\d+)"
+            r"(?:\s+(?:natural|nat)\s*=\s*(\d+))?\s*", user_text, re.I
+        )
+        if match and getattr(self.state.party, "pending_resolution", None) is not None:
+            from engines.rules.resolution import submit_check
+            try:
+                result = submit_check(
+                    self.state, total=int(match.group(1)),
+                    natural=int(match.group(2)) if match.group(2) is not None else None
+                )["result"]
+            except ValueError as exc:
+                # Keep the pending request on invalid input, and avoid a model
+                # call simply to explain a malformed player roll.
+                return f"Invalid reported check: {exc}"
+            label = "success" if result["success"] else "failure"
+            reply = (f"{result['actor']}: {result['kind'].replace('_', ' ')} "
+                     f"{result['total']} vs DC {result['dc']} — {label}. "
+                     "The result is recorded; any resulting discovery or effect "
+                     "still requires adjudication.")
+            messages.append({"role": "assistant", "content": reply})
+            self.state.save_history(messages)
+            return reply
         for round_number in range(self.max_tool_rounds + 1):
             intent = self.router.route(user_text, self.state)
             prompt = self.composer.compose(self.state, intent)
             tool_defs = self.registry.select(intent)
+            # Pending DM rulings cannot be skipped in favor of unsupported
+            # narration. Resolve (or explicitly return "uncertain") first.
+            awaiting_dm = self.state.party.pending_adjudication is not None
+            if awaiting_dm:
+                tool_defs = [item for item in tool_defs
+                             if item["function"]["name"] == "submit_dm_adjudication"]
+                if not tool_defs:
+                    raise RuntimeError("DM adjudication tool unavailable in this turn")
             kwargs = {"model": self.model,
                       "messages": [{"role": "system", "content": prompt}] + messages,
                       "temperature": 0.7}
             if tool_defs:
                 kwargs["tools"] = tool_defs
+                if awaiting_dm:
+                    kwargs["tool_choice"] = {"type": "function", "function":
+                                             {"name": "submit_dm_adjudication"}}
             response = self._client().chat.completions.create(**kwargs)
             answer = response.choices[0].message
             messages.append(answer.model_dump(exclude_none=True) if hasattr(answer, "model_dump") else answer)

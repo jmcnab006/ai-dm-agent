@@ -11,9 +11,32 @@ A stateful, AI-assisted Dungeon Master for playing Dungeons & Dragons in a termi
 The agent now has a **single orchestrator** and **focused engine prompts** rather than one monolithic system message. `main.py` is a Textual UI entry point; `agent/orchestrator.py` owns model requests, contextual prompt selection, model tool-call loops, state refresh and history persistence. `engines/narrative`, `engines/rules`, and `engines/combat` own tool execution and prompting. `catalogs/registry.py` exposes the versioned JSON catalog. Existing `tools.execute_tool` remains a backward-compatible facade.
 
 - The model receives only the active domain prompts and relevant party/scene/combat state (never the entire spell/monster catalog).
-- Player rolls use inline `hit=`, `damage=`, `initiative=` and `save=` declarations; administrative `/debug` and `/newgame` remain available.
+- Player rolls use inline `hit=`, `damage=`, `initiative=`, `save=`, and pending `check=` declarations; administrative `/debug` and `/newgame` remain available.
 - Pending encounters block premature movement. The DM asks for player initiative when combat begins; the combat engine rolls monster initiative.
 - Unknown player capabilities remain narratively possible and never become invented official rules.
+
+### SRD D20 checks (Playing the Game, phases 1–3)
+
+The new shared resolver in `engines/rules/resolution.py` evaluates ability checks, saving throws and attack rolls with a single typed result contract. `request_check` persists one pending player roll inside `data/party.json`; `submit_check` compares the player's stated **total** to the known DC and records the result without automatically revealing secrets or applying combat damage. Ability modifiers, level-based proficiency, skills, saves, optional Expertise, and advantage/disadvantage cancellation are centralized. A natural 1/20 override applies **only** to attack rolls and only when the natural result is explicitly supplied.
+
+Example: when the DM requests a Perception check, enter `check=17` or `check=17 natural=14`. The program resolves that existing request **locally without an AI call**, persists the outcome, and tells you whether the total met the DC. The resulting discovery or narrative consequence still needs a follow-up adjudication; this phase intentionally does not implement exploration discovery-state transitions. The resolver never rolls for players. Do not use `check=` unless a pending check exists.
+
+### Player-declared spell slots, components and healing
+
+Caster modifiers can now be derived from the existing six ability scores (or explicitly chosen `spellcasting_ability`). Spell slots and components remain player-reported: no automatic deduction or spell availability gate. `catalog_action` returns advisory component requirements and supports `slot_level` plus an optional player-declared `healing` total. Cure Wounds, Healing Word, Mass Cure Wounds and Mass Healing Word have shared-roll, slot-scaled healing effects; other complex resource spells remain manual. See [casting resources and remaining work](docs/casting-resources.md).
+
+### Executable spell attack example: Fire Bolt
+
+`Firebolt`, `Fire Bolt`, `fire-bolt`, and `fire_bolt` resolve to the same spell.
+`rules/srd_5_2_1/spells/fire_bolt.json` now supplies damage effects and
+level-scaled cantrip dice. In active combat, `catalog_action` accepts
+`hit_total=10` and `damage=8`, checks the target's AC, and applies fire damage
+exactly once on a hit. A missing reported attack total requests that roll;
+manual spells remain manual. Flammable-object ignition remains a GM decision.
+See [spell schema and aliases](docs/spell-json-schema.md) and
+[spell attack tool examples](docs/rules-catalog.md).
+
+See **[D20 and pending-action design](docs/d20-resolution.md)** for data contracts, engine boundaries, and the planned follow-on work.
 
 See **[Architecture and migration guide](docs/architecture.md)** for the detailed flow, module boundaries, known limitations and extension rules.
 
@@ -429,3 +452,49 @@ boundaries. Reproduce from the official local PDF with
 Spell lookups ignore word separators and punctuation: `Firebolt`, `Fire Bolt`, and `fire-bolt` resolve to the same `fire_bolt` JSON ID. This also applies to `catalog_action` tool IDs. The spell still follows its catalog's executable/manual resolution status; spelling normalization by itself does **not** automate manual effects.
 
 Adventure items can include `container` (e.g., `"container": "Waterproof chest"`). The narrative context marks those items as DM-only until characters open or otherwise see inside that container. Inspecting a chest for traps does not reveal its contents or automatically pass an active check. The game still relies on the model to honor disclosure rules; comprehensive persistent discovery states are a future improvement.
+
+### SRD 5.2.1 spell-effect coverage expansion
+
+Eight additional SRD spells now have executable effect graphs: Acid Splash, Sacred Flame, Poison Spray, Inflict Wounds, Hellish Rebuke, Circle of Death, False Life, and Heal. Damage cantrip scaling is shared across both spell attacks and saving-throw spells. Spells flagged `executable_base_level_only` return manual adjudication when passed a higher `slot_level`, rather than silently under-damaging an upcast spell. Self-only spell effects reject arbitrary targets. The rest of the catalog remains available for reference and narrative rulings.
+
+See [the spell-effect implementation and migration roadmap](docs/spell-effect-expansion.md) and [the full spell automation audit](reports/spell_effect_coverage.md). Rebuild the audit with `python scripts/audit_srd_spell_effects.py`.
+
+### AI-assisted narrative spell effects (`dm_adjudication`)
+
+The effect graph now supports a **bounded, non-mechanical** `dm_adjudication`
+operation for spells that require the DM to reason about scene facts. The
+first curated examples are **Detect Magic**, **Locate Object**, **Charm Person**,
+and **Minor Illusion**. They still do **not** automatically grant discoveries,
+change NPC attitudes, apply spell conditions, resolve saves, or alter game world
+state. The model must make a grounded judgment or report `uncertain`; later
+mechanical changes must use their existing authorized tools.
+
+A supported entry uses `"resolution": "effects"` with exactly one operation:
+
+```json
+{
+  "op": "dm_adjudication",
+  "category": "discovery",
+  "instruction": "Determine which established magic effects are detectable within the spell's limits."
+}
+```
+
+When `catalog_action` is invoked during exploration or combat, the engine
+creates a `pending_dm_adjudication` request containing a unique ID, spell text,
+scene ID, actor, target, and concise adjudication instructions. The existing
+model tool loop can then call `submit_dm_adjudication` with the exact ID,
+`outcome` (`no_effect`, `partial`, `success`, or `uncertain`), and `summary`.
+The request and last result are persisted in `data/party.json`. A duplicate
+pending request or an attempt to resolve after changing rooms is rejected.
+
+The operation is intentionally **single-step and non-mutating**. Chaining it
+with HP/condition effects or using it in nested effect branches is not yet
+supported by the spell executor: doing so would require atomic suspension and
+resume of a partly executed effect graph. The next phases should add a trusted
+discovery-fact store, world-state transitions, concentration/duration lifecycle,
+and a full save-and-resume effect interpreter. The `summary` is bounded and
+validated structurally, but not semantically verified against the adventure:
+the AI must be instructed not to invent facts, and `uncertain` is the safe
+outcome if the adventure lacks enough information.
+
+See `docs/dm-spell-adjudication.md` for the API, test cases, and limitations.

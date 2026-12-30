@@ -80,3 +80,7 @@ python -m unittest discover -s tests -v
 python -m compileall -q .
 git diff --check
 ```
+
+## Phases 1–3: reusable D20 resolution
+
+`engines/rules/resolution.py` now owns typed `D20Request`, `D20Outcome`, and `ResolutionEvent` models, ability/skill rules, modifier calculations, a one-at-a-time persisted pending roll, and direct `check=TOTAL` resumption. The tool facade delegates `request_check` and `submit_check` to this module. Ordinary combat attacks, damage, initiative, and condition processing are **not** rewritten to use it in this phase; they remain under their current handlers until subsequent integration/testing. The result event is a small returned data record, not a durable event-sourcing system. See [D20 resolution](d20-resolution.md) for constraints and next phases.

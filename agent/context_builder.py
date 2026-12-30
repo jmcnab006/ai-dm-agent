@@ -33,6 +33,16 @@ class ContextBuilder:
             "OBSERVABLE ENVIRONMENT:\n" + _json(party.environment.model_dump()),
             "UNREVEALED SCENE ITEMS (DM-ONLY, NEVER REVEAL BEFORE DISCOVERY OR OPENING THE CONTAINER):\n" + _json(concealed_items),
         ]
+        if party.pending_adjudication is not None:
+            sections.append("PENDING DM ADJUDICATION (use submit_dm_adjudication; no automatic state writes):\n"
+                            + _json(party.pending_adjudication.model_dump()))
+        if party.last_adjudication is not None:
+            sections.append("LAST DM ADJUDICATION (already recorded; do not repeat):\n"
+                            + _json(party.last_adjudication.model_dump()))
+        if party.pending_resolution is not None:
+            sections.append("PENDING PLAYER ROLL (resolve before further action):\n" + _json(party.pending_resolution.model_dump(exclude_none=True)))
+        if party.last_resolution is not None:
+            sections.append("LAST D20 RESOLUTION (already applied; do not repeat):\n" + _json(party.last_resolution.model_dump(exclude_none=True)))
         if "narrative" in intent.engines:
             sections.append("STORY OVERVIEW (DM-only):\n" + _json(state.module.overview.model_dump()))
             sections.append("PASSIVE PERCEPTION TOTALS:\n" + _json({c.name: c.passive_perception_score for c in party.characters}))
