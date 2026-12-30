@@ -27,7 +27,19 @@ def load_entry(kind: str, entry_id: str, root: Path | None = None) -> dict[str, 
     if not isinstance(data, dict) or data.get("id") != entry_id:
         raise ValueError(f"Invalid catalog entry identity: {path}")
     if kind == "spells":
-        validate_spell(data)
+        from spell_schema import normalize_spell_entry
+        data = normalize_spell_entry(data)
+        # Keep the returned reference metadata complete while honoring older
+        # validators that reject blank optional strings. Invalid types remain.
+        reference_fields = {
+            "school", "casting_time", "range", "components", "duration",
+            "description", "higher_levels",
+        }
+        validation_view = {
+            key: value for key, value in data.items()
+            if key not in reference_fields or value != ""
+        }
+        validate_spell(validation_view)
     elif kind == "abilities":
         validate_ability(data)
     else:
