@@ -1,0 +1,20 @@
+{
+  "id": "scarab_of_protection",
+  "name": "Scarab of Protection",
+  "category": "wondrous",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wondrous Item, Legendary (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 243,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "This beetle-shaped medallion provides three benefits while it is on your person. Defense. You gain a +1 bonus to Armor Class. Preservation. The scarab has 12 charges. If you fail a saving throw against a Necromancy spell or a harmful effect originating from an Undead, you can take a Reaction to expend 1 charge and turn the failed save into a successful one. The scarab crumbles into powder and is destroyed when its last charge is expended. Spell Resistance. You have Advantage on saving throws against spells.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "legendary",
+  "attunement": "Wondrous Item, Legendary (Requires Attunement)"
+}

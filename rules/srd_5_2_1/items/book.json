@@ -1,0 +1,16 @@
+{
+  "id": "book",
+  "name": "Book",
+  "category": "adventuring_gear",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic.",
+  "mechanical_review": "manual",
+  "value_gp": 25.0
+}

@@ -1,0 +1,20 @@
+{
+  "id": "wings_of_flying",
+  "name": "Wings of Flying",
+  "category": "wondrous",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wondrous Item, Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 253,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While wearing this cloak, you can take a Magic action to turn the cloak into a pair of wings on your back. The wings lasts for 1 hour or until you end the effect early as a Magic action. The wings give you a Fly Speed of 60 feet. If you are aloft when the wings disappear, you fall. When the wings disappear, you can’t use them again for 1d12 hours.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "attunement": "Wondrous Item, Rare (Requires Attunement)"
+}

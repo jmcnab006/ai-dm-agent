@@ -1,0 +1,21 @@
+{
+  "id": "dwarven_thrower",
+  "name": "Dwarven Thrower",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Weapon (Warhammer), Very Rare (Requires Attunement by a Dwarf or a Creature Attuned to a Belt of Dwarvenkind)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 219,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "You gain a +3 bonus to attack rolls and damage rolls made with this magic weapon. It has the Thrown property with a normal range of 20 feet and a long range of 60 feet. When you hit with a ranged attack using this weapon, it deals an extra 1d8 Force damage, or an extra 2d8 Force damage if the target is a Giant. Immediately after hitting or missing, the weapon flies back to your hand.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "very_rare",
+  "attunement": "Weapon (Warhammer), Very Rare (Requires Attunement by a Dwarf or a Creature Attuned to a Belt of Dwarvenkind)",
+  "equip_slot": "weapon"
+}

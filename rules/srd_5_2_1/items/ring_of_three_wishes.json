@@ -1,0 +1,19 @@
+{
+  "id": "ring_of_three_wishes",
+  "name": "Ring of Three Wishes",
+  "category": "ring",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Ring, Legendary",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 239,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While wearing this ring, you can expend 1 of its 3 charges to cast Wish from it. The ring becomes nonmagical when you use the last charge.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "legendary"
+}

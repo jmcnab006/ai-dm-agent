@@ -1,0 +1,19 @@
+{
+  "id": "wand_of_magic_detection",
+  "name": "Wand of Magic Detection",
+  "category": "wand",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wand, Uncommon",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 251,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "This wand has 3 charges. While holding it, you can expend 1 charge to cast Detect Magic from it. The wand regains 1d3 expended charges daily at dawn.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon"
+}

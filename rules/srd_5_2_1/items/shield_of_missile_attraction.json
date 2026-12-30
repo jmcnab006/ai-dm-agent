@@ -1,0 +1,21 @@
+{
+  "id": "shield_of_missile_attraction",
+  "name": "Shield of Missile Attraction",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Armor (Shield), Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 243,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While holding this Shield, you have Resistance to damage from attacks made with Ranged weapons. Curse. This Shield is cursed. Attuning to it curses you until you are targeted by a Remove Curse spell or similar magic. Removing the Shield fails to end the curse on you. Whenever an attack with a Ranged weapon targets a creature within 10 feet of you, the curse causes you to become the target instead.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "attunement": "Armor (Shield), Rare (Requires Attunement)",
+  "equip_slot": "armor"
+}

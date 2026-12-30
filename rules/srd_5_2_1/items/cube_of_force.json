@@ -1,0 +1,20 @@
+{
+  "id": "cube_of_force",
+  "name": "Cube of Force",
+  "category": "wondrous",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wondrous Item, Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 216,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "This cube is about an inch across. Each face has a distinct marking on it. You can press one of those faces, expend the number of charges required for it, and thereby cast the spell associated with it (save DC 17), as shown in the Cube of Force Faces table. The cube starts with 10 charges, and it regains 1d6 expended charges daily at dawn. Cube of Force Faces Spell Charge Cost 1 Mage Armor 1 Shield 3 Tiny Hut 4 Private Sanctum 4 Resilient Sphere 5 Wall of Force",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "attunement": "Wondrous Item, Rare (Requires Attunement)"
+}

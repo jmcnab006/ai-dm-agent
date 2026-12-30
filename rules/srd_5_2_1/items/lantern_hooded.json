@@ -1,0 +1,16 @@
+{
+  "id": "lantern_hooded",
+  "name": "Lantern, Hooded",
+  "category": "adventuring_gear",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again.",
+  "mechanical_review": "manual",
+  "value_gp": 5.0
+}

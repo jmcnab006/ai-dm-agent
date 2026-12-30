@@ -1,0 +1,16 @@
+{
+  "id": "spikes_iron",
+  "name": "Spikes, Iron",
+  "category": "adventuring_gear",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike.",
+  "mechanical_review": "manual",
+  "value_gp": 1.0
+}

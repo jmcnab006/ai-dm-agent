@@ -1,0 +1,20 @@
+{
+  "id": "armor_1_2_or_3",
+  "name": "Armor, +1, +2, or +3",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Armor (Any Light, Medium, or Heavy), Rare (+1), Very",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 210,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "Rare (+2), or Legendary (+3) You have a bonus to Armor Class while wearing this armor. The bonus is determined by its rarity.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "equip_slot": "armor"
+}

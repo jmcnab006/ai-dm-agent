@@ -1,0 +1,20 @@
+{
+  "id": "potion_of_gaseous_form",
+  "name": "Potion of Gaseous Form",
+  "category": "potion",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Potion, Rare",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 235,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "When you drink this potion, you gain the effect of the Gaseous Form spell for 1 hour (no Concentration required) or until you end the effect as a Bonus Action. This potion’s container seems to hold fog that moves and pours like water.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "consumable": true
+}

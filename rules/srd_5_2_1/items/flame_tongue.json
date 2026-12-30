@@ -1,0 +1,21 @@
+{
+  "id": "flame_tongue",
+  "name": "Flame Tongue",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Weapon (Any Melee Weapon), Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 223,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While holding this magic weapon, you can take a Bonus Action and use a command word to cause flames to engulf the damage-dealing part of the weapon. These flames shed Bright Light in a 40foot radius and Dim Light for an additional 40 feet. While the weapon is ablaze, it deals an extra 2d6 Fire damage on a hit. The flames last until you take a Bonus Action to issue the command again or until you drop, stow, or sheathe the weapon.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "attunement": "Weapon (Any Melee Weapon), Rare (Requires Attunement)",
+  "equip_slot": "weapon"
+}

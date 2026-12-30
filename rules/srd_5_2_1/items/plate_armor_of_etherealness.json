@@ -1,0 +1,20 @@
+{
+  "id": "plate_armor_of_etherealness",
+  "name": "Plate Armor of Etherealness",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Armor (Half Plate Armor or Plate Armor), Legendary",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 234,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "(Requires Attunement) While you’re wearing this armor, you can take a Magic action and use a command word to gain the effect of the Etherealness spell. The spell ends immediately if you remove the armor or take a Magic action to repeat the command word. This property of the armor can’t be used again until the next dawn.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "legendary",
+  "equip_slot": "armor"
+}

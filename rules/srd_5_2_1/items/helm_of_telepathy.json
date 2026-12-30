@@ -1,0 +1,20 @@
+{
+  "id": "helm_of_telepathy",
+  "name": "Helm of Telepathy",
+  "category": "wondrous",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wondrous Item, Uncommon (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 226,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While wearing this helm, you have telepathy with a range of 30 feet, and you can cast Detect Thoughts or Suggestion (save DC 13) from the helm. Once either spell is cast from the helm, that spell can’t be cast from it again until the next dawn.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon",
+  "attunement": "Wondrous Item, Uncommon (Requires Attunement)"
+}

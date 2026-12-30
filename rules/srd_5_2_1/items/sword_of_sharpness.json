@@ -1,0 +1,21 @@
+{
+  "id": "sword_of_sharpness",
+  "name": "Sword of Sharpness",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Weapon (Glaive, Greatsword, Longsword, or Scimitar), Very Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 248,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "When you attack an object with this magic weapon and hit, maximize your weapon damage dice against the target. When you attack a creature with this weapon and roll a 20 on the d20 for the attack roll, that target takes an extra 14 Slashing damage and gains 1 Exhaustion level.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "very_rare",
+  "attunement": "Weapon (Glaive, Greatsword, Longsword, or Scimitar), Very Rare (Requires Attunement)",
+  "equip_slot": "weapon"
+}

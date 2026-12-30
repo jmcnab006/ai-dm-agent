@@ -10,5 +10,14 @@
   "manual_effect": "DM adjudicates consumption and any relevant effect.",
   "aliases": [
     "Torches"
-  ]
+  ],
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage.",
+  "mechanical_review": "manual"
 }

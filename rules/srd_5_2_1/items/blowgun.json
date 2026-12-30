@@ -1,0 +1,32 @@
+{
+  "id": "blowgun",
+  "name": "Blowgun",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "mechanical_review": "manual",
+  "weapon_group": "martial",
+  "attack_kind": "ranged",
+  "mastery": "vex",
+  "equip_slot": "weapon",
+  "value_gp": 10.0,
+  "properties": [
+    "ammunition",
+    "loading"
+  ],
+  "fixed_damage": 1,
+  "notes": "Fixed 1 piercing damage; manual resolution.",
+  "weight_lb": 1.0,
+  "description": "SRD weapon properties: Ammunition (Range 25/100; Needle), Loading. Damage: 1 piercing.",
+  "range_ft": {
+    "normal": 25,
+    "long": 100
+  },
+  "ammunition": "needle"
+}

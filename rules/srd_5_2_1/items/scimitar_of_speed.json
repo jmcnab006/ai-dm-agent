@@ -1,0 +1,21 @@
+{
+  "id": "scimitar_of_speed",
+  "name": "Scimitar of Speed",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Weapon (Scimitar), Very Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 243,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "You gain a +2 bonus to attack rolls and damage rolls made with this magic weapon. In addition, you can make one attack with it as a Bonus Action on each of your turns.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "very_rare",
+  "attunement": "Weapon (Scimitar), Very Rare (Requires Attunement)",
+  "equip_slot": "weapon"
+}

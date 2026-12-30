@@ -1,0 +1,20 @@
+{
+  "id": "potions_of_healing",
+  "name": "Potions of Healing",
+  "category": "potion",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Potion, Rarity Varies",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 236,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "You regain Hit Points when you drink this potion. The number of Hit Points depends on the potion’s rarity, as shown in the table below. Whatever its potency, the potion’s red liquid glimmers when agitated. Potion HP Regained Rarity 2d4 + 2 Common Potion of Healing 4d4 + 4 Uncommon Potion of Healing (greater) 8d4 + 8 Rare Potion of Healing (superior) 10d4 + 20 Very Rare Potion of Healing (supreme)",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "varies",
+  "consumable": true
+}

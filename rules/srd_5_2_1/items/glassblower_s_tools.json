@@ -1,0 +1,15 @@
+{
+  "id": "glassblower_s_tools",
+  "name": "Glassblower’s Tools",
+  "category": "tool",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 93,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "mechanical_review": "manual",
+  "value_gp": 30.0
+}

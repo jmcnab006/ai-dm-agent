@@ -1,0 +1,20 @@
+{
+  "id": "ring_of_regeneration",
+  "name": "Ring of Regeneration",
+  "category": "ring",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Ring, Very Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 238,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While wearing this ring, you regain 1d6 Hit Points every 10 minutes if you have at least 1 Hit Point. If you lose a body part, the ring causes the missing part to regrow and return to full functionality after 1d6 + 1 days if you have at least 1 Hit Point the whole time.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "very_rare",
+  "attunement": "Ring, Very Rare (Requires Attunement)"
+}

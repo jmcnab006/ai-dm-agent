@@ -1,0 +1,19 @@
+{
+  "id": "ring_of_resistance",
+  "name": "Ring of Resistance",
+  "category": "ring",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Ring, Rare",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 238,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "You have Resistance to one damage type while wearing this ring. The gemstone in the ring indicates the type, which the GM chooses or determines randomly by rolling on the following table. 1d10 Damage Type Gemstone 1 Acid Pearl 2 Cold Tourmaline 3 Fire Garnet 4 Force Sapphire 5 Lightning Citrine 6 Necrotic Jet 7 Poison Amethyst 8 Psychic Jade 9 Radiant Topaz 10 Thunder Spinel",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare"
+}

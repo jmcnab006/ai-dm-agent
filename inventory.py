@@ -62,6 +62,16 @@ class CatalogItem(BaseModel):
     effects: list[dict[str, Any]] = Field(default_factory=list)
     manual_effect: str | None = None
     notes: str = ''
+    schema_version: int = Field(default=1, ge=1)
+    source: dict[str, Any] = Field(default_factory=dict)
+    description: str = ''
+    magic: bool = False
+    item_type: str | None = None
+    rarity: str | None = None
+    attunement: str | None = None
+    mechanical_review: str = 'curated'
+    fixed_damage: int | None = Field(default=None, ge=0)
+    variants: list[dict[str, Any]] = Field(default_factory=list)
 
 
 def _normalized(text: str) -> str:
@@ -81,8 +91,8 @@ class ItemCatalog:
                 raise ValueError(f'Invalid catalog item ID/path: {path.name}')
             if item.id in self.by_id:
                 raise ValueError(f'Duplicate item ID: {item.id}')
-            if item.category == 'weapon':
-                if not item.damage or not DICE.fullmatch(item.damage.get('dice','')) or not item.damage.get('damage_type'):
+            if item.category == 'weapon' and not item.magic:
+                if (not item.damage and item.fixed_damage is None) or (item.damage and (not DICE.fullmatch(item.damage.get('dice','')) or not item.damage.get('damage_type'))):
                     raise ValueError(f'Invalid weapon damage: {item.name}')
                 if 'ammunition' in item.properties and not item.ammunition:
                     raise ValueError(f'Missing ammunition type: {item.name}')

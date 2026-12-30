@@ -22,5 +22,14 @@
     "normal": 150,
     "long": 600
   },
-  "ammunition": "Arrows"
+  "ammunition": "Arrows",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "SRD weapon properties: Ammunition (Range 150/600; Arrow), Heavy, Two-Handed. Damage: 1d8 piercing.",
+  "mechanical_review": "curated"
 }

@@ -1,0 +1,19 @@
+{
+  "id": "helm_of_comprehending_languages",
+  "name": "Helm of Comprehending Languages",
+  "category": "wondrous",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wondrous Item, Uncommon",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 226,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While wearing this helm, you can cast Comprehend Languages from it.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon"
+}

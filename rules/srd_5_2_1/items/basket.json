@@ -1,0 +1,16 @@
+{
+  "id": "basket",
+  "name": "Basket",
+  "category": "adventuring_gear",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "A Basket holds up to 40 pounds within 2 cubic feet.",
+  "mechanical_review": "manual",
+  "value_gp": 0.4
+}

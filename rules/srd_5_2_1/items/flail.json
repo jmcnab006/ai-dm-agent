@@ -1,0 +1,26 @@
+{
+  "id": "flail",
+  "name": "Flail",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "mechanical_review": "manual",
+  "weapon_group": "martial",
+  "attack_kind": "melee",
+  "mastery": "sap",
+  "equip_slot": "weapon",
+  "damage": {
+    "dice": "1d8",
+    "damage_type": "bludgeoning"
+  },
+  "value_gp": 10.0,
+  "properties": [],
+  "weight_lb": 2.0,
+  "description": "SRD weapon properties: —. Damage: 1d8 bludgeoning."
+}

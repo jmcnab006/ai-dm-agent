@@ -10,5 +10,14 @@
   "manual_effect": "DM adjudicates consumption and any relevant effect.",
   "aliases": [
     "Ration"
-  ]
+  ],
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” in “Rules Glossary” for the risks of not eating.",
+  "mechanical_review": "manual"
 }

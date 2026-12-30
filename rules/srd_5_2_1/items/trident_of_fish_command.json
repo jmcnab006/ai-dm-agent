@@ -1,0 +1,21 @@
+{
+  "id": "trident_of_fish_command",
+  "name": "Trident of Fish Command",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Weapon (Trident), Uncommon (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 250,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "This magic weapon has 3 charges, and it regains 1d3 expended charges daily at dawn. While you carry it, you can expend 1 charge to cast Dominate Beast (save DC 15) from it on a Beast that has a Swim Speed.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon",
+  "attunement": "Weapon (Trident), Uncommon (Requires Attunement)",
+  "equip_slot": "weapon"
+}

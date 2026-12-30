@@ -1,0 +1,20 @@
+{
+  "id": "adamantine_armor",
+  "name": "Adamantine Armor",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Armor (Any Medium or Heavy, Except Hide Armor), Uncommon",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 209,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you’re wearing it, any Critical Hit against you becomes a normal hit.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon",
+  "equip_slot": "armor"
+}

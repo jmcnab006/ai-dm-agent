@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-dm/rules/schema/item.schema.json",
+  "title": "AI Dungeon Master Item Catalog Schema v1",
+  "description": "Reusable, versioned item definitions. Inventory ownership/equipped state is separate. Manually reviewed mechanics must never be executed from prose.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "category", "ruleset"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1, "default": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "ruleset": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object", "additionalProperties": true,
+      "properties": {
+        "document": {"type": "string"}, "page": {"type": "integer", "minimum": 1},
+        "license": {"type": "string"}, "url": {"type": "string"}
+      }
+    },
+    "description": {"type": "string", "default": ""},
+    "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "weight_lb": {"type": ["number", "null"], "minimum": 0},
+    "value_gp": {"type": ["number", "null"], "minimum": 0},
+    "magic": {"type": "boolean", "default": false},
+    "item_type": {"type": ["string", "null"]},
+    "rarity": {"type": ["string", "null"]},
+    "attunement": {"type": ["string", "null"]},
+    "mechanical_review": {"enum": ["curated", "manual", "partial"]},
+    "damage": {
+      "type": ["object", "null"],
+      "properties": {"dice": {"type": "string"}, "damage_type": {"type": "string"}},
+      "required": ["dice", "damage_type"], "additionalProperties": true
+    },
+    "fixed_damage": {"type": ["integer", "null"], "minimum": 0},
+    "properties": {"type": "array", "items": {"type": "string"}},
+    "mastery": {"type": ["string", "null"]},
+    "weapon_group": {"type": ["string", "null"]},
+    "attack_kind": {"type": ["string", "null"]},
+    "reach_ft": {"type": ["integer", "null"], "minimum": 0},
+    "range_ft": {"type": ["object", "null"], "additionalProperties": {"type": "integer", "minimum": 0}},
+    "versatile_damage_dice": {"type": ["string", "null"]},
+    "ammunition": {"type": ["string", "null"]},
+    "armor": {"type": ["object", "null"], "additionalProperties": true},
+    "equip_slot": {"type": ["string", "null"]},
+    "consumable": {"type": "boolean", "default": false},
+    "pack_quantity": {"type": ["integer", "null"], "minimum": 1},
+    "max_uses": {"type": ["integer", "null"], "minimum": 1},
+    "use_action": {"type": ["string", "null"]},
+    "effects": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "manual_effect": {"type": ["string", "null"]},
+    "variants": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "notes": {"type": "string", "default": ""}
+  }
+}

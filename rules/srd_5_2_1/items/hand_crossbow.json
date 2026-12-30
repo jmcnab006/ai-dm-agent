@@ -22,5 +22,14 @@
     "normal": 30,
     "long": 120
   },
-  "ammunition": "Bolts"
+  "ammunition": "Bolts",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "SRD weapon properties: Ammunition (Range 30/120; Bolt), Light, Loading. Damage: 1d6 piercing.",
+  "mechanical_review": "curated"
 }

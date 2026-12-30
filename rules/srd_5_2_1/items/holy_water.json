@@ -7,5 +7,14 @@
   "value_gp": 25,
   "consumable": true,
   "use_action": "manual",
-  "manual_effect": "DM adjudicates consumption and any relevant effect."
+  "manual_effect": "DM adjudicates consumption and any relevant effect.",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead.",
+  "mechanical_review": "manual"
 }

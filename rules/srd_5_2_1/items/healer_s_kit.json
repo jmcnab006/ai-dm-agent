@@ -10,5 +10,14 @@
   "manual_effect": "Stabilize an Unconscious creature at 0 HP; requires eligible target.",
   "aliases": [
     "Healers Kit"
-  ]
+  ],
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "A Healer’s Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check.",
+  "mechanical_review": "manual"
 }

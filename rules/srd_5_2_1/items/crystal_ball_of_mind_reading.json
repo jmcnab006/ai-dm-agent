@@ -1,0 +1,20 @@
+{
+  "id": "crystal_ball_of_mind_reading",
+  "name": "Crystal Ball of Mind Reading",
+  "category": "wondrous",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wondrous Item, Legendary (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 216,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While touching this crystal orb, you can cast Scrying (save DC 17) with it. In addition, you can cast Detect Thoughts (save DC 17) targeting creatures you can see within 30 feet of the spell’s sensor. You don’t need to concentrate on this Detect Thoughts spell to maintain it during its duration, but it ends if the Scrying spell ends.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "legendary",
+  "attunement": "Wondrous Item, Legendary (Requires Attunement)"
+}

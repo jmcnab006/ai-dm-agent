@@ -1,0 +1,21 @@
+{
+  "id": "armor_of_resistance",
+  "name": "Armor of Resistance",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Armor (Any Light, Medium, or Heavy), Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 210,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "You have Resistance to one type of damage while you wear this armor. The GM chooses the type or determines it randomly by rolling on the following table. 1d10 Damage Type 1d10 Damage Type 1 Acid 6 Necrotic 2 Cold 7 Poison 3 Fire 8 Psychic 4 Force 9 Radiant 5 Lightning 10 Thunder Down Legs retract, reducing the apparatus’s Speed and Swim Speed to 0 and making it unable to benefit from bonuses to speed. Forward window shutter closes. Side window shutters close (two per side). The claws retract. Each extended claw makes the following melee attack: +8 to hit, reach 5 ft. Hit: The target has the Grappled condition (escape DC 15). The apparatus walks or swims backward provided its legs are extended. The apparatus turns 90 degrees clockwise provided its legs are extended. The light turns off. The apparatus rises up to 20 feet if it’s in liquid. The rear hatch closes and seals.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "attunement": "Armor (Any Light, Medium, or Heavy), Rare (Requires Attunement)",
+  "equip_slot": "armor"
+}

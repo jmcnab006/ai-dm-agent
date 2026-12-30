@@ -1,0 +1,20 @@
+{
+  "id": "ring_of_warmth",
+  "name": "Ring of Warmth",
+  "category": "ring",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Ring, Uncommon (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 239,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "If you take Cold damage while wearing this ring, the ring reduces the damage you take by 2d8. In addition, while wearing this ring, you and everything you wear and carry are unharmed by temperatures of 0 degrees Fahrenheit or lower.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon",
+  "attunement": "Ring, Uncommon (Requires Attunement)"
+}

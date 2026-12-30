@@ -4,5 +4,14 @@
   "category": "gear",
   "ruleset": "srd_5_2_1",
   "weight_lb": 20,
-  "value_gp": 2
+  "value_gp": 2,
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "A Tent sleeps up to two Small or Medium creatures.",
+  "mechanical_review": "manual"
 }

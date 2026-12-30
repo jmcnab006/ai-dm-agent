@@ -412,3 +412,14 @@ validates coverage before installation. Read
 [docs/srd-5.2.1-catalog-import.md](docs/srd-5.2.1-catalog-import.md) for
 commands, attribution, and manual-review requirements. The importer never
 substitutes guessed mechanics for missing source data.
+
+### Complete SRD 5.2.1 item definitions
+
+The SRD item catalog has a versioned JSON Schema at
+`rules/schema/item.schema.json`. The import includes standard equipment and
+named Magic Items A–Z, with source descriptions, costs/weights when specified,
+rarity and attunement metadata when specified, and preserved existing curated
+mechanics. See [`docs/item-schema-srd-5.2.1.md`](docs/item-schema-srd-5.2.1.md)
+for compatibility, coverage, CC BY 4.0 attribution, and manual-adjudication
+boundaries. Reproduce from the official local PDF with
+`python import_srd_521_items.py ~/Downloads/SRD_CC_v5.2.1.pdf`.

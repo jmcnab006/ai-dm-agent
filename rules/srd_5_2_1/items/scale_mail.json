@@ -11,5 +11,14 @@
   },
   "weight_lb": 45,
   "value_gp": 50,
-  "equip_slot": "armor"
+  "equip_slot": "armor",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 92,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "SRD armor AC: 14 + Dex modifier (max 2); strength: —; stealth: Disadvantage.",
+  "mechanical_review": "curated"
 }

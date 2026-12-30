@@ -1,19 +1,286 @@
 {
-  "current_node": "trial_02_gearroom",
+  "current_node": "trial_04_drowned_watch",
   "resolved_encounter_nodes": [],
   "combat": {
-    "active": false,
-    "encounter_node_id": null,
+    "active": true,
+    "encounter_node_id": "trial_04_drowned_watch",
     "round_num": 1,
     "turn_index": 0,
-    "order": []
+    "order": [
+      {
+        "name": "Lyra",
+        "initiative": 17,
+        "is_player": true,
+        "speed": 30,
+        "hp": 22,
+        "max_hp": 22,
+        "ac": 15,
+        "attack_bonus": null,
+        "damage_dice": null,
+        "saving_throws": {},
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "abilities": [],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {
+          "movement_remaining": 30
+        },
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Drowned Sailor 1",
+        "initiative": 16,
+        "is_player": false,
+        "speed": 20,
+        "hp": 0,
+        "max_hp": 15,
+        "ac": 8,
+        "attack_bonus": 3,
+        "damage_dice": "1d8+1",
+        "saving_throws": {
+          "str": 1,
+          "dex": -2,
+          "con": 3,
+          "int": -4,
+          "wis": 0,
+          "cha": -3
+        },
+        "damage_resistances": [],
+        "damage_immunities": [
+          "poison"
+        ],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [
+          "exhaustion",
+          "poisoned"
+        ],
+        "abilities": [
+          {
+            "id": "undead_fortitude",
+            "name": "Undead Fortitude",
+            "type": "passive",
+            "description": "",
+            "mechanics": {
+              "trigger": "on_zero_hp",
+              "effects": [
+                {
+                  "op": "saving_throw",
+                  "ability": "con",
+                  "dc": {
+                    "base": 5,
+                    "add": "last_damage"
+                  },
+                  "on_success": [
+                    {
+                      "op": "set_hp",
+                      "amount": 1
+                    }
+                  ],
+                  "on_failure": []
+                }
+              ],
+              "once_per_encounter": false,
+              "unless_damage_types": [
+                "radiant"
+              ],
+              "unless_critical": true
+            }
+          }
+        ],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {
+          "triggered_once": []
+        },
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Mara",
+        "initiative": 12,
+        "is_player": true,
+        "speed": 30,
+        "hp": 23,
+        "max_hp": 31,
+        "ac": 17,
+        "attack_bonus": null,
+        "damage_dice": null,
+        "saving_throws": {},
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "abilities": [],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {},
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Eryn",
+        "initiative": 12,
+        "is_player": true,
+        "speed": 30,
+        "hp": 19,
+        "max_hp": 19,
+        "ac": 12,
+        "attack_bonus": null,
+        "damage_dice": null,
+        "saving_throws": {},
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "abilities": [],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {},
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      },
+      {
+        "name": "Drowned Sailor 2",
+        "initiative": 10,
+        "is_player": false,
+        "speed": 20,
+        "hp": 0,
+        "max_hp": 15,
+        "ac": 8,
+        "attack_bonus": 3,
+        "damage_dice": "1d8+1",
+        "saving_throws": {
+          "str": 1,
+          "dex": -2,
+          "con": 3,
+          "int": -4,
+          "wis": 0,
+          "cha": -3
+        },
+        "damage_resistances": [],
+        "damage_immunities": [
+          "poison"
+        ],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [
+          "exhaustion",
+          "poisoned"
+        ],
+        "abilities": [
+          {
+            "id": "undead_fortitude",
+            "name": "Undead Fortitude",
+            "type": "passive",
+            "description": "",
+            "mechanics": {
+              "trigger": "on_zero_hp",
+              "effects": [
+                {
+                  "op": "saving_throw",
+                  "ability": "con",
+                  "dc": {
+                    "base": 5,
+                    "add": "last_damage"
+                  },
+                  "on_success": [
+                    {
+                      "op": "set_hp",
+                      "amount": 1
+                    }
+                  ],
+                  "on_failure": []
+                }
+              ],
+              "once_per_encounter": false,
+              "unless_damage_types": [
+                "radiant"
+              ],
+              "unless_critical": true
+            }
+          }
+        ],
+        "ability_ready": {},
+        "ability_uses_remaining": {},
+        "regeneration_suppressed": false,
+        "effect_state": {
+          "triggered_once": []
+        },
+        "conditions": [],
+        "timed_conditions": {},
+        "concentration": null,
+        "pending_concentration_dc": null,
+        "action_used": false,
+        "bonus_action_used": false,
+        "reaction_used": false,
+        "multiattack_queue": [],
+        "attacks_remaining": 0,
+        "death_successes": 0,
+        "death_failures": 0,
+        "stable": false,
+        "dead": false
+      }
+    ]
   },
   "environment": {
-    "lighting": "Normal light",
-    "visibility": "Clear",
-    "terrain": "Normal",
+    "lighting": "Dim light",
+    "visibility": "Mist over ankle-deep water",
+    "terrain": "Shallow flooded floor",
     "weather": "None",
-    "hazards": [],
+    "hazards": [
+      "Slippery stones"
+    ],
     "notes": ""
   },
   "characters": [
@@ -58,6 +325,15 @@
           "description": ""
         },
         {
+          "name": "Studded Leather",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
           "name": "Torch",
           "quantity": 4,
           "equipped": false,
@@ -67,7 +343,16 @@
           "description": ""
         },
         {
-          "name": "Sea-Glass Key",
+          "name": "Crowbar",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Sentry Cloak",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,
@@ -119,7 +404,16 @@
         {
           "name": "Shield",
           "quantity": 1,
-          "equipped": false,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Chainmail",
+          "quantity": 1,
+          "equipped": true,
           "uses_remaining": null,
           "id": null,
           "value_gp": null,
@@ -145,6 +439,15 @@
         },
         {
           "name": "Rope",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Sentry Cloak",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,
@@ -213,6 +516,15 @@
         },
         {
           "name": "Hooded Lantern",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Sentry Cloak",
           "quantity": 1,
           "equipped": false,
           "uses_remaining": null,

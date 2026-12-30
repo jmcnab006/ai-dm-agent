@@ -1,0 +1,21 @@
+{
+  "id": "weapon_of_warning",
+  "name": "Weapon of Warning",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Weapon (Any Simple or Martial), Uncommon (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 253,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "As long as this weapon is within your reach and you are attuned to it, you and allies within 30 feet of you gain the following benefits. Alarm. The weapon magically awakens each subject who is sleeping naturally when combat begins. This benefit doesn’t wake a subject from magically induced sleep. Supernatural Readiness. Each subject has Advantage on its Initiative rolls.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon",
+  "attunement": "Weapon (Any Simple or Martial), Uncommon (Requires Attunement)",
+  "equip_slot": "weapon"
+}

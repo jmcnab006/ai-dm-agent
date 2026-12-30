@@ -15,5 +15,14 @@
   "attack_kind": "melee",
   "weight_lb": 2,
   "value_gp": 0.1,
-  "equip_slot": "weapon"
+  "equip_slot": "weapon",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "SRD weapon properties: Light. Damage: 1d4 bludgeoning.",
+  "mechanical_review": "curated"
 }

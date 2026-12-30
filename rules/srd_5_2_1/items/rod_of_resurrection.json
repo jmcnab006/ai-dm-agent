@@ -1,0 +1,20 @@
+{
+  "id": "rod_of_resurrection",
+  "name": "Rod of Resurrection",
+  "category": "rod",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Rod, Legendary (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 242,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "The rod has 5 charges. While you hold it, you can cast one of the following spells from it: Heal (expends 1 charge) or Resurrection (expends 5 charges). The rod regains 1 expended charge daily at dawn. If you expend the last charge, roll 1d20. On a 1, the rod disappears in a harmless burst of radiance.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "legendary",
+  "attunement": "Rod, Legendary (Requires Attunement)"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "pistol",
+  "name": "Pistol",
+  "category": "weapon",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "mechanical_review": "manual",
+  "weapon_group": "martial",
+  "attack_kind": "ranged",
+  "mastery": "vex",
+  "equip_slot": "weapon",
+  "damage": {
+    "dice": "1d10",
+    "damage_type": "piercing"
+  },
+  "value_gp": 250.0,
+  "properties": [
+    "ammunition",
+    "loading"
+  ],
+  "weight_lb": 3.0,
+  "description": "SRD weapon properties: Ammunition (Range 30/90; Bullet), Loading. Damage: 1d10 piercing.",
+  "range_ft": {
+    "normal": 30,
+    "long": 90
+  },
+  "ammunition": "bullet"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ring_of_swimming",
+  "name": "Ring of Swimming",
+  "category": "ring",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Ring, Uncommon",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 239,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "You have a Swim Speed of 40 feet while wearing this ring.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "uncommon"
+}

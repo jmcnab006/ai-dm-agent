@@ -16,5 +16,14 @@
   "weight_lb": 4,
   "value_gp": 10,
   "equip_slot": "weapon",
-  "versatile_damage_dice": "1d10"
+  "versatile_damage_dice": "1d10",
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "SRD weapon properties: Versatile (1d10). Damage: 1d8 slashing.",
+  "mechanical_review": "curated"
 }

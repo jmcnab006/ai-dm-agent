@@ -20,5 +20,14 @@
   "range_ft": {
     "normal": 20,
     "long": 60
-  }
+  },
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 91,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "SRD weapon properties: Light, Thrown (Range 20/60). Damage: 1d4 bludgeoning.",
+  "mechanical_review": "curated"
 }

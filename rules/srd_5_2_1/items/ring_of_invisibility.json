@@ -1,0 +1,20 @@
+{
+  "id": "ring_of_invisibility",
+  "name": "Ring of Invisibility",
+  "category": "ring",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Ring, Legendary (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 238,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "While wearing this ring, you can take a Magic action to give yourself the Invisible condition. You remain Invisible until the ring is removed or until you take a Bonus Action to become visible again.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "legendary",
+  "attunement": "Ring, Legendary (Requires Attunement)"
+}

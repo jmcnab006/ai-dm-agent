@@ -1,0 +1,20 @@
+{
+  "id": "wand_of_binding",
+  "name": "Wand of Binding",
+  "category": "wand",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wand, Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 250,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "This wand has 7 charges. Spells. While holding the wand, you can cast one of the spells (save DC 17) on the following table from it. The table indicates how many charges you must expend to cast the spell. Spell Charge Cost 5 Hold Monster 2 Hold Person Regaining Charges. The wand regains 1d6 + 1 expended charges daily at dawn. If you expend the wand’s last charge, roll 1d20. On a 1, the wand crumbles into ashes and is destroyed.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "attunement": "Wand, Rare (Requires Attunement)"
+}

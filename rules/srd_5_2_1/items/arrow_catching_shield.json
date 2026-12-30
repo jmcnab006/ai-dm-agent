@@ -1,0 +1,21 @@
+{
+  "id": "arrow_catching_shield",
+  "name": "Arrow-Catching Shield",
+  "category": "armor",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Armor (Shield), Rare (Requires Attunement)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 211,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "You gain a +2 bonus to Armor Class against ranged attack rolls while you wield this Shield. This bonus is in addition to the Shield’s normal bonus to AC. Whenever an attacker makes a ranged attack roll against a target within 5 feet of you, you can take a Reaction to become the target of the attack instead.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "rare",
+  "attunement": "Armor (Shield), Rare (Requires Attunement)",
+  "equip_slot": "armor"
+}

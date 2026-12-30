@@ -1,0 +1,19 @@
+{
+  "id": "wand_of_the_war_mage_1_2_or_3",
+  "name": "Wand of the War Mage, +1, +2, or +3",
+  "category": "wand",
+  "ruleset": "srd_5_2_1",
+  "schema_version": 1,
+  "magic": true,
+  "item_type": "Wand, Uncommon (+1), Rare (+2), or Very Rare (+3)",
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 251,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "(Requires Attunement by a Spellcaster) While holding this wand, you gain a bonus to spell attack rolls determined by the wand’s rarity. In addition, you ignore Half Cover when making a spell attack roll.",
+  "mechanical_review": "manual",
+  "notes": "Reference-only magic item; resolve complex effects through rules adjudication.",
+  "rarity": "varies"
+}

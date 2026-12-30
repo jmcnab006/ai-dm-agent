@@ -4,5 +4,14 @@
   "category": "gear",
   "ruleset": "srd_5_2_1",
   "weight_lb": 5,
-  "value_gp": 2
+  "value_gp": 2,
+  "schema_version": 1,
+  "source": {
+    "document": "SRD 5.2.1",
+    "page": 95,
+    "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+    "license": "CC-BY-4.0"
+  },
+  "description": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag.",
+  "mechanical_review": "manual"
 }
