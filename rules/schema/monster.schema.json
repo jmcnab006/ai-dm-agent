@@ -1,0 +1,1408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-dm-agent.local/schema/monster.schema.json",
+  "title": "AI DM Canonical Monster Entry v1",
+  "description": "JSON-native monster definition. Defaults are inserted by normalize_monster_entry at load time, not by JSON Schema itself. Source format is irrelevant; outer entry and monster stat block match the existing catalog.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "monster"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "default": ""
+    },
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "ruleset": {
+      "type": "string",
+      "default": "srd_5_2_1"
+    },
+    "source": {
+      "type": "string",
+      "default": ""
+    },
+    "license": {
+      "type": "string",
+      "default": ""
+    },
+    "provenance": {
+      "type": "object",
+      "default": {},
+      "description": "Optional structured provenance; legacy root source string remains supported",
+      "properties": {
+        "ruleset": {
+          "type": "string",
+          "default": ""
+        },
+        "edition": {
+          "type": "string",
+          "default": ""
+        },
+        "book": {
+          "type": "string",
+          "default": ""
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": null
+        },
+        "url": {
+          "type": "string",
+          "default": ""
+        },
+        "citation": {
+          "type": "string",
+          "default": ""
+        },
+        "license": {
+          "type": "string",
+          "default": ""
+        },
+        "origin": {
+          "type": "string",
+          "default": "catalog"
+        }
+      }
+    },
+    "monster": {
+      "type": "object",
+      "default": {},
+      "description": "Full static monster definition; encounter state is stored separately",
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": ""
+        },
+        "size": {
+          "type": "string",
+          "default": "Medium"
+        },
+        "creature_type": {
+          "type": "string",
+          "default": "unknown"
+        },
+        "subtype": {
+          "type": "string",
+          "default": ""
+        },
+        "alignment": {
+          "type": "string",
+          "default": "Unaligned"
+        },
+        "ac": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0
+        },
+        "armor_description": {
+          "type": "string",
+          "default": ""
+        },
+        "hp": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1
+        },
+        "hit_dice": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "ability_scores": {
+          "type": "object",
+          "default": {},
+          "description": "Six scores default to 10; explicit scores preserved",
+          "properties": {
+            "str": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1
+            },
+            "dex": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1
+            },
+            "con": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1
+            },
+            "int": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1
+            },
+            "wis": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1
+            },
+            "cha": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1
+            }
+          }
+        },
+        "saving_throws": {
+          "type": "object",
+          "default": {},
+          "description": "Explicit total save bonuses only; omitted bonuses derive from ability scores",
+          "properties": {},
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "skills": {
+          "type": "object",
+          "default": {},
+          "description": "Skill total bonuses",
+          "properties": {},
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "initiative_bonus": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": null
+        },
+        "speed": {
+          "type": "object",
+          "default": {},
+          "description": "Speeds in feet; additional modes permitted",
+          "properties": {
+            "walk": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 0
+            }
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "speed_description": {
+          "type": "string",
+          "default": ""
+        },
+        "senses": {
+          "type": "object",
+          "default": {},
+          "description": "Named senses",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object",
+            "default": {},
+            "description": "One named sense",
+            "properties": {
+              "range_ft": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "default": null
+              },
+              "notes": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          }
+        },
+        "passive_perception": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": null
+        },
+        "languages": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "cr": {
+          "type": "string",
+          "default": "0"
+        },
+        "xp": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": null
+        },
+        "proficiency_bonus": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": null
+        },
+        "damage_resistances": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "damage_immunities": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "damage_vulnerabilities": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "condition_immunities": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "abilities": {
+          "type": "array",
+          "default": [],
+          "description": "Legacy ability refs and executable effect descriptors",
+          "items": {
+            "type": "object"
+          }
+        },
+        "notable_traits": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Narrative trait or machine-resolvable ability; preserve exact rules prose",
+            "properties": {
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "catalog_ref": {
+                "type": "string",
+                "default": ""
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "description": "Declarative effect descriptors, never executable source",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              }
+            }
+          }
+        },
+        "attacks": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Structured attack for the combat engine",
+            "properties": {
+              "id": {
+                "type": "string",
+                "default": ""
+              },
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "kind": {
+                "type": "string",
+                "default": "melee"
+              },
+              "attack_bonus": {
+                "type": "integer",
+                "default": 0
+              },
+              "reach_ft": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "default": null
+              },
+              "range_ft": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "default": null
+              },
+              "long_range_ft": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "default": null
+              },
+              "damage": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "default": {},
+                  "properties": {
+                    "dice": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "damage_type": {
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object"
+                }
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Action, bonus action, reaction or legendary action; prose preserved",
+            "properties": {
+              "id": {
+                "type": "string",
+                "default": ""
+              },
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "attack": {
+                "type": "string",
+                "default": ""
+              },
+              "attacks": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "default": {},
+                  "description": "Structured attack for the combat engine",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "name": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "kind": {
+                      "type": "string",
+                      "default": "melee"
+                    },
+                    "attack_bonus": {
+                      "type": "integer",
+                      "default": 0
+                    },
+                    "reach_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "long_range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "damage": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object",
+                        "default": {},
+                        "properties": {
+                          "dice": {
+                            "type": "string",
+                            "default": ""
+                          },
+                          "damage_type": {
+                            "type": "string",
+                            "default": ""
+                          }
+                        }
+                      }
+                    },
+                    "effects": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "description": {
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "cost": {
+                "type": "integer",
+                "default": 1
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "bonus_actions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Action, bonus action, reaction or legendary action; prose preserved",
+            "properties": {
+              "id": {
+                "type": "string",
+                "default": ""
+              },
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "attack": {
+                "type": "string",
+                "default": ""
+              },
+              "attacks": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "default": {},
+                  "description": "Structured attack for the combat engine",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "name": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "kind": {
+                      "type": "string",
+                      "default": "melee"
+                    },
+                    "attack_bonus": {
+                      "type": "integer",
+                      "default": 0
+                    },
+                    "reach_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "long_range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "damage": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object",
+                        "default": {},
+                        "properties": {
+                          "dice": {
+                            "type": "string",
+                            "default": ""
+                          },
+                          "damage_type": {
+                            "type": "string",
+                            "default": ""
+                          }
+                        }
+                      }
+                    },
+                    "effects": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "description": {
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "cost": {
+                "type": "integer",
+                "default": 1
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "reactions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Action, bonus action, reaction or legendary action; prose preserved",
+            "properties": {
+              "id": {
+                "type": "string",
+                "default": ""
+              },
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "attack": {
+                "type": "string",
+                "default": ""
+              },
+              "attacks": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "default": {},
+                  "description": "Structured attack for the combat engine",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "name": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "kind": {
+                      "type": "string",
+                      "default": "melee"
+                    },
+                    "attack_bonus": {
+                      "type": "integer",
+                      "default": 0
+                    },
+                    "reach_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "long_range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "damage": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object",
+                        "default": {},
+                        "properties": {
+                          "dice": {
+                            "type": "string",
+                            "default": ""
+                          },
+                          "damage_type": {
+                            "type": "string",
+                            "default": ""
+                          }
+                        }
+                      }
+                    },
+                    "effects": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "description": {
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "cost": {
+                "type": "integer",
+                "default": 1
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "legendary_actions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Action, bonus action, reaction or legendary action; prose preserved",
+            "properties": {
+              "id": {
+                "type": "string",
+                "default": ""
+              },
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "attack": {
+                "type": "string",
+                "default": ""
+              },
+              "attacks": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "default": {},
+                  "description": "Structured attack for the combat engine",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "name": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "kind": {
+                      "type": "string",
+                      "default": "melee"
+                    },
+                    "attack_bonus": {
+                      "type": "integer",
+                      "default": 0
+                    },
+                    "reach_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "long_range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "damage": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object",
+                        "default": {},
+                        "properties": {
+                          "dice": {
+                            "type": "string",
+                            "default": ""
+                          },
+                          "damage_type": {
+                            "type": "string",
+                            "default": ""
+                          }
+                        }
+                      }
+                    },
+                    "effects": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "description": {
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "cost": {
+                "type": "integer",
+                "default": 1
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "legendary_action_count": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0
+        },
+        "legendary_action_description": {
+          "type": "string",
+          "default": ""
+        },
+        "lair_actions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Action, bonus action, reaction or legendary action; prose preserved",
+            "properties": {
+              "id": {
+                "type": "string",
+                "default": ""
+              },
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "attack": {
+                "type": "string",
+                "default": ""
+              },
+              "attacks": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "default": {},
+                  "description": "Structured attack for the combat engine",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "name": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "kind": {
+                      "type": "string",
+                      "default": "melee"
+                    },
+                    "attack_bonus": {
+                      "type": "integer",
+                      "default": 0
+                    },
+                    "reach_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "long_range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "damage": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object",
+                        "default": {},
+                        "properties": {
+                          "dice": {
+                            "type": "string",
+                            "default": ""
+                          },
+                          "damage_type": {
+                            "type": "string",
+                            "default": ""
+                          }
+                        }
+                      }
+                    },
+                    "effects": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "description": {
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "cost": {
+                "type": "integer",
+                "default": 1
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "regional_effects": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Narrative trait or machine-resolvable ability; preserve exact rules prose",
+            "properties": {
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "catalog_ref": {
+                "type": "string",
+                "default": ""
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "description": "Declarative effect descriptors, never executable source",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              }
+            }
+          }
+        },
+        "mythic_actions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "default": {},
+            "description": "Action, bonus action, reaction or legendary action; prose preserved",
+            "properties": {
+              "id": {
+                "type": "string",
+                "default": ""
+              },
+              "name": {
+                "type": "string",
+                "default": ""
+              },
+              "text": {
+                "type": "string",
+                "default": ""
+              },
+              "description": {
+                "type": "string",
+                "default": ""
+              },
+              "attack": {
+                "type": "string",
+                "default": ""
+              },
+              "attacks": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "default": {},
+                  "description": "Structured attack for the combat engine",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "name": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "kind": {
+                      "type": "string",
+                      "default": "melee"
+                    },
+                    "attack_bonus": {
+                      "type": "integer",
+                      "default": 0
+                    },
+                    "reach_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "long_range_ft": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "default": null
+                    },
+                    "damage": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object",
+                        "default": {},
+                        "properties": {
+                          "dice": {
+                            "type": "string",
+                            "default": ""
+                          },
+                          "damage_type": {
+                            "type": "string",
+                            "default": ""
+                          }
+                        }
+                      }
+                    },
+                    "effects": {
+                      "type": "array",
+                      "default": [],
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "description": {
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "cost": {
+                "type": "integer",
+                "default": 1
+              },
+              "recharge": {
+                "type": "string",
+                "default": ""
+              },
+              "uses": {
+                "type": "string",
+                "default": ""
+              },
+              "resolution": {
+                "type": "string",
+                "default": "manual"
+              },
+              "effects": {
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "spellcasting": {
+          "type": "object",
+          "default": {},
+          "properties": {
+            "ability": {
+              "type": "string",
+              "default": ""
+            },
+            "save_dc": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": null
+            },
+            "attack_bonus": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": null
+            },
+            "caster_level": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": null
+            },
+            "slots": {
+              "type": "object",
+              "default": {},
+              "description": "Spell slot levels as string keys",
+              "properties": {},
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "spell_names": {
+              "type": "array",
+              "default": [],
+              "items": {
+                "type": "string"
+              }
+            },
+            "at_will": {
+              "type": "array",
+              "default": [],
+              "items": {
+                "type": "string"
+              }
+            },
+            "per_day": {
+              "type": "object",
+              "default": {},
+              "description": "Spells grouped by use limit",
+              "properties": {},
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "text": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        "spells": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "spell_slots": {
+          "type": "object",
+          "default": {},
+          "properties": {},
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "description": {
+          "type": "string",
+          "default": ""
+        },
+        "habitats": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "environment": {
+          "type": "string",
+          "default": ""
+        },
+        "ecology": {
+          "type": "string",
+          "default": ""
+        },
+        "treasure": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        },
+        "rolls": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
