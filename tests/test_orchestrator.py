@@ -57,7 +57,7 @@ class OrchestrationTests(unittest.TestCase):
         # Narrative can award or transfer items even without an inventory
         # keyword in the player's prompt; only the two shared item tools are
         # exposed, not the entire rules/combat catalog.
-        self.assertEqual(names, NARRATIVE_TOOLS | {"modify_inventory", "item_action", "conjuration_action", "reaction_policy", "modify_character", "take_rest"})
+        self.assertEqual(names, NARRATIVE_TOOLS | {"resolve_action", "modify_inventory", "item_action", "conjuration_action", "reaction_policy", "modify_character", "take_rest"})
 
     def test_unopened_container_contents_are_dm_only(self):
         from state_manager import AdventureItemPlacement
@@ -165,6 +165,37 @@ class OrchestrationTests(unittest.TestCase):
         self.assertEqual(messages[2]['tool_call_id'], 'call1')
         self.assertEqual(self.state.party.current_node, 'beach')
         self.assertEqual(len(recorded), 1)
+
+    def test_player_choice_stops_tool_batch_and_preserves_history(self):
+        args = {'kind': 'spell', 'id': 'guidance', 'actor': 'Lyra', 'targets': ['Lyra']}
+        calls = [SimpleNamespace(id='choice', function=SimpleNamespace(
+            name='catalog_action', arguments=json.dumps(args))),
+            SimpleNamespace(id='move', function=SimpleNamespace(
+                name='move_to_node', arguments='{"next_node_id":"rest"}'))]
+        client = Mock()
+        client.chat.completions.create.return_value = SimpleNamespace(choices=[SimpleNamespace(
+            message=SimpleNamespace(role='assistant', content=None, tool_calls=calls))])
+        agent = AgentOrchestrator(self.state, client=client)
+        messages = [{'role': 'user', 'content': 'Lyra casts Guidance on herself'}]
+        reply = agent.run_turn(messages)
+        self.assertIn('Which skill', reply)
+        self.assertEqual(self.state.party.current_node, 'beach')
+        self.assertEqual(json.loads(messages[2]['content'])['status'], 'requires_input')
+        self.assertEqual(messages[3]['tool_call_id'], 'move')
+        client.chat.completions.create.assert_called_once()
+        # The next turn retains the spell context even for a one-word answer.
+        messages.append({'role': 'user', 'content': 'Arcana'})
+        resume = SimpleNamespace(id='resume', function=SimpleNamespace(name='resolve_action',
+            arguments=json.dumps({'action': 'catalog_action', 'inputs': {**args, 'effect_choice': 'Arcana'}})))
+        client.chat.completions.create.side_effect = [
+            SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(
+                role='assistant', content=None, tool_calls=[resume]))]),
+            SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(
+                role='assistant', content='Guidance is active.', tool_calls=None))])]
+        self.assertEqual(agent.run_turn(messages), 'Guidance is active.')
+        names = {t['function']['name'] for t in client.chat.completions.create.call_args.kwargs['tools']}
+        self.assertIn('catalog_action', names)
+        self.assertEqual(json.loads(messages[-2]['content'])['status'], 'resolved')
 
     def test_room_transition_refreshes_the_next_prompt(self):
         first = SimpleNamespace(id='call1', function=SimpleNamespace(

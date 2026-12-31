@@ -7,7 +7,7 @@ import re
 
 REST_DECLARATION = re.compile(
     r"\s*(?:/rest\s+|"
-    r"(?:(?:the\s+)?party|we)\s+(?:takes?|begins?|completes?)\s+(?:a\s+)?|"
+    r"(?:(?:the\s+)?party|we)\s+(?:takes?|completes?)\s+(?:a\s+)?|"
     r"take\s+(?:a\s+)?)"
     r"(?P<kind>short|long)(?:\s+rest)?[.!]?\s*", re.I
 )
@@ -17,9 +17,9 @@ def run_rest_command(state, text: str) -> str | None:
     match = REST_DECLARATION.fullmatch(text)
     if not match:
         return None
-    from engines.rules.character_resources import take_rest
+    from engines.rules.action_engine import resolve_action
     try:
-        result = take_rest(state, kind=match.group('kind').lower())
+        result = resolve_action(state, 'take_rest', {'kind': match.group('kind').lower()})
     except ValueError as exc:
         return f"Rest not completed: {exc}"
     hours = result['elapsed']['advanced_seconds'] // 3600

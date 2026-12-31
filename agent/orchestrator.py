@@ -112,8 +112,24 @@ class AgentOrchestrator:
             messages.append({'role': 'assistant', 'content': reply})
             self.state.save_history(messages)
             return reply
+        # A short answer such as "Arcana" still needs the original action's
+        # rules context. History already persists the unresolved request.
+        routing_text = user_text
+        for previous in reversed(messages[:-1]):
+            if not isinstance(previous, dict):
+                continue
+            if previous.get("role") == "user":
+                break
+            if previous.get("role") == "tool":
+                try:
+                    pending = json.loads(previous.get("content", ""))
+                except (TypeError, ValueError):
+                    continue
+                if isinstance(pending, dict) and pending.get("status") == "requires_input":
+                    routing_text += " cast spell ability " + str(pending.get("inputs", {}).get("id", ""))
+                    break
         for round_number in range(self.max_tool_rounds + 1):
-            intent = self.router.route(user_text, self.state)
+            intent = self.router.route(routing_text, self.state)
             prompt = self.composer.compose(self.state, intent)
             tool_defs = self.registry.select(intent)
             # Pending DM rulings cannot be skipped in favor of unsupported
@@ -150,12 +166,15 @@ class AgentOrchestrator:
                                      "content": json.dumps({"error": "Tool-call budget exceeded"})})
                 self.state.save_history(messages)
                 raise RuntimeError("DM exceeded the tool-call round budget")
+            required_reply = None
             for call in calls:
                 call_id = call.id if hasattr(call, "id") else call["id"]
                 fn = call.function if hasattr(call, "function") else call["function"]
                 name = fn.name if hasattr(fn, "name") else fn["name"]
                 raw = fn.arguments if hasattr(fn, "arguments") else fn["arguments"]
                 try:
+                    if required_reply is not None:
+                        raise ValueError("Deferred: waiting for player action input")
                     args = json.loads(raw)
                     if not isinstance(args, dict):
                         raise ValueError("Tool arguments must be a JSON object")
@@ -163,8 +182,24 @@ class AgentOrchestrator:
                 except (ValueError, TypeError, KeyError) as exc:
                     args = {}
                     result = json.dumps({"error": str(exc)})
+                try:
+                    payload = json.loads(result)
+                except (TypeError, ValueError):
+                    payload = None
+                if isinstance(payload, dict) and payload.get("status") == "requires_input":
+                    requirement = payload["required_inputs"][0]
+                    if requirement["selected_by"] == "player":
+                        original = payload["inputs"]
+                        choices = ", ".join(requirement["choices"])
+                        required_reply = (f"Which {requirement['kind']} does {original.get('actor', 'the character')} "
+                                          f"choose for {original.get('id', 'this action').replace('_', ' ')}? "
+                                          f"Options: {choices}.")
                 if on_tool:
                     on_tool(name, args, result)
                 messages.append({"role": "tool", "tool_call_id": call_id, "content": result})
                 self.state.save_history(messages)
+            if required_reply is not None:
+                messages.append({"role": "assistant", "content": required_reply})
+                self.state.save_history(messages)
+                return required_reply
         raise RuntimeError("Unreachable orchestration state")

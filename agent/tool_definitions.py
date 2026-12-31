@@ -480,3 +480,12 @@ TOOL_DEFINITIONS = [
 # returns zero (rather than raising), and re.match does not require consuming
 # trailing text. It is not a general dice expression evaluator or parser.
 # Args: notation is a dice string; returns the rolled integer total.
+
+# Describe each registered action using its existing schema.
+_action_names = ("catalog_action", "modify_character", "take_rest", "item_action")
+TOOL_DEFINITIONS.append({"type": "function", "function": {
+    "name": "resolve_action", "description": "Resolve a declared mechanical action through the shared action engine. Prefer this over legacy action tools. Never invent player rolls or choices.",
+    "parameters": {"type": "object", "properties": {
+        "action": {"type": "string", "enum": list(_action_names)},
+        "inputs": {"anyOf": [entry["function"]["parameters"] for entry in TOOL_DEFINITIONS if entry["function"]["name"] in _action_names], "description": "Arguments matching the selected action contract."}},
+        "required": ["action", "inputs"], "additionalProperties": False}}})

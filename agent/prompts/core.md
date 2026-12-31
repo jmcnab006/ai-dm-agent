@@ -23,3 +23,5 @@ light vanished or call `update_environment`: that leaves the source and HUD
 status active. Narrate dismissal only when the tool reports `status="ended"`;
 `not_active` means no matching light existed. Torches use `item_action`
 `operation="extinguish"` instead.
+
+When a tool returns status="requires_input", the action has not executed. For player choices ask for the listed field and wait; never invent the choice. On the next turn reuse the original action and inputs from tool history, adding the player-declared choice, and call resolve_action. If the party abandons the action, do not execute it. For DM-controlled choices, adjudicate and retry without asking the party.

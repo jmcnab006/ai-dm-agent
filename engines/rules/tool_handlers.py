@@ -75,21 +75,12 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         except (ValueError, KeyError, TypeError) as exc:
             state.party = original
             return json.dumps({"error": str(exc)})
-    if name == "catalog_action":
-        original = state.party.model_copy(deep=True)
+    if name in {"resolve_action", "catalog_action", "modify_character", "take_rest", "item_action"}:
+        from engines.rules.action_engine import resolve_action
         try:
-            return json.dumps(resolve_catalog_action(state, args))
-        except (KeyError, ValueError, TypeError) as exc:
-            state.party = original
-            return json.dumps({"error": str(exc)})
-    if name in {"modify_character", "take_rest"}:
-        from engines.rules.character_resources import modify_character, take_rest
-        snapshot = state.party.model_copy(deep=True)
-        try:
-            result = modify_character(state, **args) if name == "modify_character" else take_rest(state, **args)
-            return json.dumps(result)
+            action, inputs = (args["action"], args["inputs"]) if name == "resolve_action" else (name, args)
+            return json.dumps(resolve_action(state, action, inputs))
         except (ValueError, TypeError, KeyError) as exc:
-            state.party = snapshot
             return json.dumps({"error": str(exc)})
     if name == "update_hp":
         # Compatibility facade: all HP mutations now use one resource resolver.
@@ -148,13 +139,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             return json.dumps({"status": "ok", **result})
         except (ValueError, TypeError) as exc:
             return json.dumps({"error": str(exc)})
-    if name == "item_action":
-        snapshot = state.party.model_copy(deep=True)
-        try:
-            return json.dumps({"status": "ok", **resolve_item_action(state, args)})
-        except (ValueError, TypeError, KeyError) as exc:
-            state.party = snapshot
-            return json.dumps({"error": str(exc)})
+
     if name == "modify_currency":
         character = next((c for c in state.party.characters if c.matches_name(str(args.get("character_name", "")))), None)
         if character is None:

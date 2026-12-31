@@ -180,4 +180,5 @@ def take_rest(state, *, kind, targets="all", hit_dice=None, reason=None):
     state.save_party()
     return {"status": "ok", "rest": kind, "elapsed": elapsed,
             "characters": outcomes, "reason": reason,
+            "events": [{"type": f"{kind}_rest_completed", "targets": [c.name for c in selected]}],
             "note": "Untracked spell slots and class resources are player-managed; no rolls were invented."}

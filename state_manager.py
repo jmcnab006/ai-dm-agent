@@ -3,6 +3,8 @@
 # directory. This centralizes defaults but currently prevents choosing distinct
 # campaigns or sessions with command-line parameters.
 import json
+import os
+import tempfile
 from pathlib import Path
 from uuid import uuid4
 from typing import Any, Dict, List, Optional, Literal
@@ -110,6 +112,9 @@ class Character(BaseModel):
     # Canonical, durable player effects, including exploration-time buffs.
     conditions: List[str] = Field(default_factory=list)
     effect_state: Dict[str, Any] = Field(default_factory=dict)
+    timed_conditions: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
+    condition_immunities: List[str] = Field(default_factory=list)
+    stable: bool = False
     concentration: Optional[Dict[str, Any]] = None
     pending_concentration_dc: Optional[int] = Field(default=None, ge=10, le=30)
 
@@ -577,10 +582,19 @@ class GameState:
             )
 
     # Serialize current party/combat data to party.json with readable indents.
-    # This directly overwrites the file; it is not an atomic rename or backup.
+    # Replace only after serialization succeeds; readers never see partial JSON.
     def save_party(self) -> None:
-        with open(PARTY_FILE, "w", encoding="utf-8") as f:
-            json.dump(self.party.model_dump(by_alias=True), f, indent=2)
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=Path(PARTY_FILE).parent, delete=False) as f:
+                temporary = f.name
+                json.dump(self.party.model_dump(by_alias=True), f, indent=2)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(temporary, PARTY_FILE)
+        finally:
+            if temporary and os.path.exists(temporary):
+                os.unlink(temporary)
 
     # Resolve the party's current node into its AdventureNode object.
     # Invalid or deleted node IDs cause KeyError; validate data before play.

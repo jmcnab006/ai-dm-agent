@@ -15,7 +15,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from state_manager import Combatant, GameState
+from state_manager import Character, Combatant, GameState
 from combat_engine import DAMAGE_TYPES, _defense_damage, apply_monster_damage, roll_damage
 from combat_events import apply_condition as existing_apply_condition
 from combat_events import remove_condition as existing_remove_condition
@@ -42,8 +42,8 @@ def handler(name: str) -> Callable[[Handler], Handler]:
 class EffectContext:
     """Single action's scoped data; ephemeral values are never persisted."""
     state: GameState
-    actor: Combatant
-    target: Combatant
+    actor: Combatant | Character
+    target: Combatant | Character
     player_saves: dict[str, int] = field(default_factory=dict)
     values: dict[str, Any] = field(default_factory=dict)
     events: list[dict[str, Any]] = field(default_factory=list)
@@ -634,8 +634,10 @@ def set_hp(ctx: EffectContext, spec: Effect):
 @handler("grant_temp_hp")
 def grant_temp_hp(ctx: EffectContext, spec: Effect):
     amount = _amount(ctx, spec)
-    current = _status(ctx.target).get("temporary_hp", 0)
+    current = max(_status(ctx.target).get("temporary_hp", 0), getattr(ctx.target, "temp_hp", 0))
     _status(ctx.target)["temporary_hp"] = max(current, amount)
+    if isinstance(ctx.target, Character):
+        ctx.target.temp_hp = _status(ctx.target)["temporary_hp"]
     return ctx.emit("grant_temp_hp", temporary_hp=_status(ctx.target)["temporary_hp"])
 
 

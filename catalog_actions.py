@@ -57,7 +57,6 @@ def _resolve_exploration_effects(state, entry, caster, args, casting):
     """Apply safe player-targeted effects against the persistent character sheet."""
     from uuid import uuid4
     from engines.rules.casting import healing_total, caster_modifier
-    from state_manager import Combatant
     effects = entry["effects"]
     allowed = {"restore_hp", "grant_temp_hp", "start_persistent_effect", "remove_condition", "stabilize"}
     if any(e["op"] not in allowed for e in effects):
@@ -97,29 +96,14 @@ def _resolve_exploration_effects(state, entry, caster, args, casting):
     _validate_effect_choices(effects, args)
     # Preserve instance links for targets in a single concentration casting.
     group = uuid4().hex
-    units = {}
-    for sheet in [caster, *characters]:
-        if sheet.name not in units:
-            units[sheet.name] = Combatant(name=sheet.name, initiative=0, is_player=True,
-                hp=sheet.hp, max_hp=sheet.max_hp, ac=sheet.ac, speed=sheet.speed,
-                conditions=sheet.conditions.copy(), effect_state=__import__('copy').deepcopy(sheet.effect_state),
-                concentration=sheet.concentration.copy() if sheet.concentration else None)
     outcomes = []
     for sheet in characters:
-        unit = units[sheet.name]
         values = {"concentration_group_id": group, "effect_choice": args.get("effect_choice")}
         if healing is not None:
             values["healing"] = healing
-        ctx = EffectContext(state=state, actor=units[caster.name], target=unit, values=values)
+        ctx = EffectContext(state=state, actor=caster, target=sheet, values=values)
         execute_effects(ctx, effects)
-        outcomes.append({"target": sheet.name, "events": ctx.events, "remaining_hp": unit.hp})
-    for sheet in state.party.characters:
-        unit = units.get(sheet.name)
-        if unit:
-            sheet.hp, sheet.ac, sheet.speed = unit.hp, unit.ac, unit.speed
-            sheet.conditions = unit.conditions.copy()
-            sheet.effect_state = unit.effect_state.copy()
-            sheet.concentration = unit.concentration.copy() if unit.concentration else None
+        outcomes.append({"target": sheet.name, "events": ctx.events, "remaining_hp": sheet.hp})
     if entry.get("concentration"):
         caster.pending_concentration_dc = None
     # Expire previous concentration immediately across all beneficiaries.
@@ -133,22 +117,25 @@ def _resolve_exploration_effects(state, entry, caster, args, casting):
             "exploration_seconds": state.party.exploration_seconds}
 
 def _validate_effect_choices(effects, args):
-    """Validate typed player choices before state changes; never infer a choice."""
+    """Validate catalog-defined choices, including nested effect branches."""
+    from engines.rules.action_engine import ActionInputRequired
+    from engines.rules.resolution import SKILLS
+
+    def require(field, kind, choices, normalize=False):
+        value = args.get(field)
+        candidate = value.strip().casefold().replace("_", " ") if normalize and isinstance(value, str) else value
+        if candidate not in choices:
+            raise ActionInputRequired(field, kind, choices)
+
     for effect in effects:
         if effect.get("op") == "apply_damage" and effect.get("damage_type_choice"):
-            if args.get("damage_type") not in effect["damage_type_choice"]:
-                raise ValueError("Select an allowed damage_type for this spell")
-        if effect.get("op") == "start_persistent_effect" and effect.get("choice_kind"):
-            value = args.get("effect_choice")
-            kind = effect["choice_kind"]
-            if kind in {"resistance", "damage_type_reduction"} and value not in effect.get("choices", []):
-                raise ValueError("Select an allowed damage type using effect_choice")
-            if kind == "condition" and value not in effect.get("choices", []):
-                raise ValueError("Choose an allowed condition via effect_choice")
+            require("damage_type", "damage type", effect["damage_type_choice"])
+        if effect.get("op") == "start_persistent_effect":
+            kind = effect.get("choice_kind")
             if kind == "skill":
-                from engines.rules.resolution import SKILLS
-                if not isinstance(value, str) or value.strip().casefold().replace("_", " ") not in SKILLS:
-                    raise ValueError("Select a recognized skill using effect_choice")
+                require("effect_choice", "skill", list(SKILLS), normalize=True)
+            elif kind in {"resistance", "damage_type_reduction", "condition"}:
+                require("effect_choice", "condition" if kind == "condition" else "damage type", effect.get("choices", []))
         for field in ("on_success", "on_failure", "effects"):
             _validate_effect_choices(effect.get(field, []), args)
 

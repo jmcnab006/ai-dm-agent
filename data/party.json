@@ -1,8 +1,30 @@
 {
   "current_node": "trial_04_drowned_watch",
-  "exploration_seconds": 6,
+  "exploration_seconds": 606,
   "conjurations": [],
-  "world_lights": [],
+  "world_lights": [
+    {
+      "id": "fd5e43a3fdac484fa064089bde824fb2",
+      "name": "Light",
+      "source": "spell",
+      "caster": "Tork",
+      "scene": "trial_04_drowned_watch",
+      "object_name": "Tork's Holy Symbol",
+      "owner": null,
+      "item_id": null,
+      "bright_ft": 20,
+      "dim_ft": 20,
+      "expires_at_seconds": 3606,
+      "concentration_group": null,
+      "opaque_covered": false,
+      "position": null,
+      "kind": "light",
+      "spell_level": 0,
+      "positions": [],
+      "max_move_ft": 0,
+      "mobile": false
+    }
+  ],
   "resolved_encounter_nodes": [
     "trial_04_drowned_watch"
   ],
@@ -18,9 +40,30 @@
     "reaction_clearances": []
   },
   "environment": {
-    "lighting": "Dim light",
+    "lighting": "Dim light | Local: Light: bright 20 ft, dim +20 ft",
     "ambient_lighting": "Dim light",
-    "lighting_effects": [],
+    "lighting_effects": [
+      {
+        "id": "fd5e43a3fdac484fa064089bde824fb2",
+        "name": "Light",
+        "source": "spell",
+        "caster": "Tork",
+        "group_id": null,
+        "concentration": false,
+        "modifiers": [],
+        "restrictions": [],
+        "escape": null,
+        "terrain": null,
+        "kind": "light",
+        "object_name": "Tork's Holy Symbol",
+        "bright_ft": 20,
+        "dim_ft": 20,
+        "spell_level": 0,
+        "opaque_covered": false,
+        "expires_at_seconds": 3606,
+        "scene": "trial_04_drowned_watch"
+      }
+    ],
     "visibility": "Mist over ankle-deep water",
     "terrain": "Shallow flooded floor",
     "weather": "None",
@@ -39,6 +82,8 @@
       "alignment": "Chaotic Good",
       "hp": 22,
       "max_hp": 22,
+      "temp_hp": 0,
+      "exhaustion": 0,
       "ac": 15,
       "level": 3,
       "speed": 30,
@@ -114,6 +159,15 @@
           "id": null,
           "value_gp": null,
           "description": ""
+        },
+        {
+          "name": "Potion of Healing",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         }
       ],
       "currency": {
@@ -140,6 +194,9 @@
         "movement_remaining": 30,
         "active_effects": []
       },
+      "timed_conditions": {},
+      "condition_immunities": [],
+      "stable": false,
       "concentration": null,
       "pending_concentration_dc": null,
       "armor_training": [],
@@ -156,6 +213,8 @@
       "alignment": "Lawful Neutral",
       "hp": 23,
       "max_hp": 31,
+      "temp_hp": 0,
+      "exhaustion": 0,
       "ac": 17,
       "level": 3,
       "speed": 30,
@@ -256,6 +315,9 @@
       "effect_state": {
         "active_effects": []
       },
+      "timed_conditions": {},
+      "condition_immunities": [],
+      "stable": false,
       "concentration": null,
       "pending_concentration_dc": null,
       "armor_training": [],
@@ -272,6 +334,8 @@
       "alignment": "Neutral Good",
       "hp": 19,
       "max_hp": 19,
+      "temp_hp": 0,
+      "exhaustion": 0,
       "ac": 12,
       "level": 3,
       "speed": 30,
@@ -297,7 +361,7 @@
         {
           "name": "Arcane focus",
           "quantity": 1,
-          "equipped": false,
+          "equipped": true,
           "uses_remaining": null,
           "id": null,
           "value_gp": null,
@@ -354,6 +418,9 @@
       "effect_state": {
         "active_effects": []
       },
+      "timed_conditions": {},
+      "condition_immunities": [],
+      "stable": false,
       "concentration": null,
       "pending_concentration_dc": null,
       "armor_training": [],
@@ -370,6 +437,8 @@
       "alignment": "Lawful Neutral",
       "hp": 30,
       "max_hp": 30,
+      "temp_hp": 0,
+      "exhaustion": 0,
       "ac": 17,
       "level": 4,
       "speed": 30,
@@ -436,6 +505,15 @@
           "id": null,
           "value_gp": null,
           "description": ""
+        },
+        {
+          "name": "Holy Symbol",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         }
       ],
       "currency": {
@@ -461,6 +539,9 @@
       "effect_state": {
         "active_effects": []
       },
+      "timed_conditions": {},
+      "condition_immunities": [],
+      "stable": false,
       "concentration": null,
       "pending_concentration_dc": null,
       "armor_training": [],
