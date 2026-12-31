@@ -25,16 +25,23 @@
   "rolls": [
     "2d6"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "modify_equipment",
+      "name": "Shillelagh",
+      "duration_seconds": 60,
+      "damage_die_override": "d8",
+      "ability_override": "spellcasting",
+      "ends_if_unequipped": true
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
     "automatic_hit": false
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",

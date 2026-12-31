@@ -29,16 +29,22 @@
     "3d8",
     "4d8"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "create_light_source",
+      "name": "Produce Flame",
+      "bright_ft": 20,
+      "dim_ft": 20,
+      "duration_seconds": 600
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
     "automatic_hit": false
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",

@@ -18,9 +18,9 @@ class CantripAuditTests(unittest.TestCase):
             if status == "adjudicated":
                 self.assertEqual(["dm_adjudication"], [effect["op"] for effect in entry["effects"]])
 
-    def test_complex_cantrips_do_not_claim_mechanical_automation(self):
-        for identifier in ("dancing_lights", "light", "produce_flame", "shillelagh", "sorcerous_burst", "true_strike"):
-            self.assertEqual("manual", load_entry("spells", identifier)["resolution"])
+    def test_light_cantrips_and_declared_weapon_attack_are_catalog_backed(self):
+        for identifier in ("dancing_lights", "produce_flame", "true_strike"):
+            self.assertEqual("effects", load_entry("spells", identifier)["resolution"])
 
     def test_true_strike_pdf_column_split_is_repaired(self):
         entry = load_entry("spells", "true_strike")

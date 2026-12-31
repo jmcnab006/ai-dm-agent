@@ -29,16 +29,38 @@
     "3d8",
     "4d8"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "1d8"
+    },
+    {
+      "op": "apply_damage",
+      "damage_type_choice": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "poison",
+        "psychic",
+        "thunder"
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "declared_damage_required": true,
+    "damage_dice_by_level": {
+      "1": "1d8",
+      "5": "2d8",
+      "11": "3d8",
+      "17": "4d8"
+    }
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",

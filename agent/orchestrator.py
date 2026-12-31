@@ -80,6 +80,30 @@ class AgentOrchestrator:
             messages.append({"role": "assistant", "content": reply})
             self.state.save_history(messages)
             return reply
+        # Explicit player light-dismissal commands are deterministic game-state
+        # operations. Handle them locally to avoid a model merely narrating a
+        # successful dismissal while the world object and HUD status survive.
+        dismissal = re.fullmatch(
+            r"\s*(?P<actor>[\w'-]+)\s+"
+            r"(?:dismiss(?:es)?|dispel(?:s)?|extinguish(?:es)?|end(?:s)?)\s+"
+            r"(?:the\s+|my\s+)?(?P<spell>light|dancing lights|produce flame|daylight|darkness)"
+            r"(?:\s+spell)?[.!]?\s*", user_text, re.I)
+        if dismissal and self.state.party.pending_adjudication is None:
+            from engines.rules.object_effects import end_light_source
+            spell = dismissal.group('spell').casefold()
+            label = {'light': 'Light', 'dancing lights': 'Dancing Lights',
+                     'produce flame': 'Produce Flame', 'daylight': 'Daylight',
+                     'darkness': 'Darkness'}[spell]
+            result = end_light_source(self.state, caster=dismissal.group('actor'), name=label)
+            if result['status'] == 'ended':
+                reply = (f"{dismissal.group('actor')} ends {label} on "
+                         f"{result['object_name']}. The active status and local "
+                         "illumination have been updated.")
+            else:
+                reply = f"No active {label} spell belongs to {dismissal.group('actor')}."
+            messages.append({'role': 'assistant', 'content': reply})
+            self.state.save_history(messages)
+            return reply
         for round_number in range(self.max_tool_rounds + 1):
             intent = self.router.route(user_text, self.state)
             prompt = self.composer.compose(self.state, intent)

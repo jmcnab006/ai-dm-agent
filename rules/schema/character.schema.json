@@ -579,6 +579,13 @@
       "maximum": 30,
       "default": null,
       "description": "Player-reported Constitution save pending after damage while concentrating"
+    },
+    "equipment_modifiers": {
+      "type": "array",
+      "description": "Instance-bound temporary weapon modifiers, not permanent item stat overrides.",
+      "items": {
+        "$ref": "#/$defs/equipment_modifier"
+      }
     }
   },
   "additionalProperties": true,
@@ -724,6 +731,98 @@
           "default": false
         }
       }
+    },
+    "equipment_modifier": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caster": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "attack_bonus": {
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "damage_bonus": {
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "extra_damage_dice": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[1-9]\\d?d(?:[2-9]|[1-9]\\d{1,2})$"
+        },
+        "damage_die_override": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "d8",
+            "d10",
+            "d12",
+            "2d6"
+          ]
+        },
+        "ability_override": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "spellcasting"
+          ]
+        },
+        "damage_type_choice": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "magic": {
+          "type": "boolean"
+        },
+        "expires_at_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ends_if_unequipped": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "caster",
+        "owner",
+        "item_id",
+        "name",
+        "expires_at_seconds"
+      ],
+      "additionalProperties": false
     }
   },
   "description": "Canonical character-sheet contract for state_manager.Character. Class, subclass, race and background are extensible; mechanical categories use controlled vocabulary. No legacy or migration aliases.",

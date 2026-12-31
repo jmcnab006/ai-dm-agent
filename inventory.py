@@ -247,7 +247,7 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
     Valid state mutations remain atomic via the tool dispatcher's snapshot.
     """
     operation = args.get('operation')
-    if operation not in {'inspect', 'equip', 'unequip', 'attack', 'use'}:
+    if operation not in {'inspect', 'equip', 'unequip', 'attack', 'use', 'light', 'extinguish', 'end_modifier'}:
         raise ValueError('Unsupported item operation')
     actor_name = str(args.get('character_name', ''))
     character = next((c for c in state.party.characters if c.matches_name(actor_name)), None)
@@ -256,6 +256,14 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
     name = str(args.get('item', '')).strip()
     if not name:
         raise ValueError('Item name is required')
+    if operation == 'end_modifier':
+        from engines.rules.object_effects import remove_equipment_modifier
+        instance = find_item(character.inventory, name, args.get('item_id'))
+        effect = next((m for m in character.equipment_modifiers
+                       if m.id == args.get('effect_id')), None)
+        if instance is None or effect is None or effect.item_id != instance.id:
+            raise ValueError('Modifier must belong to the declared owned weapon')
+        return remove_equipment_modifier(state, owner=character.name, effect_id=effect.id)
     instance = find_item(character.inventory, name, args.get('item_id'))
     added = False
     if instance is None:
@@ -273,6 +281,31 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
         character.inventory.append(instance)
         added = True
     definition = catalog().get(instance.name)
+    if operation in {'light', 'extinguish'}:
+        if instance.name.casefold() != 'torch':
+            raise ValueError('Only catalog Torch supports this light lifecycle')
+        if args.get('object_confirmed') is not True:
+            raise ValueError('DM must confirm torch lighting or extinguishing')
+        from engines.rules.object_effects import light_source
+        from uuid import uuid4
+        if operation == 'light':
+            # A torch is not consumed on ignition; its burning time is tracked.
+            if instance.id is None:
+                instance.id = uuid4().hex
+            result = light_source(state, caster='', name='Torch', object_name=instance.name,
+                bright_ft=20, dim_ft=20, duration_seconds=3600,
+                owner=character.name, item_id=instance.id, confirmed=True)
+        else:
+            before = len(state.party.world_lights)
+            state.party.world_lights = [light for light in state.party.world_lights
+                if not (light.name == 'Torch' and light.owner == character.name and
+                        light.item_id == instance.id)]
+            from engines.rules.object_effects import refresh_scene_lighting
+            lighting = refresh_scene_lighting(state.party)
+            result = {'status':'extinguished', 'removed': before-len(state.party.world_lights),
+                      'environment': lighting}
+            state.save_party()
+        return result
     if operation == 'inspect':
         if added:
             state.save_party()
@@ -297,6 +330,10 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
                         item_target.effect_state['active_effects'].remove(effect)
                         remove_effect_stats(item_target, effect)
             result['mage_armor_ended'] = True
+        from engines.rules.object_effects import expire_objects
+        if hasattr(state.party, "exploration_seconds"):
+            cleanup = expire_objects(state)
+            result.update(cleanup)
         result['new_ac'] = character.ac
         result.update({'armor_preview': armor_class_preview(character),
                        'automatically_added': added})
@@ -316,11 +353,14 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
             else:
                 ammo_note = 'Ammunition was not on the sheet; accepted the declared shot without inventing an ammo count.'
         state.save_party()
+        from engines.rules.object_effects import weapon_modifiers
+        bonuses = weapon_modifiers(character, instance.name, instance.id)
         return {'operation': 'attack_declaration', 'item': instance.name,
                 'weapon': definition.model_dump() if definition else None,
                 'ammunition_spent': spent, 'ammunition_note': ammo_note,
                 'automatically_added': added, 'attack_roll_by_player': True,
-                'damage_roll_by_player': True,
+                'damage_roll_by_player': True, 'weapon_modifiers': bonuses,
+                'modifier_note': 'Include weapon bonuses and dice in declared totals; they are not rerolled or added twice.' if bonuses else None,
                 'resolution': 'catalog' if definition and definition.category == 'weapon' else 'narrative'}
 
     # operation == 'use'

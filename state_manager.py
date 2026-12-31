@@ -104,6 +104,7 @@ class Character(BaseModel):
 
     # Standard enumerations are mechanically constrained; class/species are open text.
     reaction_policies: List[ReactionPolicy] = Field(default_factory=list)
+    equipment_modifiers: List["EquipmentModifier"] = Field(default_factory=list)
     # Canonical, durable player effects, including exploration-time buffs.
     conditions: List[str] = Field(default_factory=list)
     effect_state: Dict[str, Any] = Field(default_factory=dict)
@@ -371,6 +372,9 @@ class CombatState(BaseModel):
 # never use these fields for undiscovered traps or other DM-only secrets.
 class EnvironmentState(BaseModel):
     lighting: str = "Normal light"
+    # Ambient baseline is retained while world-object StatusEffects alter lighting.
+    ambient_lighting: Optional[str] = None
+    lighting_effects: List[Dict[str, Any]] = Field(default_factory=list)
     visibility: str = "Clear"
     terrain: str = "Normal"
     weather: str = "None"
@@ -419,6 +423,7 @@ class PartyState(BaseModel):
     # Explicit in-world exploration clock; never based on real wall-clock time.
     exploration_seconds: int = Field(default=0, ge=0)
     conjurations: List["Conjuration"] = Field(default_factory=list)
+    world_lights: List["WorldLight"] = Field(default_factory=list)
     # Cleared, negotiated, or explicitly bypassed room encounters.
     resolved_encounter_nodes: List[str] = Field(default_factory=list)
     combat: CombatState = CombatState()
@@ -617,3 +622,8 @@ class GameState:
             return []
         with open(SESSION_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
+
+# Shared typed object and equipment modifier contracts.
+from engines.rules.object_effects import WorldLight, EquipmentModifier
+Character.model_rebuild()
+PartyState.model_rebuild()

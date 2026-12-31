@@ -41,6 +41,8 @@ def advance_exploration(state, *, activity: str, seconds: int | None = None) -> 
                              for c in state.party.characters for e in c.effect_state.get("active_effects", [])):
             caster.concentration = None
     expire_character_concentration(state.party)
+    from engines.rules.object_effects import expire_objects
+    objects = expire_objects(state)
     state.save_party()
-    return {"status": "ok", "activity": activity, "advanced_seconds": seconds,
+    return {"status": "ok", **objects, "activity": activity, "advanced_seconds": seconds,
             "elapsed_seconds": ending, "expired": expired}

@@ -3,7 +3,7 @@
 **A registered effect graph is not proof of full automation.**
 The DM still confirms geometry, line of sight, and world-object changes.
 
-Total: 27; mechanical: 7, partial: 6, adjudicated: 8, manual: 6
+Total: 27; mechanical: 8, partial: 8, adjudicated: 8, manual: 3
 
 | ID | Spell | Coverage | Catalog resolution | Remaining work / notes |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Total: 27; mechanical: 7, partial: 6, adjudicated: 8, manual: 6
 | elementalism | Elementalism | adjudicated | effects | Minor elemental choice; DM adjudication, no object/terrain mutation. |
 | fire_bolt | Fire Bolt | partial | effects | Fire damage and cantrip scaling implemented; ignition of unattended flammables awaits world objects. |
 | guidance | Guidance | partial | effects | Duration/concentration/skill choice tracked; +1d4 checks still reported by player. |
-| light | Light | manual | manual | Needs persistent object light source, object eligibility and replacement. |
+| light | Light | partial | effects | Object-bound light, 1h expiry, replacement supported; obscuration and nonparty target eligibility DM-confirmed. |
 | mage_hand | Mage Hand | adjudicated | effects | DM adjudication of hand manipulation; timed hand position/object state untracked. |
 | mending | Mending | adjudicated | effects | DM adjudication of repairs; no authoritative world-object condition model. |
 | message | Message | adjudicated | effects | DM adjudication of communication, range and barriers. |
@@ -26,9 +26,9 @@ Total: 27; mechanical: 7, partial: 6, adjudicated: 8, manual: 6
 | ray_of_frost | Ray of Frost | mechanical | effects | Damage and caster-relative speed penalty supported. |
 | resistance | Resistance | mechanical | effects | Concentration and DM-rolled once-per-turn damage reduction supported. |
 | sacred_flame | Sacred Flame | partial | effects | Damage and Dexterity save supported; full cover exception needs DM confirmation. |
-| shillelagh | Shillelagh | manual | manual | Needs equipment-bound weapon overrides, casting ability attacks, and drop/cast expiry. |
+| shillelagh | Shillelagh | partial | effects | Instance-bound die and ability overrides with timed/unequip cleanup; player declares final attack and damage totals. |
 | shocking_grasp | Shocking Grasp | partial | effects | Damage and temporary OA restriction tracked; universal OA enforcement still needs review. |
-| sorcerous_burst | Sorcerous Burst | manual | manual | Needs reusable exploding-d8 dice capped by spellcasting ability modifier. |
+| sorcerous_burst | Sorcerous Burst | mechanical | effects | Player reports final burst damage including extra d8s; selected damage type and normal hit/defense mechanics are enforced. |
 | spare_the_dying | Spare the Dying | mechanical | effects | Zero-HP stabilization through existing handler. |
 | starry_wisp | Starry Wisp | partial | effects | Damage and light/invisibility status tracked; visibility interaction remains DM-confirmed. |
 | thaumaturgy | Thaumaturgy | adjudicated | effects | Chosen wonder DM-adjudicated; three-effect cap/durations and Intimidation advantage need timed world/status tracking. |

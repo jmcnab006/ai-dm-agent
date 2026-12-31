@@ -42,8 +42,14 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                     return json.dumps({"error": "hazards must be a list of strings"})
             elif not isinstance(value, str):
                 return json.dumps({"error": f"{key} must be a string"})
+        from engines.rules.object_effects import refresh_scene_lighting
         for key, value in args.items():
-            setattr(state.party.environment, key, value)
+            if key == 'lighting':
+                # DM updates the ambient baseline; active spells remain visible.
+                state.party.environment.ambient_lighting = value
+            else:
+                setattr(state.party.environment, key, value)
+        refresh_scene_lighting(state.party)
         state.save_party()
         return json.dumps({"status": "ok", "environment": state.party.environment.model_dump()})
     if name == "advance_exploration":
@@ -85,6 +91,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             # Scene changes are local to the old room. Load public defaults
             # for the destination so smoke, light and hazards do not leak.
             state.party.environment = state.environment_for_node()
+            from engines.rules.object_effects import refresh_scene_lighting
+            refresh_scene_lighting(state.party)
             from engines.narrative.exploration_clock import advance_exploration
             elapsed = advance_exploration(state, activity="travel", seconds=travel_seconds)
             return json.dumps({"status": "ok", "new_node": state.active_node.model_dump(),

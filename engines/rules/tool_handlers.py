@@ -156,6 +156,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 character.inventory.append(InventoryItem(name=declared_item))
             result = change_inventory(character.inventory, declared_item,
                                       action, args.get("quantity", 1))
+            if hasattr(state.party, "world_lights"):
+                from engines.rules.object_effects import expire_objects
+                result.update(expire_objects(state))
             state.save_party()
             return json.dumps({"status": "ok", **result})
         except (ValueError, TypeError) as exc:

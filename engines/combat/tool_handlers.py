@@ -181,6 +181,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                     turn_events += trigger_monster_effects(state, current, "on_turn_start")
                 if current.is_player and current.hp == 0:
                     turn_events.append({"type": "player_death_save_due", "character": current.name})
+                from engines.rules.object_effects import expire_objects
+                expire_objects(state)
                 # Resolve start-turn events before any actions, movement or a
                 # second initiative advance; no duplicate start ticks on retry.
                 start_due = pending_effect_events(combat)
@@ -279,11 +281,16 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             if disadvantage:
                 consume_restriction(combat_player, "next_attack_disadvantage")
                 player.effect_state = copy.deepcopy(combat_player.effect_state)
+            from engines.rules.object_effects import weapon_modifiers
+            active_weapon_modifiers = weapon_modifiers(player, weapon) if weapon else []
             result = {"status": "resolved", "attacker": player.name, "monster": target.name,
                       "hit_total": args_hit, "target_ac": target.ac, "hit": hit,
                       "reported_damage": amount, "weapon": weapon or None,
                       "disadvantage_required": disadvantage,
                       "status_modifiers": attack_outcome["status_modifiers"],
+                      "weapon_modifiers": active_weapon_modifiers,
+                      "weapon_modifier_note": ("Player-reported hit and damage totals must include weapon modifiers; do not apply twice."
+                                               if active_weapon_modifiers else None),
                       "honor_system": "Player reported the result using any applicable disadvantage" if disadvantage else None,
                       "damage_type": damage_type, "critical": critical}
             if not hit:

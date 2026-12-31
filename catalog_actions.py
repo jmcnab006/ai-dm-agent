@@ -125,6 +125,8 @@ def _resolve_exploration_effects(state, entry, caster, args, casting):
     # Expire previous concentration immediately across all beneficiaries.
     from engines.combat.persistent_effects import expire_character_concentration
     expire_character_concentration(state.party)
+    from engines.rules.object_effects import synchronize_concentration
+    synchronize_concentration(state.party)
     state.save_party()
     return {"status": "resolved", "kind": "spell", "id": entry["id"],
             "actor": caster.name, "targets": outcomes, "casting": casting,
@@ -133,6 +135,9 @@ def _resolve_exploration_effects(state, entry, caster, args, casting):
 def _validate_effect_choices(effects, args):
     """Validate typed player choices before state changes; never infer a choice."""
     for effect in effects:
+        if effect.get("op") == "apply_damage" and effect.get("damage_type_choice"):
+            if args.get("damage_type") not in effect["damage_type_choice"]:
+                raise ValueError("Select an allowed damage_type for this spell")
         if effect.get("op") == "start_persistent_effect" and effect.get("choice_kind"):
             value = args.get("effect_choice")
             kind = effect["choice_kind"]
@@ -179,6 +184,78 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
                 "actor": actor_name, "targets": args.get("targets", []),
                 "description": args.get("description", ""),
                 "reason": "No executable SRD catalog definition; trust player declaration."}
+    if kind == "spell" and args.get("light_action") == "end":
+        from engines.rules.object_effects import end_light_source
+        if player_sheet is None:
+            raise ValueError("Only the spellcaster can end their light effect")
+        if entry["id"] not in {"light", "dancing_lights", "produce_flame", "daylight", "darkness"}:
+            raise ValueError("This spell does not create a tracked light effect")
+        return end_light_source(state, caster=player_sheet.name,
+                                name=entry["name"], light_id=args.get("light_id"))
+    if kind == "spell" and args.get("light_action") is not None:
+        from engines.rules.object_effects import change_light
+        from engines.rules.action_resolution import preflight_action
+        if entry["id"] != "dancing_lights" or args["light_action"] != "move":
+            raise ValueError("This spell does not support a movable light action")
+        if player_sheet is None:
+            raise ValueError("Light controller must be a party member")
+        if combat.active:
+            actor_unit = find_unit(combat, actor_name)
+            preflight_action(actor_unit, "bonus_action")
+        # Validate and commit the world mutation before marking a budget spent.
+        result = change_light(state, caster=player_sheet.name, light_id=args.get("light_id", ""),
+            operation="move", positions=args.get("light_positions"), confirmed=args.get("object_confirmed") is True)
+        if combat.active:
+            spend_budget(combat, actor_unit, "bonus_action")
+            state.save_party()
+        return result
+    if kind == "spell" and entry["id"] == "produce_flame" and args.get("flame_action") == "hurl":
+        from engines.rules.object_effects import game_seconds
+        from engines.rules.action_resolution import resolve_attack, preflight_action
+        if player_sheet is None or not combat.active or not combat.order:
+            return {"status": "narrative_adjudication", "reason": "Throwing flame requires a combat target"}
+        if args.get("targets_confirmed") is not True:
+            return {"status": "pending_targeting", "reason": "DM confirms creature or object within 60 feet"}
+        lights = [l for l in state.party.world_lights if l.caster == player_sheet.name
+                  and l.name == "Produce Flame" and
+                  (l.expires_at_seconds is None or l.expires_at_seconds > game_seconds(state.party))]
+        if len(lights) != 1:
+            raise ValueError("No active Produce Flame to throw")
+        targets = args.get("targets")
+        if not isinstance(targets, list) or len(targets) != 1:
+            raise ValueError("Exactly one target is required")
+        unit = find_unit(combat, targets[0])
+        attacker = find_unit(combat, player_sheet.name)
+        preflight_action(attacker, "action")
+        attack_total = args.get("hit_total")
+        if type(attack_total) is not int:
+            return {"status": "pending_attack", "target": unit.name}
+        hit = resolve_attack(attacker, unit.ac, attack_total, natural=args.get("natural"))
+        if hit["hit"] and type(args.get("damage")) is not int:
+            return {"status": "pending_damage", "reason": "Player supplies total fire damage (including cantrip scaling)"}
+        if hit["hit"] and args["damage"] < 0:
+            raise ValueError("Damage cannot be negative")
+        # A hit may trigger Shield and other predeclared reactions.
+        paused = _spell_preflight(state, entry, args, trigger="incoming_attack_hit",
+                                   target=unit.name, attack_total=hit["total"], natural=args.get("natural")) if hit["hit"] and unit.is_player else None
+        if paused is not None:
+            return paused
+        if hit["hit"]:
+            hit["hit"] = hit["total"] >= unit.ac if args.get("natural") != 20 else True
+        spend_budget(combat, attacker, "action")
+        events = []
+        if hit["hit"]:
+            ctx = EffectContext(state=state, actor=attacker, target=unit, values={"damage": args["damage"]})
+            execute_effects(ctx, [{"op": "apply_damage", "damage_type": "fire"}])
+            events = ctx.events
+        if unit.is_player:
+            sheet = next((c for c in state.party.characters if c.matches_name(unit.name)), None)
+            if sheet:
+                sheet.hp = unit.hp
+        _clear_spell_reaction(state, args)
+        state.save_party()
+        return {"status": "resolved", "spell": entry["id"], "hit": hit["hit"], "attack": hit,
+                "events": events, "light_id": lights[0].id, "flame_remains": True}
     if kind == "spell" and entry["resolution"] == "manual":
         return {"status": "narrative_adjudication", "kind": kind, "id": key,
                 "actor": actor_name, "targets": args.get("targets", []),
@@ -187,6 +264,54 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
                 "casting": __import__("engines.rules.casting", fromlist=["casting_requirements"]).casting_requirements(
                     entry, player_sheet, slot_level=args.get("slot_level"),
                     components_confirmed=args.get("components_confirmed", False))}
+    if kind == "spell" and len(entry.get("effects", [])) == 1 and entry["effects"][0]["op"] in {"create_light_source", "modify_equipment"}:
+        from engines.rules.object_effects import light_source, equipment_modifier
+        from engines.rules.casting import casting_requirements
+        spec = entry["effects"][0]
+        validate_effects([spec])
+        if player_sheet is None:
+            raise ValueError("Object-bound spell requires a player-character caster")
+        if args.get("object_confirmed") is not True:
+            raise ValueError("DM must confirm target and spell prerequisites")
+        if combat.active:
+            paused = _spell_preflight(state, entry, args)
+            if paused is not None:
+                return paused
+            from engines.rules.action_resolution import preflight_action
+            actor_unit = find_unit(combat, actor_name)
+            preflight_action(actor_unit, "bonus_action" if entry["casting_time"] == "Bonus Action" else "action")
+        if spec["op"] == "create_light_source":
+            result = light_source(state, caster=player_sheet.name, name=spec["name"],
+                object_name=args.get("object_name", ""), bright_ft=spec["bright_ft"],
+                dim_ft=spec["dim_ft"], duration_seconds=spec["duration_seconds"],
+                concentration=spec.get("concentration", False), confirmed=True,
+                kind=spec.get("kind", "light"), spell_level=entry["level"],
+                positions=args.get("light_positions"), max_lights=spec.get("max_lights", 1),
+                max_move_ft=spec.get("max_move_ft", 0), mobile=spec.get("mobile", False),
+                overlap_ids=args.get("overlap_light_ids"))
+        else:
+            slot = args.get("slot_level", entry["level"])
+            if type(slot) is not int or not max(1, entry["level"]) <= slot <= 9:
+                if entry["level"] != 0 or slot != 0:
+                    raise ValueError("Invalid slot level")
+            # The SRD's upcast bonus is data-controlled, not an invented rule.
+            bonus = spec.get("attack_bonus", 0)
+            if spec["name"] == "Magic Weapon":
+                bonus = 1 if slot == 2 else 2 if slot <= 5 else 3
+            override = spec.get("damage_die_override")
+            if spec["name"] == "Shillelagh":
+                override = "d8" if player_sheet.level < 5 else "d10" if player_sheet.level < 11 else "d12" if player_sheet.level < 17 else "2d6"
+            result = equipment_modifier(state, caster=player_sheet.name, owner=player_sheet.name,
+                item_name=args.get("item_name", ""), item_id=args.get("item_id"),
+                source=spec["name"], duration_seconds=spec["duration_seconds"],
+                attack_bonus=bonus, damage_bonus=bonus if spec["name"] == "Magic Weapon" else spec.get("damage_bonus", 0),
+                extra_damage_dice=spec.get("extra_damage_dice"),
+                damage_die_override=override, ability_override=spec.get("ability_override"),
+                magic=spec.get("magic", False), ends_if_unequipped=spec.get("ends_if_unequipped", False), confirmed=True)
+        _clear_spell_reaction(state, args)
+        state.save_party()
+        return {**result, "spell": entry["id"], "casting": casting_requirements(entry, player_sheet,
+                  slot_level=args.get("slot_level"), components_confirmed=args.get("components_confirmed", False))}
     # A single DM-adjudication effect is intentionally side-effect free. It
     # works in exploration as well as combat; the normal orchestrator loop
     # receives the pending request and asks the model for a bounded decision.
@@ -384,6 +509,12 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
         raise ValueError("damage must be a nonnegative integer")
     if declared_damage is not None and not any(effect.get("op") == "set_damage" for effect in effects):
         raise ValueError("This effect graph does not accept a declared damage amount")
+    # Some spells use player-resolved special damage dice. Accept the final
+    # reported total rather than inventing a complicated or untrusted reroll.
+    if (kind == "spell" and entry.get("mechanics", {}).get("declared_damage_required")
+            and declared_damage is None and (not attack_required or attack_outcome["hit"])):
+        return {"status": "pending_damage", "kind": kind, "id": key,
+                "actor": actor_name, "reason": "Player supplies final damage total, including any extra dice."}
     # Strictly disallow unresolved player saving throws BEFORE making changes.
     requires_save = _needs_save(effects)
     if requires_save:
@@ -454,7 +585,8 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
                              "status_modifiers": attack_outcome["status_modifiers"],
                              "target_ac": target.ac, "events": [], "remaining_hp": target.hp})
             continue
-        values = {"save_dc": dc, "concentration_group_id": cast_group_id, "effect_choice": args.get("effect_choice"),
+        values = {"save_dc": dc, "concentration_group_id": cast_group_id,
+                  "damage_type": args.get("damage_type"), "effect_choice": args.get("effect_choice"),
                   "first_target": target_index == 0, "area_location": args.get("area_location")}
         if shared_healing is not None:
             values["healing"] = shared_healing
@@ -482,6 +614,8 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
                 sheet.conditions = unit.conditions.copy()
     if kind == "spell":
         _clear_spell_reaction(state, args)
+        from engines.rules.object_effects import synchronize_concentration
+        synchronize_concentration(state.party)
     state.save_party()
     return {"kind": kind, "id": key, "actor": actor.name,
             "shared_damage_roll": shared_damage, "shared_healing": shared_healing,

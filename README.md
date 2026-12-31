@@ -630,3 +630,16 @@ documented in [docs/group2-behavior-status.md](docs/group2-behavior-status.md).
 ### Cantrip audit
 
 Run `python scripts/audit_cantrips.py` to review all 27 SRD 5.2.1 cantrips. The report separates executable mechanical effects from partial effects, bounded DM-adjudication, and unsupported mechanics. Adjudicated utility cantrips do not mutate world objects or create persistent timers automatically. See `reports/cantrip_effect_audit.md`.
+
+Persistent object light and time-limited equipment modifiers: see [docs/object-light-equipment-effects.md](docs/object-light-equipment-effects.md).
+
+### Cantrip contract verification
+
+Run `python scripts/verify_cantrip_contracts.py` to validate all 27 SRD 5.2.1
+cantrip catalogs and regenerate `reports/cantrip_verified_contracts.md`.
+The check verifies the registered damage types, concentration flags and
+schema-supported effect definitions; separate regression tests cover
+concentration replacement between character effects and environmental lights,
+combat HUD status, duration expiry and player-declared damage types.
+Timed *narrative-adjudication* cantrips still need approved, typed world-object
+persistence to display their ongoing results; see the report for limitations.

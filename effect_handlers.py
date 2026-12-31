@@ -11,6 +11,7 @@ verify those before executing a spell. Player saving throws must be provided.
 from __future__ import annotations
 
 import copy
+import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -87,6 +88,36 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
             import re
             if not isinstance(item["dice"], str) or not re.fullmatch(r"(?:[1-9]\d?)d(?:[2-9]|[1-9]\d{1,2})(?:[+-]\d+)?", item["dice"]):
                 raise ValueError(f"Invalid damage dice: {item['dice']}")
+        if item["op"] == "apply_damage" and "damage_type_choice" in item:
+            choices = item["damage_type_choice"]
+            if (item.get("damage_type") is not None or not isinstance(choices, list)
+                    or not choices or len(set(map(str, choices))) != len(choices)
+                    or any(x not in DAMAGE_TYPES for x in choices)):
+                raise ValueError("Invalid damage type selection contract")
+        if item["op"] == "create_light_source":
+            if (set(item) - {"op", "name", "bright_ft", "dim_ft", "duration_seconds", "concentration", "kind", "max_lights", "max_move_ft", "mobile"}
+                    or not isinstance(item.get("name"), str)
+                    or any(type(item.get(k)) is not int or not 0 <= item[k] <= 120 for k in ("bright_ft", "dim_ft"))
+                    or type(item.get("duration_seconds")) is not int or not 1 <= item["duration_seconds"] <= 86400
+                    or type(item.get("concentration", False)) is not bool
+                    or item.get('kind', 'light') not in {'light', 'darkness'}
+                    or type(item.get('max_lights', 1)) is not int or not 1 <= item.get('max_lights', 1) <= 4
+                    or type(item.get('max_move_ft', 0)) is not int or not 0 <= item.get('max_move_ft', 0) <= 120
+                    or type(item.get('mobile', False)) is not bool
+                    ):
+                raise ValueError("Invalid light source effect")
+        if item["op"] == "modify_equipment":
+            if (set(item) - {"op", "name", "duration_seconds", "attack_bonus", "damage_bonus",
+                             "magic", "extra_damage_dice", "damage_die_override", "ability_override", "ends_if_unequipped"}
+                    or item.get("name") not in {"Magic Weapon", "Shillelagh"}
+                    or type(item.get("duration_seconds")) is not int or not 1 <= item["duration_seconds"] <= 86400
+                    or any(type(item.get(k, 0)) is not int or not -10 <= item.get(k, 0) <= 10
+                           for k in ("attack_bonus", "damage_bonus"))
+                    or (item.get("extra_damage_dice") is not None and (not isinstance(item.get("extra_damage_dice"), str) or
+                        not re.fullmatch(r"[1-9]\d?d(?:[2-9]|[1-9]\d{1,2})", item["extra_damage_dice"])))
+                    or item.get("damage_die_override") not in {None, "d8", "d10", "d12", "2d6"}
+                    or item.get("ability_override") not in {None, "spellcasting"}):
+                raise ValueError("Invalid equipment modifier effect")
         if item["op"] == "start_persistent_effect":
             allowed = {"op", "name", "source", "rounds", "expires_at", "trigger_at",
                        "repeat_save", "damage", "concentration", "ac_bonus", "speed_bonus",
@@ -251,6 +282,14 @@ def apply_damage(ctx: EffectContext, spec: Effect):
     """Apply pre-rolled or rolled damage and defenses, synchronizing player HP."""
     amount = _amount(ctx, spec) if ("amount" in spec or "dice" in spec) else _integer(ctx.values.get("damage"), "pending damage", 0)
     dtype = spec.get("damage_type")
+    if "damage_type_choice" in spec:
+        allowed = spec["damage_type_choice"]
+        if (not isinstance(allowed, list) or not allowed or
+                any(t not in DAMAGE_TYPES for t in allowed) or len(set(allowed)) != len(allowed)):
+            raise ValueError("Invalid allowed damage types")
+        dtype = ctx.values.get("damage_type")
+        if dtype not in allowed:
+            raise ValueError("Select a supported damage type")
     if dtype not in DAMAGE_TYPES:
         raise ValueError("apply_damage requires a valid damage_type")
     if ctx.target.is_player:
@@ -839,3 +878,28 @@ def dm_adjudication(ctx: EffectContext, spec: Effect):
     validate_spec(spec)
     return ctx.emit("dm_adjudication", category=spec["category"],
                     instruction=spec["instruction"], status="requires_dm_adjudication")
+
+
+@handler("create_light_source")
+def create_light_source(ctx: EffectContext, spec: Effect):
+    from engines.rules.object_effects import light_source
+    result = light_source(ctx.state, caster=ctx.actor.name, name=spec["name"],
+        object_name=ctx.values["object_name"], bright_ft=spec["bright_ft"],
+        dim_ft=spec["dim_ft"], duration_seconds=spec["duration_seconds"],
+        concentration=spec.get("concentration", False), confirmed=ctx.values["object_confirmed"])
+    return ctx.emit("create_light_source", **result)
+
+
+@handler("modify_equipment")
+def modify_equipment(ctx: EffectContext, spec: Effect):
+    from engines.rules.object_effects import equipment_modifier
+    result = equipment_modifier(ctx.state, caster=ctx.actor.name, owner=ctx.actor.name,
+        item_name=ctx.values["item_name"], item_id=ctx.values.get("item_id"),
+        source=spec["name"], duration_seconds=spec["duration_seconds"],
+        attack_bonus=spec.get("attack_bonus", 0), damage_bonus=spec.get("damage_bonus", 0),
+        magic=spec.get("magic", False), extra_damage_dice=spec.get("extra_damage_dice"),
+        damage_die_override=spec.get("damage_die_override"),
+        ability_override=spec.get("ability_override"),
+        ends_if_unequipped=spec.get("ends_if_unequipped", False),
+        confirmed=ctx.values["object_confirmed"])
+    return ctx.emit("modify_equipment", **result)

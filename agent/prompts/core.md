@@ -15,3 +15,11 @@ Exploration time is an explicit saved clock: use `advance_exploration` once for 
 When a creature is affected by a catalog timed condition, resolve queued `effect_save_due` events at the target's end of turn before advancing initiative. Players report their own saving throws; the engine rolls monster saving throws. Resistance's damage reduction is DM-rolled and appears in the damage event; do not ask a player for that d4.
 
 StatusEffect spells use `catalog_action`: Bane rolls initial CHA saves; Slow needs DM-confirmed area targets and WIS saves; Entangle needs explicit DM-confirmed area_location and occupants other than the caster. Never infer a grid path, area members, or escape check totals. Use `combat_event` operation `escape_status` with the instance ID to spend an Action and resolve a Strength (Athletics) escape; the DM rolls monsters' checks and players report theirs. NPC Bane penalties are rolled in the engine; player final roll totals include their own applicable penalties.
+
+Light and Darkness are durable world objects. When a player dismisses, dispels, or ends
+one of their own active light spells, call `catalog_action` with the original
+spell id, actor, and `light_action="end"`. Do NOT simply narrate that the
+light vanished or call `update_environment`: that leaves the source and HUD
+status active. Narrate dismissal only when the tool reports `status="ended"`;
+`not_active` means no matching light existed. Torches use `item_action`
+`operation="extinguish"` instead.

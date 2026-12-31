@@ -30,21 +30,36 @@
     "2d6",
     "3d6"
   ],
-  "resolution": "manual",
-  "effects": [],
-  "mechanics": {
-    "attack_roll": "none",
-    "saving_throw": "none",
-    "automatic_hit": false
-  },
-  "tags": [
-    "requires_rules_review"
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "1d6"
+    },
+    {
+      "op": "apply_damage",
+      "damage_type_choice": [
+        "radiant",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ]
+    }
   ],
+  "mechanics": {
+    "attack_roll": "spell",
+    "saving_throw": "none",
+    "automatic_hit": false,
+    "declared_damage_required": true,
+    "player_weapon_attack": true
+  },
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 171,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Player declares final weapon attack and damage totals including spellcasting ability, proficiency, cantrip scaling and weapon properties. DM confirms eligible material weapon and damage type; no automatic modifier calculation."
 }

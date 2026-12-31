@@ -109,13 +109,25 @@ def build_party_renderable(state: GameState):
         inventory = build_inventory_renderable(character.inventory)
         unit = next((u for u in state.party.combat.order if u.is_player and u.name.casefold() == character.name.casefold()), None)
         status = []
-        if unit is not None:
-            status.extend(unit.conditions)
-            status.extend(e["name"] for e in unit.effect_state.get("active_effects", []))
-            if unit.concentration:
-                status.append("Concentrating: " + unit.concentration.get("effect", "spell"))
-            if character.reaction_policies:
-                status.append("Reaction: " + ("used" if unit.reaction_used else "ready"))
+        status.extend(
+            f"{effect['name']} ({effect['object_name']})"
+            for effect in state.party.environment.lighting_effects
+            if effect.get('caster') == character.name or
+               (effect.get('source') == 'item' and any(
+                   light.id == effect['id'] and light.owner == character.name
+                   for light in state.party.world_lights))
+        )
+        # Outside combat, the character sheet is the authoritative status store.
+        # During combat, the live combatant carries the current effects, but
+        # preserve sheet-backed statuses if the combatant has not been synced.
+        source = unit if state.party.combat.active and unit is not None else character
+        status.extend(source.conditions)
+        status.extend(effect["name"] for effect in source.effect_state.get("active_effects", []))
+        concentration = source.concentration
+        if concentration:
+            status.append("Concentrating: " + concentration.get("effect", "spell"))
+        if unit is not None and character.reaction_policies:
+            status.append("Reaction: " + ("used" if unit.reaction_used else "ready"))
         party.add_row(character.full_name, character.race or "—", character.class_name,
                       f"{character.hp}/{character.max_hp}", str(character.ac),
                       ", ".join(dict.fromkeys(status)) or "—",
@@ -149,7 +161,9 @@ def build_environment_renderable(state: GameState):
     table = Table(title="Environment", box=box.SIMPLE, expand=True, show_header=False)
     table.add_column("Field", style="cyan", width=10, no_wrap=True)
     table.add_column("Condition", overflow="fold", ratio=2)
-    for label, value in (("Lighting", scene.lighting), ("Visibility", scene.visibility),
+    for label, value in (("Lighting", scene.lighting),
+                         ("Light effects", ", ".join(e["name"] for e in scene.lighting_effects) or "None"),
+                         ("Visibility", scene.visibility),
                          ("Terrain", scene.terrain), ("Weather", scene.weather),
                          ("Hazards", ", ".join(scene.hazards) or "None reported"),
                          ("Notes", scene.notes or "None")):

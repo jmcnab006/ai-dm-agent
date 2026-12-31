@@ -152,6 +152,15 @@ TOOL_DEFINITIONS = [
                     "slot_level": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Player-declared slot level; never deducted; supported healing formulas scale automatically"},
                     "healing": {"type": "integer", "minimum": 0, "description": "Optional player-reported total healing for each affected target"},
                     "reactions_confirmed": {"type": "boolean", "description": "DM verified spellcasting reaction eligibility including sight/range; only required if predeclared policies match"},
+                    "object_name": {"type": "string", "description": "DM-confirmed object or light position descriptor"},
+                    "light_positions": {"type": "array", "description": "DM-confirmed light positions [x,y] in feet. Dancing Lights: four separate or one combined point; for movement preserve count.", "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "maxItems": 4},
+                    "overlap_light_ids": {"type": "array", "items": {"type": "string"}, "description": "DM-confirmed opposing spell-light IDs overlapping Daylight or Darkness; only eligible spell levels can be dispelled"},
+                    "light_action": {"type": "string", "enum": ["move", "end"], "description": "Move Dancing Lights, or end a caster-owned Light/Dancing Lights/Produce Flame/Daylight/Darkness source and recompute its environment/status (no recast)"},
+                    "light_id": {"type": "string", "description": "Persisted world-light object ID to move"},
+                    "flame_action": {"type": "string", "enum": ["hurl"], "description": "Hurl fire from an active Produce Flame as an action; the light remains"},
+                    "item_name": {"type": "string", "description": "Existing owned weapon to enchant"},
+                    "item_id": {"type": "string", "description": "Inventory instance ID if multiple matching weapons exist"},
+                    "object_confirmed": {"type": "boolean", "description": "DM confirmed light placement or weapon eligibility"},
                     "effect_choice": {"type": "string", "description": "Player-selected skill or damage type for a typed spell modifier; required where the spell calls for a choice."},
                     "components_confirmed": {"type": "boolean", "description": "Player confirmed required components, including costly/consumed items; do not invent confirmation"},
                 },
@@ -378,10 +387,12 @@ TOOL_DEFINITIONS = [
                     "character_name": {"type": "string"},
                     "item": {"type": "string"},
                     "item_id": {"type": "string"},
-                    "operation": {"type": "string", "enum": ["inspect", "equip", "unequip", "attack", "use"]},
+                    "operation": {"type": "string", "enum": ["inspect", "equip", "unequip", "attack", "use", "light", "extinguish", "end_modifier"]},
                     "target": {"type": "string"},
                     "confirmed_fired": {"type": "boolean"},
-                    "consumed": {"type": "boolean", "description": "Player states that an improvised or unknown item was consumed."}
+                    "consumed": {"type": "boolean", "description": "Player states that an improvised or unknown item was consumed."},
+                    "object_confirmed": {"type": "boolean", "description": "DM confirms torch ignition or extinguishing"},
+                    "effect_id": {"type": "string", "description": "Exact equipment modifier instance to end"}
                 },
                 "required": ["character_name", "item", "operation"]
             }
