@@ -1,0 +1,283 @@
+id,name,level,group,work,concentration,duration
+aid,Aid,2,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,8 hours
+alarm,Alarm,1,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,8 hours
+alter_self,Alter Self,2,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 1 hour"
+animal_friendship,Animal Friendship,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,24 hours
+animal_messenger,Animal Messenger,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,24 hours
+animal_shapes,Animal Shapes,8,3,"Complex destination, transformation or plane transition requires design review.",False,24 hours
+animate_dead,Animate Dead,3,2,Creation/conjuration state exists; route through catalog_action with spell-specific guardrails.,False,Instantaneous
+animate_objects,Animate Objects,5,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+antilife_shell,Antilife Shell,5,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 hour"
+antimagic_field,Antimagic Field,8,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 hour"
+antipathy_sympathy,Antipathy/Sympathy,8,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,10 days
+arcane_eye,Arcane Eye,4,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 hour"
+arcane_hand,Arcane Hand,5,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 1 minute"
+arcane_lock,Arcane Lock,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Until dispelled
+arcane_sword,Arcane Sword,7,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 minute"
+arcanist_s_magic_aura,Arcanist’s Magic Aura,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,24 hours
+astral_projection,Astral Projection,9,3,"Complex destination, transformation or plane transition requires design review.",False,Until dispelled
+augury,Augury,2,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,Instantaneous
+aura_of_life,Aura of Life,4,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+awaken,Awaken,5,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+bane,Bane,1,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+banishment,Banishment,4,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+barkskin,Barkskin,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+beacon_of_hope,Beacon of Hope,3,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+befuddlement,Befuddlement,8,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,Instantaneous
+bestow_curse,Bestow Curse,3,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+black_tentacles,Black Tentacles,4,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+blade_barrier,Blade Barrier,6,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+blindness_deafness,Blindness/Deafness,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 minute
+blink,Blink,3,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 minute
+blur,Blur,2,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 minute"
+call_lightning,Call Lightning,3,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+calm_emotions,Calm Emotions,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+chain_lightning,Chain Lightning,6,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+charm_monster,Charm Monster,4,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+clairvoyance,Clairvoyance,3,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,True,"Concentration, up to 10 minutes"
+clone,Clone,8,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+cloudkill,Cloudkill,5,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+command,Command,1,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+commune,Commune,5,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,1 minute
+commune_with_nature,Commune with Nature,5,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+compulsion,Compulsion,4,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+confusion,Confusion,4,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+conjure_animals,Conjure Animals,3,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 10 minutes"
+conjure_celestial,Conjure Celestial,7,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+conjure_elemental,Conjure Elemental,5,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 10 minutes"
+conjure_fey,Conjure Fey,6,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 10 minutes"
+conjure_minor_elementals,Conjure Minor Elementals,4,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+conjure_woodland_beings,Conjure Woodland Beings,4,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+contact_other_plane,Contact Other Plane,5,3,"Complex destination, transformation or plane transition requires design review.",False,1 minute
+contagion,Contagion,5,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,7 days
+contingency,Contingency,6,3,World-space or environmental simulation needs explicit design review.,False,10 days
+continual_flame,Continual Flame,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Until dispelled
+control_water,Control Water,4,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 10 minutes"
+control_weather,Control Weather,8,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 8 hours"
+counterspell,Counterspell,3,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+create_food_and_water,Create Food and Water,3,2,Creation/conjuration state exists; route through catalog_action with spell-specific guardrails.,False,Instantaneous
+create_or_destroy_water,Create or Destroy Water,1,2,Creation/conjuration state exists; route through catalog_action with spell-specific guardrails.,False,Instantaneous
+create_undead,Create Undead,6,2,Creation/conjuration state exists; route through catalog_action with spell-specific guardrails.,False,Instantaneous
+creation,Creation,5,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Special
+dancing_lights,Dancing Lights,0,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+darkness,Darkness,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+daylight,Daylight,3,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,1 hour
+death_ward,Death Ward,4,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,8 hours
+delayed_blast_fireball,Delayed Blast Fireball,7,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+demiplane,Demiplane,8,3,"Complex destination, transformation or plane transition requires design review.",False,1 hour
+detect_evil_and_good,Detect Evil and Good,1,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,True,"Concentration, up to 10 minutes"
+detect_poison_and_disease,Detect Poison and Disease,1,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 10 minutes"
+detect_thoughts,Detect Thoughts,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+dimension_door,Dimension Door,4,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+disguise_self,Disguise Self,1,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+disintegrate,Disintegrate,6,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,Instantaneous
+dispel_evil_and_good,Dispel Evil and Good,5,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 minute"
+dispel_magic,Dispel Magic,3,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+dissonant_whispers,Dissonant Whispers,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+divination,Divination,4,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+divine_favor,Divine Favor,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 minute
+divine_smite,Divine Smite,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+divine_word,Divine Word,7,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+dominate_beast,Dominate Beast,4,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+dominate_monster,Dominate Monster,8,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 hour"
+dominate_person,Dominate Person,5,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+dragon_s_breath,Dragon’s Breath,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+dream,Dream,5,3,"Complex destination, transformation or plane transition requires design review.",False,8 hours
+druidcraft,Druidcraft,0,3,World-space or environmental simulation needs explicit design review.,False,Instantaneous
+earthquake,Earthquake,8,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 1 minute"
+elementalism,Elementalism,0,3,World-space or environmental simulation needs explicit design review.,False,Instantaneous
+enhance_ability,Enhance Ability,2,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 hour"
+enlarge_reduce,Enlarge/Reduce,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+ensnaring_strike,Ensnaring Strike,1,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+entangle,Entangle,1,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+enthrall,Enthrall,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+etherealness,Etherealness,7,3,"Complex destination, transformation or plane transition requires design review.",False,Up to 8 hours
+expeditious_retreat,Expeditious Retreat,1,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 10 minutes"
+eyebite,Eyebite,6,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+fabricate,Fabricate,4,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+faerie_fire,Faerie Fire,1,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+faithful_hound,Faithful Hound,4,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,8 hours
+fear,Fear,3,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+feather_fall,Feather Fall,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 minute
+find_familiar,Find Familiar,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+find_steed,Find Steed,2,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+find_the_path,Find the Path,6,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 day"
+find_traps,Find Traps,2,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+finger_of_death,Finger of Death,7,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+fire_shield,Fire Shield,4,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,10 minutes
+fire_storm,Fire Storm,7,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Instantaneous
+flame_blade,Flame Blade,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+flaming_sphere,Flaming Sphere,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+flesh_to_stone,Flesh to Stone,6,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,True,"Concentration, up to 1 minute"
+floating_disk,Floating Disk,1,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+fly,Fly,3,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 10 minutes"
+fog_cloud,Fog Cloud,1,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 hour"
+forbiddance,Forbiddance,6,3,"Complex destination, transformation or plane transition requires design review.",False,1 day
+forcecage,Forcecage,7,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 hour"
+foresight,Foresight,9,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,8 hours
+freedom_of_movement,Freedom of Movement,4,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+freezing_sphere,Freezing Sphere,6,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Instantaneous
+gaseous_form,Gaseous Form,3,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 hour"
+gate,Gate,9,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 minute"
+geas,Geas,5,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,30 days
+gentle_repose,Gentle Repose,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,10 days
+giant_insect,Giant Insect,4,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 10 minutes"
+glibness,Glibness,8,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+globe_of_invulnerability,Globe of Invulnerability,6,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+glyph_of_warding,Glyph of Warding,3,3,World-space or environmental simulation needs explicit design review.,False,Until dispelled or triggered
+goodberry,Goodberry,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,24 hours
+grease,Grease,1,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 minute
+greater_invisibility,Greater Invisibility,4,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 minute"
+greater_restoration,Greater Restoration,5,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+guardian_of_faith,Guardian of Faith,4,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,8 hours
+guards_and_wards,Guards and Wards,6,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,24 hours
+guiding_bolt,Guiding Bolt,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 round
+gust_of_wind,Gust of Wind,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+hallow,Hallow,5,3,"Complex destination, transformation or plane transition requires design review.",False,Until dispelled
+hallucinatory_terrain,Hallucinatory Terrain,4,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,24 hours
+harm,Harm,6,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+haste,Haste,3,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+heat_metal,Heat Metal,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+heroes_feast,Heroes’ Feast,6,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+heroism,Heroism,1,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 minute"
+hex,Hex,1,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 hour"
+hideous_laughter,Hideous Laughter,1,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+hold_monster,Hold Monster,5,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+hold_person,Hold Person,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+holy_aura,Holy Aura,8,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+hunter_s_mark,Hunter’s Mark,1,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 hour"
+hypnotic_pattern,Hypnotic Pattern,3,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+ice_storm,Ice Storm,4,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Instantaneous
+identify,Identify,1,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+illusory_script,Illusory Script,1,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,10 days
+imprisonment,Imprisonment,9,3,"Complex destination, transformation or plane transition requires design review.",False,Until dispelled
+incendiary_cloud,Incendiary Cloud,8,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 1 minute"
+insect_plague,Insect Plague,5,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+instant_summons,Instant Summons,6,3,"Complex destination, transformation or plane transition requires design review.",False,Until dispelled
+invisibility,Invisibility,2,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 hour"
+irresistible_dance,Irresistible Dance,6,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+knock,Knock,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+legend_lore,Legend Lore,5,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+lesser_restoration,Lesser Restoration,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+levitate,Levitate,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+light,Light,0,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+locate_animals_or_plants,Locate Animals or Plants,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+locate_creature,Locate Creature,4,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 hour"
+mage_hand,Mage Hand,0,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 minute
+magic_circle,Magic Circle,3,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,1 hour
+magic_jar,Magic Jar,6,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Until dispelled
+magic_mouth,Magic Mouth,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Until dispelled
+magic_weapon,Magic Weapon,2,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+magnificent_mansion,Magnificent Mansion,7,3,"Complex destination, transformation or plane transition requires design review.",False,24 hours
+major_image,Major Image,3,3,Open-ended narrative/perception or information ruling needs DM-focused review.,True,"Concentration, up to 10 minutes"
+mass_heal,Mass Heal,9,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+mass_suggestion,Mass Suggestion,6,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,24 hours
+maze,Maze,8,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 10 minutes"
+meld_into_stone,Meld into Stone,3,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,8 hours
+mending,Mending,0,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+message,Message,0,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 round
+mind_blank,Mind Blank,8,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,24 hours
+mind_spike,Mind Spike,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 hour"
+mirage_arcane,Mirage Arcane,7,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,10 days
+mirror_image,Mirror Image,2,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 minute
+mislead,Mislead,5,3,Open-ended narrative/perception or information ruling needs DM-focused review.,True,"Concentration, up to 1 hour"
+misty_step,Misty Step,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+modify_memory,Modify Memory,5,3,Open-ended narrative/perception or information ruling needs DM-focused review.,True,"Concentration, up to 1 minute"
+moonbeam,Moonbeam,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+move_earth,Move Earth,6,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 2 hours"
+nondetection,Nondetection,3,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,8 hours
+passwall,Passwall,5,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+phantasmal_force,Phantasmal Force,2,3,Open-ended narrative/perception or information ruling needs DM-focused review.,True,"Concentration, up to 1 minute"
+phantasmal_killer,Phantasmal Killer,4,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+phantom_steed,Phantom Steed,3,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+planar_ally,Planar Ally,6,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+planar_binding,Planar Binding,5,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,24 hours
+plane_shift,Plane Shift,7,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+plant_growth,Plant Growth,3,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Instantaneous
+polymorph,Polymorph,4,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 hour"
+power_word_heal,Power Word Heal,9,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+power_word_kill,Power Word Kill,9,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+power_word_stun,Power Word Stun,8,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+prayer_of_healing,Prayer of Healing,2,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+prestidigitation,Prestidigitation,0,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Up to 1 hour
+prismatic_spray,Prismatic Spray,7,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+prismatic_wall,Prismatic Wall,9,3,"Complex destination, transformation or plane transition requires design review.",False,10 minutes
+private_sanctum,Private Sanctum,4,3,"Complex destination, transformation or plane transition requires design review.",False,24 hours
+produce_flame,Produce Flame,0,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,10 minutes
+programmed_illusion,Programmed Illusion,6,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,Until dispelled
+project_image,Project Image,7,3,Open-ended narrative/perception or information ruling needs DM-focused review.,True,"Concentration, up to 1 day"
+protection_from_evil_and_good,Protection from Evil and Good,1,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,Concentration up to 10 minutes
+protection_from_poison,Protection from Poison,2,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+purify_food_and_drink,Purify Food and Drink,1,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Instantaneous
+raise_dead,Raise Dead,5,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+ray_of_enfeeblement,Ray of Enfeeblement,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 minute"
+regenerate,Regenerate,7,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+reincarnate,Reincarnate,5,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+remove_curse,Remove Curse,3,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+resilient_sphere,Resilient Sphere,4,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+resurrection,Resurrection,7,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+reverse_gravity,Reverse Gravity,7,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 1 minute"
+revivify,Revivify,3,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+rope_trick,Rope Trick,2,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+sanctuary,Sanctuary,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 minute
+scrying,Scrying,5,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 10 minutes"
+searing_smite,Searing Smite,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 minute
+secret_chest,Secret Chest,4,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Until dispelled
+seeming,Seeming,5,3,Open-ended narrative/perception or information ruling needs DM-focused review.,False,8 hours
+sending,Sending,3,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+sequester,Sequester,7,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Until dispelled
+shapechange,Shapechange,9,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 hour"
+shield,Shield,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 round
+shillelagh,Shillelagh,0,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 minute
+shining_smite,Shining Smite,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to1 minute"
+silence,Silence,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+silent_image,Silent Image,1,3,Open-ended narrative/perception or information ruling needs DM-focused review.,True,"Concentration, up to 10 minutes"
+simulacrum,Simulacrum,7,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Until dispelled
+sleep,Sleep,1,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+sleet_storm,Sleet Storm,3,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+slow,Slow,3,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+sorcerous_burst,Sorcerous Burst,0,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,Instantaneous
+speak_with_animals,Speak with Animals,1,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,10 minutes
+speak_with_dead,Speak with Dead,3,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,10 minutes
+speak_with_plants,Speak with Plants,3,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,10 minutes
+spike_growth,Spike Growth,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+spirit_guardians,Spirit Guardians,3,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+spiritual_weapon,Spiritual Weapon,2,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 minute"
+stinking_cloud,Stinking Cloud,3,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+stone_shape,Stone Shape,4,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+storm_of_vengeance,Storm of Vengeance,9,3,World-space or environmental simulation needs explicit design review.,True,"Concentration, up to 1 minute"
+suggestion,Suggestion,2,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 8 hours"
+summon_dragon,Summon Dragon,5,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 1 hour"
+sunbeam,Sunbeam,6,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+sunburst,Sunburst,8,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Instantaneous
+symbol,Symbol,7,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Until dispelled or triggered
+telekinesis,Telekinesis,5,2,"Persistence and save resolution exist; add stateful re-saves, timing and player outcomes.",True,"Concentration, up to 10 minutes"
+telepathic_bond,Telepathic Bond,5,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 hour
+teleport,Teleport,7,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+teleportation_circle,Teleportation Circle,5,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,1 round
+thaumaturgy,Thaumaturgy,0,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Up to 1 minute
+time_stop,Time Stop,9,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+tiny_hut,Tiny Hut,3,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,8 hours
+transport_via_plants,Transport via Plants,6,3,"Complex destination, transformation or plane transition requires design review.",False,1 minute
+tree_stride,Tree Stride,5,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 minute"
+true_polymorph,True Polymorph,9,3,"Complex destination, transformation or plane transition requires design review.",True,"Concentration, up to 1 hour"
+true_resurrection,True Resurrection,9,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+true_strike,True Strike,0,3,Multiple special-case rules or uncertain world interaction; review text and contract before coding.,False,Instantaneous
+tsunami,Tsunami,8,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 6 rounds"
+unseen_servant,Unseen Servant,1,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+vampiric_touch,Vampiric Touch,3,2,"Concentration and timed statuses exist; add reversible modifiers, choice or repeated turn action.",True,"Concentration, up to 1 minute"
+vitriolic_sphere,Vitriolic Sphere,4,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,Instantaneous
+wall_of_fire,Wall of Fire,4,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+wall_of_force,Wall of Force,5,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+wall_of_ice,Wall of Ice,6,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+wall_of_stone,Wall of Stone,5,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+wall_of_thorns,Wall of Thorns,6,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 10 minutes"
+warding_bond,Warding Bond,2,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+water_walk,Water Walk,3,2,"Damage/healing pipeline exists; add conditional outcome, targets, or state lifecycle.",False,1 hour
+web,Web,2,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 hour"
+weird,Weird,9,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+wind_walk,Wind Walk,6,3,"Complex destination, transformation or plane transition requires design review.",False,8 hours
+wind_wall,Wind Wall,3,2,Persistent/concentration and event queue exist; add confirmed spatial triggers and target membership.,True,"Concentration, up to 1 minute"
+wish,Wish,9,3,"Complex destination, transformation or plane transition requires design review.",False,Instantaneous
+word_of_recall,Word of Recall,6,2,Shared state and DM adjudication exist; add typed contract or limited domain operation.,False,Instantaneous
+zone_of_truth,Zone of Truth,2,2,DM-confirmed area plans exist; add spell-specific save/condition/placement handling.,False,10 minutes
