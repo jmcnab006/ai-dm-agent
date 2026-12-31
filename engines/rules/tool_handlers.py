@@ -82,53 +82,36 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         except (KeyError, ValueError, TypeError) as exc:
             state.party = original
             return json.dumps({"error": str(exc)})
+    if name in {"modify_character", "take_rest"}:
+        from engines.rules.character_resources import modify_character, take_rest
+        snapshot = state.party.model_copy(deep=True)
+        try:
+            result = modify_character(state, **args) if name == "modify_character" else take_rest(state, **args)
+            return json.dumps(result)
+        except (ValueError, TypeError, KeyError) as exc:
+            state.party = snapshot
+            return json.dumps({"error": str(exc)})
     if name == "update_hp":
-        for char in state.party.characters:
-            if char.matches_name(args["character_name"]):
-                char.hp = max(0, min(char.max_hp, char.hp + args["delta"]))
-                concentration = None
-                for c in state.party.combat.order:
-                    if c.is_player and c.name.lower() == char.name.lower():
-                        previous_hp = c.hp
-                        c.hp = char.hp
-                        if c.hp == 0:
-                            apply_condition(c, "unconscious")
-                        elif previous_hp == 0 and c.hp > 0:
-                            remove_condition(c, "unconscious")
-                            c.death_successes = 0
-                            c.death_failures = 0
-                            c.stable = False
-                        if args["delta"] < 0:
-                            concentration = concentration_after_damage(c, -args["delta"])
-                if not state.party.combat.active and char.concentration and args["delta"] < 0:
-                    if char.hp == 0:
-                        char.concentration = None
-                        char.pending_concentration_dc = None
-                        from engines.combat.persistent_effects import expire_character_concentration
-                        expire_character_concentration(state.party)
-                        concentration = {"status": "broken", "reason": "zero_hp"}
-                    else:
-                        char.pending_concentration_dc = min(30, max(10, (-args["delta"]) // 2))
-                        concentration = {"status": "pending_player_save", "dc": char.pending_concentration_dc, "ability": "con"}
-                elif state.party.combat.active:
-                    player = next((u for u in state.party.combat.order if u.is_player and u.name.casefold() == char.name.casefold()), None)
-                    if player:
-                        char.concentration = player.concentration.copy() if player.concentration else None
-                        char.pending_concentration_dc = player.pending_concentration_dc
-                        if concentration and concentration.get("status") == "broken":
-                            from engines.combat.persistent_effects import expire_caster_effects
-                            expire_caster_effects(state.party.combat, player)
-                            for unit in state.party.combat.order:
-                                if unit.is_player:
-                                    sheet = next((c for c in state.party.characters if c.name.casefold() == unit.name.casefold()), None)
-                                    if sheet:
-                                        sheet.ac = unit.ac
-                                        sheet.speed = unit.speed
-                                        sheet.effect_state = unit.effect_state.copy()
-                state.save_party()
-                return json.dumps({"status": "ok", "character": char.name, "new_hp": char.hp,
-                                   "concentration": concentration})
-        return json.dumps({"error": "Character not found"})
+        # Compatibility facade: all HP mutations now use one resource resolver.
+        from engines.rules.character_resources import modify_character, _character
+        snapshot = state.party.model_copy(deep=True)
+        try:
+            delta = args["delta"]
+            if type(delta) is not int:
+                raise ValueError("delta must be an integer")
+            owner = _character(state, args["character_name"])
+            result = modify_character(state, attribute="hp",
+                         operation="increase" if delta >= 0 else "decrease",
+                         targets=[owner.name], value=abs(delta))
+            owner = _character(state, owner.name)
+            pending = ({"status": "pending_player_save", "dc": owner.pending_concentration_dc, "ability": "con"}
+                       if owner.pending_concentration_dc else None)
+            return json.dumps({"status": "ok", "character": owner.name,
+                               "new_hp": result["changes"][0]["after"],
+                               "concentration": pending})
+        except (ValueError, TypeError, KeyError) as exc:
+            state.party = snapshot
+            return json.dumps({"error": str(exc)})
     if name == "modify_ac":
         from ac_manager import change_character_ac
         character = next((c for c in state.party.characters
@@ -147,6 +130,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             return json.dumps({"error": "Character not found"})
         try:
             declared_item = args.get("item", "")
+            from inventory import reject_character_resource
+            reject_character_resource(declared_item)
             action = args.get("action", "")
             if action == "use" and not any(x.name.casefold() == str(declared_item).casefold()
                                            for x in character.inventory):

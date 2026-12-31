@@ -78,6 +78,8 @@ class Character(BaseModel):
     alignment: Optional[Literal["Lawful Good", "Neutral Good", "Chaotic Good", "Lawful Neutral", "Neutral", "Chaotic Neutral", "Lawful Evil", "Neutral Evil", "Chaotic Evil", "Unaligned"]] = None
     hp: int
     max_hp: int
+    temp_hp: int = Field(default=0, ge=0)
+    exhaustion: int = Field(default=0, ge=0, le=6)
     ac: int
     level: int = 1
     speed: int = 30

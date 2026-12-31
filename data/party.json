@@ -105,6 +105,15 @@
           "id": null,
           "value_gp": null,
           "description": ""
+        },
+        {
+          "name": "hit points",
+          "quantity": 22,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         }
       ],
       "currency": {
@@ -213,6 +222,15 @@
           "id": null,
           "value_gp": null,
           "description": ""
+        },
+        {
+          "name": "hit points",
+          "quantity": 31,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         }
       ],
       "currency": {
@@ -302,6 +320,15 @@
           "id": null,
           "value_gp": null,
           "description": ""
+        },
+        {
+          "name": "hit points",
+          "quantity": 19,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
         }
       ],
       "currency": {
@@ -321,6 +348,113 @@
       "initiative": 2,
       "spell_save_dc": 13,
       "spellcasting_ability": null,
+      "reaction_policies": [],
+      "equipment_modifiers": [],
+      "conditions": [],
+      "effect_state": {
+        "active_effects": []
+      },
+      "concentration": null,
+      "pending_concentration_dc": null,
+      "armor_training": [],
+      "hit_dice": [],
+      "feats": [],
+      "features": []
+    },
+    {
+      "name": "Tork",
+      "full_name": "Tork the Blessed",
+      "class": "Cleric",
+      "race": "Dwarf",
+      "sex": "Male",
+      "alignment": "Lawful Neutral",
+      "hp": 30,
+      "max_hp": 30,
+      "ac": 17,
+      "level": 4,
+      "speed": 30,
+      "inventory": [
+        {
+          "name": "Warhammer",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Shield",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Chainmail",
+          "quantity": 1,
+          "equipped": true,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Healer's Kit",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": 7,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Rations",
+          "quantity": 3,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "Rope",
+          "quantity": 1,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        },
+        {
+          "name": "hit points",
+          "quantity": 30,
+          "equipped": false,
+          "uses_remaining": null,
+          "id": null,
+          "value_gp": null,
+          "description": ""
+        }
+      ],
+      "currency": {
+        "pp": 0,
+        "gp": 20,
+        "ep": 0,
+        "sp": 0,
+        "cp": 0
+      },
+      "personality": "",
+      "flaw": "",
+      "ability_scores": null,
+      "proficiency_bonus": 2,
+      "saves": [],
+      "skills": [],
+      "passive_perception": 14,
+      "initiative": 0,
+      "spell_save_dc": 14,
+      "spellcasting_ability": "wis",
       "reaction_policies": [],
       "equipment_modifiers": [],
       "conditions": [],

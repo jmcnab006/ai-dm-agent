@@ -57,7 +57,7 @@ class OrchestrationTests(unittest.TestCase):
         # Narrative can award or transfer items even without an inventory
         # keyword in the player's prompt; only the two shared item tools are
         # exposed, not the entire rules/combat catalog.
-        self.assertEqual(names, NARRATIVE_TOOLS | {"modify_inventory", "item_action", "conjuration_action", "reaction_policy"})
+        self.assertEqual(names, NARRATIVE_TOOLS | {"modify_inventory", "item_action", "conjuration_action", "reaction_policy", "modify_character", "take_rest"})
 
     def test_unopened_container_contents_are_dm_only(self):
         from state_manager import AdventureItemPlacement

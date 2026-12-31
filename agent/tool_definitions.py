@@ -255,6 +255,30 @@ TOOL_DEFINITIONS = [
             },
         },
     },
+    {"type": "function", "function": {
+        "name": "modify_character",
+        "description": "DM-authorized mutable character resources, never inventory. For full-party HP recovery use attribute=hp, operation=restore, targets=all. Report exact result; never narrate success after a tool error.",
+        "parameters": {"type": "object", "properties": {
+            "attribute": {"type": "string", "enum": ["hp", "temp_hp", "max_hp", "exhaustion"]},
+            "operation": {"type": "string", "enum": ["set", "increase", "decrease", "restore"]},
+            "targets": {"oneOf": [{"type": "string", "const": "all"}, {"type": "array", "minItems": 1, "items": {"type": "string"}}]},
+            "value": {"type": "integer", "minimum": 0},
+            "reason": {"type": "string"}},
+            "required": ["attribute", "operation", "targets"], "additionalProperties": False}
+    }},
+    {"type": "function", "function": {
+        "name": "take_rest",
+        "description": "Complete a declared party short rest (1 hour) or long rest (8 hours), advance exploration time, expire timed spells, recover HP and tracked Hit Dice/features as appropriate. Short-rest healing requires player-declared Hit Dice and healing totals. Never assume a rest from ordinary dialogue.",
+        "parameters": {"type": "object", "properties": {
+            "kind": {"type": "string", "enum": ["short", "long"]},
+            "targets": {"oneOf": [{"type": "string", "const": "all"}, {"type": "array", "minItems": 1, "items": {"type": "string"}}]},
+            "hit_dice": {"type": "array", "items": {"type": "object", "properties": {
+                "character": {"type": "string"}, "die": {"type": "string", "enum": ["d4", "d6", "d8", "d10", "d12", "d20"]},
+                "count": {"type": "integer", "minimum": 1}, "healing": {"type": "integer", "minimum": 0}},
+                "required": ["character", "die", "count", "healing"], "additionalProperties": False}},
+            "reason": {"type": "string"}},
+            "required": ["kind"], "additionalProperties": False}
+    }},
     {
         "type": "function",
         "function": {
@@ -291,7 +315,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "modify_inventory",
-            "description": "PERSIST a character's inventory change when an item is picked up, gifted, looted, purchased, dropped, transferred or consumed. Use add/remove/use and actual quantities before narrating completion. For transfers call once for each character. Do not call for merely seeing an item. Player-declared homebrew items are accepted.",
+            "description": "Only physical items, never HP, hit points, exhaustion, spell slots, AC or Hit Dice; use modify_character for HP. PERSIST a character's inventory change when an item is picked up, gifted, looted, purchased, dropped, transferred or consumed. Use add/remove/use and actual quantities before narrating completion. For transfers call once for each character. Do not call for merely seeing an item. Player-declared homebrew items are accepted.",
             "parameters": {
                 "type": "object",
                 "properties": {

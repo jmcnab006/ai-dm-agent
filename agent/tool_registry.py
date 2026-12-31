@@ -8,7 +8,7 @@ GROUPS = {"narrative": NARRATIVE_TOOLS | {"reaction_policy"}, "rules": RULES_TOO
 # when players open a chest or receive a gift, even if their message contains
 # no inventory keyword. Make the two inventory tools available during every
 # narrative turn without loading the entire rules or combat tool catalog.
-NARRATIVE_INVENTORY_TOOLS = frozenset({"modify_inventory", "item_action", "conjuration_action"})
+NARRATIVE_INVENTORY_TOOLS = frozenset({"modify_inventory", "item_action", "conjuration_action", "modify_character", "take_rest"})
 
 
 class ToolRegistry:

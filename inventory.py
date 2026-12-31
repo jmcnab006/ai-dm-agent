@@ -146,12 +146,22 @@ def find_item(items: list[InventoryItem], name: str, item_id: str | None = None)
     return matches[0] if matches else None
 
 
+# Resource names are never physical items, even when a DM selects the wrong tool.
+PROTECTED_RESOURCES = frozenset({"hp", "hit point", "hit points", "health", "temporary hit points", "temp hp", "max hp", "maximum hit points", "exhaustion", "hit dice", "spell slots", "spell slot", "armor class", "ac", "experience points", "xp", "proficiency bonus"})
+
+
+def reject_character_resource(name: str) -> None:
+    if not isinstance(name, str) or _normalized(name) in {_normalized(n) for n in PROTECTED_RESOURCES}:
+        raise ValueError("Character resources are not inventory items; use modify_character or take_rest")
+
+
 def change_inventory(items: list[InventoryItem], name: str, action: str, quantity: int = 1, *, item_id: str | None = None) -> dict[str, Any]:
     """Add/remove physical instances or spend charges without partial mutation.
 
     `use` with an effectful consumable is routed through use_item() instead.
     This function provides the old modify_inventory tool's simple semantics.
     """
+    reject_character_resource(name)
     if type(quantity) is not int or quantity < 1:
         raise ValueError('quantity must be a positive integer')
     if action not in {'add', 'remove', 'use'}:

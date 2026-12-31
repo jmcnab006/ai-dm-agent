@@ -643,3 +643,27 @@ concentration replacement between character effects and environmental lights,
 combat HUD status, duration expiry and player-declared damage types.
 Timed *narrative-adjudication* cantrips still need approved, typed world-object
 persistence to display their ongoing results; see the report for limitations.
+
+### Character resources and rests
+
+Use `modify_character` for explicit DM-authorized edits to mutable character
+resources, never `modify_inventory`. The `targets` parameter is either `"all"`
+or a list of character names. For example, to restore all party HP without
+assuming a rest:
+
+```json
+{"attribute":"hp","operation":"restore","targets":"all","reason":"DM-authorized recovery"}
+```
+
+Use `take_rest` for declared short or long rests. Short rests advance one hour,
+recharge tracked short-rest features and spend only player-declared Hit Dice;
+long rests advance eight hours, restore HP and all spent Hit Dice, reduce
+Exhaustion by one, and recharge tracked features. Both advance the exploration
+clock and expire timed effects. A combat encounter or a character with 0 HP
+prevents starting a rest. Class/spell resources without machine-readable usage
+fields remain under the player honor system, rather than being fabricated.
+
+Explicit party chat declarations (`/rest short`, `/rest long`, `the party takes a
+short rest`, `we take a long rest`) are handled locally and persisted. A proposed,
+questioned, interrupted or individual rest requires DM adjudication. Legacy
+`update_hp` calls now use the shared character resource resolver.

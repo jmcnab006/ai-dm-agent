@@ -11,7 +11,7 @@ from engines.rules import tool_handlers as rules_tools
 from engines.combat import tool_handlers as combat_tools
 
 NARRATIVE_TOOLS = frozenset({"update_environment", "move_to_node", "advance_exploration"})
-RULES_TOOLS = frozenset({"catalog_action", "resolve_pending_damage", "resolve_effect_event", "conjuration_action", "update_hp", "modify_inventory", "item_action", "modify_currency", "modify_ac", "request_check", "submit_check", "submit_dm_adjudication"})
+RULES_TOOLS = frozenset({"catalog_action", "resolve_pending_damage", "resolve_effect_event", "conjuration_action", "update_hp", "modify_character", "take_rest", "modify_inventory", "item_action", "modify_currency", "modify_ac", "request_check", "submit_check", "submit_dm_adjudication"})
 REACTION_TOOLS = frozenset({"reaction_policy", "reaction_window", "resolve_reaction_window"})
 COMBAT_TOOLS = frozenset({"combat_event", "start_combat", "next_turn", "end_combat", "player_attack", "damage_monster", "use_monster_ability", "apply_monster_condition", "roll_monster_attack", "roll_summoned_attack"})
 

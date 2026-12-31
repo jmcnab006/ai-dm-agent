@@ -80,6 +80,14 @@ class AgentOrchestrator:
             messages.append({"role": "assistant", "content": reply})
             self.state.save_history(messages)
             return reply
+        # Explicit party rests update resources and the game clock before
+        # any narration. Player-specific Hit Die choices use take_rest instead.
+        from agent.rest_commands import run_rest_command
+        rest_reply = run_rest_command(self.state, user_text)
+        if rest_reply is not None:
+            messages.append({'role': 'assistant', 'content': rest_reply})
+            self.state.save_history(messages)
+            return rest_reply
         # Explicit player light-dismissal commands are deterministic game-state
         # operations. Handle them locally to avoid a model merely narrating a
         # successful dismissal while the world object and HUD status survive.

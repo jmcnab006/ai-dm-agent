@@ -8,3 +8,5 @@ Use `update_environment` for observable changes. Use `move_to_node` for travel. 
 Do not narrate a transition before `move_to_node` confirms success.
 
 For dm_adjudication spell effects use submit_dm_adjudication to record the pending decision. Narrative outcomes do not authorize revealing unopened-container contents, inventing secret facts, or applying state changes; use an uncertain result when no grounded fact exists.
+
+For player or party HP/resource changes, use `modify_character`, not `modify_inventory`. For an explicitly declared short or long rest use `take_rest`. Only narrate recovery after a successful tool result. Ordinary dialogue is free; rest advances the exploration clock.
