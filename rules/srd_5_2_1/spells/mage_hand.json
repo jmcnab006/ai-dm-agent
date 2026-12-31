@@ -26,8 +26,14 @@
   "description": "A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration. The hand vanishes if it is ever more than 30 feet away from you or if you cast this spell again. When you cast the spell, you can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial. As a Magic action on your later turns, you can control the hand thus again. As part of that action, you can move the hand up to 30 feet. The hand can’t attack, activate magic items, or carry more than 10 pounds.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "dm_adjudication",
+      "category": "world",
+      "instruction": "Adjudicate the spectral hand interaction, including reach, permitted object weight, and the ban on attacks and magic-item activation."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
@@ -43,5 +49,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "Narrative DM-adjudication entry only. No persistent world mutation or combat modifier is applied by this effect graph."
 }

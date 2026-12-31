@@ -54,9 +54,28 @@ def _combat_event(args: dict, state: GameState) -> dict:
     consumption when invalid arguments are supplied by the model.
     """
     combat = state.party.combat
-    if not combat.active or not combat.order:
-        raise ValueError("Combat is not active")
     operation = args["operation"]
+    if not combat.active or not combat.order:
+        if operation != "concentration_save":
+            raise ValueError("Combat is not active")
+        matching = [c for c in state.party.characters if c.matches_name(args["actor"])]
+        if len(matching) != 1 or matching[0].pending_concentration_dc is None:
+            raise ValueError("No exploration concentration saving throw is pending")
+        total = args.get("player_total")
+        if type(total) is not int:
+            raise ValueError("Player-reported Constitution saving throw total required")
+        sheet = matching[0]
+        dc = sheet.pending_concentration_dc
+        success = total >= dc
+        sheet.pending_concentration_dc = None
+        if not success:
+            sheet.concentration = None
+            from engines.combat.persistent_effects import expire_character_concentration
+            expire_character_concentration(state.party)
+        state.save_party()
+        return {"status": "maintained" if success else "broken", "character": sheet.name,
+                "ability": "con", "dc": dc, "total": total, "success": success}
+
     if combat.pending_reaction and operation not in {"save", "concentration_save"}:
         raise ValueError("Pending reaction window must be resolved before continuing the action")
     actor = find_unit(combat, args["actor"])
@@ -66,7 +85,19 @@ def _combat_event(args: dict, state: GameState) -> dict:
             raise ValueError("Only the active combatant may change turn phase")
         result = set_turn_phase(combat, args["phase"])
     elif operation == "move":
-        result = spend_movement(combat, actor, args["distance"])
+        result = spend_movement(combat, actor, args["distance"], difficult_terrain_feet=args.get("difficult_terrain_feet", 0))
+    elif operation == "set_position":
+        # The DM explicitly maintains encounter coordinates. This is not a
+        # movement action and never implies a path, teleport, or legal reach.
+        from math import isfinite
+        if args.get("confirmed") is not True:
+            raise ValueError("DM must confirm a combatant's tactical position")
+        x, y = args.get("x"), args.get("y")
+        if any(type(v) not in (int, float) or not isfinite(v) or abs(v) > 100000 for v in (x, y)):
+            raise ValueError("Position requires finite coordinates in feet")
+        target.position = (float(x), float(y))
+        result = {"status": "position_recorded", "target": target.name, "position": target.position,
+                  "note": "DM confirmed coordinates; no movement action or path was inferred"}
     elif operation == "condition":
         result = apply_condition(target, args["condition"], rounds=args.get("rounds"),
             expires_at=args.get("expires_at", "end"), source=args.get("source", ""),
@@ -81,8 +112,37 @@ def _combat_event(args: dict, state: GameState) -> dict:
         result = begin_concentration(actor, args["effect"], args.get("duration_rounds"))
     elif operation == "concentration_save":
         result = submit_concentration_save(actor, args["player_total"])
+        if result["status"] == "broken":
+            from engines.combat.persistent_effects import expire_caster_effects
+            expire_caster_effects(combat, actor)
+        for unit in combat.order:
+            if unit.is_player:
+                sheet = next((c for c in state.party.characters if c.name.casefold() == unit.name.casefold()), None)
+                if sheet:
+                    sheet.concentration = unit.concentration.copy() if unit.concentration else None
+                    sheet.pending_concentration_dc = unit.pending_concentration_dc
+                    sheet.ac = unit.ac
+                    sheet.speed = unit.speed
+                    sheet.effect_state = unit.effect_state.copy()
+    elif operation == "direct_status":
+        from engines.rules.status_effects import direct_status
+        result = direct_status(combat, actor, args["effect_id"], args["direction"])
+    elif operation == "status_movement_complete":
+        from engines.rules.status_effects import complete_status_movement
+        result = complete_status_movement(combat, actor, args["effect_id"],
+                                          confirmed=args.get("confirmed", False))
+    elif operation == "escape_status":
+        from engines.rules.status_effects import escape_status
+        result = escape_status(combat, actor, args["effect_id"],
+            player_total=args.get("player_total"), check_bonus=args.get("check_bonus"))
+        if actor.is_player:
+            sheet = next((c for c in state.party.characters if c.matches_name(actor.name)), None)
+            if sheet:
+                sheet.conditions = actor.conditions.copy()
+                sheet.effect_state = copy.deepcopy(actor.effect_state)
     elif operation == "action":
-        result = spend_budget(combat, actor, args["kind"])
+        result = spend_budget(combat, actor, args["kind"], declared_action=args.get("declared_action"),
+                              no_safe_route=args.get("no_safe_route", False) and args.get("confirmed") is True)
     elif operation == "reaction":
         result = take_reaction(combat, actor, args["trigger"], args["reaction"])
     elif operation == "multiattack":
@@ -120,7 +180,18 @@ def _combat_event(args: dict, state: GameState) -> dict:
     elif operation == "damage_player":
         if not target.is_player or type(args.get("damage")) is not int or args["damage"] < 0:
             raise ValueError("damage_player requires a player target and nonnegative damage")
-        damage = args["damage"]
+        from combat_engine import _defense_damage
+        damage_type = args.get("damage_type")
+        if damage_type is None and args["damage"] > 0 and any(
+            effect.get("capability") == "damage_reduction_d4_once_per_turn"
+            for effect in target.effect_state.get("active_effects", [])
+        ):
+            raise ValueError("damage_type is required when Resistance may reduce damage")
+        adjusted, defenses = _defense_damage(target, args["damage"], damage_type)
+        temporary = target.effect_state.get("temporary_hp", 0)
+        absorbed = min(temporary, adjusted)
+        target.effect_state["temporary_hp"] = temporary - absorbed
+        damage = adjusted - absorbed
         target.hp = max(0, target.hp - damage)
         if target.hp == 0:
             target.conditions = list(dict.fromkeys(target.conditions + ["unconscious"]))
@@ -129,7 +200,10 @@ def _combat_event(args: dict, state: GameState) -> dict:
         character = next((c for c in state.party.characters if c.name.casefold() == target.name.casefold()), None)
         if character:
             character.hp = target.hp
-        result = {"target": target.name, "remaining_hp": target.hp, "concentration": check}
+            character.effect_state = __import__("copy").deepcopy(target.effect_state)
+        result = {"target": target.name, "remaining_hp": target.hp, "concentration": check,
+                  "damage_applied": damage, "absorbed_temporary_hp": absorbed,
+                  "defense_events": defenses}
     else:
         raise ValueError(f"Unsupported combat event operation: {operation}")
     state.save_party()

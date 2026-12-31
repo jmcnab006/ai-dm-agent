@@ -26,16 +26,25 @@
   "rolls": [
     "1d4"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "start_persistent_effect",
+      "name": "Bless",
+      "source": "spell",
+      "rounds": 10,
+      "concentration": true,
+      "guidance": "Add 1d4 to each attack roll and saving throw (player-reported rolls)."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "max_targets": 3,
+    "extra_targets_per_slot": 1
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
@@ -43,5 +52,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Concentration, d4 bonus to attack rolls and saves, tracked duration."
+  "notes": "Mechanical tracking through shared persistent-effect lifecycle. DM confirms target legality; exploration duration needs explicit timekeeping."
 }

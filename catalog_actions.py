@@ -14,6 +14,140 @@ from rules_catalog import load_entry, resolve_spell_id
 from state_manager import GameState
 
 
+def _clear_spell_reaction(state, args):
+    import hashlib, json
+    keys = {hashlib.sha256(json.dumps([phase, args], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            for phase in ("spell_declared", "incoming_attack_hit")}
+    combat = state.party.combat
+    before = len(combat.reaction_clearances)
+    combat.reaction_clearances = [c for c in combat.reaction_clearances if c["key"] not in keys]
+    return len(combat.reaction_clearances) != before
+
+def _spell_preflight(state, entry, args, *, trigger="spell_declared", target=None, attack_total=None, natural=None):
+    """One deterministic spell-declaration window; resume needs the same payload.
+
+    No extra model request when there is no matching reaction policy. Never
+    replay an arbitrary suspended tool call automatically.
+    """
+    import hashlib
+    import json
+    from engines.combat.reactions import open_reaction_window
+    combat = state.party.combat
+    if not combat.active:
+        return None
+    if combat.pending_reaction:
+        return {"status": "awaiting_reaction", "window": combat.pending_reaction}
+    key = hashlib.sha256(json.dumps([trigger, args], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    for clearance in list(combat.reaction_clearances):
+        if clearance["key"] == key:
+            if clearance["result"] == "cancel":
+                combat.reaction_clearances.remove(clearance)
+                state.save_party()
+                return {"status": "countered", "id": entry["id"], "actor": args["actor"]}
+            return None
+    result = open_reaction_window(
+        state, trigger=trigger, actor=args["actor"], target=target, attack_total=attack_total, natural=natural,
+        spell_level=entry["level"], confirmed=args.get("reactions_confirmed", False),
+        action_context=f"{args['actor']} casts {entry['name']} [{trigger}]", action_key=key)
+    if result["status"] in {"no_reaction", "auto_reaction"}:
+        return None
+    return result
+
+def _resolve_exploration_effects(state, entry, caster, args, casting):
+    """Apply safe player-targeted effects against the persistent character sheet."""
+    from uuid import uuid4
+    from engines.rules.casting import healing_total, caster_modifier
+    from state_manager import Combatant
+    effects = entry["effects"]
+    allowed = {"restore_hp", "grant_temp_hp", "start_persistent_effect", "remove_condition", "stabilize"}
+    if any(e["op"] not in allowed for e in effects):
+        return {"status": "narrative_adjudication", "id": entry["id"],
+                "reason": "Effect needs combat resolution or a DM-managed world target.", "casting": casting}
+    names = args.get("targets")
+    if not isinstance(names, list) or not names or len(names) > 30 or len({n.casefold() for n in names if isinstance(n, str)}) != len(names):
+        raise ValueError("Unique player-character targets are required")
+    characters = []
+    for name in names:
+        if not isinstance(name, str):
+            raise ValueError("Invalid target name")
+        matching = [c for c in state.party.characters if c.matches_name(name)]
+        if len(matching) != 1:
+            raise ValueError("Out-of-combat mechanical effects require named player characters")
+        characters.append(matching[0])
+    if entry.get("mechanics", {}).get("self_only") and (len(characters) != 1 or characters[0] is not caster):
+        raise ValueError("Self-only spell requires the caster")
+    slots = args.get("slot_level") or entry["level"]
+    spec = entry.get("mechanics", {}).get("healing")
+    if spec and len(characters) > spec.get("max_targets", 1):
+        raise ValueError("Too many healing targets")
+    reported = args.get("healing")
+    if reported is not None and (type(reported) is not int or reported < 0 or not spec):
+        raise ValueError("Invalid declared healing")
+    healing = None
+    if spec:
+        mod = caster_modifier(caster)
+        if reported is None and mod is None:
+            return {"status": "pending_healing", "id": entry["id"], "casting": casting,
+                    "reason": "Report healing or provide spellcasting ability scores"}
+        healing, _ = healing_total(spec, level=entry["level"], slot_level=slots, modifier=mod, declared=reported)
+    if entry.get("mechanics", {}).get("max_targets") is not None:
+        max_count = entry["mechanics"]["max_targets"] + max(0, slots - entry["level"]) * entry["mechanics"].get("extra_targets_per_slot", 0)
+        if len(characters) > max_count:
+            raise ValueError("Too many targets for declared slot level")
+    _validate_effect_choices(effects, args)
+    # Preserve instance links for targets in a single concentration casting.
+    group = uuid4().hex
+    units = {}
+    for sheet in [caster, *characters]:
+        if sheet.name not in units:
+            units[sheet.name] = Combatant(name=sheet.name, initiative=0, is_player=True,
+                hp=sheet.hp, max_hp=sheet.max_hp, ac=sheet.ac, speed=sheet.speed,
+                conditions=sheet.conditions.copy(), effect_state=__import__('copy').deepcopy(sheet.effect_state),
+                concentration=sheet.concentration.copy() if sheet.concentration else None)
+    outcomes = []
+    for sheet in characters:
+        unit = units[sheet.name]
+        values = {"concentration_group_id": group, "effect_choice": args.get("effect_choice")}
+        if healing is not None:
+            values["healing"] = healing
+        ctx = EffectContext(state=state, actor=units[caster.name], target=unit, values=values)
+        execute_effects(ctx, effects)
+        outcomes.append({"target": sheet.name, "events": ctx.events, "remaining_hp": unit.hp})
+    for sheet in state.party.characters:
+        unit = units.get(sheet.name)
+        if unit:
+            sheet.hp, sheet.ac, sheet.speed = unit.hp, unit.ac, unit.speed
+            sheet.conditions = unit.conditions.copy()
+            sheet.effect_state = unit.effect_state.copy()
+            sheet.concentration = unit.concentration.copy() if unit.concentration else None
+    if entry.get("concentration"):
+        caster.pending_concentration_dc = None
+    # Expire previous concentration immediately across all beneficiaries.
+    from engines.combat.persistent_effects import expire_character_concentration
+    expire_character_concentration(state.party)
+    state.save_party()
+    return {"status": "resolved", "kind": "spell", "id": entry["id"],
+            "actor": caster.name, "targets": outcomes, "casting": casting,
+            "exploration_seconds": state.party.exploration_seconds}
+
+def _validate_effect_choices(effects, args):
+    """Validate typed player choices before state changes; never infer a choice."""
+    for effect in effects:
+        if effect.get("op") == "start_persistent_effect" and effect.get("choice_kind"):
+            value = args.get("effect_choice")
+            kind = effect["choice_kind"]
+            if kind in {"resistance", "damage_type_reduction"} and value not in effect.get("choices", []):
+                raise ValueError("Select an allowed damage type using effect_choice")
+            if kind == "condition" and value not in effect.get("choices", []):
+                raise ValueError("Choose an allowed condition via effect_choice")
+            if kind == "skill":
+                from engines.rules.resolution import SKILLS
+                if not isinstance(value, str) or value.strip().casefold().replace("_", " ") not in SKILLS:
+                    raise ValueError("Select a recognized skill using effect_choice")
+        for field in ("on_success", "on_failure", "effects"):
+            _validate_effect_choices(effect.get(field, []), args)
+
+
 def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, Any]:
     """Execute one approved catalog entry, returning individual target events.
 
@@ -75,9 +209,19 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
                 "actor": actor_name, "description": args.get("description", ""),
                 "reason": "This catalog ability uses a passive trigger; honor the player's described action."}
     if not combat.active or not combat.order:
+        if kind == "spell" and player_sheet is not None:
+            from engines.rules.casting import casting_requirements
+            slot = args.get("slot_level")
+            if slot is not None and (type(slot) is not int or not max(1, entry["level"]) <= slot <= 9):
+                raise ValueError("Invalid slot level")
+            if slot and slot > entry["level"] and entry.get("mechanics", {}).get("executable_base_level_only"):
+                return {"status": "narrative_adjudication", "id": key, "reason": "Unsupported upcast"}
+            return _resolve_exploration_effects(state, entry, player_sheet, args,
+                casting_requirements(entry, player_sheet, slot_level=slot,
+                    components_confirmed=args.get("components_confirmed", False)))
         return {"status": "narrative_adjudication", "kind": kind, "id": key,
                 "actor": actor_name, "targets": args.get("targets", []),
-                "reason": "No combat encounter; supported effects can be adjudicated narratively."}
+                "reason": "No combat encounter; this effect needs DM adjudication."}
     actor = find_unit(combat, actor_name)
     # NPC actions still follow their configured abilities and turn budgets.
     if not actor.is_player:
@@ -100,24 +244,90 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     from engines.rules.casting import caster_modifier, casting_requirements, healing_total
     casting = casting_requirements(entry, player_sheet, slot_level=slot_level,
                                    components_confirmed=args.get("components_confirmed", False)) if kind == "spell" else None
+    if kind == "spell":
+        paused = _spell_preflight(state, entry, args)
+        if paused is not None:
+            return paused
+        # Slow's gesture failure is DM-rolled for either side. This is after
+        # reaction preflight, so a suspended action cannot consume its failure
+        # roll until it actually resumes. Player spell slots remain honor-based.
+        from engines.rules.status_effects import has_restriction
+        if (has_restriction(actor, "somatic_failure_25")
+                and entry.get("component_details", {}).get("somatic")):
+            import random
+            die = random.randint(1, 4)
+            if die == 1:
+                spend_budget(combat, actor, "action")
+                _clear_spell_reaction(state, args)
+                state.save_party()
+                return {"status": "spell_failed", "id": key,
+                        "reason": "Slow: somatic component failure", "d4_roll": die,
+                        "spell_effects_applied": False,
+                        "note": "DM rolled 1d4; result 1 means the spell fails. Spell-slot use remains player-declared."}
+    if kind == "spell":
+        from engines.rules.action_resolution import preflight_action
+        preflight_action(actor)
     if kind == "spell" and len(effects) == 1 and effects[0].get("op") == "projectile_sequence":
         from engines.rules.projectiles import resolve_projectiles
-        return resolve_projectiles(state, entry, actor, player_sheet, args, casting)
+        result = resolve_projectiles(state, entry, actor, player_sheet, args, casting)
+        if result.get("status") not in {"pending_attack", "narrative_adjudication"}:
+            if _clear_spell_reaction(state, args):
+                state.save_party()
+        return result
     if kind == "spell" and len(effects) == 1 and effects[0].get("op") in {"area_sequence", "chain_attack", "delayed_attack"}:
         validate_effects(effects)
         from engines.rules.area_and_chain import resolve_area, resolve_chain, resolve_delayed_attack
-        return {"area_sequence": resolve_area, "chain_attack": resolve_chain,
-                "delayed_attack": resolve_delayed_attack}[effects[0]["op"]](state, entry, actor, args, casting)
+        result = {"area_sequence": resolve_area, "chain_attack": resolve_chain,
+                  "delayed_attack": resolve_delayed_attack}[effects[0]["op"]](state, entry, actor, args, casting)
+        if result.get("status") not in {"pending_attack", "narrative_adjudication"}:
+            if _clear_spell_reaction(state, args):
+                state.save_party()
+        return result
     if any(name in args for name in ("areas", "area_damage", "chain", "initial_target", "initial_damage", "delayed_damage")):
         raise ValueError("Spell does not support an area, chain, or delayed attack plan")
     if "projectiles" in args:
         raise ValueError("This catalog entry does not support projectiles")
+    if kind == "spell" and any(e.get("op") == "create_status_area" for e in effects):
+        if not isinstance(args.get("area_location"), str) or not args["area_location"].strip():
+            raise ValueError("DM must confirm the area_location")
+    if kind == "spell" and entry.get("mechanics", {}).get("dm_confirmed_area"):
+        if args.get("targets_confirmed") is not True:
+            return {"status": "target_confirmation_required", "id": entry["id"],
+                    "reason": "DM must confirm every affected creature and area geometry before resolving"}
     target_names = args.get("targets")
+    if args.get("area_geometry") is not None:
+        if kind != "spell" or not entry.get("mechanics", {}).get("dm_confirmed_area"):
+            raise ValueError("This catalog entry does not have supported area targeting")
+        if target_names is not None:
+            raise ValueError("Use either explicit targets or positioned area_geometry")
+        from engines.rules.area_targeting import positioned_area_membership
+        geometry = args["area_geometry"]
+        if not isinstance(geometry, list) or len(geometry) != 1:
+            raise ValueError("This spell expects exactly one positioned area")
+        shape = geometry[0]
+        if not isinstance(shape, dict) or set(shape) != {"shape", "center", "radius"}:
+            raise ValueError("Area geometry requires shape, center and radius")
+        target_names = positioned_area_membership(combat,
+            center=shape["center"], radius=shape["radius"], shape=shape["shape"])
+        if entry.get("mechanics", {}).get("exclude_caster_from_targets"):
+            target_names = [name for name in target_names if name.casefold() != actor.name.casefold()]
     if not isinstance(target_names, list) or not 1 <= len(target_names) <= 30 or not all(isinstance(t, str) for t in target_names):
         raise ValueError("Supply 1-30 target names")
     if len({t.casefold() for t in target_names}) != len(target_names):
         raise ValueError("Duplicate targets")
     targets = [find_unit(combat, t) for t in target_names]
+    if kind == "spell" and entry.get("mechanics", {}).get("exclude_caster_from_targets"):
+        if any(t.name.casefold() == actor.name.casefold() for t in targets):
+            raise ValueError("This area spell excludes its caster")
+    valid_types = entry.get("mechanics", {}).get("target_creature_types") if kind == "spell" else None
+    if valid_types:
+        for target in targets:
+            if not target.creature_type or target.creature_type.casefold() not in valid_types:
+                raise ValueError(f"{entry['name']} requires a confirmed eligible creature type")
+    if kind == "spell" and "max_targets" in entry.get("mechanics", {}):
+        max_count = entry["mechanics"]["max_targets"] + max(0, (slot_level or entry["level"]) - entry["level"]) * entry["mechanics"].get("extra_targets_per_slot", 0)
+        if len(targets) > max_count:
+            raise ValueError("Too many targets for declared spell level")
     # Self-range spells must never grant their benefits to arbitrary targets.
     if kind == "spell" and entry.get("mechanics", {}).get("self_only") is True and (
         len(target_names) != 1 or target_names[0].casefold() != actor.name.casefold()
@@ -129,6 +339,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
         raise ValueError("player_saves must be a mapping")
     effects = entry["effects"]
     validate_effects(effects)
+    _validate_effect_choices(effects, args)
     # Spell attacks use player-reported totals, never a hidden player roll.
     # This gate is generic: any catalog spell with an attack roll and executable
     # effects can use the same hit/miss workflow.
@@ -146,6 +357,22 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
             raise ValueError("natural must be a d20 face (1-20)")
     elif attack_total is not None:
         raise ValueError("hit_total is only supported for attack-roll spells")
+    from engines.rules.action_resolution import resolve_attack, preflight_action
+    if kind == "spell" and attack_required:
+        preflight_action(actor)
+    attack_outcome = (resolve_attack(actor, targets[0].ac, attack_total, natural=natural)
+                      if attack_required else None)
+    if (kind == "spell" and attack_required and targets[0].is_player
+            and attack_outcome["hit"]):
+        reaction = _spell_preflight(state, entry, args, trigger="incoming_attack_hit",
+                                    target=targets[0].name, attack_total=attack_outcome["total"], natural=natural)
+        if reaction is not None:
+            return reaction
+        # Shield may have increased target AC during the automatic window.
+        # Recheck the existing adjusted roll; never roll a second NPC Bane die.
+        attack_outcome["target_ac"] = targets[0].ac
+        attack_outcome["hit"] = (natural == 20 or
+                                 (natural != 1 and attack_outcome["total"] >= targets[0].ac))
     declared_healing = args.get("healing")
     healing_spec = entry.get("mechanics", {}).get("healing") if kind == "spell" else None
     if declared_healing is not None and healing_spec is None:
@@ -191,8 +418,17 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
                 eligible = [int(level) for level in scaling if int(level) <= player_sheet.level]
                 if eligible:
                     dice = scaling[str(max(eligible))]
+        if kind == "spell" and slot_level is not None and slot_level > entry["level"]:
+            extra = entry.get("mechanics", {}).get("damage_dice_per_slot", 0)
+            if extra:
+                import re
+                match = re.fullmatch(r"(\d+)d(\d+)", dice)
+                if match is None:
+                    raise ValueError("Unsupported upcast dice")
+                dice = f"{int(match[1]) + extra * (slot_level - entry['level'])}d{match[2]}"
         # Never reroll damage supplied by the player.
-        will_hit = not attack_required or (natural == 20 or (natural != 1 and attack_total >= targets[0].ac))
+        from engines.rules.action_resolution import resolve_attack
+        will_hit = not attack_required or attack_outcome["hit"]
         shared_damage = (declared_damage if declared_damage is not None else roll_damage(dice)) if will_hit else None
         targeted_effects = effects[1:]
     shared_healing = None
@@ -209,13 +445,17 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
             slot_level=slot_level, modifier=mod, declared=declared_healing)
     if not actor.is_player:
         spend_budget(combat, actor, "action")
+    from uuid import uuid4
+    cast_group_id = uuid4().hex
     outcomes = []
-    for target in targets:
-        if attack_required and (natural == 1 or (natural != 20 and attack_total < target.ac)):
-            outcomes.append({"target": target.name, "hit": False, "attack_total": attack_total,
+    for target_index, target in enumerate(targets):
+        if attack_required and not attack_outcome["hit"]:
+            outcomes.append({"target": target.name, "hit": False, "attack_total": attack_outcome["total"],
+                             "status_modifiers": attack_outcome["status_modifiers"],
                              "target_ac": target.ac, "events": [], "remaining_hp": target.hp})
             continue
-        values = {"save_dc": dc}
+        values = {"save_dc": dc, "concentration_group_id": cast_group_id, "effect_choice": args.get("effect_choice"),
+                  "first_target": target_index == 0, "area_location": args.get("area_location")}
         if shared_healing is not None:
             values["healing"] = shared_healing
         if shared_damage is not None:
@@ -224,7 +464,8 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
                             player_saves=player_saves, values=values)
         execute_effects(ctx, targeted_effects)
         outcomes.append({"target": target.name, "hit": True if attack_required else None,
-                         "attack_total": attack_total if attack_required else None,
+                         "attack_total": attack_outcome["total"] if attack_required else None,
+                         "status_modifiers": attack_outcome["status_modifiers"] if attack_required else [],
                          "events": ctx.events,
                          "remaining_hp": target.hp})
     # Persistent character HP is a mirror of the combatant HP while fighting.
@@ -233,6 +474,14 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
             sheet = next((c for c in state.party.characters if c.name.casefold() == unit.name.casefold()), None)
             if sheet:
                 sheet.hp = unit.hp
+                sheet.ac = unit.ac
+                sheet.speed = unit.speed
+                sheet.effect_state = unit.effect_state.copy()
+                sheet.concentration = unit.concentration.copy() if unit.concentration else None
+                sheet.pending_concentration_dc = unit.pending_concentration_dc
+                sheet.conditions = unit.conditions.copy()
+    if kind == "spell":
+        _clear_spell_reaction(state, args)
     state.save_party()
     return {"kind": kind, "id": key, "actor": actor.name,
             "shared_damage_roll": shared_damage, "shared_healing": shared_healing,

@@ -117,12 +117,29 @@ def _defense_damage(unit: Combatant, amount: int, damage_type: str | None) -> tu
     if dtype in [x.lower() for x in unit.damage_immunities]:
         events.append({"type": "immunity", "damage_type": dtype})
         return 0, events
-    if dtype in [x.lower() for x in unit.damage_resistances]:
+    effect_resistances = [kind.lower() for effect in unit.effect_state.get("active_effects", [])
+                          for kind in effect.get("resistance", [])]
+    if dtype in [x.lower() for x in unit.damage_resistances] or dtype in effect_resistances:
         amount //= 2
         events.append({"type": "resistance", "damage_type": dtype})
     if dtype in [x.lower() for x in unit.damage_vulnerabilities]:
         amount *= 2
         events.append({"type": "vulnerability", "damage_type": dtype})
+    # Resistance spell: once per creature turn, DM rolls 1d4. This is a
+    # reduction, not damage resistance (which halves), and never below zero.
+    token = unit.effect_state.get("current_turn_token")
+    if amount > 0:
+        for effect in unit.effect_state.get("active_effects", []):
+            if (effect.get("capability") == "damage_reduction_d4_once_per_turn"
+                    and effect.get("choice") == dtype
+                    and effect.get("last_reduction_turn") != token):
+                reduction = random.randint(1, 4)
+                amount = max(0, amount - reduction)
+                effect["last_reduction_turn"] = token
+                events.append({"type": "damage_reduction", "source": effect["name"],
+                               "damage_type": dtype, "d4_roll": reduction,
+                               "remaining_damage": amount})
+                break
     return amount, events
 
 

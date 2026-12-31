@@ -25,16 +25,24 @@
   "description": "For the duration, you see creatures and objects that have the Invisible condition as if they were visible, and you can see into the Ethereal Plane. Creatures and objects there appear ghostly.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "start_persistent_effect",
+      "name": "See Invisibility",
+      "source": "spell",
+      "rounds": 600,
+      "capability": "see_invisibility_ethereal"
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "self_only": true,
+    "max_targets": 1
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
@@ -42,5 +50,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
 }

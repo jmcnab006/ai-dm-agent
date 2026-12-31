@@ -63,7 +63,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             return json.dumps(resolve_effect_event(
                 state, args["event_id"], target_name=args.get("target"),
                 player_total=args.get("player_total"), damage=args.get("damage"),
-                dismiss=args.get("dismiss", False)))
+                dismiss=args.get("dismiss", False), gate_confirmed=args.get("gate_confirmed")))
         except (ValueError, KeyError, TypeError) as exc:
             state.party = original
             return json.dumps({"error": str(exc)})
@@ -100,6 +100,31 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                             c.stable = False
                         if args["delta"] < 0:
                             concentration = concentration_after_damage(c, -args["delta"])
+                if not state.party.combat.active and char.concentration and args["delta"] < 0:
+                    if char.hp == 0:
+                        char.concentration = None
+                        char.pending_concentration_dc = None
+                        from engines.combat.persistent_effects import expire_character_concentration
+                        expire_character_concentration(state.party)
+                        concentration = {"status": "broken", "reason": "zero_hp"}
+                    else:
+                        char.pending_concentration_dc = min(30, max(10, (-args["delta"]) // 2))
+                        concentration = {"status": "pending_player_save", "dc": char.pending_concentration_dc, "ability": "con"}
+                elif state.party.combat.active:
+                    player = next((u for u in state.party.combat.order if u.is_player and u.name.casefold() == char.name.casefold()), None)
+                    if player:
+                        char.concentration = player.concentration.copy() if player.concentration else None
+                        char.pending_concentration_dc = player.pending_concentration_dc
+                        if concentration and concentration.get("status") == "broken":
+                            from engines.combat.persistent_effects import expire_caster_effects
+                            expire_caster_effects(state.party.combat, player)
+                            for unit in state.party.combat.order:
+                                if unit.is_player:
+                                    sheet = next((c for c in state.party.characters if c.name.casefold() == unit.name.casefold()), None)
+                                    if sheet:
+                                        sheet.ac = unit.ac
+                                        sheet.speed = unit.speed
+                                        sheet.effect_state = unit.effect_state.copy()
                 state.save_party()
                 return json.dumps({"status": "ok", "character": char.name, "new_hp": char.hp,
                                    "concentration": concentration})

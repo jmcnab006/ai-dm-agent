@@ -30,21 +30,45 @@
     "3d8",
     "4d8"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "1d8"
+    },
+    {
+      "op": "apply_damage",
+      "damage_type": "lightning"
+    },
+    {
+      "op": "start_persistent_effect",
+      "name": "Shocking Grasp",
+      "source": "spell",
+      "rounds": null,
+      "caster_expiry": "start",
+      "restriction": "no_opportunity_attacks"
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "damage_dice": "1d8",
+    "damage_type": "lightning",
+    "damage_dice_by_level": {
+      "1": "1d8",
+      "5": "2d8",
+      "11": "3d8",
+      "17": "4d8"
+    }
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 162,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
 }

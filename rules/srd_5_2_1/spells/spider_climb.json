@@ -25,21 +25,32 @@
   "description": "Until the spell ends, one willing creature you touch gains the ability to move up, down, and across vertical surfaces and along ceilings, while leaving its hands free. The target also gains a Climb Speed equal to its Speed.\n\nUsing a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 2.",
   "higher_levels": "Using a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 2.",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "start_persistent_effect",
+      "name": "Spider Climb",
+      "source": "spell",
+      "rounds": 600,
+      "capability": "climb_walls_ceilings",
+      "concentration": true,
+      "dm_note": "Climb speed equals current Speed; hands free."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "max_targets": 1,
+    "extra_targets_per_slot": 1
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 164,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
 }

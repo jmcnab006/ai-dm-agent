@@ -87,6 +87,50 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
             import re
             if not isinstance(item["dice"], str) or not re.fullmatch(r"(?:[1-9]\d?)d(?:[2-9]|[1-9]\d{1,2})(?:[+-]\d+)?", item["dice"]):
                 raise ValueError(f"Invalid damage dice: {item['dice']}")
+        if item["op"] == "start_persistent_effect":
+            allowed = {"op", "name", "source", "rounds", "expires_at", "trigger_at",
+                       "repeat_save", "damage", "concentration", "ac_bonus", "speed_bonus",
+                       "guidance", "capability", "choice_kind", "choices", "resistance",
+                       "condition", "restriction", "caster_expiry", "skill_bonus",
+                       "dm_note", "ac_formula", "end_on_save_success",
+                       "modifiers", "restrictions", "escape", "behavior", "save_gate", "save_at", "post_move_save"}
+            if set(item) - allowed:
+                raise ValueError("Unknown persistent effect fields")
+            if item.get("choice_kind") not in {None, "skill", "resistance", "damage_type_reduction", "condition"}:
+                raise ValueError("Unknown persistent effect choice kind")
+            if item.get("choice_kind") in {"resistance", "damage_type_reduction"}:
+                allowed_types = item.get("choices")
+                if not isinstance(allowed_types, list) or not allowed_types or any(x not in DAMAGE_TYPES for x in allowed_types):
+                    raise ValueError("Invalid choice damage types")
+            if item.get("choice_kind") == "condition" and (not isinstance(item.get("choices"), list) or
+                not item["choices"] or any(x not in {"blinded", "deafened", "paralyzed", "poisoned"} for x in item["choices"])):
+                raise ValueError("Invalid condition choices")
+        if item["op"] == "start_persistent_effect":
+            mods = item.get("modifiers", [])
+            if not isinstance(mods, list) or len(mods) > 8:
+                raise ValueError("Invalid status modifier list")
+            for modifier in mods:
+                if (not isinstance(modifier, dict) or modifier.get("kind") not in {"attack_roll", "saving_throw"}
+                    or (modifier.get("dice") != "-1d4" and
+                        (type(modifier.get("value")) is not int or not -20 <= modifier["value"] <= 20))
+                    or modifier.get("ability") not in {None, "str", "dex", "con", "int", "wis", "cha"}):
+                    raise ValueError("Invalid status modifier")
+            from engines.rules.status_effects import RESTRICTIONS
+            if (not isinstance(item.get("restrictions", []), list) or
+                    any(r not in RESTRICTIONS for r in item.get("restrictions", []))):
+                raise ValueError("Invalid status restrictions")
+            escape = item.get("escape")
+            if escape is not None and (not isinstance(escape, dict) or escape.get("kind") != "athletics"
+                or escape.get("cost") != "action" or escape.get("dc") != "save_dc"):
+                raise ValueError("Invalid status escape contract")
+        if item["op"] == "create_status_area":
+            if set(item) != {"op", "name", "terrain", "rounds", "concentration"}:
+                raise ValueError("Invalid status area definition")
+            area = item["terrain"]
+            if (not isinstance(area, dict) or area != {"shape": "square", "size_ft": 20,
+                "type": "difficult"} or type(item["rounds"]) is not int or item["rounds"] < 1
+                or item["concentration"] is not True):
+                raise ValueError("Unsupported status area")
         if item["op"] == "projectile_sequence":
             if set(item) - {"op", "count", "count_by_character_level", "extra_per_slot", "dice", "damage_type", "automatic_hit"}:
                 raise ValueError("Unknown projectile_sequence fields")
@@ -223,6 +267,9 @@ def apply_damage(ctx: EffectContext, spec: Effect):
             ctx.target.conditions = list(dict.fromkeys(ctx.target.conditions + ["unconscious"]))
             ctx.target.concentration = None
         concentration = concentration_after_damage(ctx.target, damage) if damage else None
+        if concentration and concentration.get("status") == "broken":
+            from engines.combat.persistent_effects import expire_caster_effects
+            expire_caster_effects(ctx.state.party.combat, ctx.target)
         result = {"previous_hp": before, "remaining_hp": ctx.target.hp, "damage": damage,
                   "temporary_hp_absorbed": absorbed, "defenses": defense_events,
                   "concentration": concentration}
@@ -251,16 +298,90 @@ def start_persistent_effect(ctx: EffectContext, spec: Effect):
     concentration by ID so concentration replacement expires older effects.
     """
     from engines.combat.persistent_effects import add_effect
+    ac_delta = spec.get("ac_bonus", 0)
+    if spec.get("ac_formula") == "mage_armor":
+        sheet = next((c for c in ctx.state.party.characters if c.matches_name(ctx.target.name)), None)
+        if sheet is None or sheet.ability_scores is None:
+            raise ValueError("Mage Armor requires a player character with Dexterity ability score")
+        from inventory import catalog
+        equipped_body_armor = any(
+            item.equipped and (catalog().get(item.name) is not None)
+            and "base_ac" in (catalog().get(item.name).armor or {})
+            for item in sheet.inventory
+        )
+        if equipped_body_armor:
+            raise ValueError("Mage Armor cannot target a creature wearing armor")
+        shield_bonus = sum((catalog().get(item.name).armor or {}).get("ac_bonus", 0)
+                           for item in sheet.inventory if item.equipped and catalog().get(item.name) is not None)
+        formula_ac = 13 + (sheet.ability_scores[1] - 10) // 2 + shield_bonus
+        # A more favorable existing AC calculation remains in force; never decrease AC.
+        prior_mage_armor = sum(e.get("ac_bonus", 0) for e in ctx.target.effect_state.get("active_effects", [])
+                               if e.get("name") == "Mage Armor")
+        ac_delta = max(0, formula_ac - (ctx.target.ac - prior_mage_armor))
+    elif "ac_formula" in spec:
+        raise ValueError("Unknown AC formula")
     result = add_effect(
         ctx.state.party.combat, ctx.target,
         name=spec["name"], source=spec.get("source", "spell"),
         caster=ctx.actor, rounds=spec.get("rounds"),
         expires_at=spec.get("expires_at", "end"),
-        trigger_at=spec.get("trigger_at"), repeat_save=spec.get("repeat_save"),
+        trigger_at=spec.get("trigger_at"),
+        repeat_save=({**spec["repeat_save"], "dc": ctx.values["save_dc"]}
+                     if spec.get("repeat_save") and spec["repeat_save"].get("dc") == "save_dc"
+                     else spec.get("repeat_save")),
         damage=spec.get("damage"), concentration=spec.get("concentration", False),
+        group_id=ctx.values.get("concentration_group_id"),
+        ac_bonus=ac_delta, speed_bonus=spec.get("speed_bonus", 0),
+        guidance=spec.get("guidance"), capability=spec.get("capability"),
+        choice=ctx.values.get("effect_choice") if spec.get("choice_kind") else None,
+        resistance=([ctx.values["effect_choice"]] if spec.get("choice_kind") == "resistance" else spec.get("resistance")),
+        condition=(ctx.values.get("effect_choice") if spec.get("choice_kind") == "condition"
+                   else spec.get("condition")), restriction=spec.get("restriction"),
+        end_on_save_success=spec.get("end_on_save_success", False),
+        caster_expiry=spec.get("caster_expiry"), skill_bonus=spec.get("skill_bonus", 0),
+        dm_note=spec.get("dm_note"), modifiers=spec.get("modifiers"),
+        restrictions=spec.get("restrictions"),
+        behavior=spec.get("behavior"), save_gate=spec.get("save_gate"),
+        save_at=spec.get("save_at"),
+        post_move_save=({**spec["post_move_save"], "dc": ctx.values["save_dc"]}
+                        if spec.get("post_move_save") and spec["post_move_save"].get("dc") == "save_dc"
+                        else spec.get("post_move_save")),
+        escape=({**spec["escape"], "dc": ctx.values["save_dc"]}
+                if spec.get("escape") and spec["escape"].get("dc") == "save_dc"
+                else spec.get("escape")),
     )
+    if result["type"] == "effect_immune":
+        return ctx.emit("effect_immune", spell_effect=spec["name"])
+    # Exploration effects use real in-game elapsed seconds, not combat turns.
+    if not ctx.state.party.combat.active and spec.get("rounds") is not None:
+        for current in ctx.target.effect_state.get("active_effects", []):
+            if current["id"] == result["id"]:
+                current["expires_at_seconds"] = ctx.state.party.exploration_seconds + spec["rounds"] * 6
+                break
     return ctx.emit("start_persistent_effect", instance_id=result["id"], spell_effect=spec["name"])
 
+
+
+
+@handler("create_status_area")
+def create_status_area(ctx: EffectContext, spec: Effect):
+    """Create one concentration-owned terrain instance per casting.
+
+    Area location comes from a DM-confirmed named location, not inferred
+    coordinates. The caster owns the area even if all creatures save.
+    """
+    if not ctx.values.get("first_target"):
+        return None
+    location = ctx.values.get("area_location")
+    if not isinstance(location, str) or not location.strip() or len(location) > 200:
+        raise ValueError("DM must confirm named area location")
+    from engines.combat.persistent_effects import add_effect
+    result = add_effect(ctx.state.party.combat, ctx.actor, name=spec["name"],
+        source="spell", caster=ctx.actor, concentration=True,
+        group_id=ctx.values["concentration_group_id"], rounds=spec["rounds"],
+        terrain={**spec["terrain"], "location": location,
+                 "scene_id": ctx.state.party.current_node})
+    return ctx.emit("create_status_area", instance_id=result["id"], location=location)
 
 @handler("set_condition")
 def set_condition(ctx: EffectContext, spec: Effect):
@@ -440,9 +561,24 @@ def get_effect(ctx: EffectContext, spec: Effect):
     return ctx.emit("get_effect", effects=copy.deepcopy(_status(ctx.target).get("effects", {})))
 
 
+@handler("stabilize")
+def stabilize(ctx: EffectContext, spec: Effect):
+    if ctx.target.hp != 0:
+        raise ValueError("Stabilize requires a creature at exactly zero HP")
+    if "dead" in ctx.target.conditions:
+        raise ValueError("Cannot stabilize a dead creature")
+    ctx.target.stable = True
+    if "stable" not in ctx.target.conditions:
+        ctx.target.conditions.append("stable")
+    return ctx.emit("stabilize", stable=True)
+
+
 @handler("restore_hp")
 def restore_hp(ctx: EffectContext, spec: Effect):
     amount = _amount(ctx, spec)
+    from engines.combat.spell_status import has_restriction
+    if has_restriction(ctx.target, "no_healing"):
+        return ctx.emit("restore_hp_blocked", amount=amount, reason="no_healing")
     before = ctx.target.hp
     ctx.target.hp = min(ctx.target.max_hp, ctx.target.hp + amount)
     if ctx.target.hp > 0 and "unconscious" in ctx.target.conditions:
@@ -480,7 +616,14 @@ def saving_throw(ctx: EffectContext, spec: Effect):
         dc = _integer(dc.get("base"), "base DC", 0) + _integer(ctx.values.get(bonus_key), bonus_key, 0)
     dc = _integer(dc, "save DC", 1)
     total = ctx.player_saves.get(ctx.target.name)
-    result = resolve_save(ctx.target, ability, dc, player_total=total)
+    auto_fail_type = spec.get("auto_fail_creature_type")
+    if auto_fail_type is not None and (not isinstance(auto_fail_type, str) or auto_fail_type != "Plant"):
+        raise ValueError("Unsupported creature-type auto-fail")
+    if auto_fail_type and ctx.target.creature_type.casefold() == auto_fail_type.casefold():
+        result = {"ability": ability, "dc": dc, "total": None, "success": False,
+                  "auto_fail": True, "reason": "creature_type"}
+    else:
+        result = resolve_save(ctx.target, ability, dc, player_total=total)
     ctx.emit("saving_throw", **result)
     nested = spec.get("on_success", []) if result["success"] else spec.get("on_failure", [])
     for child in nested:

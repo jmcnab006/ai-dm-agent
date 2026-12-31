@@ -23,21 +23,44 @@
   "description": "Each creature of your choice that you can see within range must succeed on a Wisdom saving throw or have the Charmed condition until the spell ends. For the duration, you can take a Bonus Action to designate a direction that is horizontal to you. Each Charmed target must use as much of its movement as possible to move in that direction on its next turn, taking the safest route. After moving in this way, a target repeats the save, ending the spell on itself on a success.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "saving_throw",
+      "ability": "wis",
+      "on_failure": [
+        {
+          "op": "start_persistent_effect",
+          "name": "Compulsion",
+          "source": "spell",
+          "rounds": 10,
+          "concentration": true,
+          "condition": "charmed",
+          "restrictions": [
+            "directed_movement"
+          ],
+          "post_move_save": {
+            "ability": "wis",
+            "dc": "save_dc"
+          },
+          "end_on_save_success": true,
+          "dm_note": "Caster may designate a horizontal direction as Bonus Action; DM confirms safest movement, then target repeats save."
+        }
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "wis",
     "automatic_hit": false
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 117,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Use combat_event direct_status and status_movement_complete to issue and complete DM-confirmed directions. Do not auto-move creatures."
 }

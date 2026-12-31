@@ -30,21 +30,48 @@
     "1d10",
     "1d4"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "saving_throw",
+      "ability": "wis",
+      "on_failure": [
+        {
+          "op": "start_persistent_effect",
+          "name": "Confusion",
+          "source": "spell",
+          "rounds": 10,
+          "concentration": true,
+          "restrictions": [
+            "no_reactions",
+            "no_bonus_actions"
+          ],
+          "trigger_at": "start",
+          "behavior": "confused_d10",
+          "dm_note": "At start of affected turn resolve DM-rolled d10 behavior before actions. End turn repeat Wisdom save.",
+          "repeat_save": {
+            "ability": "wis",
+            "dc": "save_dc"
+          },
+          "save_at": "end",
+          "end_on_save_success": true
+        }
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "wis",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "dm_confirmed_area": true
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 117,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "DM confirms target geometry; effect-event queue owns behavior and conditional saves. See docs/group2-behavior-status.md."
 }

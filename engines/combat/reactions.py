@@ -54,7 +54,7 @@ def _reactor_unit(combat, character):
 
 
 def open_reaction_window(state, *, trigger, actor, target=None, spell_level=None,
-                         attack_total=None, confirmed=False, action_context=None):
+                         attack_total=None, natural=None, confirmed=False, action_context=None, action_key=None):
     """Only matching pre-declared policies create a pause; ignore off/manual ones.
 
     confirmed means the DM verified trigger, range, visibility and permission.
@@ -72,31 +72,50 @@ def open_reaction_window(state, *, trigger, actor, target=None, spell_level=None
         raise ValueError("Invalid declared spell level")
     if attack_total is not None and type(attack_total) is not int:
         raise ValueError("Attack total must be an integer")
+    if natural is not None and (type(natural) is not int or not 1 <= natural <= 20):
+        raise ValueError("Natural attack die must be 1-20")
     if action_context is not None and (not isinstance(action_context, str) or len(action_context) > 500):
         raise ValueError("Action context must be a concise string")
-    if not confirmed:
-        return {"status": "confirmation_required", "reason": "DM must confirm range, visibility and reaction trigger"}
     candidates = []
     for char in state.party.characters:
         unit = _reactor_unit(combat, char)
+        from engines.rules.status_effects import has_restriction
+        if unit and has_restriction(unit, "no_reactions"):
+            continue
         if not unit or unit.reaction_used or unit.hp <= 0 or set(unit.conditions) & {
             "incapacitated", "paralyzed", "petrified", "stunned", "unconscious"}:
             continue
         for policy in char.reaction_policies:
+            if trigger == "spell_declared" and char.matches_name(actor):
+                continue
+            # Default player policy is adversarial spell countering. A player
+            # does not interrupt an ally's cast unless they manually choose to.
+            if trigger == "spell_declared" and any(c.matches_name(actor) for c in state.party.characters):
+                continue
             if policy.trigger != trigger or policy.mode in {"off", "manual"}:
                 continue
+            if trigger == "leaves_reach" and policy.reaction.casefold() in {"opportunity attack", "opportunity_attack"}:
+                from engines.combat.spell_status import has_restriction
+                if has_restriction(unit, "no_opportunity_attacks"):
+                    continue
             if target and trigger in {"incoming_attack_hit", "incoming_damage"} and not char.matches_name(target):
                 continue
             if policy.minimum_spell_level is not None and (spell_level is None or spell_level < policy.minimum_spell_level):
                 continue
+            if (policy.mode == "auto" and policy.reaction.casefold() == "shield"
+                    and policy.prevent_hit and trigger == "incoming_attack_hit"
+                    and attack_total is not None and (natural == 20 or not unit.ac <= attack_total < unit.ac + 5)):
+                continue
             candidates.append((char, unit, policy))
     if not candidates:
         return {"status": "no_reaction", "reason": "No eligible pre-declared reaction"}
+    if not confirmed:
+        return {"status": "confirmation_required", "reason": "DM must confirm range, visibility and reaction trigger"}
     # Only automatable Shield is executed. Any ambiguity is downgraded to ask.
     for char, unit, policy in candidates:
         if (policy.mode == "auto" and policy.reaction.casefold() == "shield"
                 and trigger == "incoming_attack_hit" and policy.prevent_hit
-                and attack_total is not None and unit.ac <= attack_total < unit.ac + 5
+                and natural != 20 and attack_total is not None and unit.ac <= attack_total < unit.ac + 5
                 and not unit.effect_state.get("reaction_shield_ac_bonus")):
             unit.reaction_used = True
             unit.ac += 5
@@ -110,7 +129,7 @@ def open_reaction_window(state, *, trigger, actor, target=None, spell_level=None
                for c, _, p in candidates]
     window = {"id": str(uuid4()), "status": "awaiting_decision", "trigger": trigger,
               "actor": actor, "target": target, "spell_level": spell_level,
-              "action_context": action_context, "choices": choices,
+              "action_context": action_context, "action_key": action_key, "choices": choices,
               "round": combat.round_num, "turn_index": combat.turn_index}
     combat.pending_reaction = window
     state.save_party()
@@ -125,6 +144,9 @@ def resolve_reaction_window(state, *, window_id, decision, character=None,
     if not window or window.get("id") != window_id:
         raise ValueError("No matching pending reaction window")
     if decision == "pass":
+        if window.get("action_key"):
+            combat.reaction_clearances.append({"key": window["action_key"], "result": "continue"})
+            combat.reaction_clearances = combat.reaction_clearances[-12:]
         combat.pending_reaction = None
         state.save_party()
         return {"status": "resumed", "decision": "pass", "action_context": window.get("action_context")}
@@ -148,6 +170,9 @@ def resolve_reaction_window(state, *, window_id, decision, character=None,
     if decision == "finish":
         if window["status"] != "awaiting_effect_result" or effect_outcome not in {"cancel", "continue"}:
             raise ValueError("Finish requires a declared reaction and confirmed cancel/continue outcome")
+        if window.get("action_key"):
+            combat.reaction_clearances.append({"key": window["action_key"], "result": effect_outcome})
+            combat.reaction_clearances = combat.reaction_clearances[-12:]
         combat.pending_reaction = None
         state.save_party()
         return {"status": "cancelled" if effect_outcome == "cancel" else "resumed",

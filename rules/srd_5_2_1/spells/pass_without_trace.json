@@ -24,21 +24,33 @@
   "description": "You radiate a concealing aura in a 30-foot Emanation for the duration. While in the aura, you and each creature you choose have a +10 bonus to Dexterity (Stealth) checks and leave no tracks.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "start_persistent_effect",
+      "name": "Pass without Trace",
+      "source": "spell",
+      "rounds": 600,
+      "capability": "pass_without_trace_aura_30ft",
+      "concentration": true,
+      "skill_bonus": 10,
+      "dm_note": "Only chosen creatures currently in the emanation gain +10 Dexterity (Stealth); no tracks."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "self_only": true,
+    "max_targets": 1
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 151,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
 }

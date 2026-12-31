@@ -117,11 +117,16 @@ def resolve_save(unit: Combatant, ability: str, dc: int, *, player_total: int | 
             second = random.randint(1, 20)
             roll = max(roll, second) if mode == "advantage" else min(roll, second)
         total = roll + unit.saving_throws.get(ability, 0)
+    from engines.rules.status_effects import roll_modifier
+    adjustments = roll_modifier(unit, "saving_throw", ability=ability, reported_total=total)
+    if not unit.is_player:
+        total = adjustments["total"]
     success = total >= dc
     if success and end_condition:
         remove_condition(unit, end_condition)
     return {"target": unit.name, "ability": ability, "dc": dc, "roll": roll,
-            "total": total, "success": success, "condition_removed": end_condition if success else None}
+            "total": total, "success": success, "status_modifiers": adjustments["breakdown"],
+            "condition_removed": end_condition if success else None}
 
 
 def begin_concentration(unit: Combatant, effect: str, duration_rounds: int | None = None) -> dict:
@@ -167,13 +172,20 @@ def submit_concentration_save(unit: Combatant, total: int) -> dict:
 
 
 def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
+    # Every unit can be damaged during someone else's turn; one defensive
+    # reduction is available per *active creature turn*, not per round.
+    token = f"{combat.round_num}:{combat.turn_index}"
+    for combatant in combat.order:
+        combatant.effect_state["current_turn_token"] = token
     """Reset per-turn action/reaction budget and process duration events."""
     # Movement resets at the start of the creature's turn. Magical changes to
     # the base speed are represented by Combatant.speed, not map coordinates.
     shield_bonus = unit.effect_state.pop("reaction_shield_ac_bonus", 0)
     if shield_bonus:
         unit.ac -= shield_bonus
-    unit.effect_state["movement_remaining"] = unit.speed
+    unit.effect_state["movement_remaining"] = (unit.speed // 2 if any(
+        "half_speed" in e.get("restrictions", []) for e in unit.effect_state.get("active_effects", []))
+        else unit.speed)
     unit.action_used = False
     unit.bonus_action_used = False
     unit.reaction_used = False
@@ -181,11 +193,15 @@ def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
     events = tick_conditions(unit, "start")
     from engines.combat.persistent_effects import tick_effects
     events += tick_effects(combat, unit, "start")
+    from engines.combat.persistent_effects import expire_caster_turn_effects
+    events += expire_caster_turn_effects(combat, unit, "start")
     if unit.concentration and unit.concentration.get("rounds") is not None:
         unit.concentration["rounds"] -= 1
         if unit.concentration["rounds"] <= 0:
             events.append({"type": "concentration_expired", "effect": unit.concentration["effect"]})
             unit.concentration = None
+            from engines.combat.persistent_effects import expire_caster_effects
+            expire_caster_effects(combat, unit)
     return events
 
 
@@ -197,6 +213,8 @@ def turn_end(unit: Combatant, combat: CombatState | None = None) -> list[dict]:
     if combat is not None:
         from engines.combat.persistent_effects import tick_effects
         events += tick_effects(combat, unit, "end")
+        from engines.combat.persistent_effects import expire_caster_turn_effects
+        events += expire_caster_turn_effects(combat, unit, "end")
     return events
 
 
@@ -226,10 +244,17 @@ def set_turn_phase(combat: CombatState, phase: str) -> dict:
             "actor": actor.name, "turn_events": events}
 
 
-def spend_movement(combat: CombatState, actor: Combatant, distance: int) -> dict:
+def spend_movement(combat: CombatState, actor: Combatant, distance: int, *, difficult_terrain_feet: int = 0) -> dict:
     """Track movement in freely interleaved segments, without inventing geometry."""
+    from engines.rules.action_resolution import preflight_action
+    preflight_action(actor)
     if type(distance) is not int or distance <= 0:
         raise ValueError("Movement distance must be a positive integer of feet")
+    if type(difficult_terrain_feet) is not int or not 0 <= difficult_terrain_feet <= distance:
+        raise ValueError("Difficult-terrain distance must be within movement distance")
+    # Geometry is not inferred. DM confirms how many feet crossed difficult
+    # terrain; each such foot costs one additional foot of movement budget.
+    movement_cost = distance + difficult_terrain_feet
     if actor is not _active(combat) or combat.turn_phase == "end_turn":
         raise ValueError("Movement is permitted only on the active combatant's turn")
     if combat.turn_phase == "start_turn":
@@ -237,15 +262,22 @@ def spend_movement(combat: CombatState, actor: Combatant, distance: int) -> dict
     remaining = actor.effect_state.setdefault("movement_remaining", actor.speed)
     if type(remaining) is not int or remaining < 0:
         raise ValueError("Invalid remaining movement")
-    if distance > remaining and not actor.is_player:
+    current = actor.effect_state.get("turn_behavior", {})
+    if current.get("token") == actor.effect_state.get("current_turn_token") and current.get("outcome") in {"no_action", "melee_attack"}:
+        raise ValueError("Confusion behavior prohibits movement this turn")
+    if actor.effect_state.get("behavior_pending"):
+        raise ValueError("Turn behavior event must be resolved before movement")
+    if movement_cost > remaining and not actor.is_player:
         raise ValueError("Movement exceeds remaining speed")
-    actor.effect_state["movement_remaining"] = max(0, remaining - distance)
+    actor.effect_state["movement_remaining"] = max(0, remaining - movement_cost)
     return {"status": "recorded" if actor.is_player else "spent", "actor": actor.name,
-            "feet": distance, "remaining": actor.effect_state["movement_remaining"],
-            "over_budget": distance > remaining, "adjudication": "player_honor_system" if actor.is_player else None}
+            "feet": distance, "difficult_terrain_feet": difficult_terrain_feet,
+            "movement_cost": movement_cost, "remaining": actor.effect_state["movement_remaining"],
+            "over_budget": movement_cost > remaining, "adjudication": "player_honor_system" if actor.is_player else None}
 
 
-def spend_budget(combat: CombatState, actor: Combatant, kind: str) -> dict:
+def spend_budget(combat: CombatState, actor: Combatant, kind: str, *, declared_action: str | None = None,
+                 no_safe_route: bool = False) -> dict:
     """Enforce one action, bonus action, and reaction per eligible turn.
 
     Reactions are available again at the *start of the reactor's next turn*;
@@ -260,6 +292,8 @@ def spend_budget(combat: CombatState, actor: Combatant, kind: str) -> dict:
             if actor is not _active(combat):
                 raise ValueError("Only active combatant may begin their action window")
             set_turn_phase(combat, "active_turn")
+    from engines.rules.status_effects import action_allowed
+    action_allowed(actor, kind, declared_action=declared_action, no_safe_route=no_safe_route)
     field = {"action": "action_used", "bonus_action": "bonus_action_used", "reaction": "reaction_used"}[kind]
     if actor.is_player:
         # Player resource counts are descriptive only; do not veto a declared
@@ -297,6 +331,8 @@ def begin_multiattack(combat: CombatState, actor: Combatant, ability_id: str) ->
     if ability is None or not isinstance(ability.mechanics.get("attacks"), list):
         raise ValueError(f"Unknown or unconfigured Multiattack ability {ability_id}")
     attacks = ability.mechanics["attacks"]
+    from engines.rules.action_resolution import preflight_action
+    preflight_action(actor)
     if actor.is_player or not attacks or len(attacks) > 12:
         raise ValueError("Expected 1-12 configured monster attacks")
     for attack in attacks:
@@ -309,6 +345,9 @@ def begin_multiattack(combat: CombatState, actor: Combatant, ability_id: str) ->
             raise ValueError("Invalid multiattack damage dice")
         if attack.get("damage_type") not in DAMAGE_TYPES:
             raise ValueError("Invalid multiattack damage type")
+    from engines.rules.status_effects import attack_limit
+    if attack_limit(actor) == 1:
+        attacks = attacks[:1]
     result = spend_budget(combat, actor, "action")
     actor.multiattack_queue = [a.copy() for a in attacks]
     actor.attacks_remaining = len(attacks)
@@ -362,11 +401,14 @@ def next_multiattack_strike(combat: CombatState, actor: Combatant, target: Comba
     second = random.randint(1, 20) if advantage != disadvantage else None
     die = (max(first, second) if advantage else min(first, second)) if second is not None else first
     bonus = attack["attack_bonus"]
-    hit = die == 20 or (die != 1 and die + bonus >= target.ac)
+    from engines.rules.action_resolution import resolve_attack
+    status_roll = resolve_attack(actor, target.ac, die + bonus, natural=die, check_action=True)
+    total = status_roll["total"]
+    hit = status_roll["hit"]
     critical = hit and (die == 20 or condition_critical)
     damage = roll_damage(attack["damage_dice"], critical=critical) if hit else 0
     return {"attacker": actor.name, "attack": attack["name"], "target": target.name,
-            "d20": die, "total": die + bonus, "hit": hit, "critical": critical,
+            "d20": die, "total": total, "status_modifiers": status_roll["status_modifiers"], "hit": hit, "critical": critical,
             "damage": damage, "damage_type": attack.get("damage_type"),
             "remaining_strikes": actor.attacks_remaining}
 
@@ -410,6 +452,8 @@ def resolve_spell(combat: CombatState, caster: Combatant, *, spell: str,
     shared by targets in an area. This intentionally rejects attack-roll spells
     and spells with exceptional conditional outcomes.
     """
+    from engines.rules.action_resolution import preflight_action
+    preflight_action(caster)
     if not spell.strip() or not targets or len(targets) > 30:
         raise ValueError("Spell name and 1-30 explicit targets are required")
     if len({name.casefold() for name in targets}) != len(targets):

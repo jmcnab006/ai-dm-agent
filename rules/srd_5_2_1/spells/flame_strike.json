@@ -27,21 +27,38 @@
     "5d6",
     "1d6"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "area_sequence",
+      "area_count": 1,
+      "save_ability": "dex",
+      "on_success": "half",
+      "components": [
+        {
+          "dice": "5d6",
+          "type": "fire"
+        },
+        {
+          "dice": "5d6",
+          "type": "radiant"
+        }
+      ],
+      "extra_area_dice_per_slot": 1
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "dex",
     "automatic_hit": false
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 132,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "DM confirms creatures in the 10-foot-radius, 40-foot-high cylinder and applicable reactions; damage types are resolved independently; declared upcasting adds 1d6 to each type per spell level."
 }

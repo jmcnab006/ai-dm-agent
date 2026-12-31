@@ -85,6 +85,8 @@ def resolve_projectiles(state, entry: dict, actor, caster, args: dict, casting=N
         if "blocked" in record and not automatic:
             raise ValueError("blocked override is only available for automatic-hit projectiles")
         resolved.append((unit, record))
+    from engines.rules.action_resolution import preflight_action, resolve_attack
+    preflight_action(actor)
     # Optional legacy target list must agree with the exact allocation, but a
     # repeated target does not become a duplicate error.
     listed = args.get("targets")
@@ -97,7 +99,8 @@ def resolve_projectiles(state, entry: dict, actor, caster, args: dict, casting=N
         total = record.get("hit_total")
         natural = record.get("natural")
         blocked = record.get("blocked", False)
-        hit = not blocked and (automatic or natural == 20 or (natural != 1 and total >= target.ac))
+        outcome = None if automatic else resolve_attack(actor, target.ac, total, natural=natural)
+        hit = not blocked and (automatic or outcome["hit"])
         damage = None
         events = []
         if hit:
@@ -113,6 +116,7 @@ def resolve_projectiles(state, entry: dict, actor, caster, args: dict, casting=N
             events = ctx.events
         results.append({"index": idx, "target": target.name, "hit": hit,
                         "attack_total": total, "target_ac": target.ac,
+                        "status_modifiers": outcome["status_modifiers"] if outcome else [],
                         "blocked": blocked, "rolled_damage": damage,
                         "remaining_hp": target.hp, "events": events})
     for unit in combat.order:

@@ -104,6 +104,12 @@ class Character(BaseModel):
 
     # Standard enumerations are mechanically constrained; class/species are open text.
     reaction_policies: List[ReactionPolicy] = Field(default_factory=list)
+    # Canonical, durable player effects, including exploration-time buffs.
+    conditions: List[str] = Field(default_factory=list)
+    effect_state: Dict[str, Any] = Field(default_factory=dict)
+    concentration: Optional[Dict[str, Any]] = None
+    pending_concentration_dc: Optional[int] = Field(default=None, ge=10, le=30)
+
     armor_training: List[Literal["Light", "Medium", "Heavy", "Shields"]] = Field(default_factory=list)
     hit_dice: List[Dict[str, Any]] = Field(default_factory=list)
     feats: List[Dict[str, Any]] = Field(default_factory=list)
@@ -273,6 +279,7 @@ class Monster(BaseModel):
     name: str
     ac: int
     hp: int
+    creature_type: str = ""
     dex_mod: int = 0
     attack_bonus: int
     damage_dice: str
@@ -293,9 +300,12 @@ class Combatant(BaseModel):
     conjuration_id: Optional[str] = None
     controller: Optional[str] = None
     monster_id: Optional[str] = None
+    creature_type: str = ""
     name: str
     initiative: int
     is_player: bool
+    # Optional DM-maintained encounter coordinates in feet; never inferred.
+    position: Optional[tuple[float, float]] = None
     speed: int = Field(default=30, ge=0)
     hp: int
     max_hp: int
@@ -348,6 +358,7 @@ class CombatState(BaseModel):
     turn_phase: Literal["start_turn", "active_turn", "end_turn"] = "active_turn"
     # At most one interrupted action, persisted across restarts.
     pending_reaction: Optional[Dict[str, Any]] = None
+    reaction_clearances: List[Dict[str, str]] = Field(default_factory=list)
 
 
 # Mutable campaign snapshot containing the graph node ID, active combat and character sheets. current_node must match a module.nodes key at runtime.
@@ -405,6 +416,8 @@ class Conjuration(BaseModel):
 
 class PartyState(BaseModel):
     current_node: str
+    # Explicit in-world exploration clock; never based on real wall-clock time.
+    exploration_seconds: int = Field(default=0, ge=0)
     conjurations: List["Conjuration"] = Field(default_factory=list)
     # Cleared, negotiated, or explicitly bypassed room encounters.
     resolved_encounter_nodes: List[str] = Field(default_factory=list)

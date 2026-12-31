@@ -29,21 +29,53 @@
     "3d6",
     "4d6"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "set_damage",
+      "dice": "1d6"
+    },
+    {
+      "op": "saving_throw",
+      "ability": "wis",
+      "on_success": [],
+      "on_failure": [
+        {
+          "op": "apply_damage",
+          "damage_type": "psychic"
+        },
+        {
+          "op": "start_persistent_effect",
+          "name": "Vicious Mockery",
+          "source": "spell",
+          "rounds": null,
+          "restriction": "next_attack_disadvantage",
+          "caster_expiry": "end"
+        }
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "situational",
     "saving_throw": "wis",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "damage_dice": "1d6",
+    "damage_type": "psychic",
+    "damage_dice_by_level": {
+      "1": "1d6",
+      "5": "2d6",
+      "11": "3d6",
+      "17": "4d6"
+    },
+    "max_targets": 1
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 171,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
 }

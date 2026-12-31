@@ -67,6 +67,11 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                     hp=char.hp,
                     max_hp=char.max_hp,
                     ac=char.ac,
+                    conditions=char.conditions.copy(),
+                    stable="stable" in {c.casefold() for c in char.conditions},
+                    effect_state=copy.deepcopy(char.effect_state),
+                    concentration=char.concentration.copy() if char.concentration else None,
+                    pending_concentration_dc=char.pending_concentration_dc,
                 )
             )
 
@@ -79,6 +84,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             combatants.append(
                 Combatant(
                     name=display_name,
+                    creature_type=m.creature_type,
                     initiative=random.randint(1, 20) + m.dex_mod,
                     is_player=False,
                     speed=m.speed,
@@ -196,14 +202,43 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
     if name == "end_combat":
         if not state.party.combat.active:
             return json.dumps({"error": "No active combat to end"})
+        from engines.combat.persistent_effects import pending_effect_events
+        if pending_effect_events(state.party.combat):
+            return json.dumps({"error": "Resolve pending effect events before ending combat"})
         origin = state.party.combat.encounter_node_id or state.party.current_node
         if origin not in state.party.resolved_encounter_nodes:
             state.party.resolved_encounter_nodes.append(origin)
         from engines.rules.conjurations import sync_creatures
         sync_creatures(state)
+        from engines.combat.persistent_effects import expire_caster_effects
+        for caster in state.party.combat.order:
+            expire_caster_effects(state.party.combat, caster)
+        for unit in state.party.combat.order:
+            if unit.is_player:
+                sheet = next((c for c in state.party.characters if c.name.casefold() == unit.name.casefold()), None)
+                if sheet:
+                    sheet.hp = unit.hp
+                    sheet.ac = unit.ac
+                    sheet.speed = unit.speed
+                    sheet.conditions = unit.conditions.copy()
+                    sheet.effect_state = unit.effect_state.copy()
+                    sheet.concentration = unit.concentration.copy() if unit.concentration else None
+                    sheet.pending_concentration_dc = unit.pending_concentration_dc
+        # Combat rounds are real campaign time, even though the exploration
+        # clock is not ticked between turns. Re-anchor effects created during
+        # combat using their remaining turn durations.
+        seconds = max(1, state.party.combat.round_num) * 6
         state.party.combat = CombatState(active=False)
-        state.save_party()
-        return json.dumps({"status": "combat_ended"})
+        state.party.exploration_seconds += seconds
+        for character in state.party.characters:
+            for effect in character.effect_state.get("active_effects", []):
+                if effect.get("expires_at_seconds") is None and effect.get("rounds") is not None:
+                    effect["expires_at_seconds"] = state.party.exploration_seconds + effect["rounds"] * 6
+        # Expire any exploration-origin effects whose deadline occurred in combat.
+        from engines.narrative.exploration_clock import advance_exploration
+        elapsed = advance_exploration(state, activity="interact", seconds=0)
+        return json.dumps({"status": "combat_ended", "combat_seconds": seconds,
+                           "elapsed_seconds": elapsed["elapsed_seconds"], "expired": elapsed["expired"]})
     if name == "player_attack":
         from inventory import InventoryItem, find_item
         from combat_engine import DAMAGE_TYPES
@@ -234,11 +269,22 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 damage_type = definition.damage.get("damage_type")
             if damage_type is not None and damage_type not in DAMAGE_TYPES:
                 raise ValueError("Unknown damage type; provide a standard type or omit it")
+            from engines.combat.spell_status import consume_restriction, has_restriction
+            combat_player = next((u for u in state.party.combat.order if u.is_player and u.name.casefold() == player.name.casefold()), None)
+            disadvantage = bool(combat_player and has_restriction(combat_player, "next_attack_disadvantage"))
+            from engines.rules.action_resolution import resolve_attack
+            attack_outcome = resolve_attack(combat_player, target.ac, args_hit, check_action=True)
             critical = args.get("critical", False)
-            hit = critical or args_hit >= target.ac
+            hit = critical or attack_outcome["hit"]
+            if disadvantage:
+                consume_restriction(combat_player, "next_attack_disadvantage")
+                player.effect_state = copy.deepcopy(combat_player.effect_state)
             result = {"status": "resolved", "attacker": player.name, "monster": target.name,
                       "hit_total": args_hit, "target_ac": target.ac, "hit": hit,
                       "reported_damage": amount, "weapon": weapon or None,
+                      "disadvantage_required": disadvantage,
+                      "status_modifiers": attack_outcome["status_modifiers"],
+                      "honor_system": "Player reported the result using any applicable disadvantage" if disadvantage else None,
                       "damage_type": damage_type, "critical": critical}
             if not hit:
                 # Inventory declarations remain authoritative even on a miss.
@@ -307,6 +353,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         if unit.action_used:
             return json.dumps({"error": "Monster action already used this turn"})
         try:
+            from engines.rules.action_resolution import preflight_action
+            preflight_action(unit)
             result = use_monster_action(unit, args["ability_id"])
         except (ValueError, TypeError) as exc:
             return json.dumps({"error": str(exc)})
@@ -352,29 +400,45 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         # DM controls the summon. Use monster attack stats as published,
         # never model-provided bonuses/dice. HP is applied separately through
         # the normal combat resolution tools after any player reactions.
+        from engines.rules.action_resolution import preflight_action, resolve_attack
+        preflight_action(attacker)
         d20 = random.randint(1, 20)
         bonus = attack["attack_bonus"]
-        hit = d20 == 20 or (d20 != 1 and d20 + bonus >= target.ac)
+        status_roll = resolve_attack(attacker, target.ac, d20 + bonus, natural=d20)
+        hit = status_roll["hit"]
         amount = roll_damage(components[0]["dice"], critical=d20 == 20) if hit else 0
         attacker.action_used = True
         state.save_party()
         return json.dumps({"status": "rolled", "attacker": attacker.name,
                 "target": target.name, "catalog_attack": attack["id"],
-                "natural": d20, "total": d20 + bonus, "target_ac": target.ac,
+                "natural": d20, "total": status_roll["total"], "status_modifiers": status_roll["status_modifiers"], "target_ac": target.ac,
                 "hit": hit, "critical": d20 == 20, "damage": amount if hit else 0,
                 "damage_type": components[0].get("damage_type"),
                 "next": "Apply confirmed damage through combat tools after reactions"})
     if name == "roll_monster_attack":
-        d20 = random.randint(1, 20)
-        total_hit = d20 + args["attack_bonus"]
-        hit = d20 == 20 or (d20 != 1 and total_hit >= args["target_ac"])
+        from engines.combat.spell_status import consume_restriction, has_restriction
+        attacker = next((u for u in state.party.combat.order
+                         if u.name.casefold() == str(args.get("attacker_name", "")).casefold()), None) if state is not None else None
+        from engines.rules.action_resolution import preflight_action, resolve_attack
+        preflight_action(attacker)
+        disadvantage = bool(attacker and has_restriction(attacker, "next_attack_disadvantage"))
+        faces = [random.randint(1, 20) for _ in range(2 if disadvantage else 1)]
+        d20 = min(faces)
+        if disadvantage:
+            consume_restriction(attacker, "next_attack_disadvantage")
+            state.save_party()
+        status_roll = resolve_attack(attacker, args["target_ac"], d20 + args["attack_bonus"], natural=d20)
+        total_hit = status_roll["total"]
+        hit = status_roll["hit"]
         # SRD critical damage doubles the dice but adds any fixed modifier only once.
         dmg = roll_damage(args["damage_dice"], critical=(d20 == 20)) if hit else 0
         return json.dumps(
             {
                 "attacker": args["attacker_name"],
                 "natural_roll": d20,
-                "total_attack": total_hit,
+                "disadvantage": disadvantage,
+                "rolls": faces,
+                "total_attack": total_hit, "status_modifiers": status_roll["status_modifiers"],
                 "hit": hit,
                 "critical": d20 == 20,
                 "damage": dmg,

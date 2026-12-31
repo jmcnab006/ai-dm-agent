@@ -24,16 +24,24 @@
   "description": "You touch a willing creature who isn’t wearing armor. Until the spell ends, the target’s base AC becomes 13 plus its Dexterity modifier. The spell ends early if the target dons armor.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "start_persistent_effect",
+      "name": "Mage Armor",
+      "source": "spell",
+      "rounds": 4800,
+      "ac_formula": "mage_armor",
+      "dm_note": "Unarmored target only; ends if armor is donned."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "max_targets": 1
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
@@ -41,5 +49,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "DM confirms creature target and range. A nonmagical plant object is adjudicated narratively; do not invent object HP."
 }

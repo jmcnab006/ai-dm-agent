@@ -285,6 +285,18 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
         result = equip_item(character.inventory, instance.name, operation == 'equip', item_id=instance.id)
         result.pop('armor_class_preview_only', None)
         result['ac_delta'] = apply_equipment_ac_delta(state, character, previous_bonus)
+        if operation == 'equip' and definition and definition.armor and 'base_ac' in definition.armor:
+            from engines.combat.persistent_effects import remove_effect_stats
+            from state_manager import Combatant
+            all_targets = [character] + [u for u in state.party.combat.order
+                                         if u.is_player and u.name.casefold() == character.name.casefold()]
+            for item_target in all_targets:
+                # Keep each sheet/combatant's own effect record synchronized.
+                for effect in list(item_target.effect_state.get('active_effects', [])):
+                    if effect.get('name') == 'Mage Armor':
+                        item_target.effect_state['active_effects'].remove(effect)
+                        remove_effect_stats(item_target, effect)
+            result['mage_armor_ended'] = True
         result['new_ac'] = character.ac
         result.update({'armor_preview': armor_class_preview(character),
                        'automatically_added': added})

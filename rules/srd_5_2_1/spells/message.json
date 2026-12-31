@@ -21,8 +21,14 @@
   "description": "You point toward a creature within range and whisper a message. The target (and only the target) hears the message and can reply in a whisper that only you can hear. You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier. Magical silence; 1 foot of stone, metal, or wood; or a thin sheet of lead blocks the spell.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "dm_adjudication",
+      "category": "world",
+      "instruction": "Adjudicate the whispered message and reply using actual range and obstructions; do not assume the recipient knows secret information."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
@@ -37,5 +43,6 @@
     "page": 148,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Narrative DM-adjudication entry only. No persistent world mutation or combat modifier is applied by this effect graph."
 }

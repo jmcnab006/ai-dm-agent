@@ -16,7 +16,7 @@ TOOL_DEFINITIONS = [
          "trigger": {"type": "string", "enum": ["spell_declared", "incoming_attack_hit", "leaves_reach", "incoming_damage"]},
          "actor": {"type": "string"}, "target": {"type": "string"},
          "spell_level": {"type": "integer", "minimum": 0, "maximum": 9},
-         "attack_total": {"type": "integer"}, "confirmed": {"type": "boolean"},
+         "attack_total": {"type": "integer"}, "natural": {"type": "integer", "minimum": 1, "maximum": 20}, "confirmed": {"type": "boolean"},
          "action_context": {"type": "string"}}, "required": ["trigger", "actor", "confirmed"], "additionalProperties": False}}},
     {"type": "function", "function": {"name": "resolve_reaction_window",
        "description": "Pass, declare a chosen reaction, or finish after its saving throws/effects are resolved. Never invent player dice or assume Counterspell succeeds. The triggering action resumes only after a pass/confirmed continue; cancellation prevents it.",
@@ -94,6 +94,7 @@ TOOL_DEFINITIONS = [
                 "target": {"type": "string", "description": "Optional event target verification"},
                 "player_total": {"type": "integer", "description": "Player-reported saving throw total"},
                 "damage": {"type": "integer", "minimum": 0, "description": "Player/DM-reported per-trigger damage when the catalog did not set an amount"},
+                "gate_confirmed": {"type": "boolean", "description": "DM confirms required condition (such as caster out of sight) for a repeated save"},
                 "dismiss": {"type": "boolean", "description": "DM confirmed the due effect did not apply to this target"}
             }, "required": ["event_id"], "additionalProperties": False}
         }
@@ -121,7 +122,9 @@ TOOL_DEFINITIONS = [
                     "actor": {"type": "string"},
                     "targets": {"type": "array", "items": {"type": "string"}},
                     "targets_confirmed": {"type": "boolean"},
+                    "area_location": {"type": "string", "description": "DM-confirmed in-scene location for a persistent terrain status"},
                     "areas": {"type": "array", "description": "DM-confirmed area membership, one list of combatant names per area. Overlapping members are damaged once.", "items": {"type": "array", "items": {"type": "string"}}},
+                    "area_geometry": {"type": "array", "description": "Optional DM-maintained coordinate geometry instead of areas. All combatants must have known coordinates; each entry is a circle or axis-aligned square with center [x,y] and radius in feet. DM still confirms line of sight and reactions.", "items": {"type": "object", "properties": {"shape": {"type": "string", "enum": ["circle", "square"]}, "center": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "radius": {"type": "number", "minimum": 0}}, "required": ["shape", "center", "radius"], "additionalProperties": False}},
                     "area_damage": {"type": "object", "description": "Shared rolled damage per damage type (e.g. fire/bludgeoning)", "additionalProperties": {"type": "integer", "minimum": 0}},
                     "initial_target": {"type": "string", "description": "Ice Knife's direct attack target, included in areas[0]"},
                     "initial_damage": {"type": "integer", "minimum": 0},
@@ -148,6 +151,8 @@ TOOL_DEFINITIONS = [
                     "damage": {"type": "integer", "minimum": 0, "description": "Optional player-reported damage total; never reroll this number"},
                     "slot_level": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Player-declared slot level; never deducted; supported healing formulas scale automatically"},
                     "healing": {"type": "integer", "minimum": 0, "description": "Optional player-reported total healing for each affected target"},
+                    "reactions_confirmed": {"type": "boolean", "description": "DM verified spellcasting reaction eligibility including sight/range; only required if predeclared policies match"},
+                    "effect_choice": {"type": "string", "description": "Player-selected skill or damage type for a typed spell modifier; required where the spell calls for a choice."},
                     "components_confirmed": {"type": "boolean", "description": "Player confirmed required components, including costly/consumed items; do not invent confirmation"},
                 },
                 "required": ["kind", "id", "actor"],
@@ -290,6 +295,14 @@ TOOL_DEFINITIONS = [
             },
         },
     },
+    {"type": "function", "function": {
+        "name": "advance_exploration",
+        "description": "Advance saved in-game time for searching (10 minutes), movement/travel (1 minute default), investigating, or time-consuming interactions. Dialogue is free. Use explicit seconds when the DM establishes a different duration. Expires timed exploration spell effects.",
+        "parameters": {"type": "object", "properties": {
+            "activity": {"type": "string", "enum": ["search", "investigate", "travel", "move", "interact", "dialogue"]},
+            "seconds": {"type": "integer", "minimum": 0, "maximum": 86400}},
+            "required": ["activity"], "additionalProperties": False}
+    }},
     {
         "type": "function",
         "function": {
@@ -297,7 +310,7 @@ TOOL_DEFINITIONS = [
             "description": "Move to a connected scene only after resolving its current encounter. If players explicitly avoid, negotiate past, or flee an encounter, set bypass_encounter=true; never infer bypass from ordinary travel.",
             "parameters": {
                 "type": "object",
-                "properties": {"next_node_id": {"type": "string"}, "bypass_encounter": {"type": "boolean", "description": "Only true if the party explicitly avoids or disengages from the encounter."}},
+                "properties": {"next_node_id": {"type": "string"}, "bypass_encounter": {"type": "boolean", "description": "Only true if the party explicitly avoids or disengages from the encounter."}, "travel_seconds": {"type": "integer", "minimum": 1, "maximum": 86400, "description": "Declared travel duration; defaults to 60 seconds per scene transition."}},
                 "required": ["next_node_id"],
             },
         },
@@ -396,15 +409,20 @@ TOOL_DEFINITIONS = [
     },
     {
         "type": "function", "function": {
-            "name": "combat_event", "description": "Resolve structured SRD combat events. Do not invent player rolls, distances, or triggers. Supported operations also include phase (active_turn/end_turn) and move (distance in feet); reactions can interrupt turns.",
+            "name": "combat_event", "description": "Resolve structured SRD combat events. Supply damage_type for damage_player so typed defenses and DM-rolled Resistance d4 can apply. Do not invent player rolls, distances, or triggers. Supported operations also include phase (active_turn/end_turn) and move (distance in feet); reactions can interrupt turns.",
             "parameters": {"type": "object", "properties": {
-                "operation": {"type": "string", "enum": ["phase", "move", "condition", "remove_condition", "save", "concentrate", "concentration_save", "action", "reaction", "multiattack", "strike", "death_save", "damage_player", "spell"]},
-                "actor": {"type": "string"}, "target": {"type": "string"}, "phase": {"type": "string", "enum": ["active_turn", "end_turn"]}, "distance": {"type": "integer", "minimum": 1}, "condition": {"type": "string"},
+                "operation": {"type": "string", "enum": ["phase", "move", "set_position", "condition", "remove_condition", "save", "concentrate", "concentration_save", "action", "reaction", "multiattack", "strike", "death_save", "damage_player", "spell", "escape_status", "direct_status", "status_movement_complete"]},
+                "actor": {"type": "string"}, "target": {"type": "string"}, "phase": {"type": "string", "enum": ["active_turn", "end_turn"]}, "distance": {"type": "integer", "minimum": 1},
+                "x": {"type": "number"}, "y": {"type": "number"}, "confirmed": {"type": "boolean", "description": "DM confirms coordinate placement"},
+                "difficult_terrain_feet": {"type": "integer", "minimum": 0, "description": "DM-confirmed feet through difficult terrain; each costs one additional foot"}, "condition": {"type": "string"},
                 "rounds": {"type": "integer"}, "expires_at": {"type": "string", "enum": ["start", "end"]},
                 "source": {"type": "string"}, "save_ability": {"type": "string"}, "save_dc": {"type": "integer"},
                 "save_timing": {"type": "string", "enum": ["start", "end"]}, "player_total": {"type": "integer"},
+                "effect_id": {"type": "string"}, "direction": {"type": "string", "enum": ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]}, "check_bonus": {"type": "integer"},
                 "effect": {"type": "string"}, "duration_rounds": {"type": "integer"},
                 "kind": {"type": "string", "enum": ["action", "bonus_action", "reaction"]},
+                "declared_action": {"type": "string", "description": "Explicit action such as Dash or Melee Attack when a status restricts action choices"},
+                "no_safe_route": {"type": "boolean", "description": "DM-confirmed exception when no safe route exists for forced movement"},
                 "reaction": {"type": "string"}, "trigger": {"type": "string"},
                 "ability_id": {"type": "string"},
                 "spell": {"type": "string"}, "targets": {"type": "array", "items": {"type": "string"}},

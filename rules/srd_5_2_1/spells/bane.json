@@ -27,16 +27,40 @@
   "rolls": [
     "1d4"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "saving_throw",
+      "ability": "cha",
+      "on_failure": [
+        {
+          "op": "start_persistent_effect",
+          "name": "Bane",
+          "source": "spell",
+          "rounds": 10,
+          "concentration": true,
+          "modifiers": [
+            {
+              "kind": "attack_roll",
+              "dice": "-1d4"
+            },
+            {
+              "kind": "saving_throw",
+              "dice": "-1d4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "cha",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "max_targets": 3,
+    "extra_targets_per_slot": 1
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
@@ -44,5 +68,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "Catalog-driven StatusEffect; DM confirms target and range/geometry; player rolls are reported."
 }

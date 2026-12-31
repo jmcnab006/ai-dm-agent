@@ -8,6 +8,7 @@ from __future__ import annotations
 from combat_engine import roll_damage
 from combat_events import find_unit, resolve_save, spend_budget
 from effect_handlers import EffectContext, execute_effects
+from engines.rules.action_resolution import preflight_action, resolve_attack
 
 
 def integer(value, field, minimum=0):
@@ -40,6 +41,7 @@ def _finish(state):
 
 
 def _spend(state, actor):
+    preflight_action(actor)
     if not actor.is_player:
         combat = state.party.combat
         if combat.order[combat.turn_index] is not actor or actor.hp <= 0 or actor.action_used:
@@ -54,20 +56,23 @@ def resolve_area(state, entry, actor, args, casting):
         return {"status": "pending_targeting", "id": entry["id"],
                 "reason": "DM must confirm target list, geometries, sight, and reactions."}
     areas = args.get("areas")
+    if areas is not None and args.get("area_geometry") is not None:
+        raise ValueError("Choose either confirmed areas or positioned area_geometry")
+    if areas is None and args.get("area_geometry") is not None:
+        from engines.rules.area_targeting import positioned_area_membership
+        geometry = args["area_geometry"]
+        if not isinstance(geometry, list) or len(geometry) != spec["area_count"]:
+            raise ValueError("One geometry record per area is required")
+        areas = []
+        for shape in geometry:
+            if not isinstance(shape, dict) or set(shape) != {"shape", "center", "radius"}:
+                raise ValueError("Area geometry requires shape, center and radius")
+            areas.append(positioned_area_membership(state.party.combat,
+                center=shape["center"], radius=shape["radius"], shape=shape["shape"]))
     if not isinstance(areas, list) or len(areas) != spec["area_count"]:
         raise ValueError(f"Exactly {spec['area_count']} DM-confirmed areas required")
-    all_names = []
-    for area in areas:
-        if not isinstance(area, list) or len(area) > 30 or any(not isinstance(n, str) or not n.strip() for n in area):
-            raise ValueError("Each area must list 0-30 named combatants")
-        if len({n.casefold() for n in area}) != len(area):
-            raise ValueError("Duplicate combatants within one area")
-        all_names.extend(area)
-    names = list(dict.fromkeys(n.casefold() for n in all_names))
-    # Preserve first-spelling and process each combatant ONCE even in overlaps.
-    unique_names = [next(n for n in all_names if n.casefold() == key) for key in names]
-    if not unique_names:
-        raise ValueError("Area plan must include at least one affected combatant")
+    from engines.rules.area_targeting import resolve_area_membership
+    unique_names = resolve_area_membership(state.party.combat, areas, expected_count=spec["area_count"])
     if args.get("targets") is not None and args["targets"] != unique_names:
         raise ValueError("targets must match ordered area-union exactly")
     targets = [find_unit(state.party.combat, name) for name in unique_names]
@@ -96,7 +101,7 @@ def resolve_area(state, entry, actor, args, casting):
         natural = args.get("natural")
         if natural is not None and not 1 <= integer(natural, "natural") <= 20:
             raise ValueError("natural must be 1-20")
-        initial_hit = natural == 20 or (natural != 1 and hit_total >= initial_target.ac)
+        initial_hit = resolve_attack(actor, initial_target.ac, hit_total, natural=natural)["hit"]
         if args.get("initial_damage") is not None:
             integer(args["initial_damage"], "initial_damage")
     elif any(k in args for k in ("hit_total", "initial_damage", "initial_target")):
@@ -168,7 +173,7 @@ def resolve_chain(state, entry, actor, args, casting):
         natural = a.get("natural")
         if natural is not None and not 1 <= integer(natural, "natural") <= 20:
             raise ValueError("natural must be a d20 face")
-        hit = natural == 20 or (natural != 1 and total >= target.ac)
+        hit = resolve_attack(actor, target.ac, total, natural=natural)["hit"]
         faces = a.get("dice_faces", [])
         if hit:
             if not isinstance(faces, list) or len(faces) != count or any(type(v) is not int or not 1 <= v <= 8 for v in faces):
@@ -228,7 +233,7 @@ def resolve_delayed_attack(state, entry, actor, args, casting):
     for field in ("initial_damage", "delayed_damage"):
         if args.get(field) is not None:
             integer(args[field], field)
-    hit = natural == 20 or (natural != 1 and total >= target.ac)
+    hit = resolve_attack(actor, target.ac, total, natural=natural)["hit"]
     if not hit and args.get("delayed_damage") is not None:
         raise ValueError("Missed Acid Arrow has no delayed damage")
     initial = args.get("initial_damage")

@@ -582,3 +582,51 @@ turn-phase rules, and the remaining reaction/geometry limitations.
 ### Predeclared combat reactions
 
 Reaction preferences are saved on each character (`reaction_policies`) and validated by `rules/schema/character.schema.json`. They never grant spell access or automatically spend spell slots. Use `/reactions Eryn`, `/reaction Eryn Shield auto hit prevent_hit`, `/reaction Eryn Counterspell ask spell min=3`, or `/reaction remove Eryn Shield hit` in the Textual chat. Quoted names support spaces. Custom reaction names are allowed; modes are `auto`, `ask`, `manual`, and `off`. `manual` and `off` never pause the game. See `docs/reaction-policies.md` for the bounded interrupt lifecycle and limitations.
+
+### Executable spell integration and catalog audit
+
+`catalog_action` now performs deterministic predeclared reaction preflight for executable spells and incoming spell-attack hits, without asking when no eligible policy matches. It also supports safe player-targeted healing, temporary HP and persisted buff effects outside combat, and it tracks concentration-linked modifiers across exploration and encounters. See [`docs/catalog-spell-integration.md`](docs/catalog-spell-integration.md). The complete per-spell inventory is [`reports/spell_effect_contracts.md`](reports/spell_effect_contracts.md); regenerate using `python scripts/audit_spell_effect_contracts.py`. Spells still marked `manual` require later rule-by-rule work rather than guessed automation.
+
+### Manual spell effect priority audit
+
+Run `python scripts/audit_manual_spell_priorities.py` to generate the complete
+per-spell Group 1/2/3 implementation queue in
+`reports/manual_spell_priorities.md` and `.csv`. Groups are engineering
+estimates derived from current effect operations and SRD catalog descriptions;
+Group 1 is *not* a promise of automatic handling until the spell has an
+executable, tested effect graph. Flame Strike is the first conversion and uses
+one DM-confirmed area with separate fire/radiant components.
+
+### Group 1 spell-effect conversion
+
+The 23 original Group 1 manual spells are now registered with catalog effect
+graphs. Generic persistent statuses support typed capabilities, caster-relative
+expiry, reversible defense modifiers, selected damage types/skills, and no-healing
+restrictions. Use `catalog_action` with `effect_choice` when the spell requires a
+player-selected skill or damage type. The DM must still adjudicate area geometry,
+movement, information effects and any player-reported bonus dice.
+
+See `docs/group1-spell-effects.md` and regenerate the remaining-manual priority
+report with `python scripts/audit_manual_spell_priorities.py`.
+
+### Exploration clock and Group 2 condition effects
+
+Use `advance_exploration` for searches/movement/time-consuming actions; ordinary dialogue costs no time. Scene transitions advance one minute unless the DM supplies a confirmed duration. Resistance damage reduction is DM-rolled (1d4 once per turn). Hold Person, Hold Monster, and Blindness/Deafness now use the persistent event queue for end-turn repeated saves. See `docs/group2-clock-and-conditions.md`.
+
+### Group 2 — Source-owned StatusEffects
+
+Bane, Slow, and Entangle use generic persisted status modifiers, restrictions,
+terrain and action-based escape checks. `catalog_action` remains the primary spell
+entry point. See `docs/status-effects.md` for declared targeting, DM-rolled
+monster penalties, confirmation of difficult-terrain movement and escape rules.
+
+### Behavioral StatusEffects (Group 2)
+
+Fear, Confusion, and Compulsion now use source-owned status instances and the
+persistent effect-event queue. The behavior and conditional saving-throw
+contracts, bonus-action direction controls, and remaining DM confirmations are
+documented in [docs/group2-behavior-status.md](docs/group2-behavior-status.md).
+
+### Cantrip audit
+
+Run `python scripts/audit_cantrips.py` to review all 27 SRD 5.2.1 cantrips. The report separates executable mechanical effects from partial effects, bounded DM-adjudication, and unsupported mechanics. Adjudicated utility cantrips do not mutate world objects or create persistent timers automatically. See `reports/cantrip_effect_audit.md`.

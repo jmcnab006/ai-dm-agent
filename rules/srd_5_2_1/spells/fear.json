@@ -26,21 +26,48 @@
   "description": "Each creature in a 30-foot Cone must succeed on a Wisdom saving throw or drop whatever it is holding and have the Frightened condition for the duration. A Frightened creature takes the Dash action and moves away from you by the safest route on each of its turns unless there is nowhere to move. If the creature ends its turn in a space where it doesn’t have line of sight to you, the creature makes a Wisdom saving throw. On a successful save, the spell ends on that creature.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "saving_throw",
+      "ability": "wis",
+      "on_failure": [
+        {
+          "op": "start_persistent_effect",
+          "name": "Fear",
+          "source": "spell",
+          "rounds": 10,
+          "concentration": true,
+          "condition": "frightened",
+          "restrictions": [
+            "forced_dash"
+          ],
+          "trigger_at": "end",
+          "repeat_save": {
+            "ability": "wis",
+            "dc": "save_dc"
+          },
+          "save_gate": "line_of_sight_broken",
+          "end_on_save_success": true,
+          "dm_note": "DM confirms held items are dropped, safest Dash route, and line of sight before an end-turn save."
+        }
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "wis",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "dm_confirmed_area": true,
+    "exclude_caster_from_targets": true
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
     "page": 130,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "DM confirms target geometry; effect-event queue owns behavior and conditional saves. See docs/group2-behavior-status.md."
 }

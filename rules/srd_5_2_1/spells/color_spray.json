@@ -25,16 +25,32 @@
   "description": "You launch a dazzling array of flashing, colorful light. Each creature in a 15-foot Cone originating from you must succeed on a Constitution saving throw or have the Blinded condition until the end of your next turn.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "saving_throw",
+      "ability": "con",
+      "on_success": [],
+      "on_failure": [
+        {
+          "op": "start_persistent_effect",
+          "name": "Color Spray",
+          "source": "spell",
+          "rounds": null,
+          "condition": "blinded",
+          "caster_expiry": "end"
+        }
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "con",
-    "automatic_hit": false
+    "automatic_hit": false,
+    "max_targets": 30,
+    "dm_confirmed_area": "15ft_cone"
   },
-  "tags": [
-    "requires_rules_review"
-  ],
+  "tags": [],
   "source": {
     "ruleset": "srd_5_2_1",
     "book": "System Reference Document 5.2.1",
@@ -42,5 +58,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
 }

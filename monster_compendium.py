@@ -134,7 +134,7 @@ class MonsterStatBlock(BaseModel):
         """
         primary = self.attacks[0] if self.attacks else None
         return {
-            "name": self.name, "ac": self.ac, "hp": self.hp,
+            "name": self.name, "ac": self.ac, "hp": self.hp, "creature_type": self.creature_type,
             "dex_mod": self.initiative_modifier,
             "speed": self.speed.get("walk", 0),
             "attack_bonus": primary.attack_bonus if primary else 0,

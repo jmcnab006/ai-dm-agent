@@ -46,7 +46,16 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             setattr(state.party.environment, key, value)
         state.save_party()
         return json.dumps({"status": "ok", "environment": state.party.environment.model_dump()})
+    if name == "advance_exploration":
+        from engines.narrative.exploration_clock import advance_exploration
+        try:
+            return json.dumps(advance_exploration(state, **args))
+        except (ValueError, TypeError) as exc:
+            return json.dumps({"error": str(exc)})
     if name == "move_to_node":
+        travel_seconds = args.get("travel_seconds", 60)
+        if type(travel_seconds) is not int or not 1 <= travel_seconds <= 86400:
+            return json.dumps({"error": "travel_seconds must be 1-86400"})
         next_id = args.get("next_node_id")
         if next_id not in state.module.nodes:
             return json.dumps({"error": f"Node {next_id} does not exist"})
@@ -76,8 +85,10 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             # Scene changes are local to the old room. Load public defaults
             # for the destination so smoke, light and hazards do not leak.
             state.party.environment = state.environment_for_node()
-            state.save_party()
-            return json.dumps({"status": "ok", "new_node": state.active_node.model_dump()})
+            from engines.narrative.exploration_clock import advance_exploration
+            elapsed = advance_exploration(state, activity="travel", seconds=travel_seconds)
+            return json.dumps({"status": "ok", "new_node": state.active_node.model_dump(),
+                               "time": elapsed})
         return json.dumps({"error": f"Node {next_id} does not exist"})
 
     return json.dumps({"error": f"Unsupported narrative tool: {name}"})

@@ -46,6 +46,41 @@ class SpellTargetPlanTests(unittest.TestCase):
         self.assertEqual(self.two.hp, 228)
         self.assertEqual(self.saves, 1)
 
+    def test_positioned_area_geometry_uses_known_coordinates(self):
+        self.caster.position = (40, 40)
+        self.one.position = (10, 0)
+        self.two.position = (12, 0)
+        with patch("engines.rules.area_and_chain.resolve_save", return_value={"success": False}):
+            result = self.cast("ice_knife", targets_confirmed=True,
+                area_geometry=[{"shape": "circle", "center": [10, 0], "radius": 5}],
+                initial_target="Sailor 1", hit_total=1, save_dc=14,
+                area_damage={"cold": 5})
+        self.assertEqual(result["affected_count"], 2)
+        self.assertEqual(self.one.hp, 245)
+        self.assertEqual(self.two.hp, 245)
+
+    def test_area_geometry_with_unknown_position_is_not_guessed(self):
+        self.caster.position = (40, 40)
+        self.one.position = (10, 0)
+        with self.assertRaisesRegex(ValueError, "Unknown position"):
+            self.cast("ice_knife", targets_confirmed=True,
+                area_geometry=[{"shape": "circle", "center": [10, 0], "radius": 5}],
+                initial_target="Sailor 1", hit_total=18, save_dc=14,
+                area_damage={"cold": 5})
+        self.assertEqual(self.one.hp, 250)
+        self.assertEqual(self.saves, 0)
+
+    def test_area_geometry_rejects_conflicting_explicit_targets(self):
+        self.caster.position = (40, 40)
+        self.one.position = (10, 0)
+        self.two.position = (12, 0)
+        with self.assertRaisesRegex(ValueError, "either confirmed areas"):
+            self.cast("ice_knife", targets_confirmed=True,
+                areas=[["Sailor 1"]],
+                area_geometry=[{"shape": "circle", "center": [10, 0], "radius": 5}],
+                initial_target="Sailor 1", hit_total=18, save_dc=14,
+                area_damage={"cold": 5})
+
     def test_meteor_save_halves_each_component(self):
         with patch("engines.rules.area_and_chain.resolve_save", return_value={"success": True}):
             self.cast("meteor_swarm", targets_confirmed=True,

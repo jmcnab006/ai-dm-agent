@@ -66,7 +66,7 @@ class NarrativeItemTests(unittest.TestCase):
                            id='firebolt', targets=['Skeleton'])
         self.assertEqual(result['status'], 'narrative_adjudication')
         self.assertEqual(result['id'], 'fire_bolt')
-        self.assertEqual(result['reason'], 'No combat encounter; supported effects can be adjudicated narratively.')
+        self.assertEqual(result['reason'], 'Effect needs combat resolution or a DM-managed world target.')
 
     def test_unknown_npc_ability_not_autogranted(self):
         out = self.tool('catalog_action', actor='Unknown Dragon', kind='ability',

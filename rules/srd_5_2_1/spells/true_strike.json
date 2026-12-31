@@ -14,16 +14,16 @@
   "ritual": false,
   "casting_time": "Action",
   "range": "Self",
-  "components": "S, M (a weapon with which you have profi-",
+  "components": "S, M (a weapon with which you have proficiency and that is worth 1+ CP)",
   "component_details": {
     "verbal": false,
     "somatic": true,
     "material": true,
-    "material_text": ""
+    "material_text": "a weapon with which you have proficiency and that is worth 1+ CP"
   },
   "duration": "Instantaneous",
   "concentration": false,
-  "description": "ciency and that is worth 1+ CP) Guided by a flash of magical insight, you make one attack with the weapon used in the spell’s casting. The attack uses your spellcasting ability for the attack and damage rolls instead of using Strength or Dexterity. If the attack deals damage, it can be Radiant damage or the weapon’s normal damage type (your choice).\n\nCantrip Upgrade. Whether you deal Radiant damage or the weapon’s normal damage type, the attack deals extra Radiant damage when you reach levels 5 (1d6), 11 (2d6), and 17 (3d6).",
+  "description": "Guided by a flash of magical insight, you make one attack with the weapon used in the spell’s casting. The attack uses your spellcasting ability for the attack and damage rolls instead of using Strength or Dexterity. If the attack deals damage, it can be Radiant damage or the weapon’s normal damage type (your choice).\n\nCantrip Upgrade. Whether you deal Radiant damage or the weapon’s normal damage type, the attack deals extra Radiant damage when you reach levels 5 (1d6), 11 (2d6), and 17 (3d6).",
   "higher_levels": "Cantrip Upgrade. Whether you deal Radiant damage or the weapon’s normal damage type, the attack deals extra Radiant damage when you reach levels 5 (1d6), 11 (2d6), and 17 (3d6).",
   "rolls": [
     "1d6",

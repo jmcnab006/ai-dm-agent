@@ -388,8 +388,7 @@
       "items": {
         "type": "string"
       },
-      "uniqueItems": true,
-      "description": "Optional extended character-sheet metadata; active combat conditions are authoritative on Combatant."
+      "default": []
     },
     "exhaustion": {
       "type": "integer",
@@ -557,6 +556,29 @@
         "$ref": "#/$defs/reaction_policy"
       },
       "default": []
+    },
+    "effect_state": {
+      "type": "object",
+      "default": {},
+      "description": "Persistent character effects, including temporary HP and active spell instances"
+    },
+    "concentration": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "default": null,
+      "description": "Current concentration spell and shared effect-instance identifier"
+    },
+    "pending_concentration_dc": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 10,
+      "maximum": 30,
+      "default": null,
+      "description": "Player-reported Constitution save pending after damage while concentrating"
     }
   },
   "additionalProperties": true,

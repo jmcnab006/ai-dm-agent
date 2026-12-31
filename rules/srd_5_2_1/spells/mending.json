@@ -21,8 +21,14 @@
   "description": "This spell repairs a single break or tear in an object you touch, such as a broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 foot in any dimension, you mend it, leaving no trace of the former damage. This spell can physically repair a magic item, but it can’t restore magic to such an object.",
   "higher_levels": "",
   "rolls": [],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "dm_adjudication",
+      "category": "world",
+      "instruction": "Adjudicate repair of the declared eligible break or tear; do not restore magical properties or unrecorded item durability."
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "none",
@@ -37,5 +43,6 @@
     "page": 148,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "Narrative DM-adjudication entry only. No persistent world mutation or combat modifier is applied by this effect graph."
 }
