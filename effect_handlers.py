@@ -87,11 +87,56 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
             import re
             if not isinstance(item["dice"], str) or not re.fullmatch(r"(?:[1-9]\d?)d(?:[2-9]|[1-9]\d{1,2})(?:[+-]\d+)?", item["dice"]):
                 raise ValueError(f"Invalid damage dice: {item['dice']}")
+        if item["op"] == "projectile_sequence":
+            if set(item) - {"op", "count", "count_by_character_level", "extra_per_slot", "dice", "damage_type", "automatic_hit"}:
+                raise ValueError("Unknown projectile_sequence fields")
+            if type(item.get("count")) is not int or not 1 <= item["count"] <= 30:
+                raise ValueError("Projectile count must be between 1 and 30")
+            if "dice" not in item:
+                raise ValueError("Projectile sequence requires damage dice")
+            if item.get("damage_type") not in DAMAGE_TYPES:
+                raise ValueError("Invalid projectile damage type")
+            if type(item.get("automatic_hit", False)) is not bool:
+                raise ValueError("automatic_hit must be boolean")
+            if type(item.get("extra_per_slot", 0)) is not int or not 0 <= item.get("extra_per_slot", 0) <= 10:
+                raise ValueError("Invalid additional projectiles per slot")
+            scaling = item.get("count_by_character_level", {})
+            if not isinstance(scaling, dict) or any(k not in {"5", "11", "17"} or type(v) is not int or not 1 <= v <= 30 for k, v in scaling.items()):
+                raise ValueError("Invalid cantrip projectile scaling")
+        if item["op"] == "area_sequence":
+            allowed = {"op", "area_count", "save_ability", "on_success", "components", "initial_attack", "extra_area_dice_per_slot"}
+            if set(item) - allowed or type(item.get("area_count")) is not int or not 1 <= item["area_count"] <= 4:
+                raise ValueError("Invalid area effect or unsupported area count")
+            if item.get("save_ability") not in {"str", "dex", "con", "int", "wis", "cha"} or item.get("on_success") not in {"half", "none"}:
+                raise ValueError("Invalid area saving throw rule")
+            parts = item.get("components")
+            if not isinstance(parts, list) or not 1 <= len(parts) <= 3 or any(not isinstance(part, dict) or set(part) != {"dice", "type"} or part["type"] not in DAMAGE_TYPES or not isinstance(part["dice"], str) for part in parts):
+                raise ValueError("Invalid area damage components")
+            for part in parts:
+                validate_effects([{"op": "set_damage", "dice": part["dice"]}])
+            if len({part["type"] for part in parts}) != len(parts):
+                raise ValueError("Duplicate area damage component types")
+            initial = item.get("initial_attack")
+            if initial is not None:
+                if not isinstance(initial, dict) or set(initial) != {"dice", "type"} or initial["type"] not in DAMAGE_TYPES:
+                    raise ValueError("Invalid initial area attack")
+                validate_effects([{"op": "set_damage", "dice": initial["dice"]}])
+            extra = item.get("extra_area_dice_per_slot", 0)
+            if type(extra) is not int or not 0 <= extra <= 10:
+                raise ValueError("Invalid area upcasting")
+        if item["op"] == "chain_attack":
+            if set(item) != {"op", "dice_count", "die", "damage_types"} or type(item["dice_count"]) is not int or not 1 <= item["dice_count"] <= 20 or item["die"] != 8 or not isinstance(item["damage_types"], list) or not item["damage_types"] or any(t not in DAMAGE_TYPES for t in item["damage_types"]):
+                raise ValueError("Invalid chain attack definition")
+        if item["op"] == "delayed_attack":
+            if set(item) != {"op", "initial_dice_count", "delayed_dice_count", "die", "damage_type"} or item["damage_type"] not in DAMAGE_TYPES or item["die"] != 4 or any(type(item[k]) is not int or not 1 <= item[k] <= 30 for k in ("initial_dice_count", "delayed_dice_count")):
+                raise ValueError("Invalid delayed attack definition")
         if item["op"] == "dm_adjudication":
             from engines.rules.adjudication import validate_spec
             validate_spec(item)
         for key in ("effects", "on_success", "on_failure", "on_zero", "on_nonzero"):
             if key in item:
+                if item["op"] == "area_sequence" and key == "on_success":
+                    continue
                 validate_effects(item[key], depth + 1)
 
 
@@ -101,6 +146,27 @@ def execute_effects(ctx: EffectContext, effects: list[Effect]) -> list[dict[str,
     for effect in effects:
         HANDLERS[effect["op"]](ctx, effect)
     return ctx.events
+
+
+@handler("area_sequence")
+def area_sequence(ctx: EffectContext, spec: Effect):
+    raise ValueError("area_sequence requires catalog_action area plan")
+
+
+@handler("chain_attack")
+def chain_attack(ctx: EffectContext, spec: Effect):
+    raise ValueError("chain_attack requires catalog_action chain plan")
+
+
+@handler("delayed_attack")
+def delayed_attack(ctx: EffectContext, spec: Effect):
+    raise ValueError("delayed_attack requires catalog_action delayed attack plan")
+
+
+@handler("projectile_sequence")
+def projectile_sequence(ctx: EffectContext, spec: Effect):
+    """Projectiles require an ordered multi-target request, not a single target context."""
+    raise ValueError("projectile_sequence requires catalog_action.projectiles")
 
 
 @handler("set_damage")
@@ -174,6 +240,26 @@ def apply_damage(ctx: EffectContext, spec: Effect):
         event["remaining_hp"] = ctx.target.hp
         event["defeated"] = ctx.target.hp == 0
     return event
+
+
+@handler("start_persistent_effect")
+def start_persistent_effect(ctx: EffectContext, spec: Effect):
+    """Register a bounded timed spell effect, without guessing its mechanics.
+
+    Delayed damage and repeat saves generate due events; the caller or player
+    must resolve them explicitly. An effect instance is linked to caster
+    concentration by ID so concentration replacement expires older effects.
+    """
+    from engines.combat.persistent_effects import add_effect
+    result = add_effect(
+        ctx.state.party.combat, ctx.target,
+        name=spec["name"], source=spec.get("source", "spell"),
+        caster=ctx.actor, rounds=spec.get("rounds"),
+        expires_at=spec.get("expires_at", "end"),
+        trigger_at=spec.get("trigger_at"), repeat_save=spec.get("repeat_save"),
+        damage=spec.get("damage"), concentration=spec.get("concentration", False),
+    )
+    return ctx.emit("start_persistent_effect", instance_id=result["id"], spell_effect=spec["name"])
 
 
 @handler("set_condition")

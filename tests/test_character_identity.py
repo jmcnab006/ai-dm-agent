@@ -11,7 +11,7 @@ class CharacterIdentityTests(unittest.TestCase):
         char = Character.model_validate({"name": "Lyra", "class": "Wizard", "hp": 8, "max_hp": 8, "ac": 12})
         self.assertEqual(char.class_name, "Wizard")
         self.assertEqual(char.full_name, "Lyra")
-        self.assertEqual((char.race, char.sex, char.alignment), ("", "", ""))
+        self.assertEqual((char.race, char.sex, char.alignment), ("", "", None))
         dumped = char.model_dump(by_alias=True)
         self.assertEqual(dumped["class"], "Wizard")
         self.assertNotIn("char_class", dumped)

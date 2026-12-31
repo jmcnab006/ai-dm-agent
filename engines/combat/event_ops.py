@@ -13,7 +13,7 @@ from typing import Dict
 from combat_events import (
     find_unit, apply_condition, remove_condition, resolve_save,
     begin_concentration, submit_concentration_save, concentration_after_damage,
-    turn_start, turn_end, spend_budget, take_reaction,
+    turn_start, turn_end, spend_budget, take_reaction, set_turn_phase, spend_movement,
     begin_multiattack, next_multiattack_strike, death_save, resolve_spell,
 )
 from state_manager import Combatant, CombatState, GameState
@@ -57,9 +57,17 @@ def _combat_event(args: dict, state: GameState) -> dict:
     if not combat.active or not combat.order:
         raise ValueError("Combat is not active")
     operation = args["operation"]
+    if combat.pending_reaction and operation not in {"save", "concentration_save"}:
+        raise ValueError("Pending reaction window must be resolved before continuing the action")
     actor = find_unit(combat, args["actor"])
     target = find_unit(combat, args["target"]) if "target" in args else actor
-    if operation == "condition":
+    if operation == "phase":
+        if actor is not combat.order[combat.turn_index]:
+            raise ValueError("Only the active combatant may change turn phase")
+        result = set_turn_phase(combat, args["phase"])
+    elif operation == "move":
+        result = spend_movement(combat, actor, args["distance"])
+    elif operation == "condition":
         result = apply_condition(target, args["condition"], rounds=args.get("rounds"),
             expires_at=args.get("expires_at", "end"), source=args.get("source", ""),
             save_ability=args.get("save_ability"), save_dc=args.get("save_dc"),

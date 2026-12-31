@@ -375,7 +375,6 @@
       "saves": [],
       "skills": [],
       "passive_perception": null,
-      "perception": 13,
       "initiative": 3,
       "spell_save_dc": null
     },
@@ -470,7 +469,6 @@
       "saves": [],
       "skills": [],
       "passive_perception": null,
-      "perception": 11,
       "initiative": 1,
       "spell_save_dc": null
     },
@@ -547,7 +545,6 @@
       "saves": [],
       "skills": [],
       "passive_perception": null,
-      "perception": 12,
       "initiative": 2,
       "spell_save_dc": 13
     }

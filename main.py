@@ -160,6 +160,16 @@ class DungeonMasterApp(App):
             self.exit()
             return
 
+        if cmd.startswith("/reaction ") or cmd.startswith("/reactions "):
+            from agent.reaction_commands import run_reaction_command
+            try:
+                reply = run_reaction_command(self.game_state, user_text)
+            except ValueError as exc:
+                reply = f"Reaction command: {exc}"
+            self.append_story_widget(Static(reply))
+            self.refresh_hud()
+            return
+
         if cmd == "/debug":
             self.action_toggle_debug()
             return

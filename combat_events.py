@@ -170,12 +170,17 @@ def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
     """Reset per-turn action/reaction budget and process duration events."""
     # Movement resets at the start of the creature's turn. Magical changes to
     # the base speed are represented by Combatant.speed, not map coordinates.
+    shield_bonus = unit.effect_state.pop("reaction_shield_ac_bonus", 0)
+    if shield_bonus:
+        unit.ac -= shield_bonus
     unit.effect_state["movement_remaining"] = unit.speed
     unit.action_used = False
     unit.bonus_action_used = False
     unit.reaction_used = False
     unit.attacks_remaining = 0
     events = tick_conditions(unit, "start")
+    from engines.combat.persistent_effects import tick_effects
+    events += tick_effects(combat, unit, "start")
     if unit.concentration and unit.concentration.get("rounds") is not None:
         unit.concentration["rounds"] -= 1
         if unit.concentration["rounds"] <= 0:
@@ -184,11 +189,60 @@ def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
     return events
 
 
-def turn_end(unit: Combatant) -> list[dict]:
+def turn_end(unit: Combatant, combat: CombatState | None = None) -> list[dict]:
     """End effects with end-of-owner-turn expiry before advancing initiative."""
     if unit.attacks_remaining:
         unit.attacks_remaining = 0
-    return tick_conditions(unit, "end")
+    events = tick_conditions(unit, "end")
+    if combat is not None:
+        from engines.combat.persistent_effects import tick_effects
+        events += tick_effects(combat, unit, "end")
+    return events
+
+
+def set_turn_phase(combat: CombatState, phase: str) -> dict:
+    """Explicit, idempotent turn boundary. All actions may interleave in active_turn.
+
+    End-turn effects are queued once; pending work must be acknowledged before
+    the initiative scheduler can advance. Never roll player dice automatically.
+    """
+    if not combat.active or not combat.order:
+        raise ValueError("Combat is not active")
+    if phase not in {"active_turn", "end_turn"}:
+        raise ValueError("Phase must be active_turn or end_turn")
+    actor = _active(combat)
+    previous = combat.turn_phase
+    if previous == "start_turn" and any(e.get("status") == "pending" for e in combat.effect_events):
+        raise ValueError("Resolve pending start-turn effects before the action window")
+    if phase == previous:
+        return {"status": "unchanged", "phase": phase, "actor": actor.name, "turn_events": []}
+    if phase == "active_turn" and previous != "start_turn":
+        raise ValueError("Can only enter active_turn from start_turn")
+    if phase == "end_turn" and previous != "active_turn":
+        raise ValueError("Can only enter end_turn from active_turn")
+    events = turn_end(actor, combat) if phase == "end_turn" else []
+    combat.turn_phase = phase
+    return {"status": "phase_changed", "previous": previous, "phase": phase,
+            "actor": actor.name, "turn_events": events}
+
+
+def spend_movement(combat: CombatState, actor: Combatant, distance: int) -> dict:
+    """Track movement in freely interleaved segments, without inventing geometry."""
+    if type(distance) is not int or distance <= 0:
+        raise ValueError("Movement distance must be a positive integer of feet")
+    if actor is not _active(combat) or combat.turn_phase == "end_turn":
+        raise ValueError("Movement is permitted only on the active combatant's turn")
+    if combat.turn_phase == "start_turn":
+        set_turn_phase(combat, "active_turn")
+    remaining = actor.effect_state.setdefault("movement_remaining", actor.speed)
+    if type(remaining) is not int or remaining < 0:
+        raise ValueError("Invalid remaining movement")
+    if distance > remaining and not actor.is_player:
+        raise ValueError("Movement exceeds remaining speed")
+    actor.effect_state["movement_remaining"] = max(0, remaining - distance)
+    return {"status": "recorded" if actor.is_player else "spent", "actor": actor.name,
+            "feet": distance, "remaining": actor.effect_state["movement_remaining"],
+            "over_budget": distance > remaining, "adjudication": "player_honor_system" if actor.is_player else None}
 
 
 def spend_budget(combat: CombatState, actor: Combatant, kind: str) -> dict:
@@ -199,6 +253,13 @@ def spend_budget(combat: CombatState, actor: Combatant, kind: str) -> dict:
     """
     if kind not in {"action", "bonus_action", "reaction"}:
         raise ValueError("kind must be action, bonus_action, or reaction")
+    if kind != "reaction":
+        if combat.turn_phase == "end_turn":
+            raise ValueError("Action window has ended for this turn")
+        if combat.turn_phase == "start_turn":
+            if actor is not _active(combat):
+                raise ValueError("Only active combatant may begin their action window")
+            set_turn_phase(combat, "active_turn")
     field = {"action": "action_used", "bonus_action": "bonus_action_used", "reaction": "reaction_used"}[kind]
     if actor.is_player:
         # Player resource counts are descriptive only; do not veto a declared

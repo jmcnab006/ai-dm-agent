@@ -27,8 +27,22 @@
     "3d8",
     "1d8"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "chain_attack",
+      "dice_count": 3,
+      "die": 8,
+      "damage_types": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "poison",
+        "thunder"
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
@@ -44,5 +58,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "DM confirms targets, geometry, reactions and player rolls. Player-declared slots are not deducted."
 }

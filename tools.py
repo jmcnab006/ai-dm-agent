@@ -11,12 +11,35 @@ from engines.rules import tool_handlers as rules_tools
 from engines.combat import tool_handlers as combat_tools
 
 NARRATIVE_TOOLS = frozenset({"update_environment", "move_to_node"})
-RULES_TOOLS = frozenset({"catalog_action", "update_hp", "modify_inventory", "item_action", "modify_currency", "modify_ac", "request_check", "submit_check", "submit_dm_adjudication"})
-COMBAT_TOOLS = frozenset({"combat_event", "start_combat", "next_turn", "end_combat", "player_attack", "damage_monster", "use_monster_ability", "apply_monster_condition", "roll_monster_attack"})
+RULES_TOOLS = frozenset({"catalog_action", "resolve_pending_damage", "resolve_effect_event", "conjuration_action", "update_hp", "modify_inventory", "item_action", "modify_currency", "modify_ac", "request_check", "submit_check", "submit_dm_adjudication"})
+REACTION_TOOLS = frozenset({"reaction_policy", "reaction_window", "resolve_reaction_window"})
+COMBAT_TOOLS = frozenset({"combat_event", "start_combat", "next_turn", "end_combat", "player_attack", "damage_monster", "use_monster_ability", "apply_monster_condition", "roll_monster_attack", "roll_summoned_attack"})
 
 
 def execute_tool(name: str, args: dict, state) -> str:
     """Dispatch to the owning engine, retaining the original JSON contract."""
+    if name in REACTION_TOOLS:
+        from engines.combat.reactions import (set_reaction_policy, list_reaction_policies,
+            open_reaction_window, resolve_reaction_window)
+        try:
+            if name == "reaction_policy":
+                if args.get("operation") == "list":
+                    result = list_reaction_policies(state, args["character_name"])
+                else:
+                    result = set_reaction_policy(state, character_name=args["character_name"],
+                        reaction=args["reaction"], trigger=args["trigger"],
+                        mode=args.get("mode"), minimum_spell_level=args.get("minimum_spell_level"),
+                        prevent_hit=args.get("prevent_hit", False),
+                        remove=args.get("operation") == "remove")
+            elif name == "reaction_window":
+                result = open_reaction_window(state, **args)
+            else:
+                result = resolve_reaction_window(state, **args)
+            return json.dumps(result)
+        except (ValueError, TypeError, KeyError) as exc:
+            return json.dumps({"error": str(exc)})
+    if state is not None and getattr(getattr(getattr(state, "party", None), "combat", None), "pending_reaction", None) and name in {"catalog_action", "player_attack", "use_monster_ability", "roll_monster_attack", "damage_monster", "end_combat"}:
+        return json.dumps({"error": "Pending reaction window must resolve before action continues", "window_id": state.party.combat.pending_reaction["id"]})
     if name in NARRATIVE_TOOLS:
         return narrative_tools.execute_tool(name, args, state)
     if name in RULES_TOOLS:

@@ -44,8 +44,11 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
     if name == "start_combat":
         if state.party.combat.active:
             return json.dumps({"error": "Combat is already active", "encounter_node_id": state.party.combat.encounter_node_id})
-        if not state.active_node.monsters:
-            return json.dumps({"error": "No monsters are listed in the current room; do not start an empty encounter", "current_node": state.party.current_node})
+        if not state.active_node.monsters and not any(
+            c.kind == "creature" and c.scene_id == state.party.current_node and c.hp > 0
+            for c in state.party.conjurations
+        ):
+            return json.dumps({"error": "No monsters or summons in the current room; do not start an empty encounter", "current_node": state.party.current_node})
         combatants = []
         player_inits: Dict[str, int] = args["player_initiatives"]
 
@@ -98,7 +101,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 initialize_monster_resources(unit)
 
         combatants.sort(key=lambda c: c.initiative, reverse=True)
-        state.party.combat = CombatState(active=True, encounter_node_id=state.party.current_node, round_num=1, turn_index=0, order=combatants)
+        state.party.combat = CombatState(active=True, encounter_node_id=state.party.current_node, round_num=1, turn_index=0, turn_phase="start_turn", order=combatants)
+        from engines.rules.conjurations import enter_combat
+        enter_combat(state)
         state.save_party()
         first = combatants[0]
         # Do not perform a recharge check for a fresh encounter: all actions
@@ -117,18 +122,42 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                     for c in combatants
                 ],
                 "active_turn": first.name,
+                "phase": state.party.combat.turn_phase,
                 "turn_events": first_events,
             }
         )
     if name == "next_turn":
         combat = state.party.combat
+        if combat.pending_reaction:
+            return json.dumps({"status": "awaiting_reaction", "window": combat.pending_reaction})
         if not combat.active or not combat.order:
             return json.dumps({"error": "Combat is not active"})
 
+        from engines.rules.conjurations import sync_creatures
+        from combat_events import set_turn_phase
+        from engines.combat.persistent_effects import pending_effect_events
+        sync_creatures(state)
         ending = combat.order[combat.turn_index]
-        end_events = turn_end(ending)
-        if not ending.is_player:
+        if combat.turn_phase == "start_turn" and pending_effect_events(combat):
+            state.save_party()
+            return json.dumps({"status": "awaiting_effect_events", "phase": "start_turn",
+                "active_turn": ending.name, "pending_events": pending_effect_events(combat),
+                "turn_events": []})
+        # A turn has an explicit start, freely interleaved action/move window,
+        # and an end boundary. Retrying next_turn cannot tick effects twice.
+        if combat.turn_phase == "start_turn":
+            set_turn_phase(combat, "active_turn")
+        newly_ended = combat.turn_phase != "end_turn"
+        transition = set_turn_phase(combat, "end_turn") if newly_ended else {"turn_events": []}
+        end_events = transition["turn_events"]
+        if newly_ended and not ending.is_player:
             end_events += trigger_monster_effects(state, ending, "on_turn_end")
+        outstanding = pending_effect_events(combat)
+        if outstanding:
+            state.save_party()
+            return json.dumps({"status": "awaiting_effect_events", "phase": "end_turn",
+                "active_turn": ending.name, "turn_events": end_events,
+                "pending_events": outstanding})
         for _ in range(len(combat.order)):
             combat.turn_index += 1
             if combat.turn_index >= len(combat.order):
@@ -139,16 +168,26 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 a.id == "regeneration" and a.mechanics.get("allow_at_zero", False)
                 for a in current.abilities)
             if current.hp > 0 or (current.is_player and not current.dead and not current.stable) or eligible_regenerator:
+                combat.turn_phase = "start_turn"
                 turn_events = start_monster_turn(current) if not current.is_player else []
                 turn_events = end_events + turn_start(combat, current) + turn_events
                 if not current.is_player:
                     turn_events += trigger_monster_effects(state, current, "on_turn_start")
                 if current.is_player and current.hp == 0:
                     turn_events.append({"type": "player_death_save_due", "character": current.name})
+                # Resolve start-turn events before any actions, movement or a
+                # second initiative advance; no duplicate start ticks on retry.
+                start_due = pending_effect_events(combat)
+                if start_due:
+                    state.save_party()
+                    return json.dumps({"status": "awaiting_effect_events", "phase": "start_turn",
+                        "round": combat.round_num, "active_turn": current.name,
+                        "turn_events": turn_events, "pending_events": start_due})
                 state.save_party()
                 return json.dumps(
                     {
                         "round": combat.round_num,
+                        "phase": combat.turn_phase,
                         "active_combatant": current.model_dump(),
                         "turn_events": turn_events,
                     }
@@ -160,6 +199,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         origin = state.party.combat.encounter_node_id or state.party.current_node
         if origin not in state.party.resolved_encounter_nodes:
             state.party.resolved_encounter_nodes.append(origin)
+        from engines.rules.conjurations import sync_creatures
+        sync_creatures(state)
         state.party.combat = CombatState(active=False)
         state.save_party()
         return json.dumps({"status": "combat_ended"})
@@ -175,7 +216,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         player = next((x for x in state.party.characters
                        if x.matches_name(str(args.get("character_name", "")))), None)
         target = next((x for x in state.party.combat.order
-                       if not x.is_player and x.name.casefold() == str(args.get("monster_name", "")).casefold()), None)
+                       if not x.is_player and not x.conjuration_id and x.name.casefold() == str(args.get("monster_name", "")).casefold()), None)
         if player is None or target is None or not state.party.combat.active:
             return json.dumps({"error": "Active combat, a known player and a known monster target are required"})
         original = copy.deepcopy(state.party)
@@ -224,6 +265,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 damage_result["remaining_hp"] = target.hp
                 damage_result["defeated"] = target.hp == 0
             result["resolution"] = damage_result
+            from engines.rules.conjurations import sync_creatures
+            sync_creatures(state)
             state.save_party()
             return json.dumps(result)
         except (ValueError, TypeError, KeyError) as exc:
@@ -280,6 +323,47 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 state.save_party()
                 return json.dumps(result)
         return json.dumps({"error": "Monster not found in active combat"})
+    if name == "roll_summoned_attack":
+        combat = state.party.combat
+        if not combat.active or not combat.order:
+            return json.dumps({"error": "An active combat is required"})
+        attacker = combat.order[combat.turn_index]
+        record = next((c for c in state.party.conjurations
+                       if c.id == attacker.conjuration_id), None)
+        if record is None or record.control != "directed":
+            return json.dumps({"error": "Active turn is not a controlled summoned creature"})
+        if not record.command:
+            return json.dumps({"status": "dodge", "attacker": attacker.name,
+                               "reason": "No player direction; undead Dodges and avoids harm"})
+        if attacker.hp <= 0 or attacker.action_used or any(c in attacker.conditions for c in
+                {"incapacitated", "paralyzed", "petrified", "stunned", "unconscious"}):
+            return json.dumps({"error": "Summoned creature cannot attack this turn"})
+        target_name = args.get("target")
+        target = next((u for u in combat.order if u.name == target_name), None)
+        if target is None or target is attacker:
+            return json.dumps({"error": "Attack target must be a known different combatant"})
+        attack = next((a for a in record.snapshot.get("attacks", [])
+                       if a.get("id") == args.get("attack_id")), None)
+        if attack is None or type(attack.get("attack_bonus")) is not int:
+            return json.dumps({"error": "Unknown or unsupported catalog monster attack"})
+        components = attack.get("damage", [])
+        if len(components) != 1 or not isinstance(components[0].get("dice"), str):
+            return json.dumps({"status": "dm_adjudication", "reason": "Compound or non-dice monster attack requires manual resolution"})
+        # DM controls the summon. Use monster attack stats as published,
+        # never model-provided bonuses/dice. HP is applied separately through
+        # the normal combat resolution tools after any player reactions.
+        d20 = random.randint(1, 20)
+        bonus = attack["attack_bonus"]
+        hit = d20 == 20 or (d20 != 1 and d20 + bonus >= target.ac)
+        amount = roll_damage(components[0]["dice"], critical=d20 == 20) if hit else 0
+        attacker.action_used = True
+        state.save_party()
+        return json.dumps({"status": "rolled", "attacker": attacker.name,
+                "target": target.name, "catalog_attack": attack["id"],
+                "natural": d20, "total": d20 + bonus, "target_ac": target.ac,
+                "hit": hit, "critical": d20 == 20, "damage": amount if hit else 0,
+                "damage_type": components[0].get("damage_type"),
+                "next": "Apply confirmed damage through combat tools after reactions"})
     if name == "roll_monster_attack":
         d20 = random.randint(1, 20)
         total_hit = d20 + args["attack_bonus"]

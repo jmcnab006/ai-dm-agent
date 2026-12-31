@@ -100,6 +100,18 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     from engines.rules.casting import caster_modifier, casting_requirements, healing_total
     casting = casting_requirements(entry, player_sheet, slot_level=slot_level,
                                    components_confirmed=args.get("components_confirmed", False)) if kind == "spell" else None
+    if kind == "spell" and len(effects) == 1 and effects[0].get("op") == "projectile_sequence":
+        from engines.rules.projectiles import resolve_projectiles
+        return resolve_projectiles(state, entry, actor, player_sheet, args, casting)
+    if kind == "spell" and len(effects) == 1 and effects[0].get("op") in {"area_sequence", "chain_attack", "delayed_attack"}:
+        validate_effects(effects)
+        from engines.rules.area_and_chain import resolve_area, resolve_chain, resolve_delayed_attack
+        return {"area_sequence": resolve_area, "chain_attack": resolve_chain,
+                "delayed_attack": resolve_delayed_attack}[effects[0]["op"]](state, entry, actor, args, casting)
+    if any(name in args for name in ("areas", "area_damage", "chain", "initial_target", "initial_damage", "delayed_damage")):
+        raise ValueError("Spell does not support an area, chain, or delayed attack plan")
+    if "projectiles" in args:
+        raise ValueError("This catalog entry does not support projectiles")
     target_names = args.get("targets")
     if not isinstance(target_names, list) or not 1 <= len(target_names) <= 30 or not all(isinstance(t, str) for t in target_names):
         raise ValueError("Supply 1-30 target names")

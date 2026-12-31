@@ -27,8 +27,25 @@
     "20d6",
     "20d6"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "area_sequence",
+      "area_count": 4,
+      "save_ability": "dex",
+      "on_success": "half",
+      "components": [
+        {
+          "dice": "20d6",
+          "type": "fire"
+        },
+        {
+          "dice": "20d6",
+          "type": "bludgeoning"
+        }
+      ]
+    }
+  ],
   "mechanics": {
     "attack_roll": "none",
     "saving_throw": "dex",
@@ -43,5 +60,6 @@
     "page": 149,
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
-  }
+  },
+  "notes": "DM confirms targets, geometry, reactions and player rolls. Player-declared slots are not deducted."
 }

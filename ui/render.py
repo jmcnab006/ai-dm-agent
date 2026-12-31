@@ -100,14 +100,25 @@ def build_party_renderable(state: GameState):
     party.add_column("Class", no_wrap=True)
     party.add_column("HP", no_wrap=True, justify="right")
     party.add_column("AC", no_wrap=True, justify="right")
+    party.add_column("Effects", overflow="fold", ratio=2)
     party.add_column("Coins (gp)", no_wrap=True, justify="right")
     party.add_column("Inventory", overflow="fold", ratio=5)
     for character in state.party.characters:
         coins = character.currency.copper_value / 100
         # Rich Text retains style spans while wrapping naturally at the column edge.
         inventory = build_inventory_renderable(character.inventory)
+        unit = next((u for u in state.party.combat.order if u.is_player and u.name.casefold() == character.name.casefold()), None)
+        status = []
+        if unit is not None:
+            status.extend(unit.conditions)
+            status.extend(e["name"] for e in unit.effect_state.get("active_effects", []))
+            if unit.concentration:
+                status.append("Concentrating: " + unit.concentration.get("effect", "spell"))
+            if character.reaction_policies:
+                status.append("Reaction: " + ("used" if unit.reaction_used else "ready"))
         party.add_row(character.full_name, character.race or "—", character.class_name,
                       f"{character.hp}/{character.max_hp}", str(character.ac),
+                      ", ".join(dict.fromkeys(status)) or "—",
                       f"{coins:.2f}", inventory)
     return party
 

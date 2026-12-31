@@ -425,10 +425,10 @@ def build(pdf: Path, root: Path, staging: Path, *, min_spells: int = 339,
           min_monsters: int = 330) -> dict:
     """Strict atomic importer; no partial updates when extraction is uncertain."""
     try:
-        import fitz
+        import pymupdf
     except ImportError as exc:
         raise RuntimeError('PyMuPDF is required: python -m pip install pymupdf') from exc
-    document = fitz.open(pdf)
+    document = pymupdf.open(pdf)
     if len(document) < 340 or 'System Reference Document 5.2.1' not in document[0].get_text():
         raise ValueError('Input is not the complete SRD 5.2.1 PDF (expected 364 pages)')
     # PDF page index is 0 based; printed page numbers are one greater.

@@ -46,6 +46,35 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             return json.dumps(submit_adjudication(state, **args))
         except (ValueError, TypeError, KeyError) as exc:
             return json.dumps({"error": str(exc)})
+    if name == "conjuration_action":
+        from engines.rules.conjurations import execute_conjuration
+        snapshot = state.party.model_copy(deep=True)
+        try:
+            result = execute_conjuration(state, args)
+            state.save_party()
+            return json.dumps(result)
+        except (ValueError, TypeError, KeyError) as exc:
+            state.party = snapshot
+            return json.dumps({"error": str(exc)})
+    if name == "resolve_effect_event":
+        from engines.combat.persistent_effects import resolve_effect_event
+        original = state.party.model_copy(deep=True)
+        try:
+            return json.dumps(resolve_effect_event(
+                state, args["event_id"], target_name=args.get("target"),
+                player_total=args.get("player_total"), damage=args.get("damage"),
+                dismiss=args.get("dismiss", False)))
+        except (ValueError, KeyError, TypeError) as exc:
+            state.party = original
+            return json.dumps({"error": str(exc)})
+    if name == "resolve_pending_damage":
+        from engines.combat.persistent_effects import resolve_pending_damage
+        original = state.party.model_copy(deep=True)
+        try:
+            return json.dumps(resolve_pending_damage(state, args["target"], args["event_id"]))
+        except (ValueError, KeyError, TypeError) as exc:
+            state.party = original
+            return json.dumps({"error": str(exc)})
     if name == "catalog_action":
         original = state.party.model_copy(deep=True)
         try:

@@ -25,6 +25,10 @@ Example: when the DM requests a Perception check, enter `check=17` or `check=17 
 
 Caster modifiers can now be derived from the existing six ability scores (or explicitly chosen `spellcasting_ability`). Spell slots and components remain player-reported: no automatic deduction or spell availability gate. `catalog_action` returns advisory component requirements and supports `slot_level` plus an optional player-declared `healing` total. Cure Wounds, Healing Word, Mass Cure Wounds and Mass Healing Word have shared-roll, slot-scaled healing effects; other complex resource spells remain manual. See [casting resources and remaining work](docs/casting-resources.md).
 
+### Targeted multi-projectile spells (SRD 5.2.1)
+
+`catalog_action` can resolve **Eldritch Blast**, **Scorching Ray**, and **Magic Missile** in active combat using one explicit declaration per ray/dart. The model or human DM must first confirm range, visibility and any defensive reaction (`targets_confirmed=true`). Each projectile supplies its own `target`, optional `damage`, and (for attack rolls) `hit_total` plus optional natural d20 result. Repeated targets are allowed; a spell is resolved once, not once per target. Eldritch Blast scales with caster level; Scorching Ray and Magic Missile gain projectiles for declared higher-level slots without deducting slots. See [projectile targeting rules and spell coverage](docs/targeting-multiattack.md).
+
 ### Executable spell attack example: Fire Bolt
 
 `Firebolt`, `Fire Bolt`, `fire-bolt`, and `fire_bolt` resolve to the same spell.
@@ -498,3 +502,83 @@ the AI must be instructed not to invent facts, and `uncertain` is the safe
 outcome if the adventure lacks enough information.
 
 See `docs/dm-spell-adjudication.md` for the API, test cases, and limitations.
+
+### Character schemas and sustained effects
+
+All four core data types have schemas in `rules/schema/`. The character schema now follows the saved `state_manager.Character` format and permits custom classes/species instead of restricting to SRD example enums. Combat now supports a generic `start_persistent_effect` operation and persistent combatant effect instances, with owner-turn expiry, concentration linkage, and explicit save/delayed-damage due events. The HUD displays conditions, active effects, and concentration in one compact **Effects** column. **Due events do not automatically apply delayed damage or invent player rolls.** Validate saved character records with `python validate_rules.py --party data/party.json`. See `docs/persistent-effects-design.md` for limitations and the phased 77-spell rollout.
+
+### Canonical character sheet fields
+
+Character validation uses the enums in `rules/schema/character.schema.json`
+for alignment, hit dice, proficiency bonus, armor training, spellcasting ability,
+and feature recharge. Class, subclass, and species remain open-ended. Legacy
+character aliases (`perception`, `dex_mod`, `modifiers`, `char_class`) are rejected;
+update saved party JSON rather than relying on migration fallbacks. See
+`docs/character-schema.md` and validate with `python validate_rules.py --party data/party.json`.
+
+### Summoned creatures and spell-created world effects
+
+Use `conjuration_action` with `op=summon` for **Animate Dead** (`skeleton` or
+`zombie`, one at level 3) and **Create Undead** (`ghoul`, at most three at level
+6). These use exact SRD monster templates, persist their HP and identity in
+`party.conjurations`, and join combat as **DM-run nonplayer monsters**. Players
+can direct them using `op=direct`, but the DM chooses their legal actions from
+their source stat blocks. Uncommanded controlled undead Dodge and avoid harm.
+The player/DM must confirm materials, eligible corpses/bones, time of day,
+placement and commands; the engine does not deduct spell slots or inventory.
+Twenty-four-hour control and new casting to reassert it currently require DM
+tracking; `op=release` marks an undead creature independent.
+
+SRD 2024's *Conjure Animals*, *Conjure Celestial*, *Conjure Elemental*,
+*Conjure Fey*, *Conjure Minor Elementals*, and *Conjure Woodland Beings* do
+**not** summon independent bestiary monsters. They can be recorded as `zone`
+creations with `op=create`, but their repeated saves, damage, geometry, and
+concentration duration need DM adjudication. *Create Food and Water* and
+*Create or Destroy Water* produce `resource` records with declared placement.
+*Animate Objects* and *Summon Dragon* require their spell-specific stat blocks
+(the latter is printed with the spell), so no substitute monster is fabricated.
+*Plane Shift* and *Teleport* remain DM-adjudicated travel, never automatic
+scene transitions. Full coverage and limitations are in
+`docs/conjurations.md`.
+
+### Area spells, chaining and delayed damage
+
+`catalog_action` now supports DM-confirmed area allocations (`areas`), split
+area damage (`area_damage`), Chromatic Orb attack chains with individual d8
+faces (`chain`), and Acid Arrow's one-shot delayed damage. Geometry and
+reactions remain DM-confirmed; target lists are never guessed. Deferred damage
+is persisted and applied **exactly once** using `resolve_pending_damage` after
+its target-turn trigger. See [Area/chain/delayed spell guide](docs/area-chain-delayed-spells.md)
+for precise tool payloads, accepted mechanics and limitations.
+
+### Persisted effect-event queue (recurring and delayed effects)
+
+Combat now saves a single `combat.effect_events` queue with unique event IDs,
+`pending`/`resolved`/`dismissed` status, target, source effect, turn token, and
+explicit saving-throw/damage requirements. Turn progression emits due events but
+**never** invents player dice, automatically applies outstanding damage, or
+assumes a creature occupies a spell's area.
+
+The DM can resolve a due event using `resolve_effect_event` with its `event_id`,
+optional `target` verification, `player_total` (player-reported saving throw),
+`damage` (reported per-trigger damage when not preset), or `dismiss=true` when
+confirmed inapplicable. A completed event cannot be applied again. The earlier
+`resolve_pending_damage(target,event_id)` tool still works for simple Acid Arrow
+due damage and now uses this same queue. For examples and boundaries, see
+`docs/effect-event-queue.md`.
+
+### Phased combat turns and effect event resolution
+
+Combat now saves an explicit `start_turn → active_turn → end_turn` lifecycle.
+`combat_event` supports `operation="phase"` with `phase="active_turn"` or
+`phase="end_turn"`, and `operation="move"` with a positive `distance` in feet.
+Actions, Bonus Actions, and movement segments can occur in any legal order
+within the active window; off-turn reactions retain their own budget. Start-
+and end-of-turn effects generate acknowledged queue events once. `next_turn`
+waits for pending save/damage events before proceeding. See
+[`docs/effect-event-queue.md`](docs/effect-event-queue.md) for tool examples,
+turn-phase rules, and the remaining reaction/geometry limitations.
+
+### Predeclared combat reactions
+
+Reaction preferences are saved on each character (`reaction_policies`) and validated by `rules/schema/character.schema.json`. They never grant spell access or automatically spend spell slots. Use `/reactions Eryn`, `/reaction Eryn Shield auto hit prevent_hit`, `/reaction Eryn Counterspell ask spell min=3`, or `/reaction remove Eryn Shield hit` in the Textual chat. Quoted names support spaces. Custom reaction names are allowed; modes are `auto`, `ask`, `manual`, and `off`. `manual` and `off` never pause the game. See `docs/reaction-policies.md` for the bounded interrupt lifecycle and limitations.

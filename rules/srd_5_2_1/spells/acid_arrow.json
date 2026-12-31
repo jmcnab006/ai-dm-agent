@@ -27,8 +27,16 @@
     "2d4",
     "1d4"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "delayed_attack",
+      "initial_dice_count": 4,
+      "delayed_dice_count": 2,
+      "die": 4,
+      "damage_type": "acid"
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
@@ -45,5 +53,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Listed for SRD catalog discovery; unique spell mechanics are not yet automated. DM adjudication required."
+  "notes": "DM confirms targets, geometry, reactions and player rolls. Player-declared slots are not deducted."
 }

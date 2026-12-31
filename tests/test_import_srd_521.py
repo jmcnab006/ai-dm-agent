@@ -120,10 +120,10 @@ class SRDImporterTests(unittest.TestCase):
 
     def test_pdf_extraction_keeps_columns_separate(self):
         try:
-            import fitz
+            import pymupdf
         except ImportError:
             self.skipTest('PyMuPDF not installed')
-        document = fitz.open()
+        document = pymupdf.open()
         page = document.new_page(width=612, height=792)
         page.insert_text((55, 110), 'LEFT COLUMN FIRST', fontsize=11)
         page.insert_text((330, 80), 'RIGHT COLUMN SECOND', fontsize=11)

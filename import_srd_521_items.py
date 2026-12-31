@@ -282,10 +282,10 @@ def merge_existing(new, existing):
     return result
 
 def build(pdf,root,overwrite=True):
-    import fitz
+    import pymupdf
     pdf=Path(pdf);root=Path(root)
     if not pdf.is_file():raise FileNotFoundError(pdf)
-    doc=fitz.open(pdf)
+    doc=pymupdf.open(pdf)
     if len(doc)!=364 or 'System Reference Document 5.2.1' not in doc[0].get_text():
         raise ValueError('Expected official 364-page SRD 5.2.1 PDF')
     catalog=root/'rules/srd_5_2_1/items'

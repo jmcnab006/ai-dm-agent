@@ -26,8 +26,16 @@
   "rolls": [
     "2d6"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "projectile_sequence",
+      "count": 3,
+      "extra_per_slot": 1,
+      "dice": "2d6",
+      "damage_type": "fire"
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",

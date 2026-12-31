@@ -1,14 +1,14 @@
 """Expose only the tools needed for the selected engine context."""
 from agent.tool_definitions import TOOL_DEFINITIONS
-from tools import NARRATIVE_TOOLS, RULES_TOOLS, COMBAT_TOOLS, execute_tool
+from tools import NARRATIVE_TOOLS, RULES_TOOLS, COMBAT_TOOLS, REACTION_TOOLS, execute_tool
 
-GROUPS = {"narrative": NARRATIVE_TOOLS, "rules": RULES_TOOLS, "combat": COMBAT_TOOLS}
+GROUPS = {"narrative": NARRATIVE_TOOLS | {"reaction_policy"}, "rules": RULES_TOOLS | {"reaction_policy"}, "combat": COMBAT_TOOLS | REACTION_TOOLS}
 
 # Possessions are a cross-cutting state concern. A scene can award an item
 # when players open a chest or receive a gift, even if their message contains
 # no inventory keyword. Make the two inventory tools available during every
 # narrative turn without loading the entire rules or combat tool catalog.
-NARRATIVE_INVENTORY_TOOLS = frozenset({"modify_inventory", "item_action"})
+NARRATIVE_INVENTORY_TOOLS = frozenset({"modify_inventory", "item_action", "conjuration_action"})
 
 
 class ToolRegistry:

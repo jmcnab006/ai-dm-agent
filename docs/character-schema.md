@@ -26,10 +26,8 @@ saves and initiative, with one deliberate exception: passive Perception.
 }
 ```
 
-You may use `"perception": 13` **instead of** `"passive_perception": 13`.
-Both represent the *passive check total*, NOT a +3 skill modifier. When both
-keys are present, `passive_perception` wins. Omit both to use calculated or
-legacy fallback values. Do not conflate passive score and active skill bonus.
+Use `passive_perception` for a passive *total*, not a skill modifier.
+The obsolete `perception` alias is rejected; omit the field to derive it from ability scores.
 
 ## Optional detailed statistics
 
@@ -45,23 +43,18 @@ legacy fallback values. Do not conflate passive score and active skill bonus.
 
 The six ability scores are ordered STR, DEX, CON, INT, WIS, CHA and must be
 between 1 and 30. `initiative` is a BONUS, not the rolled initiative result.
-With no explicit bonus, the tool uses DEX or the older `dex_mod`, then +0.
+With no explicit bonus, the tool uses DEX, then +0.
 
 ## Passive Perception precedence
 
-1. Explicit `passive_perception` (e.g. 13).
-2. Explicit `perception` (same kind of score, e.g. 13).
-3. Derived: `10 + floor((WIS - 10) / 2) + proficiency bonus` if `skills`
-   contains "Perception" (case-insensitive), otherwise only 10 + WIS modifier.
-   When no explicit proficiency bonus is supplied, use the usual 5e
-   `2 + (level - 1) // 4` progression (up to +6).
-4. If ability scores are absent, the old `modifiers.Perception` numeric bonus
-   is supported as `10 + bonus`.
-5. Otherwise fall back to 10 (no assumption of a trained character).
+1. Explicit `passive_perception` total.
+2. Derived `10 + Wisdom modifier + proficiency bonus` when trained in Perception;
+   otherwise `10 + Wisdom modifier`. The proficiency bonus defaults to the
+   character-level progression if omitted.
+3. When ability scores are absent, use 10.
 
-No ability-score modifier is silently double counted against a supplied
-passive score. Special bonuses, expertise, feats, and house rules should use
-an explicit `passive_perception` total.
+No separate `perception`, `dex_mod`, or `modifiers` compatibility fields are
+accepted. Use the canonical ability scores and proficiency fields.
 
 ## How the Dungeon Master uses this
 
@@ -75,12 +68,20 @@ appears in adventure data, and must not automatically resolve other skill checks
 without the player rolls. This behavior is LLM-instructed, not a deterministic
 rules-engine enforcement step.
 
-## Save compatibility
+## Canonical sheet data and validation
 
-Existing `data/party.json` is not replaced by this patch. Legacy `dex_mod`
-and `modifiers` are retained using Pydantic `extra="allow"`. Newly added
-character fields are optional. The DM's opening narration, party HUD, combat
-HP, and inventory tools continue to work as before.
+Character data is maintained in the canonical shape. No migration/legacy
+aliases are retained. Update existing party JSON to use `passive_perception`,
+`initiative` and `ability_scores`, then validate with
+`python validate_rules.py --party data/party.json`.
+
+The schema restricts alignment to the nine standard alignments plus Unaligned;
+null means unspecified. Hit dice accept d4, d6, d8, d10, d12 and d20.
+Proficiency bonus is 2–6 (or null if omitted). Armor training is one or more
+of Light, Medium, Heavy, and Shields, without duplicates. Spellcasting ability
+is one of str, dex, con, int, wis, cha (or null). Feature `recharge` may be
+Short Rest, Long Rest or null. Class, subclass, race, and background remain
+extensible free text. Ability score order is STR, DEX, CON, INT, WIS, CHA.
 
 ## Identity fields
 

@@ -352,14 +352,13 @@
       "description": "Existing catalog upcast metadata; future structured scaling supported"
     },
     "effects": {
-      "description": "Executable effect steps. A dm_adjudication step must have only op, category and instruction; narrative-only spells currently use that step alone. Engine validation enforces this contract and allowed categories. See docs/dm-spell-adjudication.md.",
+      "description": "Executable operations. A projectile_sequence effect defines independent rays or darts; area_sequence uses DM-confirmed overlapping areas and split damage; chain_attack uses per-attack d8 faces; delayed_attack registers one-shot damage at end of target next turn; catalog_action requires a confirmed ordered projectile allocation. A dm_adjudication effect is narrative-only and must occur alone.",
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": true
       },
-      "default": [],
-      "description": "Executable effect operations for the existing engine"
+      "default": []
     },
     "resolution": {
       "type": "string",

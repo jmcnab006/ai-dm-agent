@@ -5,7 +5,7 @@
 import json
 from pathlib import Path
 from uuid import uuid4
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Literal
 from pydantic import ConfigDict, field_validator, model_validator
 from pydantic import BaseModel, Field
 from inventory import InventoryItem
@@ -44,9 +44,24 @@ class Currency(BaseModel):
 # Passive Perception is evaluated against adventure Perception DCs, while
 # other ability checks and saving throws still require player rolls.
 #
-# extra="allow" is intentional for the transition from older party files:
-# legacy dex_mod and numeric modifiers survive load/save without silently
-# destroying existing data. New characters do not need either legacy field.
+# Optional homebrew fields are permitted, but obsolete canonical-field aliases are rejected.
+class ReactionPolicy(BaseModel):
+    """Player-declared preference; never grants a reaction or verifies its legality."""
+    model_config = ConfigDict(extra="forbid")
+    reaction: str = Field(min_length=1, max_length=80)
+    trigger: Literal["spell_declared", "incoming_attack_hit", "leaves_reach", "incoming_damage"]
+    mode: Literal["auto", "ask", "manual", "off"] = "ask"
+    minimum_spell_level: Optional[int] = Field(default=None, ge=0, le=9)
+    prevent_hit: bool = False
+
+    @field_validator("reaction")
+    @classmethod
+    def clean_name(cls, name: str) -> str:
+        if not name.strip():
+            raise ValueError("Reaction name cannot be empty")
+        return name.strip()
+
+
 class Character(BaseModel):
     model_config = ConfigDict(extra="allow", validate_by_name=True)
 
@@ -60,7 +75,7 @@ class Character(BaseModel):
     class_name: str = Field(alias="class")
     race: str = ""
     sex: str = ""
-    alignment: str = ""
+    alignment: Optional[Literal["Lawful Good", "Neutral Good", "Chaotic Good", "Lawful Neutral", "Neutral", "Chaotic Neutral", "Lawful Evil", "Neutral Evil", "Chaotic Evil", "Unaligned"]] = None
     hp: int
     max_hp: int
     ac: int
@@ -74,11 +89,10 @@ class Character(BaseModel):
 
     # Optional detailed sheet information; omit any of these entirely.
     ability_scores: Optional[List[int]] = None
-    proficiency_bonus: Optional[int] = None
+    proficiency_bonus: Optional[Literal[2, 3, 4, 5, 6]] = None
     saves: List[str] = []
     skills: List[str] = []
     passive_perception: Optional[int] = None
-    perception: Optional[int] = None  # Alternate name for passive total, not skill bonus.
     initiative: Optional[int] = None
     # Optional fixed spell saving throw DC supplied by the character sheet.
     # This is the TOTAL opponents must meet or exceed, not a spell attack bonus.
@@ -86,14 +100,60 @@ class Character(BaseModel):
     # their player's reported total (honor-system handling).
     spell_save_dc: Optional[int] = Field(default=None, ge=1, le=40)
     # Optional casting stat for multiclass characters and class-feature overrides.
-    spellcasting_ability: Optional[str] = Field(default=None, pattern=r"^(str|dex|con|int|wis|cha)$")
+    spellcasting_ability: Optional[Literal["str", "dex", "con", "int", "wis", "cha"]] = None
+
+    # Standard enumerations are mechanically constrained; class/species are open text.
+    reaction_policies: List[ReactionPolicy] = Field(default_factory=list)
+    armor_training: List[Literal["Light", "Medium", "Heavy", "Shields"]] = Field(default_factory=list)
+    hit_dice: List[Dict[str, Any]] = Field(default_factory=list)
+    feats: List[Dict[str, Any]] = Field(default_factory=list)
+    features: List[Dict[str, Any]] = Field(default_factory=list)
+
+    @field_validator("reaction_policies")
+    @classmethod
+    def unique_reaction_policies(cls, policies):
+        keys = [(p.reaction.casefold(), p.trigger) for p in policies]
+        if len(keys) != len(set(keys)):
+            raise ValueError("Duplicate reaction policy for the same reaction and trigger")
+        return policies
+
+    @field_validator("armor_training")
+    @classmethod
+    def validate_armor_training(cls, value):
+        if len(value) != len(set(value)):
+            raise ValueError("armor_training must not have duplicates")
+        return value
+
+    @field_validator("hit_dice")
+    @classmethod
+    def validate_hit_dice(cls, value):
+        for die in value:
+            if not isinstance(die, dict) or set(die) != {"die", "total", "spent"}:
+                raise ValueError("hit_dice entries require die, total and spent")
+            if die["die"] not in ("d4", "d6", "d8", "d10", "d12", "d20"):
+                raise ValueError("Unsupported hit die")
+            if any(type(die[key]) is not int or die[key] < 0 for key in ("total", "spent")) or die["spent"] > die["total"]:
+                raise ValueError("Invalid hit dice totals")
+        return value
+
+    @field_validator("feats", "features")
+    @classmethod
+    def validate_features(cls, value):
+        for feature in value:
+            if not isinstance(feature, dict) or not isinstance(feature.get("name"), str):
+                raise ValueError("Each feature needs a name")
+            if feature.get("recharge") not in (None, "Short Rest", "Long Rest"):
+                raise ValueError("Feature recharge must be Short Rest or Long Rest")
+        return value
 
     @model_validator(mode="before")
     @classmethod
     def reject_legacy_class_field(cls, value: Any) -> Any:
-        """Require the canonical `class` key; reject obsolete class fields."""
-        if isinstance(value, dict) and "char_class" in value:
-            raise ValueError("Use the character JSON key 'class', not 'char_class'")
+        """Reject obsolete spell/ability and character-sheet aliases."""
+        if isinstance(value, dict):
+            unsupported = {"char_class", "dex_mod", "modifiers", "perception", "char_race", "char_sex"} & set(value)
+            if unsupported:
+                raise ValueError(f"Unsupported character fields: {', '.join(sorted(unsupported))}")
         return value
 
     @model_validator(mode="after")
@@ -126,8 +186,7 @@ class Character(BaseModel):
         """Find the automatic initiative modifier without rolling for a player.
 
         Prefer an explicitly entered initiative bonus (e.g. a feat-adjusted
-        value), then derive DEX modifier from raw scores. Older saved sheets
-        containing dex_mod still work. With no information, use +0.
+        value), then derive DEX modifier from raw scores. Otherwise use +0.
         This property is used only as fallback when player initiative was not
         supplied, respecting the application's player-roll-first policy.
         """
@@ -135,25 +194,18 @@ class Character(BaseModel):
             return self.initiative
         if self.ability_scores is not None:
             return (self.ability_scores[1] - 10) // 2
-        return int((self.model_extra or {}).get("dex_mod", 0))
+        return 0
 
     @property
     def passive_perception_score(self) -> int:
         """Return a character's passive Wisdom (Perception) check total.
 
-        Explicit passive_perception wins; the shorter perception key is an
-        alternative for the same TOTAL score (not a modifier). Without either,
-        compute 10 + Wisdom modifier + Perception proficiency bonus if enough
-        sheet information is available. Otherwise preserve a legacy numeric
-        modifiers.Perception bonus, or use the neutral passive baseline of 10.
-
-        This property never makes an active skill roll, exposes DM-only secrets,
-        or automatically changes the character's stored data.
+        Use the explicit passive_perception score when provided; otherwise
+        derive it from Wisdom and trained Perception, or use 10 when scores
+        are unavailable. No obsolete aliases are accepted.
         """
         if self.passive_perception is not None:
             return self.passive_perception
-        if self.perception is not None:
-            return self.perception
 
         if self.ability_scores is not None:
             wisdom_modifier = (self.ability_scores[4] - 10) // 2
@@ -167,11 +219,6 @@ class Character(BaseModel):
             )
             return 10 + wisdom_modifier + (proficiency if trained else 0)
 
-        legacy_modifiers = (self.model_extra or {}).get("modifiers", {})
-        if isinstance(legacy_modifiers, dict):
-            for skill, bonus in legacy_modifiers.items():
-                if str(skill).casefold() == "perception" and isinstance(bonus, int):
-                    return 10 + bonus
         return 10
 
 
@@ -242,6 +289,10 @@ class Monster(BaseModel):
 # Pydantic validates the shape/types at construction; it does not enforce
 # campaign-rule or cross-file referential integrity.
 class Combatant(BaseModel):
+    # Summoned NPCs are monsters controlled by the DM; this is not a player turn.
+    conjuration_id: Optional[str] = None
+    controller: Optional[str] = None
+    monster_id: Optional[str] = None
     name: str
     initiative: int
     is_player: bool
@@ -290,7 +341,13 @@ class CombatState(BaseModel):
     encounter_node_id: Optional[str] = None
     round_num: int = 1
     turn_index: int = 0
-    order: List[Combatant] = []
+    order: List[Combatant] = Field(default_factory=list)
+    # Unified restart-safe queue for delayed damage, recurring saves and effects.
+    effect_events: List[Dict[str, Any]] = Field(default_factory=list)
+    # Lifecycle boundary: actions are freely interleaved within active_turn.
+    turn_phase: Literal["start_turn", "active_turn", "end_turn"] = "active_turn"
+    # At most one interrupted action, persisted across restarts.
+    pending_reaction: Optional[Dict[str, Any]] = None
 
 
 # Mutable campaign snapshot containing the graph node ID, active combat and character sheets. current_node must match a module.nodes key at runtime.
@@ -310,8 +367,45 @@ class EnvironmentState(BaseModel):
     notes: str = ""
 
 
+class Conjuration(BaseModel):
+    """Durable in-world creation, independent of an encounter or AI history.
+
+    Creature stats are snapshotted from the monster catalog at creation time;
+    encounter HP is mirrored back to this record. Other conjurations contain
+    only declared facts: zones never gain invented attacks or automatic effects.
+    """
+    id: str = Field(default_factory=lambda: uuid4().hex)
+    kind: Literal["creature", "zone", "resource"]
+    spell_id: str
+    caster: str
+    scene_id: str
+    name: str
+    monster_id: Optional[str] = None
+    hp: Optional[int] = Field(default=None, ge=0)
+    max_hp: Optional[int] = Field(default=None, ge=1)
+    ac: Optional[int] = Field(default=None, ge=0)
+    snapshot: Dict[str, Any] = Field(default_factory=dict)
+    command: str = ""  # Player-directed; the DM determines execution.
+    control: Literal["directed", "independent", "none"] = "none"
+    duration: str = ""
+    concentration: bool = False
+    caster_concentration_id: Optional[str] = None
+    details: Dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def consistent(self):
+        if self.kind == "creature" and (not self.monster_id or self.hp is None or
+                                         self.max_hp is None or self.ac is None or
+                                         self.hp > self.max_hp):
+            raise ValueError("Conjured creatures need a monster template and valid stats")
+        if self.kind != "creature" and self.monster_id is not None:
+            raise ValueError("Only summoned creatures can reference monster templates")
+        return self
+
+
 class PartyState(BaseModel):
     current_node: str
+    conjurations: List["Conjuration"] = Field(default_factory=list)
     # Cleared, negotiated, or explicitly bypassed room encounters.
     resolved_encounter_nodes: List[str] = Field(default_factory=list)
     combat: CombatState = CombatState()

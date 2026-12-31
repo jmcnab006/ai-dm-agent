@@ -1,6 +1,49 @@
 """Model tool JSON schemas, independent of execution engines."""
 
 TOOL_DEFINITIONS = [
+    {"type": "function", "function": {"name": "reaction_policy",
+       "description": "Player predeclares reaction preference in saved character state, or lists/removes policies. This does not grant access to a spell or verify legality.",
+       "parameters": {"type": "object", "properties": {
+         "operation": {"type": "string", "enum": ["set", "remove", "list"]},
+         "character_name": {"type": "string"}, "reaction": {"type": "string"},
+         "trigger": {"type": "string", "enum": ["spell_declared", "incoming_attack_hit", "leaves_reach", "incoming_damage"]},
+         "mode": {"type": "string", "enum": ["auto", "ask", "manual", "off"]},
+         "minimum_spell_level": {"type": "integer", "minimum": 0, "maximum": 9},
+         "prevent_hit": {"type": "boolean"}}, "required": ["operation", "character_name"], "additionalProperties": False}}},
+    {"type": "function", "function": {"name": "reaction_window",
+       "description": "BEFORE resolving a spell, confirmed hit or movement, evaluate predeclared reactions. Skips if no policy. Requires DM confirmation of legal trigger, range and visibility. Stores a resumable pause; NEVER execute the originating action until resolved.",
+       "parameters": {"type": "object", "properties": {
+         "trigger": {"type": "string", "enum": ["spell_declared", "incoming_attack_hit", "leaves_reach", "incoming_damage"]},
+         "actor": {"type": "string"}, "target": {"type": "string"},
+         "spell_level": {"type": "integer", "minimum": 0, "maximum": 9},
+         "attack_total": {"type": "integer"}, "confirmed": {"type": "boolean"},
+         "action_context": {"type": "string"}}, "required": ["trigger", "actor", "confirmed"], "additionalProperties": False}}},
+    {"type": "function", "function": {"name": "resolve_reaction_window",
+       "description": "Pass, declare a chosen reaction, or finish after its saving throws/effects are resolved. Never invent player dice or assume Counterspell succeeds. The triggering action resumes only after a pass/confirmed continue; cancellation prevents it.",
+       "parameters": {"type": "object", "properties": {
+         "window_id": {"type": "string"}, "decision": {"type": "string", "enum": ["pass", "use", "finish"]},
+         "character": {"type": "string"}, "reaction": {"type": "string"},
+         "effect_outcome": {"type": "string", "enum": ["cancel", "continue"]}},
+         "required": ["window_id", "decision"], "additionalProperties": False}}},
+    {
+        "type": "function",
+        "function": {
+            "name": "conjuration_action",
+            "description": "Persist a spell-created SRD monster or noncreature zone/resource, direct a creature (player commands, DM decides monster actions), release or dismiss. Animate Dead and Create Undead use exact catalog monster stat blocks; Conjure spells mostly create zones, not creatures. Player/DM must confirm eligible bodies and placement. No spell slots or materials deducted.",
+            "parameters": {
+                "type": "object", "properties": {
+                    "op": {"type": "string", "enum": ["summon", "create", "direct", "release", "dismiss"]},
+                    "actor": {"type": "string"}, "spell": {"type": "string"},
+                    "monster_id": {"type": "string", "description": "Exact monster catalog ID: skeleton, zombie or ghoul at base slots"},
+                    "count": {"type": "integer", "minimum": 1, "maximum": 3},
+                    "slot_level": {"type": "integer", "minimum": 1, "maximum": 9},
+                    "confirmed": {"type": "boolean", "description": "True only after the DM/player confirms eligibility, components, casting time, and placement"},
+                    "id": {"type": "string", "description": "Persisted conjuration ID for direct/release/dismiss"},
+                    "command": {"type": "string"}, "description": {"type": "string"}
+                }, "required": ["op", "actor"], "additionalProperties": False
+            },
+        },
+    },
     {
         "type": "function",
         "function": {
@@ -44,6 +87,30 @@ TOOL_DEFINITIONS = [
     {
         "type": "function",
         "function": {
+            "name": "resolve_effect_event",
+            "description": "Acknowledge exactly one due, persisted effect event. For a player save supply their declared player_total. For variable recurring damage supply reported damage. Never infer rolls, target geometry, or damage. Dismiss only after DM confirmation that the effect did not apply.",
+            "parameters": {"type": "object", "properties": {
+                "event_id": {"type": "string"},
+                "target": {"type": "string", "description": "Optional event target verification"},
+                "player_total": {"type": "integer", "description": "Player-reported saving throw total"},
+                "damage": {"type": "integer", "minimum": 0, "description": "Player/DM-reported per-trigger damage when the catalog did not set an amount"},
+                "dismiss": {"type": "boolean", "description": "DM confirmed the due effect did not apply to this target"}
+            }, "required": ["event_id"], "additionalProperties": False}
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "resolve_pending_damage",
+            "description": "Apply one persisted due damage event (e.g. Acid Arrow at target end turn) exactly once; the pending ID is emitted by turn advancement. Do not call before it is due.",
+            "parameters": {"type": "object", "properties": {
+                "target": {"type": "string"}, "event_id": {"type": "string"}
+            }, "required": ["target", "event_id"], "additionalProperties": False}
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "catalog_action",
             "description": "Resolve known SRD spell/ability effects; unregistered player abilities/spells are accepted for narrative adjudication. Character spell DC is a default, not a permission gate. Monster saves are automated; players report their own rolls.",
             "parameters": {
@@ -54,6 +121,25 @@ TOOL_DEFINITIONS = [
                     "actor": {"type": "string"},
                     "targets": {"type": "array", "items": {"type": "string"}},
                     "targets_confirmed": {"type": "boolean"},
+                    "areas": {"type": "array", "description": "DM-confirmed area membership, one list of combatant names per area. Overlapping members are damaged once.", "items": {"type": "array", "items": {"type": "string"}}},
+                    "area_damage": {"type": "object", "description": "Shared rolled damage per damage type (e.g. fire/bludgeoning)", "additionalProperties": {"type": "integer", "minimum": 0}},
+                    "initial_target": {"type": "string", "description": "Ice Knife's direct attack target, included in areas[0]"},
+                    "initial_damage": {"type": "integer", "minimum": 0},
+                    "delayed_damage": {"type": "integer", "minimum": 0},
+                    "damage_type": {"type": "string", "description": "Chosen Chromatic Orb damage type"},
+                    "chain": {"type": "array", "description": "Ordered Chromatic Orb attacks. Supply original d8 faces for every hit.", "items": {"type": "object", "properties": {
+                        "target": {"type": "string"}, "hit_total": {"type": "integer"}, "natural": {"type": "integer", "minimum": 1, "maximum": 20},
+                        "dice_faces": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 8}},
+                        "damage": {"type": "integer", "minimum": 0}}, "required": ["target", "hit_total"], "additionalProperties": False}},
+                    "no_more_targets_confirmed": {"type": "boolean", "description": "DM has confirmed no legal next target for a possible orb leap"},
+                    "projectiles": {"type": "array", "description": "Ordered per-projectile declarations; one record per ray/dart, including repeated targets. Confirm geometry/reactions first.",
+                                    "items": {"type": "object", "properties": {
+                                        "target": {"type": "string"},
+                                        "hit_total": {"type": "integer", "description": "Player-reported attack total for this ray"},
+                                        "natural": {"type": "integer", "minimum": 1, "maximum": 20},
+                                        "damage": {"type": "integer", "minimum": 0},
+                                        "blocked": {"type": "boolean", "description": "DM-confirmed reaction/defense blocks an automatic dart"}},
+                                        "required": ["target"], "additionalProperties": False}},
                     "description": {"type": "string", "description": "Player-described effect for an unregistered ability/spell"},
                     "save_dc": {"type": "integer"},
                     "player_saves": {"type": "object", "additionalProperties": {"type": "integer"}},
@@ -67,6 +153,17 @@ TOOL_DEFINITIONS = [
                 "required": ["kind", "id", "actor"],
                 "additionalProperties": False,
             },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "roll_summoned_attack",
+            "description": "DM resolves an active, player-directed summoned undead's chosen SRD monster attack. Uses catalog attack stats only, checks target AC, rolls hit/damage, and spends its action. Apply damage separately after reactions. An undirected summon Dodges.",
+            "parameters": {"type": "object", "properties": {
+                "attack_id": {"type": "string", "description": "Exact ID from the summoned monster's catalog attacks"},
+                "target": {"type": "string", "description": "Existing combatant's name"}
+            }, "required": ["attack_id", "target"], "additionalProperties": False}
         },
     },
     {
@@ -91,7 +188,7 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "next_turn",
-            "description": "Advance combat to the next living combatant in the initiative order.",
+            "description": "Close the active turn, queue end-turn effects, and advance only when all effect events are acknowledged; supports retries.",
             "parameters": {"type": "object", "properties": {}},
         },
     },
@@ -299,10 +396,10 @@ TOOL_DEFINITIONS = [
     },
     {
         "type": "function", "function": {
-            "name": "combat_event", "description": "Resolve structured SRD combat events. Do not invent player rolls, distances, or triggers. Supported operations: condition, remove_condition, save, concentrate, concentration_save, action, reaction, multiattack, strike, death_save, damage_player.",
+            "name": "combat_event", "description": "Resolve structured SRD combat events. Do not invent player rolls, distances, or triggers. Supported operations also include phase (active_turn/end_turn) and move (distance in feet); reactions can interrupt turns.",
             "parameters": {"type": "object", "properties": {
-                "operation": {"type": "string", "enum": ["condition", "remove_condition", "save", "concentrate", "concentration_save", "action", "reaction", "multiattack", "strike", "death_save", "damage_player", "spell"]},
-                "actor": {"type": "string"}, "target": {"type": "string"}, "condition": {"type": "string"},
+                "operation": {"type": "string", "enum": ["phase", "move", "condition", "remove_condition", "save", "concentrate", "concentration_save", "action", "reaction", "multiattack", "strike", "death_save", "damage_player", "spell"]},
+                "actor": {"type": "string"}, "target": {"type": "string"}, "phase": {"type": "string", "enum": ["active_turn", "end_turn"]}, "distance": {"type": "integer", "minimum": 1}, "condition": {"type": "string"},
                 "rounds": {"type": "integer"}, "expires_at": {"type": "string", "enum": ["start", "end"]},
                 "source": {"type": "string"}, "save_ability": {"type": "string"}, "save_dc": {"type": "integer"},
                 "save_timing": {"type": "string", "enum": ["start", "end"]}, "player_total": {"type": "integer"},

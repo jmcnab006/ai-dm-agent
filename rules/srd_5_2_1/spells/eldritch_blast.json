@@ -25,8 +25,20 @@
   "rolls": [
     "1d10"
   ],
-  "resolution": "manual",
-  "effects": [],
+  "resolution": "effects",
+  "effects": [
+    {
+      "op": "projectile_sequence",
+      "count": 1,
+      "count_by_character_level": {
+        "5": 2,
+        "11": 3,
+        "17": 4
+      },
+      "dice": "1d10",
+      "damage_type": "force"
+    }
+  ],
   "mechanics": {
     "attack_roll": "spell",
     "saving_throw": "none",
