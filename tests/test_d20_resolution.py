@@ -44,7 +44,7 @@ class D20Tests(unittest.TestCase):
             spec = load_entry("spells", name)["effects"][0]
             self.actor.effect_state.setdefault("active_effects", []).append({
                 "id": name, "name": spec["name"], "source": "spell",
-                "choice": "perception", "modifiers": spec["modifiers"]})
+                "choice": "perception", "triggers": spec["triggers"]})
         for kind, skill, expected in (("attack_roll", None, 15),
                                       ("saving_throw", None, 15),
                                       ("ability_check", "perception", 15),

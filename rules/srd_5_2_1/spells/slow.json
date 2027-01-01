@@ -44,19 +44,28 @@
           },
           "end_on_save_success": true,
           "ac_bonus": -2,
-          "modifiers": [
-            {
-              "kind": "saving_throw",
-              "ability": "dex",
-              "value": -2
-            }
-          ],
           "restrictions": [
             "half_speed",
             "no_reactions",
             "action_or_bonus",
             "one_attack",
             "somatic_failure_25"
+          ],
+          "triggers": [
+            {
+              "event": "after_roll",
+              "activation": "automatic",
+              "conditions": {
+                "kind": "saving_throw",
+                "ability": "dex"
+              },
+              "effects": [
+                {
+                  "op": "roll_modifier",
+                  "value": -2
+                }
+              ]
+            }
           ]
         }
       ]

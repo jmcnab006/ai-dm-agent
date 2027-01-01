@@ -33,7 +33,7 @@ def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str
                condition: str | None = None, restriction: str | None = None,
                end_on_save_success: bool = False,
                caster_expiry: str | None = None, skill_bonus: int = 0,
-               dm_note: str | None = None, modifiers: list[dict] | None = None,
+               dm_note: str | None = None, triggers: list[dict] | None = None,
                restrictions: list[str] | None = None, escape: dict | None = None,
                terrain: dict | None = None, behavior: str | None = None,
                save_gate: str | None = None, save_at: str | None = None,
@@ -88,11 +88,11 @@ def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str
         if not isinstance(resistance, list) or any(x not in DAMAGE_TYPES for x in resistance):
             raise ValueError("Invalid resistance type")
     from engines.rules.status_effects import RESTRICTIONS
-    if not isinstance(modifiers or [], list) or len(modifiers or []) > 8:
+    if not isinstance(triggers or [], list) or len(triggers or []) > 8:
         raise ValueError("Invalid status modifiers")
-    from engines.rules.status_effects import validate_roll_modifier
-    for modifier in modifiers or []:
-        validate_roll_modifier(modifier)
+    from engines.rules.mechanical_events import validate_trigger
+    for modifier in triggers or []:
+        validate_trigger(modifier)
     if not isinstance(restrictions or [], list) or any(r not in RESTRICTIONS for r in restrictions or []):
         raise ValueError("Unsupported status restriction")
     if escape is not None and (not isinstance(escape, dict) or escape.get("kind") != "athletics"
@@ -168,7 +168,7 @@ def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str
              "caster_expiry": caster_expiry, "skill_bonus": skill_bonus,
              "dm_note": dm_note, "behavior": behavior, "save_gate": save_gate,
              "save_at": save_at, "post_move_save": post_move_save,
-             "modifiers": modifiers or [],
+             "triggers": triggers or [],
              "restrictions": restrictions or [], "escape": escape, "terrain": terrain,
              "cast_round": combat.round_num if combat.active else None,
              "cast_turn_index": combat.turn_index if combat.active else None,

@@ -39,14 +39,32 @@
           "source": "spell",
           "rounds": 10,
           "concentration": true,
-          "modifiers": [
+          "triggers": [
             {
-              "kind": "attack_roll",
-              "dice": "-1d4"
+              "event": "after_roll",
+              "activation": "automatic",
+              "conditions": {
+                "kind": "attack_roll"
+              },
+              "effects": [
+                {
+                  "op": "roll_modifier",
+                  "dice": "-1d4"
+                }
+              ]
             },
             {
-              "kind": "saving_throw",
-              "dice": "-1d4"
+              "event": "after_roll",
+              "activation": "automatic",
+              "conditions": {
+                "kind": "saving_throw"
+              },
+              "effects": [
+                {
+                  "op": "roll_modifier",
+                  "dice": "-1d4"
+                }
+              ]
             }
           ]
         }

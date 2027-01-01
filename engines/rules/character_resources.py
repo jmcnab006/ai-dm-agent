@@ -5,6 +5,7 @@ This module owns mechanical changes; inventory cannot represent character resour
 from __future__ import annotations
 
 from engines.narrative.exploration_clock import advance_exploration
+from engines.rules.mechanical_events import MechanicalEvent, dispatch
 
 
 def _character(state, name):
@@ -154,6 +155,7 @@ def take_rest(state, *, kind, targets="all", hit_dice=None, reason=None):
     # Advancing the clock performs expiry and saves once. All inputs validated.
     elapsed = advance_exploration(state, activity="interact", seconds=3600 if kind == "short" else 28800)
     outcomes = []
+    triggered = []
     for c in selected:
         previous = c.hp
         if kind == "long":
@@ -170,15 +172,10 @@ def take_rest(state, *, kind, targets="all", hit_dice=None, reason=None):
             pool, count, healing = allocations[c.name]
             pool["spent"] += count
             c.hp = min(c.max_hp, c.hp + healing)
-        for feature in [*c.features, *c.feats]:
-            if feature.get("recharge") in {"Short Rest", "Long Rest"}:
-                if kind == "short" and feature.get("recharge") != "Short Rest":
-                    continue
-                if type(feature.get("max_uses")) is int and "uses_remaining" in feature:
-                    feature["uses_remaining"] = feature["max_uses"]
+        triggered.extend(dispatch(MechanicalEvent(f"{kind}_rest_completed", c)))
         outcomes.append(_sync_hp(state, c, previous))
     state.save_party()
     return {"status": "ok", "rest": kind, "elapsed": elapsed,
             "characters": outcomes, "reason": reason,
-            "events": [{"type": f"{kind}_rest_completed", "targets": [c.name for c in selected]}],
+            "events": [{"type": f"{kind}_rest_completed", "targets": [c.name for c in selected]}, *triggered],
             "note": "Untracked spell slots and class resources are player-managed; no rolls were invented."}

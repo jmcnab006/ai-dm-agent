@@ -190,11 +190,8 @@ def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
     unit.bonus_action_used = False
     unit.reaction_used = False
     unit.attacks_remaining = 0
-    events = tick_conditions(unit, "start")
-    from engines.combat.persistent_effects import tick_effects
-    events += tick_effects(combat, unit, "start")
-    from engines.combat.persistent_effects import expire_caster_turn_effects
-    events += expire_caster_turn_effects(combat, unit, "start")
+    from engines.rules.mechanical_events import MechanicalEvent, dispatch
+    events = dispatch(MechanicalEvent("turn_started", unit), combat=combat)
     if unit.concentration and unit.concentration.get("rounds") is not None:
         unit.concentration["rounds"] -= 1
         if unit.concentration["rounds"] <= 0:
@@ -209,12 +206,8 @@ def turn_end(unit: Combatant, combat: CombatState | None = None) -> list[dict]:
     """End effects with end-of-owner-turn expiry before advancing initiative."""
     if unit.attacks_remaining:
         unit.attacks_remaining = 0
-    events = tick_conditions(unit, "end")
-    if combat is not None:
-        from engines.combat.persistent_effects import tick_effects
-        events += tick_effects(combat, unit, "end")
-        from engines.combat.persistent_effects import expire_caster_turn_effects
-        events += expire_caster_turn_effects(combat, unit, "end")
+    from engines.rules.mechanical_events import MechanicalEvent, dispatch
+    events = dispatch(MechanicalEvent("turn_ended", unit), combat=combat)
     return events
 
 

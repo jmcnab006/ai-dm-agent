@@ -124,7 +124,7 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
                        "guidance", "capability", "choice_kind", "choices", "resistance",
                        "condition", "restriction", "caster_expiry", "skill_bonus",
                        "dm_note", "ac_formula", "end_on_save_success",
-                       "modifiers", "restrictions", "escape", "behavior", "save_gate", "save_at", "post_move_save"}
+                       "triggers", "restrictions", "escape", "behavior", "save_gate", "save_at", "post_move_save"}
             if set(item) - allowed:
                 raise ValueError("Unknown persistent effect fields")
             if item.get("choice_kind") not in {None, "skill", "resistance", "damage_type_reduction", "condition"}:
@@ -137,12 +137,12 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
                 not item["choices"] or any(x not in {"blinded", "deafened", "paralyzed", "poisoned"} for x in item["choices"])):
                 raise ValueError("Invalid condition choices")
         if item["op"] == "start_persistent_effect":
-            mods = item.get("modifiers", [])
+            mods = item.get("triggers", [])
             if not isinstance(mods, list) or len(mods) > 8:
                 raise ValueError("Invalid status modifier list")
-            from engines.rules.status_effects import validate_roll_modifier
+            from engines.rules.mechanical_events import validate_trigger
             for modifier in mods:
-                validate_roll_modifier(modifier)
+                validate_trigger(modifier)
             from engines.rules.status_effects import RESTRICTIONS
             if (not isinstance(item.get("restrictions", []), list) or
                     any(r not in RESTRICTIONS for r in item.get("restrictions", []))):
@@ -375,7 +375,7 @@ def start_persistent_effect(ctx: EffectContext, spec: Effect):
                    else spec.get("condition")), restriction=spec.get("restriction"),
         end_on_save_success=spec.get("end_on_save_success", False),
         caster_expiry=spec.get("caster_expiry"), skill_bonus=spec.get("skill_bonus", 0),
-        dm_note=spec.get("dm_note"), modifiers=spec.get("modifiers"),
+        dm_note=spec.get("dm_note"), triggers=spec.get("triggers"),
         restrictions=spec.get("restrictions"),
         behavior=spec.get("behavior"), save_gate=spec.get("save_gate"),
         save_at=spec.get("save_at"),

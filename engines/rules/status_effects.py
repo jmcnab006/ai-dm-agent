@@ -19,7 +19,7 @@ class StatusEffect(BaseModel):
     caster: str | None = None
     group_id: str | None = None
     concentration: bool = False
-    modifiers: list[dict[str, Any]] = Field(default_factory=list)
+    triggers: list[dict[str, Any]] = Field(default_factory=list)
     restrictions: list[str] = Field(default_factory=list)
     escape: dict[str, Any] | None = None
     terrain: dict[str, Any] | None = None
@@ -64,14 +64,8 @@ def roll_modifier(unit, kind: str, *, ability: str | None = None, skill: str | N
         key = (effect.get("name", "").casefold(), effect.get("source"))
         if key in seen:
             continue
-        applicable = []
-        for m in effect.get("modifiers", []):
-            wanted = m.get("skill")
-            if wanted == "$effect_choice":
-                wanted = str(effect.get("choice") or "").casefold()
-            if m.get("kind") == kind and m.get("ability") in (None, ability) and wanted in (None, skill):
-                validate_roll_modifier(m)
-                applicable.append(m)
+        from engines.rules.mechanical_events import matching_roll_effects
+        applicable = list(matching_roll_effects(effect, {"kind": kind, "ability": ability, "skill": skill}))
         if not applicable:
             continue
         seen.add(key)

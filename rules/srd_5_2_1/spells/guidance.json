@@ -37,11 +37,20 @@
       "choice_kind": "skill",
       "concentration": true,
       "dm_note": "Engine automatically applies 1d4 to eligible rolls; exclude this die from reported totals.",
-      "modifiers": [
+      "triggers": [
         {
-          "kind": "ability_check",
-          "skill": "$effect_choice",
-          "dice": "1d4"
+          "event": "after_roll",
+          "activation": "automatic",
+          "conditions": {
+            "kind": "ability_check",
+            "skill": "$effect_choice"
+          },
+          "effects": [
+            {
+              "op": "roll_modifier",
+              "dice": "1d4"
+            }
+          ]
         }
       ]
     }
