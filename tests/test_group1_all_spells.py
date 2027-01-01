@@ -218,7 +218,7 @@ class GroupOneMoreRegressionTests(unittest.TestCase):
         from engines.combat.spell_status import skill_effects
         unit=SimpleNamespace(effect_state=self.mara.effect_state)
         self.assertEqual(skill_effects(unit,skill='stealth'),[{
-            'dice':'1d4','source':'Guidance','player_reports_roll':True}])
+            'dice':'1d4','source':'Guidance','player_reports_roll':False}])
 
     def test_invalid_skills_and_nonexisting_damage_choice(self):
         for option in ('invalid', '', None):

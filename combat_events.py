@@ -119,13 +119,13 @@ def resolve_save(unit: Combatant, ability: str, dc: int, *, player_total: int | 
         total = roll + unit.saving_throws.get(ability, 0)
     from engines.rules.status_effects import roll_modifier
     adjustments = roll_modifier(unit, "saving_throw", ability=ability, reported_total=total)
-    if not unit.is_player:
-        total = adjustments["total"]
+    reported_total = total
+    total = adjustments["total"]
     success = total >= dc
     if success and end_condition:
         remove_condition(unit, end_condition)
     return {"target": unit.name, "ability": ability, "dc": dc, "roll": roll,
-            "total": total, "success": success, "status_modifiers": adjustments["breakdown"],
+            "total": total, "reported_total": reported_total, "success": success, "status_modifiers": adjustments["breakdown"],
             "condition_removed": end_condition if success else None}
 
 

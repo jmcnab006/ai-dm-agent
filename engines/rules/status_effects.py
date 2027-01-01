@@ -7,6 +7,7 @@ expressions or source-provided Python can run through its small vocabulary.
 from __future__ import annotations
 
 import random
+import re
 from typing import Any
 from pydantic import BaseModel, Field
 
@@ -26,7 +27,7 @@ class StatusEffect(BaseModel):
     model_config = {"extra": "allow"}
 
 
-ROLL_KINDS = frozenset({"attack_roll", "saving_throw"})
+ROLL_KINDS = frozenset({"attack_roll", "saving_throw", "ability_check"})
 RESTRICTIONS = frozenset({"no_reactions", "action_or_bonus", "one_attack", "somatic_failure_25", "half_speed", "forced_dash", "no_bonus_actions", "directed_movement"})
 
 
@@ -35,49 +36,61 @@ def active_statuses(unit) -> list[dict]:
     return unit.effect_state.get("active_effects", [])
 
 
-def roll_modifier(unit, kind: str, *, ability: str | None = None, reported_total: int | None = None) -> dict:
-    """Apply typed modifiers exactly once at a roll resolution boundary.
+def validate_roll_modifier(modifier):
+    from engines.rules.resolution import SKILLS
+    if not isinstance(modifier, dict) or modifier.get("kind") not in ROLL_KINDS:
+        raise ValueError("Invalid status modifier kind")
+    dice = modifier.get("dice")
+    if dice is not None:
+        if not isinstance(dice, str) or not re.fullmatch(r"[+-]?[1-9]d(?:4|6|8|10|12|20)", dice) or "value" in modifier:
+            raise ValueError("Invalid status modifier dice")
+    elif type(modifier.get("value")) is not int or not -20 <= modifier["value"] <= 20:
+        raise ValueError("Invalid status modifier value")
+    if modifier.get("ability") not in {None, "str", "dex", "con", "int", "wis", "cha"}:
+        raise ValueError("Invalid modifier ability")
+    if modifier.get("skill") not in (None, "$effect_choice", *SKILLS):
+        raise ValueError("Invalid modifier skill")
+    if modifier.get("skill") is not None and modifier["kind"] != "ability_check":
+        raise ValueError("Skill filter requires ability check")
 
-    The DM rolls penalties for monsters. Player totals are honor-system totals
-    and must already include their dice; report the required adjustment only.
-    """
+
+def roll_modifier(unit, kind: str, *, ability: str | None = None, skill: str | None = None,
+                  reported_total: int | None = None) -> dict:
+    """Apply automatic source-owned bonuses to pre-effect totals for every actor."""
     if kind not in ROLL_KINDS:
         raise ValueError("Unknown roll type")
-    effects = active_statuses(unit)
-    modifiers = []
-    adjustment = 0
-    seen_spells = set()
-    for effect in reversed(effects):
-        # Multiple castings of the same named spell remain source-owned, but
-        # identical magical bonuses/penalties do not stack mechanically.
-        source_name = (effect.get("name", "").casefold(), effect.get("source"))
-        if source_name in seen_spells:
+    modifiers, adjustment, seen = [], 0, set()
+    for effect in reversed(active_statuses(unit)):
+        key = (effect.get("name", "").casefold(), effect.get("source"))
+        if key in seen:
             continue
-        # Timed capabilities and conditions need not define a roll modifier.
-        # Do not let a newer non-roll status mask an older modifier instance.
-        applicable = [m for m in effect.get("modifiers", [])
-                      if m.get("kind") == kind and m.get("ability") in (None, ability)]
+        applicable = []
+        for m in effect.get("modifiers", []):
+            wanted = m.get("skill")
+            if wanted == "$effect_choice":
+                wanted = str(effect.get("choice") or "").casefold()
+            if m.get("kind") == kind and m.get("ability") in (None, ability) and wanted in (None, skill):
+                validate_roll_modifier(m)
+                applicable.append(m)
         if not applicable:
             continue
-        seen_spells.add(source_name)
+        seen.add(key)
         for m in applicable:
-            if m.get("kind") != kind or m.get("ability") not in (None, ability):
-                continue
-            if m.get("dice") == "-1d4":
-                rolled = None if unit.is_player else random.randint(1, 4)
-                change = None if rolled is None else -rolled
-            elif type(m.get("value")) is int:
-                change, rolled = m["value"], None
+            dice = m.get("dice")
+            rolls = []
+            if dice:
+                count, sides = dice.lstrip("+-").split("d")
+                rolls = [random.randint(1, int(sides)) for _ in range(int(count))]
+                change = sum(rolls) * (-1 if dice.startswith("-") else 1)
             else:
-                raise ValueError("Unsupported status roll modifier")
-            if change is not None:
-                adjustment += change
+                change = m["value"]
+            adjustment += change
             modifiers.append({"source_id": effect["id"], "name": effect["name"],
-                              "delta": change, "die": rolled, "player_applies": unit.is_player})
+                              "delta": change, "dice": dice, "rolls": rolls,
+                              "die": sum(rolls) if rolls else None, "player_applies": False})
     return {"modifier": adjustment, "breakdown": modifiers,
-            "total": reported_total if unit.is_player else
-                     (reported_total + adjustment if reported_total is not None else None),
-            "player_report_includes_modifiers": unit.is_player}
+            "total": reported_total + adjustment if reported_total is not None else None,
+            "player_report_includes_modifiers": False}
 
 
 def has_restriction(unit, restriction: str) -> bool:

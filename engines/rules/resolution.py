@@ -81,6 +81,8 @@ class D20Outcome(BaseModel):
     dc: int
     success: bool
     natural: int | None = None
+    reported_total: int | None = None
+    status_modifiers: list[dict] = Field(default_factory=list)
     modifier_breakdown: dict[str, int]
     mode: Literal["normal", "advantage", "disadvantage"]
     description: str = ""
@@ -100,7 +102,7 @@ def mode_for(request: D20Request) -> str:
     return "advantage" if request.advantage else "disadvantage"
 
 
-def resolve_d20(request: D20Request, character, *, total: int, natural: int | None = None) -> D20Outcome:
+def resolve_d20(request: D20Request, character, *, total: int, natural: int | None = None, effect_target=None) -> D20Outcome:
     """Compare a *reported total* to the DC; no player dice are rolled.
 
     A natural 1/20 changes outcome only for attack rolls, per SRD 5.2.1.
@@ -129,11 +131,17 @@ def resolve_d20(request: D20Request, character, *, total: int, natural: int | No
         raise ValueError("Expertise requires proficiency")
     breakdown = {"ability": score_mod, "proficiency": bonus * (2 if request.expertise else 1) if trained else 0,
                  "other": request.modifier}
+    from engines.rules.status_effects import roll_modifier
+    reported_total = total
+    adjustment = roll_modifier(effect_target if effect_target is not None else character, request.kind,
+                               ability=request.ability, skill=request.skill, reported_total=total)
+    total = adjustment["total"]
     success = total >= request.dc
     if request.kind == "attack_roll" and natural in (1, 20):
         success = natural == 20
     return D20Outcome(id=request.id, kind=request.kind, actor=character.name,
                       target=request.target, total=total, dc=request.dc, success=success,
+                      reported_total=reported_total, status_modifiers=adjustment["breakdown"],
                       natural=natural, modifier_breakdown=breakdown,
                       mode=mode_for(request), description=request.description)
 
@@ -158,7 +166,9 @@ def submit_check(state, *, total: int, natural: int | None = None, resolution_id
     character = next((c for c in state.party.characters if c.matches_name(request.actor)), None)
     if character is None:
         raise ValueError("Pending check character no longer exists")
-    result = resolve_d20(request, character, total=total, natural=natural)
+    combat = getattr(state.party, "combat", None)
+    unit = next((u for u in combat.order if u.is_player and character.matches_name(u.name)), None) if combat and combat.active else None
+    result = resolve_d20(request, character, total=total, natural=natural, effect_target=unit)
     state.party.pending_resolution = None
     state.party.last_resolution = result
     state.save_party()

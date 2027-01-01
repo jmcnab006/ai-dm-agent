@@ -36,7 +36,7 @@ class StatusSpellTests(unittest.TestCase):
             self.assertEqual(entry["resolution"], "effects")
             self.assertTrue(entry["effects"])
 
-    def test_bane_monster_rolls_1d4_once_and_player_uses_reported_total(self):
+    def test_bane_monster_rolls_1d4_once_and_player_applies_engine_penalty(self):
         with patch("combat_events.random.randint", return_value=1):
             self.cast("bane")
         self.assertEqual(len(active_statuses(self.target)), 1)
@@ -52,11 +52,11 @@ class StatusSpellTests(unittest.TestCase):
         self.assertEqual(result["total"], 12)  # 18 - 2 WIS - 4 Bane
         self.assertFalse(result["success"])
         self.target.is_player = True
-        with patch("engines.rules.status_effects.random.randint") as die:
+        with patch("engines.rules.status_effects.random.randint", return_value=3) as die:
             result = roll_modifier(self.target, "saving_throw", ability="con", reported_total=11)
-        self.assertEqual(result["total"], 11)
-        self.assertTrue(result["player_report_includes_modifiers"])
-        die.assert_not_called()
+        self.assertEqual(result["total"], 8)
+        self.assertFalse(result["player_report_includes_modifiers"])
+        die.assert_called_once()
 
     def test_slow_restricts_npc_actions_and_reactions_and_expires(self):
         with patch("combat_events.random.randint", return_value=1):

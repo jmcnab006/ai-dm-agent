@@ -1,7 +1,6 @@
 """Common attack and action status boundary for catalog and legacy handlers.
 
-Player-provided attack totals already contain their status dice; the DM rolls
-NPC status dice here. Natural 1 and 20 take precedence over numeric AC.
+Player-provided attack totals exclude engine-managed status dice. Natural 1 and 20 take precedence over numeric AC.
 This module does not invent positioning, line of sight, or player dice.
 """
 from __future__ import annotations
@@ -23,8 +22,7 @@ def resolve_attack(actor, target_ac: int, total: int, *, natural: int | None = N
                    check_action: bool = False) -> dict:
     """Resolve a single attack roll through the common StatusEffect contract.
 
-    `total` is the pre-status attack total. Players report the final total,
-    including Bane or similar dice; an extra player penalty is never rolled.
+    `total` is the pre-status attack total. Players report the total before automatic status dice.
     """
     if type(total) is not int or type(target_ac) is not int:
         raise ValueError("Attack total and AC must be integers")
@@ -35,8 +33,8 @@ def resolve_attack(actor, target_ac: int, total: int, *, natural: int | None = N
     adjustment = (roll_modifier(actor, "attack_roll", reported_total=total)
                   if actor is not None else {"total": total, "breakdown": []})
     adjusted = adjustment["total"]
-    return {"total": adjusted, "target_ac": target_ac,
+    return {"reported_total": total, "total": adjusted, "target_ac": target_ac,
             "hit": natural == 20 or (natural != 1 and adjusted >= target_ac),
             "critical": natural == 20,
             "status_modifiers": adjustment["breakdown"],
-            "player_report_includes_modifiers": bool(actor and actor.is_player)}
+            "player_report_includes_modifiers": False}

@@ -140,12 +140,9 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
             mods = item.get("modifiers", [])
             if not isinstance(mods, list) or len(mods) > 8:
                 raise ValueError("Invalid status modifier list")
+            from engines.rules.status_effects import validate_roll_modifier
             for modifier in mods:
-                if (not isinstance(modifier, dict) or modifier.get("kind") not in {"attack_roll", "saving_throw"}
-                    or (modifier.get("dice") != "-1d4" and
-                        (type(modifier.get("value")) is not int or not -20 <= modifier["value"] <= 20))
-                    or modifier.get("ability") not in {None, "str", "dex", "con", "int", "wis", "cha"}):
-                    raise ValueError("Invalid status modifier")
+                validate_roll_modifier(modifier)
             from engines.rules.status_effects import RESTRICTIONS
             if (not isinstance(item.get("restrictions", []), list) or
                     any(r not in RESTRICTIONS for r in item.get("restrictions", []))):

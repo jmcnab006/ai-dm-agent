@@ -16,7 +16,7 @@ def skill_effects(unit, *, skill, inside_aura=False):
     result = []
     for effect in active_effects(unit):
         if effect.get("capability") == "skill_check_d4" and str(effect.get("choice", "")).casefold() == wanted:
-            result.append({"dice": "1d4", "source": effect["name"], "player_reports_roll": True})
+            result.append({"dice": "1d4", "source": effect["name"], "player_reports_roll": False})
         if inside_aura and effect.get("capability") == "pass_without_trace_aura_30ft" and wanted == "stealth":
             result.append({"bonus": effect.get("skill_bonus", 0), "source": effect["name"]})
     return result

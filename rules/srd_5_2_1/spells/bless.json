@@ -34,7 +34,17 @@
       "source": "spell",
       "rounds": 10,
       "concentration": true,
-      "guidance": "Add 1d4 to each attack roll and saving throw (player-reported rolls)."
+      "guidance": "Engine automatically applies 1d4 to eligible rolls; exclude this die from reported totals.",
+      "modifiers": [
+        {
+          "kind": "attack_roll",
+          "dice": "1d4"
+        },
+        {
+          "kind": "saving_throw",
+          "dice": "1d4"
+        }
+      ]
     }
   ],
   "mechanics": {

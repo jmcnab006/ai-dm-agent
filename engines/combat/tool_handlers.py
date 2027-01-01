@@ -275,8 +275,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             combat_player = next((u for u in state.party.combat.order if u.is_player and u.name.casefold() == player.name.casefold()), None)
             disadvantage = bool(combat_player and has_restriction(combat_player, "next_attack_disadvantage"))
             from engines.rules.action_resolution import resolve_attack
-            attack_outcome = resolve_attack(combat_player, target.ac, args_hit, check_action=True)
-            critical = args.get("critical", False)
+            attack_outcome = resolve_attack(combat_player or player, target.ac, args_hit, natural=args.get("natural"), check_action=combat_player is not None)
+            critical = attack_outcome["critical"] or (args.get("critical", False) and args.get("natural") != 1)
             hit = critical or attack_outcome["hit"]
             if disadvantage:
                 consume_restriction(combat_player, "next_attack_disadvantage")
@@ -284,7 +284,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             from engines.rules.object_effects import weapon_modifiers
             active_weapon_modifiers = weapon_modifiers(player, weapon) if weapon else []
             result = {"status": "resolved", "attacker": player.name, "monster": target.name,
-                      "hit_total": args_hit, "target_ac": target.ac, "hit": hit,
+                      "reported_total": args_hit, "hit_total": attack_outcome["total"], "target_ac": target.ac, "hit": hit,
                       "reported_damage": amount, "weapon": weapon or None,
                       "disadvantage_required": disadvantage,
                       "status_modifiers": attack_outcome["status_modifiers"],

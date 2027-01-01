@@ -36,7 +36,14 @@
       "capability": "skill_check_d4",
       "choice_kind": "skill",
       "concentration": true,
-      "dm_note": "Add 1d4 to each ability check using the chosen skill; player reports dice."
+      "dm_note": "Engine automatically applies 1d4 to eligible rolls; exclude this die from reported totals.",
+      "modifiers": [
+        {
+          "kind": "ability_check",
+          "skill": "$effect_choice",
+          "dice": "1d4"
+        }
+      ]
     }
   ],
   "mechanics": {

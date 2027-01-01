@@ -37,6 +37,32 @@ class D20Tests(unittest.TestCase):
         self.state = DummyState()
         self.actor = self.state.party.characters[0]
 
+    def test_catalog_automatic_modifiers_and_persisted_result(self):
+        from unittest.mock import patch
+        from catalogs.registry import load_entry
+        for name in ("bless", "guidance"):
+            spec = load_entry("spells", name)["effects"][0]
+            self.actor.effect_state.setdefault("active_effects", []).append({
+                "id": name, "name": spec["name"], "source": "spell",
+                "choice": "perception", "modifiers": spec["modifiers"]})
+        for kind, skill, expected in (("attack_roll", None, 15),
+                                      ("saving_throw", None, 15),
+                                      ("ability_check", "perception", 15),
+                                      ("ability_check", "stealth", 12)):
+            request = D20Request(actor="Lyra", kind=kind, ability="wis", skill=skill, dc=14)
+            request_check(self.state, request)
+            with patch("engines.rules.status_effects.random.randint", return_value=3) as die:
+                result = submit_check(self.state, total=12)["result"]
+                self.assertEqual(result["total"], expected)
+                self.assertEqual(result["reported_total"], 12)
+                self.assertEqual(result["success"], expected >= 14)
+                self.assertEqual(die.call_count, int(expected == 15))
+                with self.assertRaises(ValueError):
+                    submit_check(self.state, total=12)
+            restored = PartyState.model_validate_json(self.state.saved[-1])
+            self.assertEqual(restored.last_resolution.total, expected)
+            self.assertEqual(restored.last_resolution.status_modifiers, result["status_modifiers"])
+
     def test_srd_ability_and_proficiency_math(self):
         self.assertEqual(ability_modifier(9), -1)
         self.assertEqual(ability_modifier(16), 3)

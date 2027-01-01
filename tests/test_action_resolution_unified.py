@@ -24,14 +24,15 @@ class ActionResolutionTests(unittest.TestCase):
             self.assertFalse(resolve_attack(npc, 1, 50, natural=1)["hit"])
             self.assertTrue(resolve_attack(npc, 99, 1, natural=20)["hit"])
 
-    def test_player_reported_total_not_modified(self):
+    def test_player_reported_total_automatically_modified(self):
         hero = unit("Mara", player=True)
         hero.effect_state["active_effects"] = [{"id": "s2", "name": "Bane", "source": "bane",
             "modifiers": [{"kind": "attack_roll", "dice": "-1d4"}]}]
-        result = resolve_attack(hero, 14, 13)
-        self.assertEqual(result["total"], 13)
+        with patch("engines.rules.status_effects.random.randint", return_value=3):
+            result = resolve_attack(hero, 14, 13)
+        self.assertEqual(result["total"], 10)
         self.assertFalse(result["hit"])
-        self.assertTrue(result["status_modifiers"][0]["player_applies"])
+        self.assertFalse(result["status_modifiers"][0]["player_applies"])
 
     def test_nonroll_capability_does_not_hide_roll_modifier(self):
         npc = unit("Ogre")

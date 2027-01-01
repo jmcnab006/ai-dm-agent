@@ -224,10 +224,11 @@ TOOL_DEFINITIONS = [
                 "properties": {
                     "character_name": {"type": "string"},
                     "monster_name": {"type": "string"},
-                    "hit_total": {"type": "integer", "description": "Complete player-reported attack roll, including modifiers"},
+                    "hit_total": {"type": "integer", "description": "Player-reported attack total including sheet bonuses but excluding automatic active status modifiers"},
                     "damage": {"type": "integer", "minimum": 0},
                     "weapon": {"type": "string", "description": "Declared weapon; omit for equipped weapon fallback"},
                     "damage_type": {"type": "string", "description": "Explicit player-declared damage type; omit to use weapon catalog"},
+                    "natural": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Optional player-reported natural d20 face"},
                     "critical": {"type": "boolean", "description": "Only true for an explicitly declared critical; defaults false"}
                 },
                 "required": ["character_name", "monster_name", "hit_total", "damage"],

@@ -90,13 +90,9 @@ def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str
     from engines.rules.status_effects import RESTRICTIONS
     if not isinstance(modifiers or [], list) or len(modifiers or []) > 8:
         raise ValueError("Invalid status modifiers")
+    from engines.rules.status_effects import validate_roll_modifier
     for modifier in modifiers or []:
-        if (not isinstance(modifier, dict) or modifier.get("kind") not in {"attack_roll", "saving_throw"}
-                or (modifier.get("dice") != "-1d4" and
-                    (type(modifier.get("value")) is not int or not -20 <= modifier["value"] <= 20))):
-            raise ValueError("Unsupported status roll modifier")
-        if modifier.get("ability") not in {None, "str", "dex", "con", "int", "wis", "cha"}:
-            raise ValueError("Invalid modifier ability")
+        validate_roll_modifier(modifier)
     if not isinstance(restrictions or [], list) or any(r not in RESTRICTIONS for r in restrictions or []):
         raise ValueError("Unsupported status restriction")
     if escape is not None and (not isinstance(escape, dict) or escape.get("kind") != "athletics"
