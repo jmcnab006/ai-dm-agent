@@ -56,7 +56,8 @@ class AgentOrchestrator:
             raise ValueError("run_turn requires a most-recent user message")
         user_text = str(messages[-1].get("content") or "")
         # A player-reported roll answering a persisted check is a local, fully
-        # deterministic continuation. No LLM call or full scene prompt needed.
+        # deterministic mechanical continuation, followed by DM narration.
+        resolved_roll = False
         match = re.fullmatch(
             r"\s*(?:check|roll)\s*=\s*([+-]?\d+)"
             r"(?:\s+(?:natural|nat)\s*=\s*(\d+))?\s*", user_text, re.I
@@ -79,11 +80,26 @@ class AgentOrchestrator:
                      "still requires adjudication.")
             messages.append({"role": "assistant", "content": reply})
             self.state.save_history(messages)
-            return reply
+            resolved_roll = True
+        pending = self.state.party.pending_action
+        if pending is not None and pending.requirements[0]["selected_by"] == "player":
+            from engines.rules.action_engine import submit_resolution
+            requirement = pending.requirements[0]
+            choice = next((c for c in requirement["choices"] if str(c).casefold() == user_text.strip().casefold()), None)
+            if choice is None:
+                return "Choose one of: " + ", ".join(requirement["choices"])
+            result = submit_resolution(self.state, {requirement["field"]: choice}, action_id=pending.id)
+            messages.append({"role": "assistant", "content": json.dumps(result)})
+            self.state.save_history(messages)
+            resolved_roll = True
         # Explicit party rests update resources and the game clock before
         # any narration. Player-specific Hit Die choices use take_rest instead.
         from agent.rest_commands import run_rest_command
-        rest_reply = run_rest_command(self.state, user_text)
+        rest_reply = (run_rest_command(self.state, user_text)
+                      if self.state.party.pending_adjudication is None
+                      and self.state.party.pending_resolution is None
+                      and self.state.party.pending_action is None
+                      and not resolved_roll else None)
         if rest_reply is not None:
             messages.append({'role': 'assistant', 'content': rest_reply})
             self.state.save_history(messages)
@@ -96,7 +112,7 @@ class AgentOrchestrator:
             r"(?:dismiss(?:es)?|dispel(?:s)?|extinguish(?:es)?|end(?:s)?)\s+"
             r"(?:the\s+|my\s+)?(?P<spell>light|dancing lights|produce flame|daylight|darkness)"
             r"(?:\s+spell)?[.!]?\s*", user_text, re.I)
-        if dismissal and self.state.party.pending_adjudication is None:
+        if dismissal and self.state.party.pending_adjudication is None and self.state.party.pending_action is None and self.state.party.pending_resolution is None:
             from engines.rules.object_effects import end_light_source
             spell = dismissal.group('spell').casefold()
             label = {'light': 'Light', 'dancing lights': 'Dancing Lights',
@@ -112,32 +128,22 @@ class AgentOrchestrator:
             messages.append({'role': 'assistant', 'content': reply})
             self.state.save_history(messages)
             return reply
-        # A short answer such as "Arcana" still needs the original action's
-        # rules context. History already persists the unresolved request.
-        routing_text = user_text
-        for previous in reversed(messages[:-1]):
-            if not isinstance(previous, dict):
-                continue
-            if previous.get("role") == "user":
-                break
-            if previous.get("role") == "tool":
-                try:
-                    pending = json.loads(previous.get("content", ""))
-                except (TypeError, ValueError):
-                    continue
-                if isinstance(pending, dict) and pending.get("status") == "requires_input":
-                    routing_text += " cast spell ability " + str(pending.get("inputs", {}).get("id", ""))
-                    break
+        routing_text = user_text + (" ability check" if resolved_roll else "")
+        pending = self.state.party.pending_action
+        if pending is not None:
+            routing_text += " ability " + pending.action
         for round_number in range(self.max_tool_rounds + 1):
             intent = self.router.route(routing_text, self.state)
             prompt = self.composer.compose(self.state, intent)
+            if self.state.party.pending_action is not None:
+                prompt += "\nPending action: " + self.state.party.pending_action.model_dump_json() + "\nUse submit_resolution with action_id and only the explicitly supplied choice. Never invent player choices."
             tool_defs = self.registry.select(intent)
             # Pending DM rulings cannot be skipped in favor of unsupported
             # narration. Resolve (or explicitly return "uncertain") first.
-            awaiting_dm = self.state.party.pending_adjudication is not None
+            awaiting_dm = self.state.party.pending_adjudication is not None or self.state.party.pending_action is not None
             if awaiting_dm:
                 tool_defs = [item for item in tool_defs
-                             if item["function"]["name"] == "submit_dm_adjudication"]
+                             if item["function"]["name"] == "submit_resolution"]
                 if not tool_defs:
                     raise RuntimeError("DM adjudication tool unavailable in this turn")
             kwargs = {"model": self.model,
@@ -147,7 +153,7 @@ class AgentOrchestrator:
                 kwargs["tools"] = tool_defs
                 if awaiting_dm:
                     kwargs["tool_choice"] = {"type": "function", "function":
-                                             {"name": "submit_dm_adjudication"}}
+                                             {"name": "submit_resolution"}}
             response = self._client().chat.completions.create(**kwargs)
             answer = response.choices[0].message
             messages.append(answer.model_dump(exclude_none=True) if hasattr(answer, "model_dump") else answer)
@@ -156,6 +162,8 @@ class AgentOrchestrator:
             if calls is None and isinstance(answer, dict):
                 calls = answer.get("tool_calls")
             if not calls:
+                if awaiting_dm:
+                    raise RuntimeError("DM returned narration without resolving pending adjudication")
                 return (getattr(answer, "content", None) if not isinstance(answer, dict)
                         else answer.get("content")) or ""
             if round_number == self.max_tool_rounds:
@@ -178,6 +186,8 @@ class AgentOrchestrator:
                     args = json.loads(raw)
                     if not isinstance(args, dict):
                         raise ValueError("Tool arguments must be a JSON object")
+                    if (self.state.party.pending_action is not None or self.state.party.pending_adjudication is not None) and name != "submit_resolution":
+                        raise ValueError("Resolve the pending action before executing another tool")
                     result = self.registry.execute(name, args, self.state, intent)
                 except (ValueError, TypeError, KeyError) as exc:
                     args = {}

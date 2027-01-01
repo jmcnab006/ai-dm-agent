@@ -425,6 +425,13 @@ class Conjuration(BaseModel):
         return self
 
 
+class PendingAction(BaseModel):
+    id: str
+    action: str
+    inputs: Dict[str, Any]
+    requirements: List[Dict[str, Any]]
+
+
 class PartyState(BaseModel):
     current_node: str
     # Explicit in-world exploration clock; never based on real wall-clock time.
@@ -437,6 +444,7 @@ class PartyState(BaseModel):
     environment: EnvironmentState = Field(default_factory=EnvironmentState)
     characters: List[Character]
     # One player-facing pending roll, persisted across restarts (phase 2).
+    pending_action: Optional[PendingAction] = None
     pending_resolution: Optional[D20Request] = None
     last_resolution: Optional[D20Outcome] = None
     # One outstanding bounded DM judgment; never grants arbitrary state writes.

@@ -8,7 +8,7 @@ GROUPS = {"narrative": NARRATIVE_TOOLS | {"reaction_policy"}, "rules": RULES_TOO
 # when players open a chest or receive a gift, even if their message contains
 # no inventory keyword. Make the two inventory tools available during every
 # narrative turn without loading the entire rules or combat tool catalog.
-NARRATIVE_INVENTORY_TOOLS = frozenset({"resolve_action", "modify_inventory", "item_action", "conjuration_action", "modify_character", "take_rest"})
+NARRATIVE_INVENTORY_TOOLS = frozenset({"resolve_action", "modify_inventory", "conjuration_action"})
 
 
 class ToolRegistry:
@@ -21,6 +21,7 @@ class ToolRegistry:
         names = set().union(*(GROUPS[e] for e in intent.engines))
         if "narrative" in intent.engines:
             names.update(NARRATIVE_INVENTORY_TOOLS)
+        names.add("submit_resolution")
         return [entry for name, entry in self.by_name.items() if name in names]
 
     def execute(self, name, args, state, intent):

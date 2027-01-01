@@ -88,7 +88,7 @@ class DMAdjudicationTests(unittest.TestCase):
 
     def test_tool_schema_rejects_arbitrary_state_changes_and_dispatch_rejects_kwargs(self):
         tool = next(x for x in ToolRegistry().definitions
-                    if x["function"]["name"] == "submit_dm_adjudication")
+                    if x["function"]["name"] == "submit_resolution")
         self.assertFalse(tool["function"]["parameters"]["additionalProperties"])
         request = self.cast("charm_person")["request"]
         response = json.loads(execute_tool("submit_dm_adjudication", {

@@ -57,16 +57,15 @@ class TestSharedActionEngine(unittest.TestCase):
         s = state()
         args = {'kind': 'spell', 'id': 'guidance', 'actor': 'Hero', 'targets': ['Hero']}
         before = s.party.model_dump()
-        for invalid in ({}, {'effect_choice': 'invalid'}):
-            result = resolve_action(s, 'catalog_action', {**args, **invalid})
-            self.assertEqual(result['status'], 'requires_input')
-            self.assertEqual(result['required_inputs'][0]['field'], 'effect_choice')
-            self.assertIn('perception', result['required_inputs'][0]['choices'])
-            self.assertEqual(s.party.model_dump(), before)
-            s.save_party.assert_not_called()
-        result = resolve_action(s, 'catalog_action', {**args, 'effect_choice': 'Perception'})
+        from engines.rules.action_engine import submit_resolution
+        result = resolve_action(s, 'catalog_action', args)
+        self.assertEqual(result['status'], 'requires_input')
+        self.assertEqual(s.party.model_dump(exclude={'pending_action'}), {k:v for k,v in before.items() if k != 'pending_action'})
+        with self.assertRaises(ValueError):
+            submit_resolution(s, {'effect_choice': 'invalid'}, action_id=result['action_id'])
+        result = submit_resolution(s, {'effect_choice': 'Perception'}, action_id=result['action_id'])
         self.assertEqual(result['status'], 'resolved')
-        s.save_party.assert_called_once()
+        self.assertIsNone(s.party.pending_action)
 
     def test_other_catalog_choice_uses_same_contract(self):
         s = state()
@@ -74,4 +73,4 @@ class TestSharedActionEngine(unittest.TestCase):
                                 'actor': 'Hero', 'targets': ['Hero']})
         self.assertEqual(result['status'], 'requires_input')
         self.assertIn('fire', result['required_inputs'][0]['choices'])
-        s.save_party.assert_not_called()
+        s.save_party.assert_called_once()

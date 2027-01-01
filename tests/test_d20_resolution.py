@@ -2,6 +2,7 @@
 import json
 import unittest
 from unittest.mock import Mock
+from types import SimpleNamespace
 
 from state_manager import Character, PartyState
 from engines.rules.resolution import (
@@ -92,7 +93,7 @@ class D20Tests(unittest.TestCase):
         intent = IntentRouter().route("Lyra checks for traps", type("S", (), {"party": self.state.party, "active_node": type("N", (), {"monsters": []})()})())
         names = {x["function"]["name"] for x in ToolRegistry().select(intent)}
         self.assertIn("request_check", names)
-        self.assertIn("submit_check", names)
+        self.assertIn("submit_resolution", names)
         result = json.loads(ToolRegistry().execute("request_check", {
             "actor": "Lyra", "kind": "ability_check", "ability": "wis", "dc": 12,
             "skill": "perception", "target": "chest"
@@ -110,17 +111,18 @@ class D20Tests(unittest.TestCase):
         self.assertIsNotNone(self.state.party.pending_resolution)
         client.chat.completions.create.assert_not_called()
 
-    def test_pure_roll_continuation_skips_model(self):
+    def test_pure_roll_continuation_returns_to_dm(self):
         request_check(self.state, D20Request(actor="Lyra", kind="ability_check",
                                              ability="wis", skill="perception", dc=15))
         client = Mock()
-        agent = AgentOrchestrator(self.state, client=client)
+        client.chat.completions.create.return_value = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="success: discovery narrated", tool_calls=None))])
+        agent = AgentOrchestrator(self.state, client=client, composer=Mock(compose=Mock(return_value="DM context")))
         messages = [{"role": "user", "content": "check=17"}]
         output = agent.run_turn(messages)
         self.assertIn("success", output)
-        client.chat.completions.create.assert_not_called()
+        client.chat.completions.create.assert_called_once()
         self.assertIsNone(self.state.party.pending_resolution)
-        self.assertEqual(messages[-1]["role"], "assistant")
+        self.assertIn("success", messages[-2]["content"])
 
 
 if __name__ == "__main__":

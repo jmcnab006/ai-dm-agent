@@ -18,6 +18,12 @@ COMBAT_TOOLS = frozenset({"combat_event", "start_combat", "next_turn", "end_comb
 
 def execute_tool(name: str, args: dict, state) -> str:
     """Dispatch to the owning engine, retaining the original JSON contract."""
+    if name == "submit_resolution":
+        from engines.rules.action_engine import submit_resolution
+        try:
+            return json.dumps(submit_resolution(state, **args))
+        except (ValueError, TypeError, KeyError) as exc:
+            return json.dumps({"error": str(exc)})
     if name in REACTION_TOOLS:
         from engines.combat.reactions import (set_reaction_policy, list_reaction_policies,
             open_reaction_window, resolve_reaction_window)

@@ -1,20 +1,20 @@
 {
-  "current_node": "trial_04_drowned_watch",
-  "exploration_seconds": 606,
+  "current_node": "trial_05_salt_infirmary",
+  "exploration_seconds": 666,
   "conjurations": [],
   "world_lights": [
     {
-      "id": "fd5e43a3fdac484fa064089bde824fb2",
+      "id": "e962d8a040844314ac97b9e69a6ddf80",
       "name": "Light",
       "source": "spell",
       "caster": "Tork",
-      "scene": "trial_04_drowned_watch",
+      "scene": "trial_05_salt_infirmary",
       "object_name": "Tork's Holy Symbol",
       "owner": null,
       "item_id": null,
       "bright_ft": 20,
       "dim_ft": 20,
-      "expires_at_seconds": 3606,
+      "expires_at_seconds": 4266,
       "concentration_group": null,
       "opaque_covered": false,
       "position": null,
@@ -40,11 +40,11 @@
     "reaction_clearances": []
   },
   "environment": {
-    "lighting": "Dim light | Local: Light: bright 20 ft, dim +20 ft",
-    "ambient_lighting": "Dim light",
+    "lighting": "Normal light | Local: Light: bright 20 ft, dim +20 ft",
+    "ambient_lighting": "Normal light",
     "lighting_effects": [
       {
-        "id": "fd5e43a3fdac484fa064089bde824fb2",
+        "id": "e962d8a040844314ac97b9e69a6ddf80",
         "name": "Light",
         "source": "spell",
         "caster": "Tork",
@@ -60,17 +60,15 @@
         "dim_ft": 20,
         "spell_level": 0,
         "opaque_covered": false,
-        "expires_at_seconds": 3606,
-        "scene": "trial_04_drowned_watch"
+        "expires_at_seconds": 4266,
+        "scene": "trial_05_salt_infirmary"
       }
     ],
-    "visibility": "Mist over ankle-deep water",
-    "terrain": "Shallow flooded floor",
+    "visibility": "Clear",
+    "terrain": "Normal",
     "weather": "None",
-    "hazards": [
-      "Slippery stones"
-    ],
-    "notes": ""
+    "hazards": [],
+    "notes": "Quiet shelter suitable for resting"
   },
   "characters": [
     {
@@ -192,7 +190,48 @@
       "conditions": [],
       "effect_state": {
         "movement_remaining": 30,
-        "active_effects": []
+        "active_effects": [
+          {
+            "id": "e2c7466fec2946f0ab8780debdc03e2a",
+            "name": "Bless",
+            "source": "spell",
+            "caster": "Tork",
+            "concentration": true,
+            "group_id": "2cdd3dbb9aab4e1aa66df214a3ac593e",
+            "ac_bonus": 0,
+            "speed_bonus": 0,
+            "applied_ac_bonus": 0,
+            "applied_speed_bonus": 0,
+            "guidance": "Add 1d4 to each attack roll and saving throw (player-reported rolls).",
+            "capability": null,
+            "choice": null,
+            "resistance": [],
+            "condition": null,
+            "condition_added": false,
+            "restriction": null,
+            "caster_expiry": null,
+            "skill_bonus": 0,
+            "dm_note": null,
+            "behavior": null,
+            "save_gate": null,
+            "save_at": null,
+            "post_move_save": null,
+            "modifiers": [],
+            "restrictions": [],
+            "escape": null,
+            "terrain": null,
+            "cast_round": null,
+            "cast_turn_index": null,
+            "rounds": 10,
+            "expires_at": "end",
+            "trigger_at": null,
+            "repeat_save": null,
+            "damage": null,
+            "end_on_save_success": false,
+            "expires_at_seconds": 726,
+            "triggered_at": null
+          }
+        ]
       },
       "timed_conditions": {},
       "condition_immunities": [],
@@ -313,7 +352,48 @@
       "equipment_modifiers": [],
       "conditions": [],
       "effect_state": {
-        "active_effects": []
+        "active_effects": [
+          {
+            "id": "f303ef8314284518bf003ba5b2767fdb",
+            "name": "Bless",
+            "source": "spell",
+            "caster": "Tork",
+            "concentration": true,
+            "group_id": "2cdd3dbb9aab4e1aa66df214a3ac593e",
+            "ac_bonus": 0,
+            "speed_bonus": 0,
+            "applied_ac_bonus": 0,
+            "applied_speed_bonus": 0,
+            "guidance": "Add 1d4 to each attack roll and saving throw (player-reported rolls).",
+            "capability": null,
+            "choice": null,
+            "resistance": [],
+            "condition": null,
+            "condition_added": false,
+            "restriction": null,
+            "caster_expiry": null,
+            "skill_bonus": 0,
+            "dm_note": null,
+            "behavior": null,
+            "save_gate": null,
+            "save_at": null,
+            "post_move_save": null,
+            "modifiers": [],
+            "restrictions": [],
+            "escape": null,
+            "terrain": null,
+            "cast_round": null,
+            "cast_turn_index": null,
+            "rounds": 10,
+            "expires_at": "end",
+            "trigger_at": null,
+            "repeat_save": null,
+            "damage": null,
+            "end_on_save_success": false,
+            "expires_at_seconds": 726,
+            "triggered_at": null
+          }
+        ]
       },
       "timed_conditions": {},
       "condition_immunities": [],
@@ -537,12 +617,57 @@
       "equipment_modifiers": [],
       "conditions": [],
       "effect_state": {
-        "active_effects": []
+        "active_effects": [
+          {
+            "id": "64d0d67fab2f4cc998da0d3812ce1bf0",
+            "name": "Bless",
+            "source": "spell",
+            "caster": "Tork",
+            "concentration": true,
+            "group_id": "2cdd3dbb9aab4e1aa66df214a3ac593e",
+            "ac_bonus": 0,
+            "speed_bonus": 0,
+            "applied_ac_bonus": 0,
+            "applied_speed_bonus": 0,
+            "guidance": "Add 1d4 to each attack roll and saving throw (player-reported rolls).",
+            "capability": null,
+            "choice": null,
+            "resistance": [],
+            "condition": null,
+            "condition_added": false,
+            "restriction": null,
+            "caster_expiry": null,
+            "skill_bonus": 0,
+            "dm_note": null,
+            "behavior": null,
+            "save_gate": null,
+            "save_at": null,
+            "post_move_save": null,
+            "modifiers": [],
+            "restrictions": [],
+            "escape": null,
+            "terrain": null,
+            "cast_round": null,
+            "cast_turn_index": null,
+            "rounds": 10,
+            "expires_at": "end",
+            "trigger_at": null,
+            "repeat_save": null,
+            "damage": null,
+            "end_on_save_success": false,
+            "expires_at_seconds": 726,
+            "triggered_at": null
+          }
+        ]
       },
       "timed_conditions": {},
       "condition_immunities": [],
       "stable": false,
-      "concentration": null,
+      "concentration": {
+        "effect": "Bless",
+        "rounds": 10,
+        "instance_id": "2cdd3dbb9aab4e1aa66df214a3ac593e"
+      },
       "pending_concentration_dc": null,
       "armor_training": [],
       "hit_dice": [],
@@ -550,8 +675,26 @@
       "features": []
     }
   ],
+  "pending_action": null,
   "pending_resolution": null,
-  "last_resolution": null,
+  "last_resolution": {
+    "id": "b500979db06049a0bf618eecee63cb94",
+    "status": "resolved",
+    "kind": "ability_check",
+    "actor": "Lyra",
+    "target": "",
+    "total": 16,
+    "dc": 15,
+    "success": true,
+    "natural": null,
+    "modifier_breakdown": {
+      "ability": 0,
+      "proficiency": 0,
+      "other": 0
+    },
+    "mode": "normal",
+    "description": "Searching the northward door for traps"
+  },
   "pending_adjudication": null,
   "last_adjudication": null
 }

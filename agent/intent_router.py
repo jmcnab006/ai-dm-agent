@@ -25,6 +25,8 @@ class IntentRouter:
             return Intent(frozenset({"narrative", "rules", "combat"}), phase)
 
         engines = {"narrative"}
+        if state.party.pending_adjudication is not None:
+            engines.add("rules")
         # Searching, checks and saves use the shared rules resolver in any phase.
         if re.search(r"\b(?:check|checks|search|searches|investigate|investigates|inspect|inspects|perception|stealth|athletics|acrobatics|persuasion|insight|save|saving throw)\b", text):
             engines.add("rules")

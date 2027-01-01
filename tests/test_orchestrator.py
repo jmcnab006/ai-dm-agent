@@ -57,7 +57,7 @@ class OrchestrationTests(unittest.TestCase):
         # Narrative can award or transfer items even without an inventory
         # keyword in the player's prompt; only the two shared item tools are
         # exposed, not the entire rules/combat catalog.
-        self.assertEqual(names, NARRATIVE_TOOLS | {"resolve_action", "modify_inventory", "item_action", "conjuration_action", "reaction_policy", "modify_character", "take_rest"})
+        self.assertEqual(names, NARRATIVE_TOOLS | {"resolve_action", "modify_inventory", "submit_resolution", "conjuration_action", "reaction_policy"})
 
     def test_unopened_container_contents_are_dm_only(self):
         from state_manager import AdventureItemPlacement
@@ -87,7 +87,7 @@ class OrchestrationTests(unittest.TestCase):
                 self.assertIn("rules", intent.engines)
                 names = {t["function"]["name"] for t in ToolRegistry().select(intent)}
                 self.assertIn("modify_inventory", names)
-                self.assertIn("item_action", names)
+                self.assertIn("resolve_action", names)
 
     def test_inventory_tool_available_for_non_inventory_exploration(self):
         # Discovery can generate item rewards, so the model must be capable
@@ -128,7 +128,7 @@ class OrchestrationTests(unittest.TestCase):
         self.assertIn('COMBAT ENGINE', prompt)
         names = {t['function']['name'] for t in ToolRegistry().select(intent)}
         self.assertTrue(COMBAT_TOOLS <= names)
-        self.assertTrue(RULES_TOOLS <= names)
+        self.assertTrue((RULES_TOOLS & {e["function"]["name"] for e in TOOL_DEFINITIONS}) <= names)
 
     def test_active_combat_uses_active_combatant_to_select_phase(self):
         self.state.party.combat = CombatState(active=True, order=[
@@ -143,7 +143,7 @@ class OrchestrationTests(unittest.TestCase):
         expected = {entry['function']['name'] for entry in TOOL_DEFINITIONS}
         from tools import REACTION_TOOLS
         configured = set().union(NARRATIVE_TOOLS, RULES_TOOLS, COMBAT_TOOLS, REACTION_TOOLS)
-        self.assertEqual(configured, expected)
+        self.assertEqual(configured - {"catalog_action", "modify_character", "take_rest", "item_action", "submit_check", "submit_dm_adjudication", "resolve_pending_damage", "resolve_reaction_window", "resolve_effect_event"} | {"submit_resolution"}, expected)
         self.assertFalse(NARRATIVE_TOOLS & RULES_TOOLS)
         self.assertFalse(NARRATIVE_TOOLS & COMBAT_TOOLS)
         self.assertFalse(RULES_TOOLS & COMBAT_TOOLS)
@@ -169,7 +169,7 @@ class OrchestrationTests(unittest.TestCase):
     def test_player_choice_stops_tool_batch_and_preserves_history(self):
         args = {'kind': 'spell', 'id': 'guidance', 'actor': 'Lyra', 'targets': ['Lyra']}
         calls = [SimpleNamespace(id='choice', function=SimpleNamespace(
-            name='catalog_action', arguments=json.dumps(args))),
+            name='resolve_action', arguments=json.dumps({'action': 'catalog_action', 'inputs': args}))),
             SimpleNamespace(id='move', function=SimpleNamespace(
                 name='move_to_node', arguments='{"next_node_id":"rest"}'))]
         client = Mock()
@@ -185,16 +185,11 @@ class OrchestrationTests(unittest.TestCase):
         client.chat.completions.create.assert_called_once()
         # The next turn retains the spell context even for a one-word answer.
         messages.append({'role': 'user', 'content': 'Arcana'})
-        resume = SimpleNamespace(id='resume', function=SimpleNamespace(name='resolve_action',
-            arguments=json.dumps({'action': 'catalog_action', 'inputs': {**args, 'effect_choice': 'Arcana'}})))
         client.chat.completions.create.side_effect = [
-            SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(
-                role='assistant', content=None, tool_calls=[resume]))]),
             SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(
                 role='assistant', content='Guidance is active.', tool_calls=None))])]
         self.assertEqual(agent.run_turn(messages), 'Guidance is active.')
-        names = {t['function']['name'] for t in client.chat.completions.create.call_args.kwargs['tools']}
-        self.assertIn('catalog_action', names)
+        self.assertIsNone(self.state.party.pending_action)
         self.assertEqual(json.loads(messages[-2]['content'])['status'], 'resolved')
 
     def test_room_transition_refreshes_the_next_prompt(self):
@@ -220,6 +215,27 @@ class OrchestrationTests(unittest.TestCase):
         out = json.loads(ToolRegistry().execute('start_combat', {'player_initiatives':{}}, self.state, intent))
         self.assertIn('error', out)
         self.assertEqual(self.state.party.current_node, 'beach')
+
+    def test_pending_adjudication_precedes_rest(self):
+        from engines.rules.adjudication import queue_adjudication
+        from unittest.mock import patch
+        request = queue_adjudication(self.state, {"id": "test", "name": "Test"},
+                                     "Lyra", "chest", {"op": "dm_adjudication",
+                                     "category": "discovery", "instruction": "Inspect the chest contents."})["request"]
+        call = SimpleNamespace(id="ruling", function=SimpleNamespace(
+            name="submit_resolution", arguments=json.dumps({"operation": "submit_dm_adjudication", "inputs": {
+                "request_id": request["id"], "outcome": "success", "summary": "A key is visible."}})))
+        client = Mock()
+        client.chat.completions.create.side_effect = [
+            SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(tool_calls=[call]))]),
+            SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(tool_calls=None, content="A key is visible."))])]
+        with patch("agent.rest_commands.run_rest_command") as rest:
+            reply = AgentOrchestrator(self.state, client=client).run_turn(
+                [{"role": "user", "content": "The party takes a long rest"}])
+            rest.assert_not_called()
+        self.assertIsNone(self.state.party.pending_adjudication)
+        self.assertEqual(reply, "A key is visible.")
+        self.assertEqual(client.chat.completions.create.call_args_list[0].kwargs["tool_choice"]["function"]["name"], "submit_resolution")
 
     def test_tool_budget_terminates_and_pairs_calls(self):
         tool = SimpleNamespace(id='call1', function=SimpleNamespace(name='move_to_node', arguments='{}'))

@@ -484,8 +484,18 @@ TOOL_DEFINITIONS = [
 # Describe each registered action using its existing schema.
 _action_names = ("catalog_action", "modify_character", "take_rest", "item_action")
 TOOL_DEFINITIONS.append({"type": "function", "function": {
-    "name": "resolve_action", "description": "Resolve a declared mechanical action through the shared action engine. Prefer this over legacy action tools. Never invent player rolls or choices.",
+    "name": "resolve_action", "description": "Resolve a declared mechanical action through the shared action engine.  Never invent player rolls or choices.",
     "parameters": {"type": "object", "properties": {
         "action": {"type": "string", "enum": list(_action_names)},
         "inputs": {"anyOf": [entry["function"]["parameters"] for entry in TOOL_DEFINITIONS if entry["function"]["name"] in _action_names], "description": "Arguments matching the selected action contract."}},
         "required": ["action", "inputs"], "additionalProperties": False}}})
+
+# Only consolidated lifecycle tools are exposed to the model.
+_resolution_names = ("submit_check", "submit_dm_adjudication", "resolve_pending_damage", "resolve_reaction_window", "resolve_effect_event")
+TOOL_DEFINITIONS.append({"type": "function", "function": {
+    "name": "submit_resolution", "description": "Resume a pending action by action_id with only requested inputs, or resolve a mechanical continuation using operation. Never invent player input.",
+    "parameters": {"type": "object", "properties": {
+        "action_id": {"type": "string"}, "operation": {"type": "string", "enum": list(_resolution_names)},
+        "inputs": {"type": "object", "description": "Requested choice fields or continuation arguments. " + str({e["function"]["name"]: e["function"]["parameters"] for e in TOOL_DEFINITIONS if e["function"]["name"] in _resolution_names})}},
+        "required": ["inputs"], "additionalProperties": False}}})
+TOOL_DEFINITIONS[:] = [e for e in TOOL_DEFINITIONS if e["function"]["name"] not in (*_action_names, *_resolution_names)]

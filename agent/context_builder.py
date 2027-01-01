@@ -34,7 +34,7 @@ class ContextBuilder:
             "UNREVEALED SCENE ITEMS (DM-ONLY, NEVER REVEAL BEFORE DISCOVERY OR OPENING THE CONTAINER):\n" + _json(concealed_items),
         ]
         if party.pending_adjudication is not None:
-            sections.append("PENDING DM ADJUDICATION (use submit_dm_adjudication; no automatic state writes):\n"
+            sections.append("PENDING DM ADJUDICATION (use submit_resolution (operation=submit_dm_adjudication); no automatic state writes):\n"
                             + _json(party.pending_adjudication.model_dump()))
         if party.last_adjudication is not None:
             sections.append("LAST DM ADJUDICATION (already recorded; do not repeat):\n"
