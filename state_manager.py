@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional, Literal
 from pydantic import ConfigDict, field_validator, model_validator
 from pydantic import BaseModel, Field
 from inventory import InventoryItem
+from engines.rules.pending import PendingAction, ExecutionFrame
 from engines.rules.resolution import D20Request, D20Outcome
 from engines.rules.adjudication import AdjudicationRequest, AdjudicationDecision
 
@@ -425,13 +426,6 @@ class Conjuration(BaseModel):
         return self
 
 
-class PendingAction(BaseModel):
-    id: str
-    action: str
-    inputs: Dict[str, Any]
-    requirements: List[Dict[str, Any]]
-
-
 class PartyState(BaseModel):
     current_node: str
     # Explicit in-world exploration clock; never based on real wall-clock time.
@@ -443,12 +437,14 @@ class PartyState(BaseModel):
     combat: CombatState = CombatState()
     environment: EnvironmentState = Field(default_factory=EnvironmentState)
     characters: List[Character]
-    # One player-facing pending roll, persisted across restarts (phase 2).
-    pending_action: Optional[PendingAction] = None
-    pending_resolution: Optional[D20Request] = None
+    # One outstanding party-level continuation, persisted across restarts.
+    pending: Optional[PendingAction | D20Request | AdjudicationRequest] = None
+
+    def pending_for(self, request_type):
+        return self.pending if isinstance(self.pending, request_type) else None
+    execution_stack: List[ExecutionFrame] = Field(default_factory=list)
+    resolution_receipts: Dict[str, Any] = Field(default_factory=dict)
     last_resolution: Optional[D20Outcome] = None
-    # One outstanding bounded DM judgment; never grants arbitrary state writes.
-    pending_adjudication: Optional[AdjudicationRequest] = None
     last_adjudication: Optional[AdjudicationDecision] = None
 
 

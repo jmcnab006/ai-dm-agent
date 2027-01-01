@@ -5,6 +5,9 @@ calls, tool execution, response history, and persistence. No engine is allowed
 an independent authoritative game-state copy or separate conversation.
 """
 from __future__ import annotations
+from engines.rules.pending import PendingAction
+from engines.rules.resolution import D20Request
+from engines.rules.adjudication import AdjudicationRequest
 import json
 import re
 from typing import Callable
@@ -62,7 +65,7 @@ class AgentOrchestrator:
             r"\s*(?:check|roll)\s*=\s*([+-]?\d+)"
             r"(?:\s+(?:natural|nat)\s*=\s*(\d+))?\s*", user_text, re.I
         )
-        if match and getattr(self.state.party, "pending_resolution", None) is not None:
+        if match and self.state.party.pending_for(D20Request) is not None:
             from engines.rules.resolution import submit_check
             try:
                 result = submit_check(
@@ -81,7 +84,7 @@ class AgentOrchestrator:
             messages.append({"role": "assistant", "content": reply})
             self.state.save_history(messages)
             resolved_roll = True
-        pending = self.state.party.pending_action
+        pending = self.state.party.pending_for(PendingAction)
         if pending is not None and pending.requirements[0]["selected_by"] == "player":
             from engines.rules.action_engine import submit_resolution
             requirement = pending.requirements[0]
@@ -96,9 +99,9 @@ class AgentOrchestrator:
         # any narration. Player-specific Hit Die choices use take_rest instead.
         from agent.rest_commands import run_rest_command
         rest_reply = (run_rest_command(self.state, user_text)
-                      if self.state.party.pending_adjudication is None
-                      and self.state.party.pending_resolution is None
-                      and self.state.party.pending_action is None
+                      if self.state.party.pending_for(AdjudicationRequest) is None
+                      and self.state.party.pending_for(D20Request) is None
+                      and self.state.party.pending_for(PendingAction) is None
                       and not resolved_roll else None)
         if rest_reply is not None:
             messages.append({'role': 'assistant', 'content': rest_reply})
@@ -112,7 +115,7 @@ class AgentOrchestrator:
             r"(?:dismiss(?:es)?|dispel(?:s)?|extinguish(?:es)?|end(?:s)?)\s+"
             r"(?:the\s+|my\s+)?(?P<spell>light|dancing lights|produce flame|daylight|darkness)"
             r"(?:\s+spell)?[.!]?\s*", user_text, re.I)
-        if dismissal and self.state.party.pending_adjudication is None and self.state.party.pending_action is None and self.state.party.pending_resolution is None:
+        if dismissal and self.state.party.pending_for(AdjudicationRequest) is None and self.state.party.pending_for(PendingAction) is None and self.state.party.pending_for(D20Request) is None:
             from engines.rules.object_effects import end_light_source
             spell = dismissal.group('spell').casefold()
             label = {'light': 'Light', 'dancing lights': 'Dancing Lights',
@@ -129,18 +132,18 @@ class AgentOrchestrator:
             self.state.save_history(messages)
             return reply
         routing_text = user_text + (" ability check" if resolved_roll else "")
-        pending = self.state.party.pending_action
+        pending = self.state.party.pending_for(PendingAction)
         if pending is not None:
             routing_text += " ability " + pending.action
         for round_number in range(self.max_tool_rounds + 1):
             intent = self.router.route(routing_text, self.state)
             prompt = self.composer.compose(self.state, intent)
-            if self.state.party.pending_action is not None:
-                prompt += "\nPending action: " + self.state.party.pending_action.model_dump_json() + "\nUse submit_resolution with action_id and only the explicitly supplied choice. Never invent player choices."
+            if self.state.party.pending_for(PendingAction) is not None:
+                prompt += "\nPending action: " + self.state.party.pending_for(PendingAction).model_dump_json() + "\nUse submit_resolution with action_id and only the explicitly supplied choice. Never invent player choices."
             tool_defs = self.registry.select(intent)
             # Pending DM rulings cannot be skipped in favor of unsupported
             # narration. Resolve (or explicitly return "uncertain") first.
-            awaiting_dm = self.state.party.pending_adjudication is not None or self.state.party.pending_action is not None
+            awaiting_dm = self.state.party.pending_for(AdjudicationRequest) is not None or self.state.party.pending_for(PendingAction) is not None
             if awaiting_dm:
                 tool_defs = [item for item in tool_defs
                              if item["function"]["name"] == "submit_resolution"]
@@ -186,7 +189,7 @@ class AgentOrchestrator:
                     args = json.loads(raw)
                     if not isinstance(args, dict):
                         raise ValueError("Tool arguments must be a JSON object")
-                    if (self.state.party.pending_action is not None or self.state.party.pending_adjudication is not None) and name != "submit_resolution":
+                    if (self.state.party.pending_for(PendingAction) is not None or self.state.party.pending_for(AdjudicationRequest) is not None) and name != "submit_resolution":
                         raise ValueError("Resolve the pending action before executing another tool")
                     result = self.registry.execute(name, args, self.state, intent)
                 except (ValueError, TypeError, KeyError) as exc:

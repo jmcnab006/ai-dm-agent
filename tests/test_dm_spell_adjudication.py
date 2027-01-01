@@ -1,4 +1,5 @@
 """Resumable, bounded DM decisions for narrative and world spells."""
+from engines.rules.adjudication import AdjudicationRequest
 import json
 import unittest
 from pathlib import Path
@@ -32,15 +33,15 @@ class DMAdjudicationTests(unittest.TestCase):
                                 ("charm_person", "social"),
                                 ("minor_illusion", "illusion")):
             with self.subTest(spell=spell):
-                self.party.pending_adjudication = None
+                self.party.pending = None
                 entry = load_entry("spells", spell)
                 self.assertEqual(entry["resolution"], "effects")
                 self.assertEqual(entry["effects"][0]["op"], "dm_adjudication")
                 result = self.cast(spell, ["a sailor"])
                 self.assertEqual(result["status"], "pending_dm_adjudication")
                 self.assertEqual(result["request"]["category"], category)
-                self.assertEqual(self.party.pending_adjudication.spell_id, spell)
-                self.assertEqual(self.party.pending_adjudication.scene_id, "cabin")
+                self.assertEqual(self.party.pending_for(AdjudicationRequest).spell_id, spell)
+                self.assertEqual(self.party.pending_for(AdjudicationRequest).scene_id, "cabin")
         self.assertEqual(len(self.writes), 4)
 
     def test_resume_records_decision_but_never_changes_world(self):
@@ -50,7 +51,7 @@ class DMAdjudicationTests(unittest.TestCase):
                                     outcome="uncertain", summary="The scene does not specify magical auras.")
         self.assertEqual(result["status"], "adjudicated")
         self.assertFalse(result["state_changes_applied"])
-        self.assertIsNone(self.party.pending_adjudication)
+        self.assertIsNone(self.party.pending_for(AdjudicationRequest))
         self.assertEqual(self.party.last_adjudication.spell_id, "detect_magic")
         self.assertEqual(self.party.characters[0].model_dump(), state_before)
         self.assertEqual(len(self.writes), 2)
@@ -68,14 +69,14 @@ class DMAdjudicationTests(unittest.TestCase):
         self.party.current_node = "shore"
         with self.assertRaisesRegex(ValueError, "Scene changed"):
             submit_adjudication(self.state, request_id=req["id"], outcome="success", summary="East")
-        self.assertIsNotNone(self.party.pending_adjudication)
+        self.assertIsNotNone(self.party.pending_for(AdjudicationRequest))
         self.assertIsNone(self.party.last_adjudication)
 
     def test_no_duplicate_requests_or_player_roll_conflict(self):
         self.cast("minor_illusion")
         with self.assertRaisesRegex(ValueError, "outstanding"):
             self.cast("detect_magic")
-        self.assertEqual(self.party.pending_adjudication.spell_id, "minor_illusion")
+        self.assertEqual(self.party.pending_for(AdjudicationRequest).spell_id, "minor_illusion")
 
     def test_invalid_effect_specs_fail_closed(self):
         good = {"op": "dm_adjudication", "category": "social",
@@ -95,7 +96,7 @@ class DMAdjudicationTests(unittest.TestCase):
             "request_id": request["id"], "outcome": "success", "summary": "A ruling.",
             "state_changes": [{"hp": 0}]}, self.state))
         self.assertIn("error", response)
-        self.assertIsNotNone(self.party.pending_adjudication)
+        self.assertIsNotNone(self.party.pending_for(AdjudicationRequest))
         ok = json.loads(execute_tool("submit_dm_adjudication", {
             "request_id": request["id"], "outcome": "uncertain",
             "summary": "Requires a Wisdom save."}, self.state))

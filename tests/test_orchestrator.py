@@ -1,4 +1,6 @@
 """Contract tests for orchestration, prompt context and engine dispatch."""
+from engines.rules.pending import PendingAction
+from engines.rules.adjudication import AdjudicationRequest
 import json
 import unittest
 from types import SimpleNamespace
@@ -189,7 +191,7 @@ class OrchestrationTests(unittest.TestCase):
             SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(
                 role='assistant', content='Guidance is active.', tool_calls=None))])]
         self.assertEqual(agent.run_turn(messages), 'Guidance is active.')
-        self.assertIsNone(self.state.party.pending_action)
+        self.assertIsNone(self.state.party.pending_for(PendingAction))
         self.assertEqual(json.loads(messages[-2]['content'])['status'], 'resolved')
 
     def test_room_transition_refreshes_the_next_prompt(self):
@@ -233,7 +235,7 @@ class OrchestrationTests(unittest.TestCase):
             reply = AgentOrchestrator(self.state, client=client).run_turn(
                 [{"role": "user", "content": "The party takes a long rest"}])
             rest.assert_not_called()
-        self.assertIsNone(self.state.party.pending_adjudication)
+        self.assertIsNone(self.state.party.pending_for(AdjudicationRequest))
         self.assertEqual(reply, "A key is visible.")
         self.assertEqual(client.chat.completions.create.call_args_list[0].kwargs["tool_choice"]["function"]["name"], "submit_resolution")
 

@@ -1,8 +1,30 @@
 {
-  "current_node": "trial_01_breakwater",
-  "exploration_seconds": 666,
+  "current_node": "trial_02_gearroom",
+  "exploration_seconds": 726,
   "conjurations": [],
-  "world_lights": [],
+  "world_lights": [
+    {
+      "id": "4e3c99489c3a4986abf53ab40bbe8a56",
+      "name": "Light",
+      "source": "spell",
+      "caster": "Tork",
+      "scene": "trial_02_gearroom",
+      "object_name": "Shield",
+      "owner": null,
+      "item_id": null,
+      "bright_ft": 20,
+      "dim_ft": 20,
+      "expires_at_seconds": 4326,
+      "concentration_group": null,
+      "opaque_covered": false,
+      "position": null,
+      "kind": "light",
+      "spell_level": 0,
+      "positions": [],
+      "max_move_ft": 0,
+      "mobile": false
+    }
+  ],
   "resolved_encounter_nodes": [],
   "combat": {
     "active": false,
@@ -16,14 +38,35 @@
     "reaction_clearances": []
   },
   "environment": {
-    "lighting": "Normal light",
+    "lighting": "Normal light | Local: Light: bright 20 ft, dim +20 ft",
     "ambient_lighting": "Normal light",
-    "lighting_effects": [],
+    "lighting_effects": [
+      {
+        "id": "4e3c99489c3a4986abf53ab40bbe8a56",
+        "name": "Light",
+        "source": "spell",
+        "caster": "Tork",
+        "group_id": null,
+        "concentration": false,
+        "triggers": [],
+        "restrictions": [],
+        "escape": null,
+        "terrain": null,
+        "kind": "light",
+        "object_name": "Shield",
+        "bright_ft": 20,
+        "dim_ft": 20,
+        "spell_level": 0,
+        "opaque_covered": false,
+        "expires_at_seconds": 4326,
+        "scene": "trial_02_gearroom"
+      }
+    ],
     "visibility": "Clear",
     "terrain": "Normal",
     "weather": "None",
     "hazards": [],
-    "notes": "Quiet shelter suitable for resting"
+    "notes": ""
   },
   "characters": [
     {
@@ -256,7 +299,9 @@
       "reaction_policies": [],
       "equipment_modifiers": [],
       "conditions": [],
-      "effect_state": {},
+      "effect_state": {
+        "active_effects": []
+      },
       "timed_conditions": {},
       "condition_immunities": [],
       "stable": false,
@@ -474,9 +519,9 @@
       "features": []
     }
   ],
-  "pending_action": null,
-  "pending_resolution": null,
+  "pending": null,
+  "execution_stack": [],
+  "resolution_receipts": {},
   "last_resolution": null,
-  "pending_adjudication": null,
   "last_adjudication": null
 }

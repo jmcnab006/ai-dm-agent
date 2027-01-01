@@ -1,3 +1,4 @@
+from engines.rules.pending import PendingAction
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 import json
@@ -60,12 +61,12 @@ class TestSharedActionEngine(unittest.TestCase):
         from engines.rules.action_engine import submit_resolution
         result = resolve_action(s, 'catalog_action', args)
         self.assertEqual(result['status'], 'requires_input')
-        self.assertEqual(s.party.model_dump(exclude={'pending_action'}), {k:v for k,v in before.items() if k != 'pending_action'})
+        self.assertEqual(s.party.model_dump(exclude={'pending'}), {k:v for k,v in before.items() if k != 'pending'})
         with self.assertRaises(ValueError):
             submit_resolution(s, {'effect_choice': 'invalid'}, action_id=result['action_id'])
         result = submit_resolution(s, {'effect_choice': 'Perception'}, action_id=result['action_id'])
         self.assertEqual(result['status'], 'resolved')
-        self.assertIsNone(s.party.pending_action)
+        self.assertIsNone(s.party.pending_for(PendingAction))
 
     def test_other_catalog_choice_uses_same_contract(self):
         s = state()
@@ -98,3 +99,28 @@ class TestSharedActionEngine(unittest.TestCase):
         with self.assertRaises(OSError):
             resolve_action(s, 'take_rest', {'kind': 'long'})
         self.assertEqual(s.party.characters[0].hp, 5)
+
+
+class TestPendingContract(unittest.TestCase):
+    def test_roll_blocks_action_and_other_resolution(self):
+        from engines.rules.resolution import D20Request, request_check
+        from engines.rules.action_engine import submit_resolution
+        s = state()
+        request_check(s, D20Request(actor="Hero", kind="ability_check", ability="str", dc=10))
+        saved = PartyState.model_validate_json(s.party.model_dump_json())
+        self.assertIsInstance(saved.pending, D20Request)
+        with self.assertRaises(ValueError):
+            resolve_action(s, "take_rest", {"kind": "long"})
+        with self.assertRaises(ValueError):
+            submit_resolution(s, {}, operation="resolve_effect_event")
+        self.assertEqual(s.party.pending, saved.pending)
+
+    def test_choice_roundtrip_blocks_roll(self):
+        from engines.rules.resolution import D20Request, request_check
+        s = state()
+        resolve_action(s, "catalog_action", {"kind": "spell", "id": "guidance", "actor": "Hero", "targets": ["Hero"]})
+        saved = PartyState.model_validate_json(s.party.model_dump_json())
+        self.assertIsInstance(saved.pending, PendingAction)
+        with self.assertRaises(ValueError):
+            request_check(s, D20Request(actor="Hero", kind="ability_check", ability="str", dc=10))
+        self.assertEqual(s.party.pending, saved.pending)

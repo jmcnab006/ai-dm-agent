@@ -1,4 +1,5 @@
 """Phase 1-3: SRD D20 arithmetic, durable pending rolls and compact outcomes."""
+from engines.rules.resolution import D20Request
 import json
 import unittest
 from unittest.mock import Mock
@@ -103,14 +104,14 @@ class D20Tests(unittest.TestCase):
                              skill="perception", dc=15, target="sealed_chest")
         result = request_check(self.state, request)
         self.assertEqual(result["status"], "awaiting_player_roll")
-        self.assertIsNotNone(PartyState.model_validate_json(self.state.saved[-1]).pending_resolution)
+        self.assertIsNotNone(PartyState.model_validate_json(self.state.saved[-1]).pending_for(D20Request))
         with self.assertRaisesRegex(ValueError, "pending"):
             request_check(self.state, request)
         with self.assertRaisesRegex(ValueError, "Resolution ID"):
             submit_check(self.state, total=20, resolution_id="wrong")
         result = submit_check(self.state, total=17, resolution_id=request.id)
         self.assertTrue(result["result"]["success"])
-        self.assertIsNone(PartyState.model_validate_json(self.state.saved[-1]).pending_resolution)
+        self.assertIsNone(PartyState.model_validate_json(self.state.saved[-1]).pending_for(D20Request))
         with self.assertRaisesRegex(ValueError, "No pending"):
             submit_check(self.state, total=17)
 
@@ -134,7 +135,7 @@ class D20Tests(unittest.TestCase):
             [{"role": "user", "content": "check=17 natural=21"}]
         )
         self.assertIn("Invalid reported check", result)
-        self.assertIsNotNone(self.state.party.pending_resolution)
+        self.assertIsNotNone(self.state.party.pending_for(D20Request))
         client.chat.completions.create.assert_not_called()
 
     def test_pure_roll_continuation_returns_to_dm(self):
@@ -147,7 +148,7 @@ class D20Tests(unittest.TestCase):
         output = agent.run_turn(messages)
         self.assertIn("success", output)
         client.chat.completions.create.assert_called_once()
-        self.assertIsNone(self.state.party.pending_resolution)
+        self.assertIsNone(self.state.party.pending_for(D20Request))
         self.assertIn("success", messages[-2]["content"])
 
 

@@ -3,6 +3,7 @@
 Intent classification is a *context hint*, not an authority for changing state.
 A complex declaration may legitimately require more than one engine.
 """
+from engines.rules.adjudication import AdjudicationRequest
 from dataclasses import dataclass
 import re
 
@@ -25,7 +26,7 @@ class IntentRouter:
             return Intent(frozenset({"narrative", "rules", "combat"}), phase)
 
         engines = {"narrative"}
-        if state.party.pending_adjudication is not None:
+        if state.party.pending_for(AdjudicationRequest) is not None:
             engines.add("rules")
         # Searching, checks and saves use the shared rules resolver in any phase.
         if re.search(r"\b(?:check|checks|search|searches|investigate|investigates|inspect|inspects|perception|stealth|athletics|acrobatics|persuasion|insight|save|saving throw)\b", text):

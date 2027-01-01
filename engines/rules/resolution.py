@@ -147,7 +147,7 @@ def resolve_d20(request: D20Request, character, *, total: int, natural: int | No
 
 
 def request_check(state, request: D20Request) -> dict:
-    if state.party.pending_resolution is not None:
+    if state.party.pending is not None:
         raise ValueError("Resolve the pending check before creating another")
     if not any(c.matches_name(request.actor) for c in state.party.characters):
         raise ValueError("Unknown player character")
@@ -158,14 +158,14 @@ def request_check(state, request: D20Request) -> dict:
     advantage, disadvantage = roll_advantage(unit or character, request.kind, request.ability, request.skill)
     request = request.model_copy(update={"advantage": request.advantage or advantage,
                                          "disadvantage": request.disadvantage or disadvantage})
-    state.party.pending_resolution = request
+    state.party.pending = request
     state.save_party()
     return {"status": "awaiting_player_roll", "request": request.model_dump(exclude_none=True),
             "event": ResolutionEvent(type="check_requested", resolution_id=request.id, actor=request.actor).model_dump(exclude_none=True)}
 
 
 def submit_check(state, *, total: int, natural: int | None = None, resolution_id: str | None = None) -> dict:
-    request = state.party.pending_resolution
+    request = state.party.pending_for(D20Request)
     if request is None:
         raise ValueError("No pending D20 check")
     if resolution_id is not None and resolution_id != request.id:
@@ -176,7 +176,7 @@ def submit_check(state, *, total: int, natural: int | None = None, resolution_id
     combat = getattr(state.party, "combat", None)
     unit = next((u for u in combat.order if u.is_player and character.matches_name(u.name)), None) if combat and combat.active else None
     result = resolve_d20(request, character, total=total, natural=natural, effect_target=unit)
-    state.party.pending_resolution = None
+    state.party.pending = None
     state.party.last_resolution = result
     state.save_party()
     return {"status": "resolved", "result": result.model_dump(exclude_none=True),

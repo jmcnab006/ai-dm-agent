@@ -51,15 +51,13 @@ def validate_spec(spec: dict) -> None:
 
 def queue_adjudication(state, entry: dict, actor: str, target: str, spec: dict) -> dict:
     validate_spec(spec)
-    if state.party.pending_adjudication is not None:
-        raise ValueError("Resolve the outstanding DM adjudication before another")
-    if state.party.pending_resolution is not None:
-        raise ValueError("Resolve the outstanding player D20 check first")
+    if state.party.pending is not None:
+        raise ValueError("Resolve the outstanding request before another")
     request = AdjudicationRequest(
         actor=actor, spell_id=entry["id"], spell_name=entry["name"],
         category=spec["category"], instruction=spec["instruction"], target=target,
         description=entry.get("description", ""), scene_id=state.party.current_node)
-    state.party.pending_adjudication = request
+    state.party.pending = request
     state.save_party()
     return {"status": "pending_dm_adjudication", "request": request.model_dump(),
             "next_step": "Use submit_dm_adjudication after evaluating the spell against actual scene facts. "
@@ -67,7 +65,7 @@ def queue_adjudication(state, entry: dict, actor: str, target: str, spec: dict) 
 
 
 def submit_adjudication(state, *, request_id: str, outcome: str, summary: str) -> dict:
-    request = state.party.pending_adjudication
+    request = state.party.pending_for(AdjudicationRequest)
     if request is None:
         raise ValueError("No pending DM adjudication")
     if request.id != request_id:
@@ -80,7 +78,7 @@ def submit_adjudication(state, *, request_id: str, outcome: str, summary: str) -
     if decision.outcome not in request.allowed_outcomes:
         raise ValueError("Outcome is not permitted for this adjudication")
     state.party.last_adjudication = decision
-    state.party.pending_adjudication = None
+    state.party.pending = None
     state.save_party()
     return {"status": "adjudicated", "decision": decision.model_dump(),
             "state_changes_applied": False,

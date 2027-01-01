@@ -1,5 +1,6 @@
 """Shared action boundary. Existing resolvers retain their validation contracts."""
 from __future__ import annotations
+from engines.rules.pending import PendingAction, ExecutionFrame
 
 
 from contextlib import contextmanager
@@ -59,8 +60,7 @@ class ActionInputRequired(ValueError):
 
 def resolve_action(state, action, inputs):
     from uuid import uuid4
-    from state_manager import PendingAction
-    if state.party.pending_action is not None:
+    if state.party.pending is not None:
         raise ValueError("Resolve the pending action first")
     from catalog_actions import resolve_catalog_action
     from engines.rules.character_resources import modify_character, take_rest
@@ -77,20 +77,26 @@ def resolve_action(state, action, inputs):
         raise ValueError('Pending reaction window must resolve before action continues')
     try:
         with action_transaction(state):
-            return handlers[action]()
+            result = handlers[action]()
+            if result.get("status") == "reaction_prompt":
+                state.party.execution_stack.append(ExecutionFrame(
+                    id=uuid4().hex, action=action, inputs=inputs,
+                    window_id=result["window"]["id"],
+                    checkpoints=result.pop("checkpoints", {})))
+            return result
     except ActionInputRequired as exc:
         with action_transaction(state):
             player = any(c.matches_name(str(inputs.get("actor", ""))) for c in state.party.characters)
             requirements = [{**exc.requirement, "selected_by": "player" if player else "dm"}]
             pending = PendingAction(id=uuid4().hex, action=action, inputs=inputs, requirements=requirements)
-            state.party.pending_action = pending
+            state.party.pending = pending
             return {"status": "requires_input", "action_id": pending.id, "action": action,
                     "inputs": dict(inputs), "required_inputs": requirements}
 
 
 def submit_resolution(state, inputs, action_id=None, operation=None):
     """Resume a stored choice or dispatch an existing mechanical continuation."""
-    pending = state.party.pending_action
+    pending = state.party.pending_for(PendingAction)
     if pending is not None:
         if action_id != pending.id or operation is not None:
             raise ValueError("Expected the pending action ID")
@@ -102,12 +108,49 @@ def submit_resolution(state, inputs, action_id=None, operation=None):
             if not isinstance(value, str) or value.casefold() not in {str(c).casefold() for c in requirement["choices"]}:
                 raise ValueError("Invalid choice")
         with action_transaction(state):
-            state.party.pending_action = None
+            state.party.pending = None
             return resolve_action(state, pending.action, {**pending.inputs, **inputs})
+    from engines.rules.resolution import D20Request
+    from engines.rules.adjudication import AdjudicationRequest
+    expected = {D20Request: "submit_check", AdjudicationRequest: "submit_dm_adjudication"}
+    if state.party.pending is not None and operation != expected.get(type(state.party.pending)):
+        raise ValueError("Resolution operation does not match pending request")
     if action_id is not None:
         raise ValueError("No matching pending action")
     from tools import execute_tool
     import json
     if operation not in {"submit_check", "submit_dm_adjudication", "resolve_pending_damage", "resolve_reaction_window", "resolve_effect_event"}:
         raise ValueError("Unknown resolution operation")
-    return json.loads(execute_tool(operation, inputs, state))
+    # Explicit event/window IDs identify a mechanical operation, not its payload.
+    # A retry with the same inputs returns the recorded outcome; conflicting
+    # retries are rejected. Reaction use and finish are distinct operations.
+    identity = inputs.get("event_id") or inputs.get("window_id") or inputs.get("resolution_id") or inputs.get("request_id")
+    key = json.dumps([operation, identity, inputs.get("decision") if operation == "resolve_reaction_window" else None]) if identity else None
+    with action_transaction(state):
+        receipts = state.party.resolution_receipts
+        if key and key in receipts:
+            receipt = receipts[key]
+            if receipt["inputs"] != inputs:
+                raise ValueError("Conflicting replay of completed resolution")
+            return receipt["result"]
+        result = json.loads(execute_tool(operation, inputs, state))
+        if "error" in result:
+            return result
+        if operation == "resolve_reaction_window" and result.get("status") in {"resumed", "cancelled"}:
+            stack = state.party.execution_stack
+            if stack and stack[-1].window_id == identity:
+                frame = stack.pop()
+                if result["status"] == "resumed":
+                    # The original inputs are authoritative, not reconstructed by the DM.
+                    state._mechanical_checkpoints = frame.checkpoints
+                    try:
+                        resumed = resolve_action(state, frame.action, frame.inputs)
+                    finally:
+                        del state._mechanical_checkpoints
+                    result = {**result, "continuation": resumed}
+                else:
+                    from catalog_actions import _clear_spell_reaction
+                    _clear_spell_reaction(state, frame.inputs)
+        if key:
+            state.party.resolution_receipts[key] = {"inputs": inputs, "result": result}
+        return result

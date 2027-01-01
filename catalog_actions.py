@@ -217,7 +217,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
         attack_total = args.get("hit_total")
         if type(attack_total) is not int:
             return {"status": "pending_attack", "target": unit.name}
-        hit = resolve_attack(attacker, unit.ac, attack_total, natural=args.get("natural"))
+        hit = getattr(state, "_mechanical_checkpoints", {}).get("attack") or resolve_attack(attacker, unit.ac, attack_total, natural=args.get("natural"))
         if hit["hit"] and type(args.get("damage")) is not int:
             return {"status": "pending_damage", "reason": "Player supplies total fire damage (including cantrip scaling)"}
         if hit["hit"] and args["damage"] < 0:
@@ -226,7 +226,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
         paused = _spell_preflight(state, entry, args, trigger="incoming_attack_hit",
                                    target=unit.name, attack_total=hit["total"], natural=args.get("natural")) if hit["hit"] and unit.is_player else None
         if paused is not None:
-            return paused
+            return {**paused, "checkpoints": {"attack": hit}}
         if hit["hit"]:
             hit["hit"] = hit["total"] >= unit.ac if args.get("natural") != 20 else True
         spend_budget(combat, attacker, "action")
@@ -356,6 +356,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     from engines.rules.casting import caster_modifier, casting_requirements, healing_total
     casting = casting_requirements(entry, player_sheet, slot_level=slot_level,
                                    components_confirmed=args.get("components_confirmed", False)) if kind == "spell" else None
+    somatic_die = None
     if kind == "spell":
         paused = _spell_preflight(state, entry, args)
         if paused is not None:
@@ -367,7 +368,8 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
         if (has_restriction(actor, "somatic_failure_25")
                 and entry.get("component_details", {}).get("somatic")):
             import random
-            die = random.randint(1, 4)
+            die = getattr(state, "_mechanical_checkpoints", {}).get("somatic") or random.randint(1, 4)
+            somatic_die = die
             if die == 1:
                 spend_budget(combat, actor, "action")
                 _clear_spell_reaction(state, args)
@@ -472,14 +474,14 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     from engines.rules.action_resolution import resolve_attack, preflight_action
     if kind == "spell" and attack_required:
         preflight_action(actor)
-    attack_outcome = (resolve_attack(actor, targets[0].ac, attack_total, natural=natural)
+    attack_outcome = (getattr(state, "_mechanical_checkpoints", {}).get("attack") or resolve_attack(actor, targets[0].ac, attack_total, natural=natural)
                       if attack_required else None)
     if (kind == "spell" and attack_required and targets[0].is_player
             and attack_outcome["hit"]):
         reaction = _spell_preflight(state, entry, args, trigger="incoming_attack_hit",
                                     target=targets[0].name, attack_total=attack_outcome["total"], natural=natural)
         if reaction is not None:
-            return reaction
+            return {**reaction, "checkpoints": {"attack": attack_outcome, "somatic": somatic_die}}
         # Shield may have increased target AC during the automatic window.
         # Recheck the existing adjusted roll; never roll a second NPC Bane die.
         attack_outcome["target_ac"] = targets[0].ac

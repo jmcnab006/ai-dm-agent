@@ -196,5 +196,23 @@ class SpellIntegrationTests(unittest.TestCase):
         self.assertIn("targets", result)
 
 
+    def test_shared_action_reaction_resume_after_reload_and_retry(self):
+        from engines.rules.action_engine import resolve_action, submit_resolution
+        self.mage.reaction_policies = [ReactionPolicy(reaction='Counterspell', trigger='spell_declared', mode='ask')]
+        self.enter_combat(include_enemy=True)
+        args = dict(kind='spell', id='fireball', actor='Enemy', targets=['Mara'],
+                    save_dc=12, player_saves={'Mara':15}, reactions_confirmed=True)
+        pending = resolve_action(self.state, 'catalog_action', args)
+        self.assertEqual(pending['status'], 'reaction_prompt')
+        self.state.party = PartyState.model_validate_json(self.state.party.model_dump_json())
+        inputs = dict(window_id=pending['window']['id'], decision='pass')
+        result = submit_resolution(self.state, inputs, operation='resolve_reaction_window')
+        self.assertEqual(result['continuation']['id'], 'fireball')
+        self.assertFalse(self.state.party.execution_stack)
+        snapshot = self.state.party.model_dump()
+        self.assertEqual(submit_resolution(self.state, inputs, operation='resolve_reaction_window'), result)
+        self.assertEqual(self.state.party.model_dump(), snapshot)
+
+
 if __name__ == '__main__':
     unittest.main()

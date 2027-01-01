@@ -1,5 +1,7 @@
 """Minimum relevant structured context for the selected engine set."""
 from __future__ import annotations
+from engines.rules.resolution import D20Request
+from engines.rules.adjudication import AdjudicationRequest
 import json
 
 
@@ -33,14 +35,14 @@ class ContextBuilder:
             "OBSERVABLE ENVIRONMENT:\n" + _json(party.environment.model_dump()),
             "UNREVEALED SCENE ITEMS (DM-ONLY, NEVER REVEAL BEFORE DISCOVERY OR OPENING THE CONTAINER):\n" + _json(concealed_items),
         ]
-        if party.pending_adjudication is not None:
+        if party.pending_for(AdjudicationRequest) is not None:
             sections.append("PENDING DM ADJUDICATION (use submit_resolution (operation=submit_dm_adjudication); no automatic state writes):\n"
-                            + _json(party.pending_adjudication.model_dump()))
+                            + _json(party.pending_for(AdjudicationRequest).model_dump()))
         if party.last_adjudication is not None:
             sections.append("LAST DM ADJUDICATION (already recorded; do not repeat):\n"
                             + _json(party.last_adjudication.model_dump()))
-        if party.pending_resolution is not None:
-            sections.append("PENDING PLAYER ROLL (resolve before further action):\n" + _json(party.pending_resolution.model_dump(exclude_none=True)))
+        if party.pending_for(D20Request) is not None:
+            sections.append("PENDING PLAYER ROLL (resolve before further action):\n" + _json(party.pending_for(D20Request).model_dump(exclude_none=True)))
         if party.last_resolution is not None:
             sections.append("LAST D20 RESOLUTION (already applied; do not repeat):\n" + _json(party.last_resolution.model_dump(exclude_none=True)))
         if "narrative" in intent.engines:
