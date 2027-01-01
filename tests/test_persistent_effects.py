@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 from state_manager import Combatant, CombatState, Character, PartyState
 from combat_events import turn_start, turn_end, begin_concentration
 from engines.combat.persistent_effects import add_effect, tick_effects
-from effect_handlers import EffectContext, execute_effects
+from effect_handlers import MechanicalContext, execute_effects
 from ui.render import build_party_renderable
 
 
@@ -52,7 +52,7 @@ class PersistentEffectsTests(unittest.TestCase):
 
     def test_effect_handler_and_hud(self):
         state = SimpleNamespace(party=SimpleNamespace(combat=self.combat))
-        ctx = EffectContext(state=state, actor=self.caster, target=self.target)
+        ctx = MechanicalContext(state=state, actor=self.caster, target=self.target)
         execute_effects(ctx, [{"op": "start_persistent_effect", "name": "Longstrider", "rounds": 2}])
         self.assertEqual(self.target.effect_state["active_effects"][0]["name"], "Longstrider")
         char = Character(name="Mara", **{"class": "Ranger"}, hp=18, max_hp=18, ac=15)

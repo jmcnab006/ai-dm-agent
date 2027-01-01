@@ -151,6 +151,13 @@ def request_check(state, request: D20Request) -> dict:
         raise ValueError("Resolve the pending check before creating another")
     if not any(c.matches_name(request.actor) for c in state.party.characters):
         raise ValueError("Unknown player character")
+    character = next(c for c in state.party.characters if c.matches_name(request.actor))
+    combat = getattr(state.party, "combat", None)
+    unit = next((u for u in combat.order if u.is_player and character.matches_name(u.name)), None) if combat and combat.active else None
+    from engines.rules.status_effects import roll_advantage
+    advantage, disadvantage = roll_advantage(unit or character, request.kind, request.ability, request.skill)
+    request = request.model_copy(update={"advantage": request.advantage or advantage,
+                                         "disadvantage": request.disadvantage or disadvantage})
     state.party.pending_resolution = request
     state.save_party()
     return {"status": "awaiting_player_roll", "request": request.model_dump(exclude_none=True),

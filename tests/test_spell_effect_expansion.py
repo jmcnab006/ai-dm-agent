@@ -41,17 +41,22 @@ class SpellEffectExpansionTests(unittest.TestCase):
         hit = self.resolve("poison_spray", hit_total=9, damage=9)
         self.assertEqual(hit["targets"][0]["remaining_hp"], 21)
 
+    def test_acid_splash_requires_confirmed_area(self):
+        result = self.resolve("acid_splash")
+        self.assertEqual(result["status"], "target_confirmation_required")
+        self.assertEqual(self.enemy.hp, 30)
+
     def test_acid_splash_cantrip_scaling_and_success_zero_damage(self):
         self.sheet.level = 11
         with patch("catalog_actions.roll_damage", return_value=12) as roller, \
              patch("combat_events.random.randint", return_value=2):
-            out = self.resolve("acid_splash")
+            out = self.resolve("acid_splash", targets_confirmed=True)
         roller.assert_called_once_with("3d6")
         self.assertEqual(self.enemy.hp, 18)
         self.assertEqual(out["shared_damage_roll"], 12)
         self.enemy.hp = 30
         with patch("combat_events.random.randint", return_value=20):
-            self.resolve("acid_splash", damage=12)
+            self.resolve("acid_splash", damage=12, targets_confirmed=True)
         self.assertEqual(self.enemy.hp, 30)
 
     def test_inflict_wounds_half_on_success(self):

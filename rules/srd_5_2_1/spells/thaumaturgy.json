@@ -28,7 +28,7 @@
     {
       "op": "dm_adjudication",
       "category": "world",
-      "instruction": "Adjudicate the selected wonder; do not automatically grant bonuses unless that chosen option provides them; timed alterations need a world effect record."
+      "instruction": "Adjudicate the selected wonder and its duration, including the three-effect limit. Booming Voice grants Advantage on Charisma (Intimidation) checks for one minute; communicate this rule to the party. This narrative effect does not automatically register timed advantage."
     }
   ],
   "mechanics": {
@@ -46,5 +46,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Narrative DM-adjudication entry only. No persistent world mutation or combat modifier is applied by this effect graph."
+  "notes": "Chosen wonder DM-adjudicated; three-effect cap/durations and Intimidation advantage need timed world/status tracking."
 }

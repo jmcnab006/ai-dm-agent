@@ -2,6 +2,52 @@
 from __future__ import annotations
 
 
+from contextlib import contextmanager
+
+
+@contextmanager
+def action_transaction(state):
+    """One party-state commit boundary, with nested rollback savepoints."""
+    snapshot = state.party.model_copy(deep=True)
+    save = state.save_party
+    requested = False
+
+    def defer_save():
+        nonlocal requested
+        requested = True
+
+    state.save_party = defer_save
+    try:
+        yield
+        if requested or state.party != snapshot:
+            save()
+    except BaseException:
+        state.party = snapshot
+        raise
+    finally:
+        state.save_party = save
+
+
+class RejectedAction(Exception):
+    """A tool returned a mechanical validation error instead of raising."""
+
+
+def dispatch_action(state, dispatch):
+    """Execute an engine command atomically, including JSON error results."""
+    import json
+    if not hasattr(getattr(state, "party", None), "model_copy"):
+        return dispatch()
+    try:
+        with action_transaction(state):
+            result = dispatch()
+            payload = json.loads(result)
+            if isinstance(payload, dict) and "error" in payload:
+                raise RejectedAction(result)
+            return result
+    except RejectedAction as exc:
+        return str(exc)
+
+
 class ActionInputRequired(ValueError):
     """A resolver needs a declared choice before it can finish."""
 
@@ -29,33 +75,17 @@ def resolve_action(state, action, inputs):
         raise ValueError('Unknown action or invalid inputs')
     if state.party.combat.pending_reaction and action == 'catalog_action':
         raise ValueError('Pending reaction window must resolve before action continues')
-    snapshot = state.party.model_copy(deep=True)
-    save = state.save_party
-    requested = False
-    def defer_save():
-        nonlocal requested
-        requested = True
-    # Existing resolvers may request saves while executing nested operations.
-    state.save_party = defer_save
     try:
-        result = handlers[action]()
-        if requested:
-            save()
-        return result
+        with action_transaction(state):
+            return handlers[action]()
     except ActionInputRequired as exc:
-        state.party = snapshot
-        player = any(c.matches_name(str(inputs.get("actor", ""))) for c in snapshot.characters)
-        requirements = [{**exc.requirement, "selected_by": "player" if player else "dm"}]
-        pending = PendingAction(id=uuid4().hex, action=action, inputs=inputs, requirements=requirements)
-        state.party.pending_action = pending
-        save()
-        return {"status": "requires_input", "action_id": pending.id, "action": action,
-                "inputs": dict(inputs), "required_inputs": requirements}
-    except Exception:
-        state.party = snapshot
-        raise
-    finally:
-        state.save_party = save
+        with action_transaction(state):
+            player = any(c.matches_name(str(inputs.get("actor", ""))) for c in state.party.characters)
+            requirements = [{**exc.requirement, "selected_by": "player" if player else "dm"}]
+            pending = PendingAction(id=uuid4().hex, action=action, inputs=inputs, requirements=requirements)
+            state.party.pending_action = pending
+            return {"status": "requires_input", "action_id": pending.id, "action": action,
+                    "inputs": dict(inputs), "required_inputs": requirements}
 
 
 def submit_resolution(state, inputs, action_id=None, operation=None):
@@ -71,19 +101,9 @@ def submit_resolution(state, inputs, action_id=None, operation=None):
             value = inputs[requirement["field"]]
             if not isinstance(value, str) or value.casefold() not in {str(c).casefold() for c in requirement["choices"]}:
                 raise ValueError("Invalid choice")
-        snapshot = state.party.model_copy(deep=True)
-        save = state.save_party
-        state.party.pending_action = None
-        state.save_party = lambda: None
-        try:
-            result = resolve_action(state, pending.action, {**pending.inputs, **inputs})
-            save()
-            return result
-        except Exception:
-            state.party = snapshot
-            raise
-        finally:
-            state.save_party = save
+        with action_transaction(state):
+            state.party.pending_action = None
+            return resolve_action(state, pending.action, {**pending.inputs, **inputs})
     if action_id is not None:
         raise ValueError("No matching pending action")
     from tools import execute_tool

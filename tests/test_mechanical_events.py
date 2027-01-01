@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from engines.rules.mechanical_events import MechanicalEvent, dispatch
+from engines.rules.mechanical_events import MechanicalContext, dispatch
 
 
 class MechanicalEventsTests(unittest.TestCase):
@@ -8,24 +8,35 @@ class MechanicalEventsTests(unittest.TestCase):
         short = dict(name='Short', recharge='Short Rest', max_uses=2, uses_remaining=0)
         long = dict(name='Long', recharge='Long Rest', max_uses=3, uses_remaining=0)
         actor = SimpleNamespace(name='Actor', features=[short], feats=[long])
-        result = dispatch(MechanicalEvent('short_rest_completed', actor))
+        result = dispatch(MechanicalContext(None, actor, actor, event='short_rest_completed'))
         self.assertEqual(short['uses_remaining'], 2)
         self.assertEqual(long['uses_remaining'], 0)
         self.assertEqual(result[0]['before'], 0)
-        dispatch(MechanicalEvent('long_rest_completed', actor))
+        dispatch(MechanicalContext(None, actor, actor, event='long_rest_completed'))
         self.assertEqual(long['uses_remaining'], 3)
 
     def test_unknown_event(self):
         with self.assertRaises(ValueError):
-            dispatch(MechanicalEvent('unknown', None))
+            dispatch(MechanicalContext(None, None, None, event='unknown'))
 
     def test_roll_trigger_filters_and_rejects_unsupported_activation(self):
-        from engines.rules.mechanical_events import matching_roll_effects, validate_trigger
+        from engines.rules.mechanical_events import matches, validate_trigger
         trigger = dict(event='after_roll', activation='automatic',
-                       conditions=dict(kind='ability_check', skill='$effect_choice'),
+                       conditions={'all': [{'field':'kind','equals':'ability_check'}, {'field':'skill','equals':'$effect_choice'}]},
                        effects=[dict(op='roll_modifier', dice='1d4')])
         source = dict(choice='Perception', triggers=[trigger])
-        self.assertEqual(list(matching_roll_effects(source, dict(kind='ability_check', skill='perception'))), trigger['effects'])
-        self.assertEqual(list(matching_roll_effects(source, dict(kind='ability_check', skill='arcana'))), [])
+        self.assertTrue(matches(trigger["conditions"], dict(kind="ability_check", skill="perception"), source))
+        self.assertFalse(matches(trigger["conditions"], dict(kind="ability_check", skill="arcana"), source))
         with self.assertRaises(ValueError):
             validate_trigger(dict(trigger, activation='player_choice'))
+
+    def test_before_roll_advantage_cancellation(self):
+        from engines.rules.status_effects import roll_advantage
+        from engines.rules.mechanical_events import validate_trigger
+        trigger = dict(event='before_roll', activation='automatic', conditions={'field':'skill','equals':'intimidation'}, effects=[{'op':'grant_advantage'}, {'op':'grant_disadvantage'}])
+        validate_trigger(trigger)
+        unit = SimpleNamespace(effect_state={'active_effects':[{'triggers':[trigger]}]})
+        self.assertEqual(roll_advantage(unit, 'ability_check', 'cha', 'intimidation'), (True, True))
+        self.assertEqual(roll_advantage(unit, 'ability_check', 'cha', 'persuasion'), (False, False))
+        with self.assertRaises(ValueError):
+            validate_trigger(dict(trigger, event='after_roll'))

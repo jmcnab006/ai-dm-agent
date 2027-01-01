@@ -411,7 +411,7 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
     if target is None:
         raise ValueError('Item target must be a player character for the supported effect')
     from state_manager import Combatant
-    from effect_handlers import EffectContext, execute_effects
+    from effect_handlers import MechanicalContext, execute_effects
     from combat_events import find_unit
     active = state.party.combat.active
     if active:
@@ -420,7 +420,7 @@ def resolve_item_action(state, args: dict[str, Any]) -> dict[str, Any]:
     else:
         actor_unit = Combatant(name=character.name,is_player=True,hp=character.hp,max_hp=character.max_hp,ac=character.ac,initiative=0)
         target_unit = Combatant(name=target.name,is_player=True,hp=target.hp,max_hp=target.max_hp,ac=target.ac,initiative=0)
-    events = execute_effects(EffectContext(state=state,actor=actor_unit,target=target_unit),definition.effects)
+    events = execute_effects(MechanicalContext(state=state,actor=actor_unit,target=target_unit),definition.effects)
     if definition.consumable:
         change_inventory(character.inventory,instance.name,'remove',1,item_id=instance.id)
     target.hp = target_unit.hp

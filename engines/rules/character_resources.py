@@ -5,7 +5,7 @@ This module owns mechanical changes; inventory cannot represent character resour
 from __future__ import annotations
 
 from engines.narrative.exploration_clock import advance_exploration
-from engines.rules.mechanical_events import MechanicalEvent, dispatch
+from engines.rules.mechanical_events import MechanicalContext, dispatch
 
 
 def _character(state, name):
@@ -172,7 +172,7 @@ def take_rest(state, *, kind, targets="all", hit_dice=None, reason=None):
             pool, count, healing = allocations[c.name]
             pool["spent"] += count
             c.hp = min(c.max_hp, c.hp + healing)
-        triggered.extend(dispatch(MechanicalEvent(f"{kind}_rest_completed", c)))
+        triggered.extend(dispatch(MechanicalContext(state, c, c, event=f"{kind}_rest_completed")))
         outcomes.append(_sync_hp(state, c, previous))
     state.save_party()
     return {"status": "ok", "rest": kind, "elapsed": elapsed,

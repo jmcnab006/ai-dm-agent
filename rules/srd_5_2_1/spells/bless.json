@@ -40,7 +40,12 @@
           "event": "after_roll",
           "activation": "automatic",
           "conditions": {
-            "kind": "attack_roll"
+            "all": [
+              {
+                "field": "kind",
+                "equals": "attack_roll"
+              }
+            ]
           },
           "effects": [
             {
@@ -53,7 +58,12 @@
           "event": "after_roll",
           "activation": "automatic",
           "conditions": {
-            "kind": "saving_throw"
+            "all": [
+              {
+                "field": "kind",
+                "equals": "saving_throw"
+              }
+            ]
           },
           "effects": [
             {

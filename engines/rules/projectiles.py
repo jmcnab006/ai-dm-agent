@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from combat_engine import roll_damage
 from combat_events import find_unit, spend_budget
-from effect_handlers import EffectContext, execute_effects
+from effect_handlers import MechanicalContext, execute_effects
 
 
 def _strict_int(value, name, minimum=None):
@@ -110,7 +110,7 @@ def resolve_projectiles(state, entry: dict, actor, caster, args: dict, casting=N
                 damage = record["damage"]
             else:
                 damage = roll_damage(spec["dice"], critical=(natural == 20 and not automatic))
-            ctx = EffectContext(state=state, actor=actor, target=target, values={"damage": damage})
+            ctx = MechanicalContext(state=state, actor=actor, target=target, values={"damage": damage})
             execute_effects(ctx, [{"op": "apply_damage", "damage_type": spec["damage_type"],
                                    "critical": (natural == 20 and not automatic)}])
             events = ctx.events

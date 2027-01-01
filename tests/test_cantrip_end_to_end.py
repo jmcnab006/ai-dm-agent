@@ -32,6 +32,28 @@ class CantripLifecycleTests(unittest.TestCase):
         Console(file=out, width=250, force_terminal=False).print(build_party_renderable(self.state))
         return out.getvalue()
 
+    def test_guidance_trigger_filters_skill(self):
+        from engines.rules.status_effects import roll_modifier
+        self.cast("guidance", targets=["Mara"], effect_choice="Stealth")
+        with patch("engines.rules.status_effects.random.randint", return_value=3):
+            self.assertEqual(roll_modifier(self.mara, "ability_check", skill="stealth", reported_total=12)["total"], 15)
+            self.assertEqual(roll_modifier(self.mara, "ability_check", skill="perception", reported_total=12)["total"], 12)
+            self.assertEqual(roll_modifier(self.mara, "attack_roll", reported_total=12)["total"], 12)
+
+    def test_target_relative_cantrip_expiration(self):
+        from engines.combat.persistent_effects import add_effect, tick_effects
+        caster = Combatant(name="Eryn", initiative=10, is_player=True, hp=24, max_hp=24, ac=12)
+        target = Combatant(name="Enemy", initiative=5, is_player=False, hp=24, max_hp=24, ac=12)
+        combat = CombatState(active=True, order=[caster, target])
+        for identifier, phase in (("shocking_grasp", "start"), ("vicious_mockery", "end")):
+            effects = load_entry("spells", identifier)["effects"]
+            spec = effects[-1] if identifier == "shocking_grasp" else effects[-1]["on_failure"][-1]
+            add_effect(combat, target, caster=caster, **{k: v for k, v in spec.items() if k != "op"})
+            tick_effects(combat, caster, phase)
+            self.assertTrue(target.effect_state["active_effects"])
+            tick_effects(combat, target, phase)
+            self.assertFalse(target.effect_state["active_effects"])
+
     def test_all_damage_cantrip_effects_have_typed_damage(self):
         damage_types = {
             "acid_splash": {"acid"}, "chill_touch": {"necrotic"},

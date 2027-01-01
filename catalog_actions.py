@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Any
 from combat_engine import roll_damage
 from combat_events import find_unit, spend_budget
-from effect_handlers import EffectContext, execute_effects, validate_effects
+from effect_handlers import MechanicalContext, execute_effects, validate_effects
 from rules_catalog import load_entry, resolve_spell_id
 from state_manager import GameState
 
@@ -101,7 +101,7 @@ def _resolve_exploration_effects(state, entry, caster, args, casting):
         values = {"concentration_group_id": group, "effect_choice": args.get("effect_choice")}
         if healing is not None:
             values["healing"] = healing
-        ctx = EffectContext(state=state, actor=caster, target=sheet, values=values)
+        ctx = MechanicalContext(state=state, actor=caster, target=sheet, values=values)
         execute_effects(ctx, effects)
         outcomes.append({"target": sheet.name, "events": ctx.events, "remaining_hp": sheet.hp})
     if entry.get("concentration"):
@@ -232,7 +232,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
         spend_budget(combat, attacker, "action")
         events = []
         if hit["hit"]:
-            ctx = EffectContext(state=state, actor=attacker, target=unit, values={"damage": args["damage"]})
+            ctx = MechanicalContext(state=state, actor=attacker, target=unit, values={"damage": args["damage"]})
             execute_effects(ctx, [{"op": "apply_damage", "damage_type": "fire"}])
             events = ctx.events
         if unit.is_player:
@@ -579,7 +579,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
             values["healing"] = shared_healing
         if shared_damage is not None:
             values["damage"] = shared_damage
-        ctx = EffectContext(state=state, actor=actor, target=target,
+        ctx = MechanicalContext(state=state, actor=actor, target=target,
                             player_saves=player_saves, values=values)
         execute_effects(ctx, targeted_effects)
         outcomes.append({"target": target.name, "hit": True if attack_required else None,
@@ -648,7 +648,7 @@ def trigger_monster_effects(state: GameState, unit, trigger: str, *,
             continue
         effects = mechanics.get("effects", [])
         validate_effects(effects)
-        ctx = EffectContext(state=state, actor=unit, target=unit,
+        ctx = MechanicalContext(state=state, actor=unit, target=unit,
                             values={"last_damage": damage, "damage_type": damage_type,
                                     "critical": critical})
         execute_effects(ctx, effects)

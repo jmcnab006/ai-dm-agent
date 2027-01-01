@@ -59,7 +59,8 @@
       "5": "2d6",
       "11": "3d6",
       "17": "4d6"
-    }
+    },
+    "dm_confirmed_area": true
   },
   "tags": [
     "requires_rules_review"
@@ -71,5 +72,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Immediate damage is executable. Verify targets and spell-slot usage before execution; higher-level slots require manual adjudication."
+  "notes": "Dexterity save and scaled acid damage resolve mechanically; DM confirms all creatures in the 5-foot-radius sphere and cover."
 }

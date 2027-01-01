@@ -185,7 +185,7 @@ class StatusSpellTests(unittest.TestCase):
         from effect_handlers import validate_effects
         with self.assertRaises(ValueError):
             validate_effects([{"op":"start_persistent_effect", "name":"Bad",
-                "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'kind': 'saving_throw'}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d100'}]}]}])
+                "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'all': [{'field': 'kind', 'equals': 'saving_throw'}]}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d100'}]}]}])
         with self.assertRaises(ValueError):
             validate_effects([{"op":"start_persistent_effect", "name":"Bad",
                 "restrictions":["execute_python"]}])

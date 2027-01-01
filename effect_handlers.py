@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import copy
 import re
-from dataclasses import dataclass, field
+from engines.rules.mechanical_context import MechanicalContext
 from typing import Any, Callable
 
 from state_manager import Character, Combatant, GameState
@@ -22,7 +22,7 @@ from combat_events import remove_condition as existing_remove_condition
 from combat_events import resolve_save, concentration_after_damage
 
 Effect = dict[str, Any]
-Handler = Callable[["EffectContext", Effect], Any]
+Handler = Callable[["MechanicalContext", Effect], Any]
 HANDLERS: dict[str, Handler] = {}
 MAX_EFFECTS = 80
 MAX_DEPTH = 8
@@ -38,22 +38,6 @@ def handler(name: str) -> Callable[[Handler], Handler]:
     return register
 
 
-@dataclass
-class EffectContext:
-    """Single action's scoped data; ephemeral values are never persisted."""
-    state: GameState
-    actor: Combatant | Character
-    target: Combatant | Character
-    player_saves: dict[str, int] = field(default_factory=dict)
-    values: dict[str, Any] = field(default_factory=dict)
-    events: list[dict[str, Any]] = field(default_factory=list)
-    depth: int = 0
-
-    def emit(self, name: str, **data: Any) -> dict[str, Any]:
-        event = {"effect": name, "target": self.target.name, **data}
-        self.events.append(event)
-        return event
-
 
 def _integer(value: Any, label: str, minimum: int | None = None) -> int:
     if type(value) is not int or (minimum is not None and value < minimum):
@@ -61,7 +45,7 @@ def _integer(value: Any, label: str, minimum: int | None = None) -> int:
     return value
 
 
-def _amount(ctx: EffectContext, effect: Effect) -> int:
+def _amount(ctx: MechanicalContext, effect: Effect) -> int:
     """Resolve bounded fixed, dice, or contextual amounts without expression evaluation."""
     if "dice" in effect:
         return roll_damage(effect["dice"])
@@ -212,7 +196,7 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
                 validate_effects(item[key], depth + 1)
 
 
-def execute_effects(ctx: EffectContext, effects: list[Effect]) -> list[dict[str, Any]]:
+def execute_effects(ctx: MechanicalContext, effects: list[Effect]) -> list[dict[str, Any]]:
     """Validate and execute a sequential rule graph; caller owns rollback."""
     validate_effects(effects)
     for effect in effects:
@@ -221,41 +205,41 @@ def execute_effects(ctx: EffectContext, effects: list[Effect]) -> list[dict[str,
 
 
 @handler("area_sequence")
-def area_sequence(ctx: EffectContext, spec: Effect):
+def area_sequence(ctx: MechanicalContext, spec: Effect):
     raise ValueError("area_sequence requires catalog_action area plan")
 
 
 @handler("chain_attack")
-def chain_attack(ctx: EffectContext, spec: Effect):
+def chain_attack(ctx: MechanicalContext, spec: Effect):
     raise ValueError("chain_attack requires catalog_action chain plan")
 
 
 @handler("delayed_attack")
-def delayed_attack(ctx: EffectContext, spec: Effect):
+def delayed_attack(ctx: MechanicalContext, spec: Effect):
     raise ValueError("delayed_attack requires catalog_action delayed attack plan")
 
 
 @handler("projectile_sequence")
-def projectile_sequence(ctx: EffectContext, spec: Effect):
+def projectile_sequence(ctx: MechanicalContext, spec: Effect):
     """Projectiles require an ordered multi-target request, not a single target context."""
     raise ValueError("projectile_sequence requires catalog_action.projectiles")
 
 
 @handler("set_damage")
-def set_damage(ctx: EffectContext, spec: Effect):
+def set_damage(ctx: MechanicalContext, spec: Effect):
     """Set pending damage amount (NOT target HP)."""
     ctx.values["damage"] = _amount(ctx, spec)
     return ctx.emit("set_damage", amount=ctx.values["damage"])
 
 
 @handler("get_damage")
-def get_damage(ctx: EffectContext, spec: Effect):
+def get_damage(ctx: MechanicalContext, spec: Effect):
     """Read the pending damage amount for auditing or subsequent effects."""
     return ctx.emit("get_damage", amount=ctx.values.get("damage", 0))
 
 
 @handler("modify_damage")
-def modify_damage(ctx: EffectContext, spec: Effect):
+def modify_damage(ctx: MechanicalContext, spec: Effect):
     """Modify pending damage with add, multiplier, or floor-half operations."""
     current = _integer(ctx.values.get("damage", 0), "damage", 0)
     mode = spec.get("mode", "add")
@@ -275,7 +259,7 @@ def modify_damage(ctx: EffectContext, spec: Effect):
 
 
 @handler("apply_damage")
-def apply_damage(ctx: EffectContext, spec: Effect):
+def apply_damage(ctx: MechanicalContext, spec: Effect):
     """Apply pre-rolled or rolled damage and defenses, synchronizing player HP."""
     amount = _amount(ctx, spec) if ("amount" in spec or "dice" in spec) else _integer(ctx.values.get("damage"), "pending damage", 0)
     dtype = spec.get("damage_type")
@@ -326,7 +310,7 @@ def apply_damage(ctx: EffectContext, spec: Effect):
 
 
 @handler("start_persistent_effect")
-def start_persistent_effect(ctx: EffectContext, spec: Effect):
+def start_persistent_effect(ctx: MechanicalContext, spec: Effect):
     """Register a bounded timed spell effect, without guessing its mechanics.
 
     Delayed damage and repeat saves generate due events; the caller or player
@@ -400,7 +384,7 @@ def start_persistent_effect(ctx: EffectContext, spec: Effect):
 
 
 @handler("create_status_area")
-def create_status_area(ctx: EffectContext, spec: Effect):
+def create_status_area(ctx: MechanicalContext, spec: Effect):
     """Create one concentration-owned terrain instance per casting.
 
     Area location comes from a DM-confirmed named location, not inferred
@@ -420,7 +404,7 @@ def create_status_area(ctx: EffectContext, spec: Effect):
     return ctx.emit("create_status_area", instance_id=result["id"], location=location)
 
 @handler("set_condition")
-def set_condition(ctx: EffectContext, spec: Effect):
+def set_condition(ctx: MechanicalContext, spec: Effect):
     """Replace a target's condition set with provided condition names."""
     names = spec.get("conditions")
     if not isinstance(names, list) or not all(isinstance(x, str) and x for x in names):
@@ -434,7 +418,7 @@ def set_condition(ctx: EffectContext, spec: Effect):
 
 
 @handler("apply_condition")
-def apply_condition(ctx: EffectContext, spec: Effect):
+def apply_condition(ctx: MechanicalContext, spec: Effect):
     """Apply condition, optionally with expiry rounds and repeated saves."""
     name = spec.get("condition")
     if not isinstance(name, str) or not name:
@@ -447,7 +431,7 @@ def apply_condition(ctx: EffectContext, spec: Effect):
 
 
 @handler("modify_condition")
-def modify_condition(ctx: EffectContext, spec: Effect):
+def modify_condition(ctx: MechanicalContext, spec: Effect):
     """Update an existing condition's duration or save DC; never create one."""
     name = spec.get("condition")
     if name not in ctx.target.conditions:
@@ -462,18 +446,18 @@ def modify_condition(ctx: EffectContext, spec: Effect):
 
 
 @handler("remove_condition")
-def remove_condition(ctx: EffectContext, spec: Effect):
+def remove_condition(ctx: MechanicalContext, spec: Effect):
     """Remove a condition and its timed metadata."""
     return ctx.emit("remove_condition", **existing_remove_condition(ctx.target, spec["condition"]))
 
 
 @handler("get_condition")
-def get_condition(ctx: EffectContext, spec: Effect):
+def get_condition(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_condition", conditions=list(ctx.target.conditions))
 
 
 @handler("set_advantage")
-def set_advantage(ctx: EffectContext, spec: Effect):
+def set_advantage(ctx: MechanicalContext, spec: Effect):
     """Set an explicitly scoped advantage/disadvantage mode for manual adjudication."""
     mode = spec.get("mode")
     if mode not in {"advantage", "disadvantage", "normal"}:
@@ -486,7 +470,7 @@ def set_advantage(ctx: EffectContext, spec: Effect):
 
 
 @handler("apply_advantage")
-def apply_advantage(ctx: EffectContext, spec: Effect):
+def apply_advantage(ctx: MechanicalContext, spec: Effect):
     """Record advantage for a scope; existing opposing modifier cancels it."""
     spec = {"scope": spec.get("scope", "attack"), "mode": "advantage"}
     existing = _status(ctx.target).get("advantage", {}).get(spec["scope"])
@@ -496,20 +480,20 @@ def apply_advantage(ctx: EffectContext, spec: Effect):
 
 
 @handler("modify_advantage")
-def modify_advantage(ctx: EffectContext, spec: Effect):
+def modify_advantage(ctx: MechanicalContext, spec: Effect):
     """Change advantage state using mode and scope (not a numeric bonus)."""
     return set_advantage(ctx, spec)
 
 
 @handler("remove_advantage")
-def remove_advantage(ctx: EffectContext, spec: Effect):
+def remove_advantage(ctx: MechanicalContext, spec: Effect):
     scope = spec.get("scope", "attack")
     _status(ctx.target).setdefault("advantage", {}).pop(scope, None)
     return ctx.emit("remove_advantage", scope=scope)
 
 
 @handler("set_movement")
-def set_movement(ctx: EffectContext, spec: Effect):
+def set_movement(ctx: MechanicalContext, spec: Effect):
     """Set tracked movement remaining; distances are supplied, never inferred."""
     feet = _integer(spec.get("feet"), "feet", 0)
     _status(ctx.target)["movement_remaining"] = feet
@@ -517,7 +501,7 @@ def set_movement(ctx: EffectContext, spec: Effect):
 
 
 @handler("apply_movement")
-def apply_movement(ctx: EffectContext, spec: Effect):
+def apply_movement(ctx: MechanicalContext, spec: Effect):
     """Spend a declared movement distance; do not invent a grid position."""
     feet = _integer(spec.get("feet"), "feet", 0)
     remaining = _integer(_status(ctx.target).get("movement_remaining", 0), "movement", 0)
@@ -528,7 +512,7 @@ def apply_movement(ctx: EffectContext, spec: Effect):
 
 
 @handler("modify_movement")
-def modify_movement(ctx: EffectContext, spec: Effect):
+def modify_movement(ctx: MechanicalContext, spec: Effect):
     """Add/subtract a movement allowance, clamping at zero."""
     delta = _integer(spec.get("feet"), "feet")
     new = max(0, _status(ctx.target).get("movement_remaining", 0) + delta)
@@ -537,19 +521,19 @@ def modify_movement(ctx: EffectContext, spec: Effect):
 
 
 @handler("remove_movement")
-def remove_movement(ctx: EffectContext, spec: Effect):
+def remove_movement(ctx: MechanicalContext, spec: Effect):
     """Clear the tracked movement allowance."""
     _status(ctx.target).pop("movement_remaining", None)
     return ctx.emit("remove_movement")
 
 
 @handler("get_movement")
-def get_movement(ctx: EffectContext, spec: Effect):
+def get_movement(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_movement", remaining_feet=_status(ctx.target).get("movement_remaining"))
 
 
 @handler("set_effect")
-def set_effect(ctx: EffectContext, spec: Effect):
+def set_effect(ctx: MechanicalContext, spec: Effect):
     """Set a named status payload; no arbitrary handler execution."""
     key = spec.get("id")
     if not isinstance(key, str) or not key or len(key) > 80:
@@ -562,7 +546,7 @@ def set_effect(ctx: EffectContext, spec: Effect):
 
 
 @handler("apply_effect")
-def apply_effect(ctx: EffectContext, spec: Effect):
+def apply_effect(ctx: MechanicalContext, spec: Effect):
     """Evaluate a nested, bounded sequence of approved effects."""
     nested = spec.get("effects", [])
     validate_effects(nested, ctx.depth+1)
@@ -576,7 +560,7 @@ def apply_effect(ctx: EffectContext, spec: Effect):
 
 
 @handler("modify_effect")
-def modify_effect(ctx: EffectContext, spec: Effect):
+def modify_effect(ctx: MechanicalContext, spec: Effect):
     key = spec.get("id")
     effects = _status(ctx.target).setdefault("effects", {})
     if key not in effects:
@@ -586,19 +570,19 @@ def modify_effect(ctx: EffectContext, spec: Effect):
 
 
 @handler("remove_effect")
-def remove_effect(ctx: EffectContext, spec: Effect):
+def remove_effect(ctx: MechanicalContext, spec: Effect):
     key = spec.get("id")
     _status(ctx.target).setdefault("effects", {}).pop(key, None)
     return ctx.emit("remove_effect", id=key)
 
 
 @handler("get_effect")
-def get_effect(ctx: EffectContext, spec: Effect):
+def get_effect(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_effect", effects=copy.deepcopy(_status(ctx.target).get("effects", {})))
 
 
 @handler("stabilize")
-def stabilize(ctx: EffectContext, spec: Effect):
+def stabilize(ctx: MechanicalContext, spec: Effect):
     if ctx.target.hp != 0:
         raise ValueError("Stabilize requires a creature at exactly zero HP")
     if "dead" in ctx.target.conditions:
@@ -610,7 +594,7 @@ def stabilize(ctx: EffectContext, spec: Effect):
 
 
 @handler("restore_hp")
-def restore_hp(ctx: EffectContext, spec: Effect):
+def restore_hp(ctx: MechanicalContext, spec: Effect):
     amount = _amount(ctx, spec)
     from engines.combat.spell_status import has_restriction
     if has_restriction(ctx.target, "no_healing"):
@@ -623,13 +607,13 @@ def restore_hp(ctx: EffectContext, spec: Effect):
 
 
 @handler("set_hp")
-def set_hp(ctx: EffectContext, spec: Effect):
+def set_hp(ctx: MechanicalContext, spec: Effect):
     ctx.target.hp = min(ctx.target.max_hp, _integer(spec.get("amount"), "HP", 0))
     return ctx.emit("set_hp", remaining_hp=ctx.target.hp)
 
 
 @handler("grant_temp_hp")
-def grant_temp_hp(ctx: EffectContext, spec: Effect):
+def grant_temp_hp(ctx: MechanicalContext, spec: Effect):
     amount = _amount(ctx, spec)
     current = max(_status(ctx.target).get("temporary_hp", 0), getattr(ctx.target, "temp_hp", 0))
     _status(ctx.target)["temporary_hp"] = max(current, amount)
@@ -639,7 +623,7 @@ def grant_temp_hp(ctx: EffectContext, spec: Effect):
 
 
 @handler("saving_throw")
-def saving_throw(ctx: EffectContext, spec: Effect):
+def saving_throw(ctx: MechanicalContext, spec: Effect):
     """Roll monster save, require player's reported roll, run result branch."""
     ability = spec.get("ability")
     if ability not in {"str", "dex", "con", "int", "wis", "cha"}:
@@ -670,7 +654,7 @@ def saving_throw(ctx: EffectContext, spec: Effect):
 
 
 @handler("conditional")
-def conditional(ctx: EffectContext, spec: Effect):
+def conditional(ctx: MechanicalContext, spec: Effect):
     """Evaluate a finite list of permitted condition predicates."""
     kind = spec.get("test")
     if kind == "target_hp_zero":
@@ -690,7 +674,7 @@ def conditional(ctx: EffectContext, spec: Effect):
 
 
 @handler("modify_resource")
-def modify_resource(ctx: EffectContext, spec: Effect):
+def modify_resource(ctx: MechanicalContext, spec: Effect):
     """Change named encounter resource; never let it become negative."""
     key = spec.get("id")
     if not isinstance(key, str) or not key:
@@ -705,7 +689,7 @@ def modify_resource(ctx: EffectContext, spec: Effect):
 
 
 @handler("set_resource")
-def set_resource(ctx: EffectContext, spec: Effect):
+def set_resource(ctx: MechanicalContext, spec: Effect):
     key = spec.get("id")
     if not isinstance(key, str) or not key:
         raise ValueError("Resource id required")
@@ -715,7 +699,7 @@ def set_resource(ctx: EffectContext, spec: Effect):
 
 
 @handler("get_resource")
-def get_resource(ctx: EffectContext, spec: Effect):
+def get_resource(ctx: MechanicalContext, spec: Effect):
     key = spec.get("id")
     return ctx.emit("get_resource", id=key, remaining=_status(ctx.target).get("resources", {}).get(key))
 
@@ -723,7 +707,7 @@ def get_resource(ctx: EffectContext, spec: Effect):
 # Defensive status primitives are separate from numerical damage operations.
 # They update only the encounter snapshot, never overwrite the source monster
 # template in the adventure or SRD catalog.
-def _defense_list(ctx: EffectContext, key: str) -> list[str]:
+def _defense_list(ctx: MechanicalContext, key: str) -> list[str]:
     return getattr(ctx.target, key)
 
 
@@ -735,7 +719,7 @@ def _damage_type(spec: Effect) -> str:
 
 
 @handler("apply_resistance")
-def apply_resistance(ctx: EffectContext, spec: Effect):
+def apply_resistance(ctx: MechanicalContext, spec: Effect):
     dtype = _damage_type(spec)
     if dtype not in ctx.target.damage_resistances:
         ctx.target.damage_resistances.append(dtype)
@@ -743,7 +727,7 @@ def apply_resistance(ctx: EffectContext, spec: Effect):
 
 
 @handler("remove_resistance")
-def remove_resistance(ctx: EffectContext, spec: Effect):
+def remove_resistance(ctx: MechanicalContext, spec: Effect):
     dtype = _damage_type(spec)
     if dtype in ctx.target.damage_resistances:
         ctx.target.damage_resistances.remove(dtype)
@@ -751,7 +735,7 @@ def remove_resistance(ctx: EffectContext, spec: Effect):
 
 
 @handler("set_resistance")
-def set_resistance(ctx: EffectContext, spec: Effect):
+def set_resistance(ctx: MechanicalContext, spec: Effect):
     types = spec.get("damage_types")
     if not isinstance(types, list) or any(t not in DAMAGE_TYPES for t in types):
         raise ValueError("Valid damage_types list required")
@@ -760,12 +744,12 @@ def set_resistance(ctx: EffectContext, spec: Effect):
 
 
 @handler("get_resistance")
-def get_resistance(ctx: EffectContext, spec: Effect):
+def get_resistance(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_resistance", damage_types=list(ctx.target.damage_resistances))
 
 
 @handler("apply_immunity")
-def apply_immunity(ctx: EffectContext, spec: Effect):
+def apply_immunity(ctx: MechanicalContext, spec: Effect):
     dtype = _damage_type(spec)
     if dtype not in ctx.target.damage_immunities:
         ctx.target.damage_immunities.append(dtype)
@@ -773,7 +757,7 @@ def apply_immunity(ctx: EffectContext, spec: Effect):
 
 
 @handler("remove_immunity")
-def remove_immunity(ctx: EffectContext, spec: Effect):
+def remove_immunity(ctx: MechanicalContext, spec: Effect):
     dtype = _damage_type(spec)
     if dtype in ctx.target.damage_immunities:
         ctx.target.damage_immunities.remove(dtype)
@@ -781,7 +765,7 @@ def remove_immunity(ctx: EffectContext, spec: Effect):
 
 
 @handler("set_immunity")
-def set_immunity(ctx: EffectContext, spec: Effect):
+def set_immunity(ctx: MechanicalContext, spec: Effect):
     types = spec.get("damage_types")
     if not isinstance(types, list) or any(t not in DAMAGE_TYPES for t in types):
         raise ValueError("Valid damage_types list required")
@@ -790,12 +774,12 @@ def set_immunity(ctx: EffectContext, spec: Effect):
 
 
 @handler("get_immunity")
-def get_immunity(ctx: EffectContext, spec: Effect):
+def get_immunity(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_immunity", damage_types=list(ctx.target.damage_immunities))
 
 
 @handler("apply_vulnerability")
-def apply_vulnerability(ctx: EffectContext, spec: Effect):
+def apply_vulnerability(ctx: MechanicalContext, spec: Effect):
     dtype = _damage_type(spec)
     if dtype not in ctx.target.damage_vulnerabilities:
         ctx.target.damage_vulnerabilities.append(dtype)
@@ -803,7 +787,7 @@ def apply_vulnerability(ctx: EffectContext, spec: Effect):
 
 
 @handler("remove_vulnerability")
-def remove_vulnerability(ctx: EffectContext, spec: Effect):
+def remove_vulnerability(ctx: MechanicalContext, spec: Effect):
     dtype = _damage_type(spec)
     if dtype in ctx.target.damage_vulnerabilities:
         ctx.target.damage_vulnerabilities.remove(dtype)
@@ -811,7 +795,7 @@ def remove_vulnerability(ctx: EffectContext, spec: Effect):
 
 
 @handler("set_vulnerability")
-def set_vulnerability(ctx: EffectContext, spec: Effect):
+def set_vulnerability(ctx: MechanicalContext, spec: Effect):
     types = spec.get("damage_types")
     if not isinstance(types, list) or any(t not in DAMAGE_TYPES for t in types):
         raise ValueError("Valid damage_types list required")
@@ -820,29 +804,29 @@ def set_vulnerability(ctx: EffectContext, spec: Effect):
 
 
 @handler("get_vulnerability")
-def get_vulnerability(ctx: EffectContext, spec: Effect):
+def get_vulnerability(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_vulnerability", damage_types=list(ctx.target.damage_vulnerabilities))
 
 
 @handler("set_armor_class")
-def set_armor_class(ctx: EffectContext, spec: Effect):
+def set_armor_class(ctx: MechanicalContext, spec: Effect):
     ctx.target.ac = _integer(spec.get("amount"), "armor class", 0)
     return ctx.emit("set_armor_class", ac=ctx.target.ac)
 
 
 @handler("modify_armor_class")
-def modify_armor_class(ctx: EffectContext, spec: Effect):
+def modify_armor_class(ctx: MechanicalContext, spec: Effect):
     ctx.target.ac = max(0, ctx.target.ac + _integer(spec.get("amount"), "AC modifier"))
     return ctx.emit("modify_armor_class", ac=ctx.target.ac)
 
 
 @handler("get_armor_class")
-def get_armor_class(ctx: EffectContext, spec: Effect):
+def get_armor_class(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_armor_class", ac=ctx.target.ac)
 
 
 @handler("get_advantage")
-def get_advantage(ctx: EffectContext, spec: Effect):
+def get_advantage(ctx: MechanicalContext, spec: Effect):
     scope = spec.get("scope", "attack")
     if scope not in {"attack", "save", "check"}:
         raise ValueError("Invalid advantage scope")
@@ -851,13 +835,13 @@ def get_advantage(ctx: EffectContext, spec: Effect):
 
 
 @handler("get_hp")
-def get_hp(ctx: EffectContext, spec: Effect):
+def get_hp(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_hp", hp=ctx.target.hp, max_hp=ctx.target.max_hp,
                     temporary_hp=_status(ctx.target).get("temporary_hp", 0))
 
 
 @handler("set_speed")
-def set_speed(ctx: EffectContext, spec: Effect):
+def set_speed(ctx: MechanicalContext, spec: Effect):
     """Change encounter base speed in feet; persists until explicitly reset."""
     ctx.target.speed = _integer(spec.get("feet"), "speed", 0)
     _status(ctx.target)["movement_remaining"] = min(
@@ -866,12 +850,12 @@ def set_speed(ctx: EffectContext, spec: Effect):
 
 
 @handler("get_speed")
-def get_speed(ctx: EffectContext, spec: Effect):
+def get_speed(ctx: MechanicalContext, spec: Effect):
     return ctx.emit("get_speed", speed_feet=ctx.target.speed)
 
 
 @handler("dm_adjudication")
-def dm_adjudication(ctx: EffectContext, spec: Effect):
+def dm_adjudication(ctx: MechanicalContext, spec: Effect):
     """Emit a bounded request. No LLM call or world mutation inside effects."""
     from engines.rules.adjudication import validate_spec
     validate_spec(spec)
@@ -880,7 +864,7 @@ def dm_adjudication(ctx: EffectContext, spec: Effect):
 
 
 @handler("create_light_source")
-def create_light_source(ctx: EffectContext, spec: Effect):
+def create_light_source(ctx: MechanicalContext, spec: Effect):
     from engines.rules.object_effects import light_source
     result = light_source(ctx.state, caster=ctx.actor.name, name=spec["name"],
         object_name=ctx.values["object_name"], bright_ft=spec["bright_ft"],
@@ -890,7 +874,7 @@ def create_light_source(ctx: EffectContext, spec: Effect):
 
 
 @handler("modify_equipment")
-def modify_equipment(ctx: EffectContext, spec: Effect):
+def modify_equipment(ctx: MechanicalContext, spec: Effect):
     from engines.rules.object_effects import equipment_modifier
     result = equipment_modifier(ctx.state, caster=ctx.actor.name, owner=ctx.actor.name,
         item_name=ctx.values["item_name"], item_id=ctx.values.get("item_id"),
@@ -902,3 +886,29 @@ def modify_equipment(ctx: EffectContext, spec: Effect):
         ends_if_unequipped=spec.get("ends_if_unequipped", False),
         confirmed=ctx.values["object_confirmed"])
     return ctx.emit("modify_equipment", **result)
+
+
+@handler("roll_modifier")
+def event_roll_modifier(ctx: MechanicalContext, effect: Effect):
+    import random
+    dice = effect.get("dice")
+    rolls = []
+    if dice:
+        count, sides = dice.lstrip("+-").split("d")
+        rolls = [random.randint(1, int(sides)) for _ in range(int(count))]
+        change = sum(rolls) * (-1 if dice.startswith("-") else 1)
+    else:
+        change = effect["value"]
+    ctx.events.append({"source_id": ctx.source["id"], "name": ctx.source["name"],
+                       "delta": change, "dice": dice, "rolls": rolls,
+                       "die": sum(rolls) if rolls else None, "player_applies": False})
+
+
+@handler("grant_advantage")
+def event_advantage(ctx: MechanicalContext, effect: Effect):
+    ctx.events.append({"op": effect["op"]})
+
+
+@handler("grant_disadvantage")
+def event_disadvantage(ctx: MechanicalContext, effect: Effect):
+    ctx.events.append({"op": effect["op"]})

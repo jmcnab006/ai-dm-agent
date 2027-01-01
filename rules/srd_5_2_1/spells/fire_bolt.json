@@ -65,5 +65,5 @@
   "aliases": [
     "Firebolt"
   ],
-  "notes": "Spell attack; the caller supplies a player attack total. Objects igniting requires DM adjudication. Damage scales by character level."
+  "notes": "Fire damage and cantrip scaling implemented; ignition of unattended flammables awaits world objects."
 }

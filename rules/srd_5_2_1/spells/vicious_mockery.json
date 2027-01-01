@@ -48,15 +48,15 @@
           "op": "start_persistent_effect",
           "name": "Vicious Mockery",
           "source": "spell",
-          "rounds": null,
+          "rounds": 1,
           "restriction": "next_attack_disadvantage",
-          "caster_expiry": "end"
+          "expires_at": "end"
         }
       ]
     }
   ],
   "mechanics": {
-    "attack_roll": "situational",
+    "attack_roll": "none",
     "saving_throw": "wis",
     "automatic_hit": false,
     "damage_dice": "1d6",
@@ -77,5 +77,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
+  "notes": "Wisdom save, psychic damage and next-attack disadvantage resolve mechanically; expires at the end of the target’s next turn."
 }

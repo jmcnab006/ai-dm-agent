@@ -94,8 +94,8 @@ class GroupOneTests(unittest.TestCase):
         caster,target,enemy=self.combat()
         self.cast('chill_touch', targets=['Enemy'], hit_total=16, damage=8)
         self.assertTrue(has_restriction(enemy,'no_healing'))
-        from effect_handlers import EffectContext,execute_effects
-        ctx=EffectContext(state=self.state,actor=caster,target=enemy)
+        from effect_handlers import MechanicalContext,execute_effects
+        ctx=MechanicalContext(state=self.state,actor=caster,target=enemy)
         execute_effects(ctx,[{'op':'restore_hp','amount':5}])
         self.assertEqual(ctx.events[-1]['effect'],'restore_hp_blocked')
         turn_end(caster,self.party.combat)

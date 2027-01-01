@@ -64,24 +64,14 @@ def roll_modifier(unit, kind: str, *, ability: str | None = None, skill: str | N
         key = (effect.get("name", "").casefold(), effect.get("source"))
         if key in seen:
             continue
-        from engines.rules.mechanical_events import matching_roll_effects
-        applicable = list(matching_roll_effects(effect, {"kind": kind, "ability": ability, "skill": skill}))
+        from engines.rules.mechanical_events import dispatch, MechanicalContext
+        applicable = dispatch(MechanicalContext(None, unit, unit, event="after_roll", source=effect,
+                                                values={"kind": kind, "ability": ability, "skill": skill}))
         if not applicable:
             continue
         seen.add(key)
-        for m in applicable:
-            dice = m.get("dice")
-            rolls = []
-            if dice:
-                count, sides = dice.lstrip("+-").split("d")
-                rolls = [random.randint(1, int(sides)) for _ in range(int(count))]
-                change = sum(rolls) * (-1 if dice.startswith("-") else 1)
-            else:
-                change = m["value"]
-            adjustment += change
-            modifiers.append({"source_id": effect["id"], "name": effect["name"],
-                              "delta": change, "dice": dice, "rolls": rolls,
-                              "die": sum(rolls) if rolls else None, "player_applies": False})
+        modifiers.extend(applicable)
+        adjustment += sum(m["delta"] for m in applicable)
     return {"modifier": adjustment, "breakdown": modifiers,
             "total": reported_total + adjustment if reported_total is not None else None,
             "player_report_includes_modifiers": False}
@@ -235,3 +225,10 @@ def complete_status_movement(combat, target, effect_id: str, *, confirmed: bool)
     direction = effect.pop("direction")
     return {"status": "save_due", "direction": direction, "target": target.name,
             "event": event, "note": "The DM confirmed the directed movement; resolve the saving throw."}
+
+
+def roll_advantage(unit, kind, ability=None, skill=None):
+    from engines.rules.mechanical_events import dispatch, MechanicalContext
+    operations = {op["op"] for source in active_statuses(unit)
+                  for op in dispatch(MechanicalContext(None, unit, unit, event="before_roll", source=source, values={"kind": kind, "ability": ability, "skill": skill}))}
+    return "grant_advantage" in operations, "grant_disadvantage" in operations

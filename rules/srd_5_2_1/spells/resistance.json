@@ -49,7 +49,7 @@
         "thunder"
       ],
       "concentration": true,
-      "dm_note": "The DM engine rolls the 1d4 when damage of the selected type is applied, once per creature turn; include the roll and reduction in the output."
+      "dm_note": "Engine rolls and subtracts 1d4 from damage of the selected type once per turn; do not include this reduction in reported damage."
     }
   ],
   "mechanics": {
@@ -66,5 +66,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
+  "notes": "Concentration and DM-rolled once-per-turn damage reduction supported."
 }

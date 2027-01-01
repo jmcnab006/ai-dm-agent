@@ -56,8 +56,16 @@
               "event": "after_roll",
               "activation": "automatic",
               "conditions": {
-                "kind": "saving_throw",
-                "ability": "dex"
+                "all": [
+                  {
+                    "field": "kind",
+                    "equals": "saving_throw"
+                  },
+                  {
+                    "field": "ability",
+                    "equals": "dex"
+                  }
+                ]
               },
               "effects": [
                 {

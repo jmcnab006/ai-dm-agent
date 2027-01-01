@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from rules_catalog import load_entry, resolve_monster_template, validate_catalog
-from effect_handlers import EffectContext, execute_effects, validate_effects
+from effect_handlers import MechanicalContext, execute_effects, validate_effects
 from catalog_actions import resolve_catalog_action, trigger_monster_effects
 from state_manager import CombatState, Combatant, Character, PartyState, Monster
 from tools import execute_tool
@@ -110,7 +110,7 @@ class RulesCatalogTests(unittest.TestCase):
         self.assertEqual(result['status'], 'narrative_adjudication')
 
     def test_effect_operations(self):
-        ctx = EffectContext(state=self.state, actor=self.player, target=self.player)
+        ctx = MechanicalContext(state=self.state, actor=self.player, target=self.player)
         execute_effects(ctx, [
             {"op":"set_movement", "feet":30},
             {"op":"apply_movement", "feet":10},
@@ -191,7 +191,7 @@ class GenericSrdTraitsTests(unittest.TestCase):
         self.assertTrue(result['defeated'])
 
     def test_resistance_on_monster(self):
-        ctx = EffectContext(self.state,self.unit,self.unit)
+        ctx = MechanicalContext(self.state,self.unit,self.unit)
         execute_effects(ctx,[{'op':'apply_resistance','damage_type':'fire'},
                              {'op':'apply_damage','amount':4,'damage_type':'fire'}])
         self.assertEqual(self.unit.hp,1)

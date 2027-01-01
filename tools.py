@@ -17,7 +17,13 @@ COMBAT_TOOLS = frozenset({"combat_event", "start_combat", "next_turn", "end_comb
 
 
 def execute_tool(name: str, args: dict, state) -> str:
-    """Dispatch to the owning engine, retaining the original JSON contract."""
+    """Run engine commands through the shared action transaction."""
+    from engines.rules.action_engine import dispatch_action
+    return dispatch_action(state, lambda: _dispatch(name, args, state))
+
+
+def _dispatch(name: str, args: dict, state) -> str:
+    """Route a command to its owning engine."""
     if name == "submit_resolution":
         from engines.rules.action_engine import submit_resolution
         try:

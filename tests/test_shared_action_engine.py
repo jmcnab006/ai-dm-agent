@@ -4,7 +4,7 @@ import json
 import unittest
 from state_manager import Character, PartyState
 from engines.rules.action_engine import resolve_action
-from effect_handlers import EffectContext, execute_effects
+from effect_handlers import MechanicalContext, execute_effects
 from tools import execute_tool
 
 
@@ -42,7 +42,7 @@ class TestSharedActionEngine(unittest.TestCase):
             'attribute': 'hp', 'operation': 'restore', 'targets': 'all'}}, s))
         self.assertEqual(result['status'], 'ok')
         c = s.party.characters[0]
-        execute_effects(EffectContext(s, c, c), [{'op': 'grant_temp_hp', 'amount': 4}])
+        execute_effects(MechanicalContext(s, c, c), [{'op': 'grant_temp_hp', 'amount': 4}])
         self.assertEqual(c.temp_hp, 4)
         self.assertEqual(c.effect_state['temporary_hp'], 4)
 
@@ -74,3 +74,27 @@ class TestSharedActionEngine(unittest.TestCase):
         self.assertEqual(result['status'], 'requires_input')
         self.assertIn('fire', result['required_inputs'][0]['choices'])
         s.save_party.assert_called_once()
+
+    def test_tool_error_rolls_back_mutation_and_deferred_save(self):
+        s = state()
+        def reject(name, args, state):
+            state.party.characters[0].hp = 1
+            state.save_party()
+            return json.dumps({'error': 'rejected'})
+        with patch('tools.combat_tools.execute_tool', reject):
+            self.assertEqual(json.loads(execute_tool('next_turn', {}, s)), {'error': 'rejected'})
+        self.assertEqual(s.party.characters[0].hp, 5)
+        s.save_party.assert_not_called()
+
+    def test_nested_tool_commit_once(self):
+        s = state()
+        execute_tool('resolve_action', {'action': 'take_rest', 'inputs': {'kind': 'long'}}, s)
+        self.assertEqual(s.party.characters[0].hp, 12)
+        s.save_party.assert_called_once()
+
+    def test_commit_failure_restores_party(self):
+        s = state()
+        s.save_party.side_effect = OSError('disk failure')
+        with self.assertRaises(OSError):
+            resolve_action(s, 'take_rest', {'kind': 'long'})
+        self.assertEqual(s.party.characters[0].hp, 5)

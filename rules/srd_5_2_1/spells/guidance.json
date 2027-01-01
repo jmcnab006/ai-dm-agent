@@ -42,8 +42,16 @@
           "event": "after_roll",
           "activation": "automatic",
           "conditions": {
-            "kind": "ability_check",
-            "skill": "$effect_choice"
+            "all": [
+              {
+                "field": "kind",
+                "equals": "ability_check"
+              },
+              {
+                "field": "skill",
+                "equals": "$effect_choice"
+              }
+            ]
           },
           "effects": [
             {
@@ -69,5 +77,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Catalog-backed effect; DM confirms target eligibility, placement, and any narrative consequences. Player declares slots and rolls."
+  "notes": "Automatic after_roll trigger adds 1d4 to each check of the selected skill; player excludes this die. Concentration and duration are tracked."
 }

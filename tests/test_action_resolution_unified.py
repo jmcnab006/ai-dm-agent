@@ -15,7 +15,7 @@ class ActionResolutionTests(unittest.TestCase):
     def test_npc_bane_modifier_and_natural_faces(self):
         npc = unit("Mage")
         npc.effect_state["active_effects"] = [{"id": "s1", "name": "Bane", "source": "bane",
-            "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'kind': 'attack_roll'}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]}]
+            "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'all': [{'field': 'kind', 'equals': 'attack_roll'}]}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]}]
         with patch("engines.rules.status_effects.random.randint", return_value=3):
             attack = resolve_attack(npc, 15, 16, natural=12)
             self.assertEqual(attack["total"], 13)
@@ -27,7 +27,7 @@ class ActionResolutionTests(unittest.TestCase):
     def test_player_reported_total_automatically_modified(self):
         hero = unit("Mara", player=True)
         hero.effect_state["active_effects"] = [{"id": "s2", "name": "Bane", "source": "bane",
-            "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'kind': 'attack_roll'}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]}]
+            "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'all': [{'field': 'kind', 'equals': 'attack_roll'}]}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]}]
         with patch("engines.rules.status_effects.random.randint", return_value=3):
             result = resolve_attack(hero, 14, 13)
         self.assertEqual(result["total"], 10)
@@ -37,7 +37,7 @@ class ActionResolutionTests(unittest.TestCase):
     def test_nonroll_capability_does_not_hide_roll_modifier(self):
         npc = unit("Ogre")
         npc.effect_state["active_effects"] = [
-            {"id": "a", "name": "Bane", "source": "bane", "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'kind': 'attack_roll'}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]},
+            {"id": "a", "name": "Bane", "source": "bane", "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'all': [{'field': 'kind', 'equals': 'attack_roll'}]}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]},
             {"id": "b", "name": "Bane", "source": "bane", "capability": "some_narrative_effect"},
             {"id": "c", "name": "Darkvision", "source": "darkvision"},
         ]

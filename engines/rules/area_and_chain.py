@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from combat_engine import roll_damage
 from combat_events import find_unit, resolve_save, spend_budget
-from effect_handlers import EffectContext, execute_effects
+from effect_handlers import MechanicalContext, execute_effects
 from engines.rules.action_resolution import preflight_action, resolve_attack
 
 
@@ -26,7 +26,7 @@ def cast_level(entry, args):
 
 
 def _apply(state, actor, target, amount, damage_type):
-    ctx = EffectContext(state=state, actor=actor, target=target, values={"damage": amount})
+    ctx = MechanicalContext(state=state, actor=actor, target=target, values={"damage": amount})
     execute_effects(ctx, [{"op": "apply_damage", "damage_type": damage_type}])
     return ctx.events
 

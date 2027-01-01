@@ -331,7 +331,7 @@ def resolve_effect_event(state, event_id: str, *, target_name: str | None = None
     Resolution occurs only after all inputs are validated.
     """
     from combat_events import find_unit, resolve_save
-    from effect_handlers import EffectContext, execute_effects
+    from effect_handlers import MechanicalContext, execute_effects
     combat = state.party.combat
     event = next((e for e in _queue(combat) if e["id"] == event_id and e["status"] == "pending"), None)
     if event is None:
@@ -386,7 +386,7 @@ def resolve_effect_event(state, event_id: str, *, target_name: str | None = None
             if save and save["success"] and not event["half_on_success"]:
                 applied = 0
             caster = next((unit for unit in combat.order if unit.name == event.get("caster")), target)
-            ctx = EffectContext(state=state, actor=caster, target=target, values={"damage": applied})
+            ctx = MechanicalContext(state=state, actor=caster, target=target, values={"damage": applied})
             execute_effects(ctx, [{"op": "apply_damage", "damage_type": event["damage_type"]}])
             mechanics = ctx.events
         else:

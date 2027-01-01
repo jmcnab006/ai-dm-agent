@@ -70,5 +70,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "Targets do not benefit from half or three-quarters cover on this save; target selection and cover checks remain DM-adjudicated."
+  "notes": "Dexterity save and scaled radiant damage resolve mechanically; ignore half and three-quarters cover for this save; DM confirms visibility."
 }
