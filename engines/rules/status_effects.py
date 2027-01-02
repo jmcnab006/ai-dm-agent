@@ -54,7 +54,7 @@ def validate_roll_modifier(modifier):
         raise ValueError("Skill filter requires ability check")
 
 
-def roll_modifier(unit, kind: str, *, ability: str | None = None, skill: str | None = None,
+def roll_modifier(state, unit, kind: str, *, ability: str | None = None, skill: str | None = None,
                   reported_total: int | None = None) -> dict:
     """Apply automatic source-owned bonuses to pre-effect totals for every actor."""
     if kind not in ROLL_KINDS:
@@ -65,7 +65,7 @@ def roll_modifier(unit, kind: str, *, ability: str | None = None, skill: str | N
         if key in seen:
             continue
         from engines.rules.mechanical_events import dispatch, MechanicalContext
-        applicable = dispatch(MechanicalContext(None, unit, unit, event="after_roll", source=effect,
+        applicable = dispatch(MechanicalContext(state, unit, unit, event="after_roll", source=effect,
                                                 values={"kind": kind, "ability": ability, "skill": skill}))
         if not applicable:
             continue
@@ -227,8 +227,8 @@ def complete_status_movement(combat, target, effect_id: str, *, confirmed: bool)
             "event": event, "note": "The DM confirmed the directed movement; resolve the saving throw."}
 
 
-def roll_advantage(unit, kind, ability=None, skill=None):
+def roll_advantage(state, unit, kind, ability=None, skill=None):
     from engines.rules.mechanical_events import dispatch, MechanicalContext
     operations = {op["op"] for source in active_statuses(unit)
-                  for op in dispatch(MechanicalContext(None, unit, unit, event="before_roll", source=source, values={"kind": kind, "ability": ability, "skill": skill}))}
+                  for op in dispatch(MechanicalContext(state, unit, unit, event="before_roll", source=source, values={"kind": kind, "ability": ability, "skill": skill}))}
     return "grant_advantage" in operations, "grant_disadvantage" in operations

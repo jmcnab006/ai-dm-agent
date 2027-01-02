@@ -89,16 +89,16 @@ class SpellIntegrationTests(unittest.TestCase):
         caster, target = self.party.combat.order
         self.assertEqual(target.ac, 18)
         caster.concentration = None
-        tick_effects(self.party.combat, target, "start")
+        tick_effects(self.state, target, "start")
         self.assertEqual(target.ac, 16)
-        tick_effects(self.party.combat, target, "start")
+        tick_effects(self.state, target, "start")
         self.assertEqual(target.ac, 16)
         self.cast("longstrider")
         self.assertEqual(target.speed, 40)
         eff = target.effect_state["active_effects"][0]
         eff["rounds"] = 1
         eff["expires_at"] = "end"
-        tick_effects(self.party.combat, target, "end")
+        tick_effects(self.state, target, "end")
         self.assertEqual(target.speed, 30)
 
     def test_bless_target_limit_upcast_and_same_cast_id(self):

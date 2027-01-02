@@ -264,7 +264,7 @@ def expire_caster_turn_effects(combat: CombatState, caster: Combatant, phase: st
     return expired
 
 
-def tick_effects(combat: CombatState, target: Combatant, phase: str) -> list[dict]:
+def tick_effects(state, target: Combatant, phase: str) -> list[dict]:
     """Create one durable due event per affected combatant turn/phase.
 
     The token prevents duplicate events when turn advancement is retried. Events
@@ -273,9 +273,12 @@ def tick_effects(combat: CombatState, target: Combatant, phase: str) -> list[dic
     """
     if phase not in PHASES:
         raise ValueError("Invalid phase")
+    combat = state.party.combat
     events, kept = [], []
     token = f"{combat.round_num}:{combat.turn_index}:{target.name.casefold()}:{phase}"
-    for effect in target.effect_state.get("active_effects", []):
+    for effect in list(target.effect_state.get("active_effects", [])):
+        if effect not in target.effect_state.get("active_effects", []):
+            continue
         caster = next((u for u in combat.order if u.name == effect.get("caster")), None)
         if effect.get("concentration") and (caster is None or not caster.concentration or caster.concentration.get("instance_id") != effect.get("group_id", effect["id"])):
             remove_effect_stats(target, effect)
@@ -284,6 +287,20 @@ def tick_effects(combat: CombatState, target: Combatant, phase: str) -> list[dic
         first_tick = effect.get("last_tick") != token
         if first_tick:
             effect["last_tick"] = token
+            from engines.rules.mechanical_events import execute_triggers, MechanicalContext
+            event_name = "turn_started" if phase == "start" else "turn_ended"
+            ctx = MechanicalContext(state, caster or target, target, event=event_name,
+                                    combat=combat, source=effect)
+            triggered = execute_triggers(ctx, token=token)
+            if triggered and target.is_player:
+                sheet = next((c for c in state.party.characters if c.matches_name(target.name)), None)
+                if sheet:
+                    sheet.hp = target.hp
+                    sheet.concentration = target.concentration
+                    sheet.pending_concentration_dc = target.pending_concentration_dc
+            events.extend(triggered)
+            if effect not in target.effect_state.get("active_effects", []):
+                continue
             if effect.get("trigger_at") == phase and effect.get("behavior"):
                 due = {"id": uuid4().hex, "effect_id": effect["id"],
                        "type": "effect_behavior_due", "effect": effect["name"],
@@ -317,7 +334,7 @@ def tick_effects(combat: CombatState, target: Combatant, phase: str) -> list[dic
                     remove_effect_stats(target, effect)
                     continue
         kept.append(effect)
-    target.effect_state["active_effects"] = kept
+    target.effect_state["active_effects"] = [e for e in kept if e in target.effect_state.get("active_effects", [])]
     return events
 
 
@@ -379,7 +396,7 @@ def resolve_effect_event(state, event_id: str, *, target_name: str | None = None
             raise ValueError("Nonnegative reported damage required for this event")
         if needs_damage and event["amount"] is not None and damage is not None and damage != event["amount"]:
             raise ValueError("Damage differs from the established delayed amount")
-        save = (resolve_save(target, event["ability"], event["dc"], player_total=player_total)
+        save = (resolve_save(state, target, event["ability"], event["dc"], player_total=player_total)
                 if needs_save else None)
         if needs_damage:
             applied = amount // 2 if save and save["success"] and event["half_on_success"] else amount

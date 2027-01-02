@@ -67,7 +67,7 @@ class ReactionPoliciesTests(unittest.TestCase):
         self.assertEqual(self.eryn.ac, 13)
         self.assertTrue(self.wizard.reaction_used)
         self.assertEqual(open_reaction_window(self.state, trigger='incoming_attack_hit', actor='Enemy', target='Eryn', attack_total=17, confirmed=True)['status'], 'no_reaction')
-        turn_start(self.combat, self.wizard)
+        turn_start(self.state, self.wizard)
         self.assertEqual(self.wizard.ac, 13)
         self.assertFalse(self.wizard.reaction_used)
 

@@ -84,10 +84,10 @@ class GroupOneTests(unittest.TestCase):
         result=self.cast('ray_of_frost',targets=['Enemy'],hit_total=15,damage=6)
         enemy=self.party.combat.order[-1]
         self.assertEqual(enemy.speed,20)
-        turn_start(self.party.combat,caster)  # same casting round; not yet expired
+        turn_start(self.state, caster)  # same casting round; not yet expired
         self.assertEqual(enemy.speed,20)
         self.party.combat.round_num=2
-        turn_start(self.party.combat,caster)
+        turn_start(self.state, caster)
         self.assertEqual(enemy.speed,30)
 
     def test_healing_prevention_and_caster_end_expiry(self):
@@ -98,10 +98,10 @@ class GroupOneTests(unittest.TestCase):
         ctx=MechanicalContext(state=self.state,actor=caster,target=enemy)
         execute_effects(ctx,[{'op':'restore_hp','amount':5}])
         self.assertEqual(ctx.events[-1]['effect'],'restore_hp_blocked')
-        turn_end(caster,self.party.combat)
+        turn_end(self.state, caster)
         self.assertTrue(has_restriction(enemy,'no_healing'))
         self.party.combat.round_num=2
-        turn_end(caster,self.party.combat)
+        turn_end(self.state, caster)
         self.assertFalse(has_restriction(enemy,'no_healing'))
 
     def test_mage_armor_dynamic_ac_and_reversal(self):
@@ -182,7 +182,7 @@ class GroupOneMoreRegressionTests(unittest.TestCase):
         self.cast('ray_of_sickness',targets=['Enemy'],hit_total=15,damage=4)
         self.assertIn('poisoned',enemy.conditions)
         self.party.combat.round_num=2
-        turn_end(caster,self.party.combat)
+        turn_end(self.state, caster)
         self.assertNotIn('poisoned',enemy.conditions)
 
     def test_starry_wisp_creates_typed_light_and_visibility_restriction(self):

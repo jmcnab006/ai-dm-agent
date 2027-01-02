@@ -83,7 +83,7 @@ def _combat_event(args: dict, state: GameState) -> dict:
     if operation == "phase":
         if actor is not combat.order[combat.turn_index]:
             raise ValueError("Only the active combatant may change turn phase")
-        result = set_turn_phase(combat, args["phase"])
+        result = set_turn_phase(combat, args["phase"], state=state)
     elif operation == "move":
         result = spend_movement(combat, actor, args["distance"], difficult_terrain_feet=args.get("difficult_terrain_feet", 0))
     elif operation == "set_position":
@@ -106,12 +106,12 @@ def _combat_event(args: dict, state: GameState) -> dict:
     elif operation == "remove_condition":
         result = remove_condition(target, args["condition"])
     elif operation == "save":
-        result = resolve_save(target, args["save_ability"], args["save_dc"],
+        result = resolve_save(state, target, args["save_ability"], args["save_dc"],
             player_total=args.get("player_total"), end_condition=args.get("condition"))
     elif operation == "concentrate":
         result = begin_concentration(actor, args["effect"], args.get("duration_rounds"))
     elif operation == "concentration_save":
-        result = submit_concentration_save(actor, args["player_total"])
+        result = submit_concentration_save(state, actor, args["player_total"])
         if result["status"] == "broken":
             from engines.combat.persistent_effects import expire_caster_effects
             expire_caster_effects(combat, actor)
@@ -148,7 +148,7 @@ def _combat_event(args: dict, state: GameState) -> dict:
     elif operation == "multiattack":
         result = begin_multiattack(combat, actor, args["ability_id"])
     elif operation == "strike":
-        result = next_multiattack_strike(combat, actor, target,
+        result = next_multiattack_strike(state, combat, actor, target,
             advantage=args.get("advantage", False), disadvantage=args.get("disadvantage", False),
             within_five_feet=args.get("within_five_feet", False))
     elif operation == "spell":
@@ -160,7 +160,7 @@ def _combat_event(args: dict, state: GameState) -> dict:
                           if c.name.casefold() == actor.name.casefold()), None)
             if spell_dc is None and sheet:
                 spell_dc = sheet.spell_save_dc
-        result = resolve_spell(combat, actor, spell=args["spell"], targets=args["targets"],
+        result = resolve_spell(state, combat, actor, spell=args["spell"], targets=args["targets"],
             damage_dice=args.get("damage_dice"), damage_type=args.get("damage_type"),
             save_ability=args.get("save_ability"), save_dc=spell_dc,
             player_saves=args.get("player_saves"), half_on_success=args.get("half_on_success", False),
@@ -196,7 +196,7 @@ def _combat_event(args: dict, state: GameState) -> dict:
         if target.hp == 0:
             target.conditions = list(dict.fromkeys(target.conditions + ["unconscious"]))
             target.concentration = None
-        check = concentration_after_damage(target, damage)
+        check = concentration_after_damage(state, target, damage)
         character = next((c for c in state.party.characters if c.name.casefold() == target.name.casefold()), None)
         if character:
             character.hp = target.hp

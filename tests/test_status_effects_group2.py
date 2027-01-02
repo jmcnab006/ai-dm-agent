@@ -41,19 +41,19 @@ class StatusSpellTests(unittest.TestCase):
             self.cast("bane")
         self.assertEqual(len(active_statuses(self.target)), 1)
         with patch("engines.rules.status_effects.random.randint", return_value=3) as dice:
-            result = roll_modifier(self.target, "attack_roll", reported_total=17)
+            result = roll_modifier(self.state, self.target, "attack_roll", reported_total=17)
             self.assertEqual(result["total"], 14)
             self.assertEqual(len(result["breakdown"]), 1)
             self.assertEqual(result["breakdown"][0]["die"], 3)
             self.assertEqual(dice.call_count, 1)
         with patch("combat_events.random.randint", side_effect=[18, 4]):
             from combat_events import resolve_save
-            result = resolve_save(self.target, "wis", 15)
+            result = resolve_save(self.state, self.target, "wis", 15)
         self.assertEqual(result["total"], 12)  # 18 - 2 WIS - 4 Bane
         self.assertFalse(result["success"])
         self.target.is_player = True
         with patch("engines.rules.status_effects.random.randint", return_value=3) as die:
-            result = roll_modifier(self.target, "saving_throw", ability="con", reported_total=11)
+            result = roll_modifier(self.state, self.target, "saving_throw", ability="con", reported_total=11)
         self.assertEqual(result["total"], 8)
         self.assertFalse(result["player_report_includes_modifiers"])
         die.assert_called_once()
@@ -66,14 +66,14 @@ class StatusSpellTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prevents reactions"):
             spend_budget(self.party.combat, self.target, "reaction")
         self.party.combat.turn_index = 1
-        turn_start(self.party.combat, self.target)
+        turn_start(self.state, self.target)
         self.assertEqual(self.target.effect_state["movement_remaining"], 20)
         spend_budget(self.party.combat, self.target, "bonus_action")
         with self.assertRaisesRegex(ValueError, "action or bonus"):
             spend_budget(self.party.combat, self.target, "action")
         self.assertEqual(self.target.ac, 11)
         # Repeat save is a persisted event; on success restore the exact AC.
-        tick_effects(self.party.combat, self.target, "end")
+        tick_effects(self.state, self.target, "end")
         event_id = self.party.combat.effect_events[-1]["id"]
         with patch("combat_events.random.randint", return_value=20):
             result = resolve_effect_event(self.state, event_id)

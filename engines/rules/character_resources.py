@@ -42,7 +42,7 @@ def _sync_hp(state, character, previous):
             unit.death_successes = unit.death_failures = 0
             unit.stable = False
         if character.hp < previous:
-            outcome = concentration_after_damage(unit, previous - character.hp)
+            outcome = concentration_after_damage(state, unit, previous - character.hp)
             if outcome and outcome.get("status") == "broken":
                 expire_caster_effects(state.party.combat, unit)
         character.concentration = unit.concentration.copy() if unit.concentration else None

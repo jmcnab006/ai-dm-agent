@@ -101,7 +101,7 @@ def resolve_area(state, entry, actor, args, casting):
         natural = args.get("natural")
         if natural is not None and not 1 <= integer(natural, "natural") <= 20:
             raise ValueError("natural must be 1-20")
-        initial_hit = resolve_attack(actor, initial_target.ac, hit_total, natural=natural)["hit"]
+        initial_hit = resolve_attack(state, actor, initial_target.ac, hit_total, natural=natural)["hit"]
         if args.get("initial_damage") is not None:
             integer(args["initial_damage"], "initial_damage")
     elif any(k in args for k in ("hit_total", "initial_damage", "initial_target")):
@@ -133,7 +133,7 @@ def resolve_area(state, entry, actor, args, casting):
     attack_events = _apply(state, actor, initial_target, attack_amount, initial["type"]) if initial_hit else []
     outcomes = []
     for target in targets:
-        save = resolve_save(target, spec["save_ability"], dc, player_total=player_saves.get(target.name))
+        save = resolve_save(state, target, spec["save_ability"], dc, player_total=player_saves.get(target.name))
         events = []
         for dtype, damage in damages.items():
             dealt = damage // 2 if save["success"] and spec.get("on_success") == "half" else (0 if save["success"] else damage)
@@ -173,7 +173,7 @@ def resolve_chain(state, entry, actor, args, casting):
         natural = a.get("natural")
         if natural is not None and not 1 <= integer(natural, "natural") <= 20:
             raise ValueError("natural must be a d20 face")
-        hit = resolve_attack(actor, target.ac, total, natural=natural)["hit"]
+        hit = resolve_attack(state, actor, target.ac, total, natural=natural)["hit"]
         faces = a.get("dice_faces", [])
         if hit:
             if not isinstance(faces, list) or len(faces) != count or any(type(v) is not int or not 1 <= v <= 8 for v in faces):
@@ -233,7 +233,7 @@ def resolve_delayed_attack(state, entry, actor, args, casting):
     for field in ("initial_damage", "delayed_damage"):
         if args.get(field) is not None:
             integer(args[field], field)
-    hit = resolve_attack(actor, target.ac, total, natural=natural)["hit"]
+    hit = resolve_attack(state, actor, target.ac, total, natural=natural)["hit"]
     if not hit and args.get("delayed_damage") is not None:
         raise ValueError("Missed Acid Arrow has no delayed damage")
     initial = args.get("initial_damage")
@@ -248,8 +248,10 @@ def resolve_delayed_attack(state, entry, actor, args, casting):
     if hit:
         from engines.combat.persistent_effects import add_effect
         deferred = add_effect(state.party.combat, target, name=entry["name"], source=entry["id"],
-                              caster=actor, rounds=1, expires_at="end", trigger_at="end",
-                              damage={"type": spec["damage_type"], "amount": later})
+                              caster=actor, rounds=1, expires_at="end",
+                              triggers=[{"event": "turn_ended", "activation": "automatic",
+                                         "conditions": {"always": True}, "usage": {"limit": 1},
+                                         "effects": [{"op": "apply_damage", "damage_type": spec["damage_type"], "amount": later}]}])
     _finish(state)
     return {"status": "resolved", "id": entry["id"], "target": target.name, "hit": hit,
             "initial_damage": initial if hit else initial // 2, "immediate_events": events,

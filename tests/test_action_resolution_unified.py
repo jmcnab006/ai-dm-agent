@@ -1,3 +1,5 @@
+from types import SimpleNamespace as _TestNamespace
+test_state = _TestNamespace(party=_TestNamespace())
 """Shared attack outcomes, status preflight and safe area membership."""
 import unittest
 from unittest.mock import patch
@@ -17,19 +19,19 @@ class ActionResolutionTests(unittest.TestCase):
         npc.effect_state["active_effects"] = [{"id": "s1", "name": "Bane", "source": "bane",
             "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'all': [{'field': 'kind', 'equals': 'attack_roll'}]}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]}]
         with patch("engines.rules.status_effects.random.randint", return_value=3):
-            attack = resolve_attack(npc, 15, 16, natural=12)
+            attack = resolve_attack(test_state, npc, 15, 16, natural=12)
             self.assertEqual(attack["total"], 13)
             self.assertFalse(attack["hit"])
             self.assertEqual(attack["status_modifiers"][0]["die"], 3)
-            self.assertFalse(resolve_attack(npc, 1, 50, natural=1)["hit"])
-            self.assertTrue(resolve_attack(npc, 99, 1, natural=20)["hit"])
+            self.assertFalse(resolve_attack(test_state, npc, 1, 50, natural=1)["hit"])
+            self.assertTrue(resolve_attack(test_state, npc, 99, 1, natural=20)["hit"])
 
     def test_player_reported_total_automatically_modified(self):
         hero = unit("Mara", player=True)
         hero.effect_state["active_effects"] = [{"id": "s2", "name": "Bane", "source": "bane",
             "triggers": [{'event': 'after_roll', 'activation': 'automatic', 'conditions': {'all': [{'field': 'kind', 'equals': 'attack_roll'}]}, 'effects': [{'op': 'roll_modifier', 'dice': '-1d4'}]}]}]
         with patch("engines.rules.status_effects.random.randint", return_value=3):
-            result = resolve_attack(hero, 14, 13)
+            result = resolve_attack(test_state, hero, 14, 13)
         self.assertEqual(result["total"], 10)
         self.assertFalse(result["hit"])
         self.assertFalse(result["status_modifiers"][0]["player_applies"])
@@ -42,7 +44,7 @@ class ActionResolutionTests(unittest.TestCase):
             {"id": "c", "name": "Darkvision", "source": "darkvision"},
         ]
         with patch("engines.rules.status_effects.random.randint", return_value=2) as rolled:
-            result = resolve_attack(npc, 15, 16)
+            result = resolve_attack(test_state, npc, 15, 16)
         self.assertEqual(result["total"], 14)
         self.assertEqual(len(result["status_modifiers"]), 1)
         rolled.assert_called_once()

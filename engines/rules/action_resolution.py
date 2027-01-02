@@ -18,7 +18,7 @@ def preflight_action(actor, kind="action") -> None:
         raise ValueError("Combatant cannot act while incapacitated or defeated")
 
 
-def resolve_attack(actor, target_ac: int, total: int, *, natural: int | None = None,
+def resolve_attack(state, actor, target_ac: int, total: int, *, natural: int | None = None,
                    check_action: bool = False) -> dict:
     """Resolve a single attack roll through the common StatusEffect contract.
 
@@ -30,7 +30,7 @@ def resolve_attack(actor, target_ac: int, total: int, *, natural: int | None = N
         raise ValueError("Natural d20 result must be 1-20")
     if check_action:
         preflight_action(actor)
-    adjustment = (roll_modifier(actor, "attack_roll", reported_total=total)
+    adjustment = (roll_modifier(state, actor, "attack_roll", reported_total=total)
                   if actor is not None else {"total": total, "breakdown": []})
     adjusted = adjustment["total"]
     return {"reported_total": total, "total": adjusted, "target_ac": target_ac,

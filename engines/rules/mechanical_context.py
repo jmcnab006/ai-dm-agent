@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 @dataclass
 class MechanicalContext:
     """Single action's scoped data; ephemeral values are never persisted."""
-    state: GameState | None
+    state: GameState
     actor: Combatant | Character | None
     target: Combatant | Character | None
     player_saves: dict[str, int] = field(default_factory=dict)
@@ -18,6 +18,10 @@ class MechanicalContext:
     event: str | None = None
     combat: Any = None
     source: dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+        if self.state is None or not hasattr(self.state, "party"):
+            raise ValueError("Mechanical execution requires game state")
 
     def emit(self, name: str, **data: Any) -> dict[str, Any]:
         event = {"effect": name, "target": self.target.name, **data}

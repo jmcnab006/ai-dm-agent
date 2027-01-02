@@ -74,30 +74,30 @@ class D20Tests(unittest.TestCase):
     def test_proficiency_expertise_and_override(self):
         request = D20Request(actor="Lyra", kind="ability_check", ability="wis",
                              skill="perception", dc=15)
-        result = resolve_d20(request, self.actor, total=18)
+        result = resolve_d20(self.state, request, self.actor, total=18)
         self.assertTrue(result.success)
         self.assertEqual(result.modifier_breakdown, {"ability": 1, "proficiency": 3, "other": 0})
         request.expertise = True
-        result = resolve_d20(request, self.actor, total=18)
+        result = resolve_d20(self.state, request, self.actor, total=18)
         self.assertEqual(result.modifier_breakdown["proficiency"], 6)
         request.ability = "dex"  # DM may select an unusual ability for a skill.
-        result = resolve_d20(request, self.actor, total=18)
+        result = resolve_d20(self.state, request, self.actor, total=18)
         self.assertEqual(result.modifier_breakdown["ability"], 3)
 
     def test_saves_and_missing_ability_scores_do_not_fabricate_rolled_total(self):
         request = D20Request(actor="Lyra", kind="saving_throw", ability="dex", dc=12)
-        self.assertEqual(resolve_d20(request, self.actor, total=12).modifier_breakdown["proficiency"], 3)
+        self.assertEqual(resolve_d20(self.state, request, self.actor, total=12).modifier_breakdown["proficiency"], 3)
         self.actor.ability_scores = None
-        self.assertEqual(resolve_d20(request, self.actor, total=10).modifier_breakdown["ability"], 0)
+        self.assertEqual(resolve_d20(self.state, request, self.actor, total=10).modifier_breakdown["ability"], 0)
 
     def test_advantage_cancellation_and_attack_naturals(self):
         request = D20Request(actor="Lyra", kind="attack_roll", ability="dex", dc=19,
                              advantage=True, disadvantage=True)
         self.assertEqual(mode_for(request), "normal")
-        self.assertFalse(resolve_d20(request, self.actor, total=25, natural=1).success)
-        self.assertTrue(resolve_d20(request, self.actor, total=5, natural=20).success)
+        self.assertFalse(resolve_d20(self.state, request, self.actor, total=25, natural=1).success)
+        self.assertTrue(resolve_d20(self.state, request, self.actor, total=5, natural=20).success)
         ability = D20Request(actor="Lyra", kind="ability_check", ability="str", dc=10)
-        self.assertFalse(resolve_d20(ability, self.actor, total=5, natural=20).success)
+        self.assertFalse(resolve_d20(self.state, ability, self.actor, total=5, natural=20).success)
 
     def test_persist_and_resume_without_duplicate_applications(self):
         request = D20Request(actor="Lyra", kind="ability_check", ability="wis",

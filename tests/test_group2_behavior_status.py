@@ -37,11 +37,11 @@ class BehaviorStatuses(unittest.TestCase):
         self.cast("fear", targets_confirmed=True)
         self.assertIn("frightened", self.victim.conditions)
         self.combat.turn_index = 1
-        turn_start(self.combat, self.victim)
+        turn_start(self.state, self.victim)
         with self.assertRaisesRegex(ValueError, "Dash"):
             spend_budget(self.combat, self.victim, "action")
         self.assertEqual(spend_budget(self.combat, self.victim, "action", declared_action="Dash")["status"], "spent")
-        turn_end(self.victim, self.combat)
+        turn_end(self.state, self.victim)
         event = self.combat.effect_events[-1]
         with self.assertRaisesRegex(ValueError, "confirm"):
             resolve_effect_event(self.state, event["id"])
@@ -52,7 +52,7 @@ class BehaviorStatuses(unittest.TestCase):
             resolve_effect_event(self.state, event["id"], gate_confirmed=True)
         # On a later turn the DM confirms the caster is out of sight.
         self.combat.round_num += 1
-        turn_end(self.victim, self.combat)
+        turn_end(self.state, self.victim)
         event = self.combat.effect_events[-1]
         with patch("combat_events.random.randint", return_value=20):
             result = resolve_effect_event(self.state, event["id"], gate_confirmed=True)
@@ -62,7 +62,7 @@ class BehaviorStatuses(unittest.TestCase):
     def test_confusion_start_behavior_and_end_save(self):
         self.cast("confusion", targets_confirmed=True)
         self.combat.turn_index = 1
-        events = turn_start(self.combat, self.victim)
+        events = turn_start(self.state, self.victim)
         self.assertEqual(events[0]["type"], "effect_behavior_due")
         with patch("engines.rules.status_effects.random.randint", side_effect=[1, 2]):
             result = resolve_effect_event(self.state, events[0]["id"])
@@ -70,7 +70,7 @@ class BehaviorStatuses(unittest.TestCase):
         self.assertEqual(result["direction"], "east")
         with self.assertRaisesRegex(ValueError, "restricts"):
             spend_budget(self.combat, self.victim, "action")
-        turn_end(self.victim, self.combat)
+        turn_end(self.state, self.victim)
         self.assertEqual(self.combat.effect_events[-1]["type"], "effect_save_due")
         with patch("combat_events.random.randint", return_value=20):
             result = resolve_effect_event(self.state, self.combat.effect_events[-1]["id"])
@@ -84,7 +84,7 @@ class BehaviorStatuses(unittest.TestCase):
             complete_status_movement(self.combat, self.victim, instance, confirmed=False)
         self.assertEqual(direct_status(self.combat, self.caster, instance, "north")["direction"], "north")
         self.combat.turn_index = 1
-        turn_start(self.combat, self.victim)
+        turn_start(self.state, self.victim)
         due = complete_status_movement(self.combat, self.victim, instance, confirmed=True)
         self.assertEqual(due["event"]["type"], "effect_save_due")
         with self.assertRaisesRegex(ValueError, "obligation"):
@@ -97,7 +97,7 @@ class BehaviorStatuses(unittest.TestCase):
     def test_unresolved_behavior_blocks_actions_and_movement(self):
         self.cast("confusion", targets_confirmed=True)
         self.combat.turn_index = 1
-        events = turn_start(self.combat, self.victim)
+        events = turn_start(self.state, self.victim)
         self.assertEqual(self.victim.effect_state["behavior_pending"], events[0]["id"])
         with self.assertRaisesRegex(ValueError, "behavior event"):
             spend_budget(self.combat, self.victim, "action")
@@ -115,9 +115,9 @@ class BehaviorStatuses(unittest.TestCase):
     def test_confusion_does_not_double_queue_turn_behavior(self):
         self.cast("confusion", targets_confirmed=True)
         self.combat.turn_index = 1
-        initial = turn_start(self.combat, self.victim)
+        initial = turn_start(self.state, self.victim)
         from engines.combat.persistent_effects import tick_effects
-        repeated = tick_effects(self.combat, self.victim, "start")
+        repeated = tick_effects(self.state, self.victim, "start")
         self.assertEqual(repeated, [])
         self.assertEqual(len([e for e in self.combat.effect_events
                               if e["type"] == "effect_behavior_due"]), 1)
@@ -126,7 +126,7 @@ class BehaviorStatuses(unittest.TestCase):
     def test_fear_dm_confirms_no_safe_route(self):
         self.cast("fear", targets_confirmed=True)
         self.combat.turn_index = 1
-        turn_start(self.combat, self.victim)
+        turn_start(self.state, self.victim)
         result = spend_budget(self.combat, self.victim, "action", declared_action="Other",
                               no_safe_route=True)
         self.assertEqual(result["status"], "spent")

@@ -100,7 +100,7 @@ def tick_conditions(unit: Combatant, when: str) -> list[dict]:
     return events
 
 
-def resolve_save(unit: Combatant, ability: str, dc: int, *, player_total: int | None = None,
+def resolve_save(state, unit: Combatant, ability: str, dc: int, *, player_total: int | None = None,
                  end_condition: str | None = None) -> dict:
     """Resolve a saving throw, requiring a reported TOTAL for player units."""
     if ability not in SAVE_ABILITIES or type(dc) is not int or dc < 1:
@@ -118,7 +118,7 @@ def resolve_save(unit: Combatant, ability: str, dc: int, *, player_total: int | 
             roll = max(roll, second) if mode == "advantage" else min(roll, second)
         total = roll + unit.saving_throws.get(ability, 0)
     from engines.rules.status_effects import roll_modifier
-    adjustments = roll_modifier(unit, "saving_throw", ability=ability, reported_total=total)
+    adjustments = roll_modifier(state, unit, "saving_throw", ability=ability, reported_total=total)
     reported_total = total
     total = adjustments["total"]
     success = total >= dc
@@ -142,7 +142,7 @@ def begin_concentration(unit: Combatant, effect: str, duration_rounds: int | Non
     return {"status": "concentrating", "effect": effect, "replaced": prior}
 
 
-def concentration_after_damage(unit: Combatant, amount: int, *, player_total: int | None = None) -> dict | None:
+def concentration_after_damage(state, unit: Combatant, amount: int, *, player_total: int | None = None) -> dict | None:
     """Concentration save DC: max(10, floor(damage/2)), capped at 30.
 
     The damage is the actual HP damage suffered, not the rolled pre-resistance
@@ -157,21 +157,22 @@ def concentration_after_damage(unit: Combatant, amount: int, *, player_total: in
     if unit.is_player and player_total is None:
         unit.pending_concentration_dc = dc
         return {"status": "pending_player_save", "dc": dc, "ability": "con"}
-    outcome = resolve_save(unit, "con", dc, player_total=player_total)
+    outcome = resolve_save(state, unit, "con", dc, player_total=player_total)
     unit.pending_concentration_dc = None
     if not outcome["success"]:
         unit.concentration = None
     return {"status": "maintained" if outcome["success"] else "broken", "save": outcome}
 
 
-def submit_concentration_save(unit: Combatant, total: int) -> dict:
+def submit_concentration_save(state, unit: Combatant, total: int) -> dict:
     """Resolve an outstanding reported player concentration saving throw."""
     if not unit.is_player or unit.pending_concentration_dc is None:
         raise ValueError("No pending concentration save for this character")
-    return concentration_after_damage(unit, 2 * unit.pending_concentration_dc, player_total=total)
+    return concentration_after_damage(state, unit, 2 * unit.pending_concentration_dc, player_total=total)
 
 
-def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
+def turn_start(state, unit: Combatant) -> list[dict]:
+    combat = state.party.combat
     # Every unit can be damaged during someone else's turn; one defensive
     # reduction is available per *active creature turn*, not per round.
     token = f"{combat.round_num}:{combat.turn_index}"
@@ -191,7 +192,7 @@ def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
     unit.reaction_used = False
     unit.attacks_remaining = 0
     from engines.rules.mechanical_events import MechanicalContext, dispatch
-    events = dispatch(MechanicalContext(None, unit, unit, event="turn_started", combat=combat))
+    events = dispatch(MechanicalContext(state, unit, unit, event="turn_started", combat=combat))
     if unit.concentration and unit.concentration.get("rounds") is not None:
         unit.concentration["rounds"] -= 1
         if unit.concentration["rounds"] <= 0:
@@ -202,16 +203,16 @@ def turn_start(combat: CombatState, unit: Combatant) -> list[dict]:
     return events
 
 
-def turn_end(unit: Combatant, combat: CombatState | None = None) -> list[dict]:
+def turn_end(state, unit: Combatant) -> list[dict]:
     """End effects with end-of-owner-turn expiry before advancing initiative."""
     if unit.attacks_remaining:
         unit.attacks_remaining = 0
     from engines.rules.mechanical_events import MechanicalContext, dispatch
-    events = dispatch(MechanicalContext(None, unit, unit, event="turn_ended", combat=combat))
+    events = dispatch(MechanicalContext(state, unit, unit, event="turn_ended", combat=state.party.combat))
     return events
 
 
-def set_turn_phase(combat: CombatState, phase: str) -> dict:
+def set_turn_phase(combat: CombatState, phase: str, *, state=None) -> dict:
     """Explicit, idempotent turn boundary. All actions may interleave in active_turn.
 
     End-turn effects are queued once; pending work must be acknowledged before
@@ -231,7 +232,9 @@ def set_turn_phase(combat: CombatState, phase: str) -> dict:
         raise ValueError("Can only enter active_turn from start_turn")
     if phase == "end_turn" and previous != "active_turn":
         raise ValueError("Can only enter end_turn from active_turn")
-    events = turn_end(actor, combat) if phase == "end_turn" else []
+    if phase == "end_turn" and (state is None or state.party.combat is not combat):
+        raise ValueError("End-turn execution requires authoritative game state")
+    events = turn_end(state, actor) if phase == "end_turn" else []
     combat.turn_phase = phase
     return {"status": "phase_changed", "previous": previous, "phase": phase,
             "actor": actor.name, "turn_events": events}
@@ -372,7 +375,7 @@ def attack_condition_modes(attacker: Combatant, target: Combatant, *, within_fiv
     return advantage, disadvantage, automatic_critical
 
 
-def next_multiattack_strike(combat: CombatState, actor: Combatant, target: Combatant,
+def next_multiattack_strike(state, combat: CombatState, actor: Combatant, target: Combatant,
                             *, advantage: bool = False, disadvantage: bool = False,
                             within_five_feet: bool = False) -> dict:
     """Roll one monster attack in a declared sequence; player HP is not changed.
@@ -395,7 +398,7 @@ def next_multiattack_strike(combat: CombatState, actor: Combatant, target: Comba
     die = (max(first, second) if advantage else min(first, second)) if second is not None else first
     bonus = attack["attack_bonus"]
     from engines.rules.action_resolution import resolve_attack
-    status_roll = resolve_attack(actor, target.ac, die + bonus, natural=die, check_action=True)
+    status_roll = resolve_attack(state, actor, target.ac, die + bonus, natural=die, check_action=True)
     total = status_roll["total"]
     hit = status_roll["hit"]
     critical = hit and (die == 20 or condition_critical)
@@ -432,7 +435,7 @@ def death_save(unit: Combatant, roll: int) -> dict:
     return {"status": "dying", "successes": unit.death_successes, "failures": unit.death_failures}
 
 
-def resolve_spell(combat: CombatState, caster: Combatant, *, spell: str,
+def resolve_spell(state, combat: CombatState, caster: Combatant, *, spell: str,
                   targets: list[str], damage_dice: str | None = None,
                   damage_type: str | None = None, save_ability: str | None = None,
                   save_dc: int | None = None, player_saves: dict[str, int] | None = None,
@@ -477,7 +480,7 @@ def resolve_spell(combat: CombatState, caster: Combatant, *, spell: str,
         outcome = {"target": u.name}
         success = False
         if save_ability:
-            check = resolve_save(u, save_ability, save_dc,
+            check = resolve_save(state, u, save_ability, save_dc,
                                  player_total=(player_saves or {}).get(u.name))
             outcome["save"] = check
             success = check["success"]
@@ -486,7 +489,7 @@ def resolve_spell(combat: CombatState, caster: Combatant, *, spell: str,
             if u.is_player:
                 u.hp = max(0, u.hp - dealt)
                 outcome["remaining_hp"] = u.hp
-                outcome["concentration"] = concentration_after_damage(u, dealt)
+                outcome["concentration"] = concentration_after_damage(state, u, dealt)
                 if not u.hp:
                     apply_condition(u, "unconscious")
             else:

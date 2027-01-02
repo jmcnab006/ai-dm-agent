@@ -1,3 +1,5 @@
+from types import SimpleNamespace as _TestNamespace
+test_state = _TestNamespace(party=_TestNamespace())
 """Deterministic checks for the SRD encounter-event extension."""
 import json
 import unittest
@@ -35,8 +37,8 @@ class CombatEventTests(unittest.TestCase):
         apply_condition(u, "frightened", save_ability="wis", save_dc=14)
         self.assertEqual(tick_conditions(u, "end")[0]["type"], "repeat_save_due")
         with self.assertRaisesRegex(ValueError, "Player saving throw total"):
-            resolve_save(u, "wis", 14)
-        check = resolve_save(u, "wis", 14, player_total=15, end_condition="frightened")
+            resolve_save(test_state, u, "wis", 14)
+        check = resolve_save(test_state, u, "wis", 14, player_total=15, end_condition="frightened")
         self.assertTrue(check["success"])
         self.assertEqual(u.conditions, [])
 
@@ -49,11 +51,11 @@ class CombatEventTests(unittest.TestCase):
     def test_concentration_player_pending_then_success(self):
         u = unit()
         begin_concentration(u, "Web", 10)
-        request = concentration_after_damage(u, 26)
+        request = concentration_after_damage(test_state, u, 26)
         self.assertEqual(request["dc"], 13)
         self.assertEqual(u.pending_concentration_dc, 13)
         from combat_events import submit_concentration_save
-        outcome = submit_concentration_save(u, 13)
+        outcome = submit_concentration_save(test_state, u, 13)
         self.assertEqual(outcome["status"], "maintained")
         self.assertIsNone(u.pending_concentration_dc)
 
@@ -61,7 +63,7 @@ class CombatEventTests(unittest.TestCase):
         u = unit("Mage", False)
         begin_concentration(u, "Hold Person", 5)
         with patch("combat_events.random.randint", return_value=2):
-            result = concentration_after_damage(u, 45)
+            result = concentration_after_damage(test_state, u, 45)
         self.assertEqual(result["save"]["dc"], 22)
         self.assertEqual(result["status"], "broken")
 
@@ -71,7 +73,7 @@ class CombatEventTests(unittest.TestCase):
         self.assertEqual(take_reaction(combat, b, "leaves reach", "opportunity attack")["status"], "spent")
         with self.assertRaisesRegex(ValueError, "already used"):
             take_reaction(combat, b, "leaves reach", "opportunity attack")
-        turn_start(combat, b)
+        turn_start(SimpleNamespace(party=SimpleNamespace(combat=combat, characters=[])), b)
         self.assertFalse(b.reaction_used)
 
     def test_multiattack_two_strikes_and_budget(self):
@@ -83,12 +85,12 @@ class CombatEventTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already used"):
             begin_multiattack(combat, m, "multiattack")
         with patch("combat_events.random.randint", side_effect=[16, 4, 3, 2]):
-            first = next_multiattack_strike(combat, m, p)
-            second = next_multiattack_strike(combat, m, p)
+            first = next_multiattack_strike(test_state, combat, m, p)
+            second = next_multiattack_strike(test_state, combat, m, p)
         self.assertTrue(first["hit"])
         self.assertEqual(second["remaining_strikes"], 0)
         with self.assertRaises(ValueError):
-            next_multiattack_strike(combat, m, p)
+            next_multiattack_strike(test_state, combat, m, p)
 
     def test_attack_condition_advantage_and_distance(self):
         a, b = unit("Guard", False), unit("Hero")
@@ -120,7 +122,7 @@ class CombatEventTests(unittest.TestCase):
         m, p = unit("Wizard", False), unit()
         combat = state(m, p)
         with self.assertRaisesRegex(ValueError, "Player save total"):
-            resolve_spell(combat, m, spell="Burning Hands", targets=["Valen"],
+            resolve_spell(test_state, combat, m, spell="Burning Hands", targets=["Valen"],
                           damage_dice="3d6", damage_type="fire", save_ability="dex", save_dc=13)
         self.assertFalse(m.action_used)
 
@@ -128,7 +130,7 @@ class CombatEventTests(unittest.TestCase):
         m, p = unit("Wizard", False), unit()
         combat = state(m, p)
         with patch("combat_events.random.randint", side_effect=[3, 4, 5]):
-            out = resolve_spell(combat, m, spell="Burning Hands", targets=["Valen"],
+            out = resolve_spell(test_state, combat, m, spell="Burning Hands", targets=["Valen"],
                 damage_dice="3d6", damage_type="fire", save_ability="dex", save_dc=13,
                 player_saves={"Valen": 15}, half_on_success=True)
         self.assertEqual(out["targets"][0]["damage"], 6)

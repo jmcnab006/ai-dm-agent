@@ -150,16 +150,11 @@ class SpellTargetPlanTests(unittest.TestCase):
         self.assertEqual(self.one.hp, 239)
         effects = self.one.effect_state.get("active_effects", [])
         self.assertEqual(len(effects), 1)
-        emitted = tick_effects(self.combat, self.one, "end")
-        self.assertEqual([e["type"] for e in emitted], ["effect_damage_due", "effect_expired"])
-        self.assertEqual(self.one.hp, 239)
-        self.assertEqual(len(self.combat.effect_events), 1)
-        event_id = self.combat.effect_events[0]["id"]
-        resolved = resolve_pending_damage(self.state, "Sailor 1", event_id)
-        self.assertEqual(resolved["remaining_hp"], 233)
-        with self.assertRaisesRegex(ValueError, "No unresolved"):
-            resolve_pending_damage(self.state, "Sailor 1", event_id)
-        self.assertEqual(tick_effects(self.combat, self.one, "end"), [])
+        emitted = tick_effects(self.state, self.one, "end")
+        self.assertEqual([e["type"] for e in emitted], ["effect_triggered", "effect_expired"])
+        self.assertEqual(self.one.hp, 233)
+        self.assertEqual(len(self.combat.effect_events), 0)
+        self.assertEqual(tick_effects(self.state, self.one, "end"), [])
 
     def test_acid_arrow_miss_splash_no_delay(self):
         out = self.cast("acid_arrow", targets_confirmed=True, targets=["Sailor 1"],

@@ -99,7 +99,7 @@ def resolve_projectiles(state, entry: dict, actor, caster, args: dict, casting=N
         total = record.get("hit_total")
         natural = record.get("natural")
         blocked = record.get("blocked", False)
-        outcome = None if automatic else resolve_attack(actor, target.ac, total, natural=natural)
+        outcome = None if automatic else resolve_attack(state, actor, target.ac, total, natural=natural)
         hit = not blocked and (automatic or outcome["hit"])
         damage = None
         events = []

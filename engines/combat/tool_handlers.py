@@ -115,7 +115,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         # Do not perform a recharge check for a fresh encounter: all actions
         # are initially available. Start-of-turn regeneration can occur here.
         first_events = start_monster_turn(first) if not first.is_player else []
-        first_events += turn_start(state.party.combat, first)
+        first_events += turn_start(state, first)
         if not first.is_player:
             first_events += trigger_monster_effects(state, first, "on_turn_start")
         if first_events:
@@ -154,7 +154,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         if combat.turn_phase == "start_turn":
             set_turn_phase(combat, "active_turn")
         newly_ended = combat.turn_phase != "end_turn"
-        transition = set_turn_phase(combat, "end_turn") if newly_ended else {"turn_events": []}
+        transition = set_turn_phase(combat, "end_turn", state=state) if newly_ended else {"turn_events": []}
         end_events = transition["turn_events"]
         if newly_ended and not ending.is_player:
             end_events += trigger_monster_effects(state, ending, "on_turn_end")
@@ -176,7 +176,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             if current.hp > 0 or (current.is_player and not current.dead and not current.stable) or eligible_regenerator:
                 combat.turn_phase = "start_turn"
                 turn_events = start_monster_turn(current) if not current.is_player else []
-                turn_events = end_events + turn_start(combat, current) + turn_events
+                turn_events = end_events + turn_start(state, current) + turn_events
                 if not current.is_player:
                     turn_events += trigger_monster_effects(state, current, "on_turn_start")
                 if current.is_player and current.hp == 0:
@@ -275,7 +275,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
             combat_player = next((u for u in state.party.combat.order if u.is_player and u.name.casefold() == player.name.casefold()), None)
             disadvantage = bool(combat_player and has_restriction(combat_player, "next_attack_disadvantage"))
             from engines.rules.action_resolution import resolve_attack
-            attack_outcome = resolve_attack(combat_player or player, target.ac, args_hit, natural=args.get("natural"), check_action=combat_player is not None)
+            attack_outcome = resolve_attack(state, combat_player or player, target.ac, args_hit, natural=args.get("natural"), check_action=combat_player is not None)
             critical = attack_outcome["critical"] or (args.get("critical", False) and args.get("natural") != 1)
             hit = critical or attack_outcome["hit"]
             if disadvantage:
@@ -310,7 +310,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 raise ValueError("Damage type needed to resolve Undead Fortitude; declare type= or identify the weapon")
             damage_result = apply_monster_damage(target, amount, damage_type, critical)
             if damage_result["effective_damage"] > 0:
-                damage_result["concentration"] = concentration_after_damage(target, damage_result["effective_damage"])
+                damage_result["concentration"] = concentration_after_damage(state, target, damage_result["effective_damage"])
                 damage_result["triggered_abilities"] = trigger_monster_effects(
                     state, target, "on_zero_hp" if target.hp == 0 else "on_damage",
                     damage_type=damage_type, critical=critical,
@@ -334,7 +334,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                         unit, args["damage"], args.get("damage_type"), args.get("critical", False)
                     )
                     if result["effective_damage"] > 0:
-                        result["concentration"] = concentration_after_damage(unit, result["effective_damage"])
+                        result["concentration"] = concentration_after_damage(state, unit, result["effective_damage"])
                         result["triggered_abilities"] = trigger_monster_effects(
                             state, unit, "on_zero_hp" if unit.hp == 0 else "on_damage",
                             damage_type=args.get("damage_type"),
@@ -411,7 +411,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         preflight_action(attacker)
         d20 = random.randint(1, 20)
         bonus = attack["attack_bonus"]
-        status_roll = resolve_attack(attacker, target.ac, d20 + bonus, natural=d20)
+        status_roll = resolve_attack(state, attacker, target.ac, d20 + bonus, natural=d20)
         hit = status_roll["hit"]
         amount = roll_damage(components[0]["dice"], critical=d20 == 20) if hit else 0
         attacker.action_used = True
@@ -434,7 +434,7 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         if disadvantage:
             consume_restriction(attacker, "next_attack_disadvantage")
             state.save_party()
-        status_roll = resolve_attack(attacker, args["target_ac"], d20 + args["attack_bonus"], natural=d20)
+        status_roll = resolve_attack(state, attacker, args["target_ac"], d20 + args["attack_bonus"], natural=d20)
         total_hit = status_roll["total"]
         hit = status_roll["hit"]
         # SRD critical damage doubles the dice but adds any fixed modifier only once.

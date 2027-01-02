@@ -68,7 +68,12 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
     for item in effects:
         if not isinstance(item, dict) or item.get("op") not in HANDLERS:
             raise ValueError(f"Unknown effect operation: {item}")
-        if "dice" in item:
+        if item["op"] == "roll_modifier":
+            from engines.rules.status_effects import validate_roll_modifier
+            if set(item) not in ({"op", "dice"}, {"op", "value"}):
+                raise ValueError("Invalid roll modifier fields")
+            validate_roll_modifier({"kind": "attack_roll", **{k: v for k, v in item.items() if k != "op"}})
+        elif "dice" in item:
             import re
             if not isinstance(item["dice"], str) or not re.fullmatch(r"(?:[1-9]\d?)d(?:[2-9]|[1-9]\d{1,2})(?:[+-]\d+)?", item["dice"]):
                 raise ValueError(f"Invalid damage dice: {item['dice']}")
@@ -286,7 +291,7 @@ def apply_damage(ctx: MechanicalContext, spec: Effect):
         if ctx.target.hp == 0:
             ctx.target.conditions = list(dict.fromkeys(ctx.target.conditions + ["unconscious"]))
             ctx.target.concentration = None
-        concentration = concentration_after_damage(ctx.target, damage) if damage else None
+        concentration = concentration_after_damage(ctx.state, ctx.target, damage) if damage else None
         if concentration and concentration.get("status") == "broken":
             from engines.combat.persistent_effects import expire_caster_effects
             expire_caster_effects(ctx.state.party.combat, ctx.target)
@@ -645,7 +650,7 @@ def saving_throw(ctx: MechanicalContext, spec: Effect):
         result = {"ability": ability, "dc": dc, "total": None, "success": False,
                   "auto_fail": True, "reason": "creature_type"}
     else:
-        result = resolve_save(ctx.target, ability, dc, player_total=total)
+        result = resolve_save(ctx.state, ctx.target, ability, dc, player_total=total)
     ctx.emit("saving_throw", **result)
     nested = spec.get("on_success", []) if result["success"] else spec.get("on_failure", [])
     for child in nested:

@@ -95,7 +95,7 @@ class Group2ClockTests(unittest.TestCase):
             cast = self.cast("hold_person", targets=["Enemy"])
             self.assertIn("paralyzed", enemy.conditions)
             self.assertEqual(self.party.combat.order[0].concentration["effect"], "Hold Person")
-            tick_effects(self.party.combat, enemy, "end")
+            tick_effects(self.state, enemy, "end")
             eid = self.party.combat.effect_events[-1]["id"]
             outcome = resolve_effect_event(self.state, eid)
         self.assertTrue(outcome["save"]["success"])
@@ -129,7 +129,7 @@ class Group2ClockTests(unittest.TestCase):
         enemy = self.begin_fight()
         with patch("combat_events.random.randint", return_value=1):
             self.cast("hold_monster", targets=["Enemy"])
-            tick_effects(self.party.combat, enemy, "end")
+            tick_effects(self.state, enemy, "end")
             event_id = self.party.combat.effect_events[-1]["id"]
             result = resolve_effect_event(self.state, event_id)
         self.assertFalse(result["save"]["success"])
@@ -172,7 +172,7 @@ class Group2CombatClockRegression(unittest.TestCase):
         with patch("combat_events.random.randint", side_effect=[1, 20]):
             resolve_catalog_action(state, {"kind": "spell", "id": "hold_person", "actor": "Eryn", "targets": ["Enemy"]})
             enemy = party.combat.order[1]
-            tick_effects(party.combat, enemy, "end")
+            tick_effects(SimpleNamespace(party=SimpleNamespace(combat=party.combat, characters=[])), enemy, "end")
             resolve_effect_event(state, party.combat.effect_events[-1]["id"])
         self.assertIsNone(party.combat.order[0].concentration)
         self.assertIsNone(mage.concentration)

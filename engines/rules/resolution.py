@@ -102,7 +102,7 @@ def mode_for(request: D20Request) -> str:
     return "advantage" if request.advantage else "disadvantage"
 
 
-def resolve_d20(request: D20Request, character, *, total: int, natural: int | None = None, effect_target=None) -> D20Outcome:
+def resolve_d20(state, request: D20Request, character, *, total: int, natural: int | None = None, effect_target=None) -> D20Outcome:
     """Compare a *reported total* to the DC; no player dice are rolled.
 
     A natural 1/20 changes outcome only for attack rolls, per SRD 5.2.1.
@@ -133,7 +133,7 @@ def resolve_d20(request: D20Request, character, *, total: int, natural: int | No
                  "other": request.modifier}
     from engines.rules.status_effects import roll_modifier
     reported_total = total
-    adjustment = roll_modifier(effect_target if effect_target is not None else character, request.kind,
+    adjustment = roll_modifier(state, effect_target if effect_target is not None else character, request.kind,
                                ability=request.ability, skill=request.skill, reported_total=total)
     total = adjustment["total"]
     success = total >= request.dc
@@ -155,7 +155,7 @@ def request_check(state, request: D20Request) -> dict:
     combat = getattr(state.party, "combat", None)
     unit = next((u for u in combat.order if u.is_player and character.matches_name(u.name)), None) if combat and combat.active else None
     from engines.rules.status_effects import roll_advantage
-    advantage, disadvantage = roll_advantage(unit or character, request.kind, request.ability, request.skill)
+    advantage, disadvantage = roll_advantage(state, unit or character, request.kind, request.ability, request.skill)
     request = request.model_copy(update={"advantage": request.advantage or advantage,
                                          "disadvantage": request.disadvantage or disadvantage})
     state.party.pending = request
@@ -175,7 +175,7 @@ def submit_check(state, *, total: int, natural: int | None = None, resolution_id
         raise ValueError("Pending check character no longer exists")
     combat = getattr(state.party, "combat", None)
     unit = next((u for u in combat.order if u.is_player and character.matches_name(u.name)), None) if combat and combat.active else None
-    result = resolve_d20(request, character, total=total, natural=natural, effect_target=unit)
+    result = resolve_d20(state, request, character, total=total, natural=natural, effect_target=unit)
     state.party.pending = None
     state.party.last_resolution = result
     state.save_party()

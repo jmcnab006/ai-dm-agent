@@ -36,9 +36,9 @@ class CantripLifecycleTests(unittest.TestCase):
         from engines.rules.status_effects import roll_modifier
         self.cast("guidance", targets=["Mara"], effect_choice="Stealth")
         with patch("engines.rules.status_effects.random.randint", return_value=3):
-            self.assertEqual(roll_modifier(self.mara, "ability_check", skill="stealth", reported_total=12)["total"], 15)
-            self.assertEqual(roll_modifier(self.mara, "ability_check", skill="perception", reported_total=12)["total"], 12)
-            self.assertEqual(roll_modifier(self.mara, "attack_roll", reported_total=12)["total"], 12)
+            self.assertEqual(roll_modifier(self.state, self.mara, "ability_check", skill="stealth", reported_total=12)["total"], 15)
+            self.assertEqual(roll_modifier(self.state, self.mara, "ability_check", skill="perception", reported_total=12)["total"], 12)
+            self.assertEqual(roll_modifier(self.state, self.mara, "attack_roll", reported_total=12)["total"], 12)
 
     def test_target_relative_cantrip_expiration(self):
         from engines.combat.persistent_effects import add_effect, tick_effects
@@ -49,9 +49,9 @@ class CantripLifecycleTests(unittest.TestCase):
             effects = load_entry("spells", identifier)["effects"]
             spec = effects[-1] if identifier == "shocking_grasp" else effects[-1]["on_failure"][-1]
             add_effect(combat, target, caster=caster, **{k: v for k, v in spec.items() if k != "op"})
-            tick_effects(combat, caster, phase)
+            tick_effects(SimpleNamespace(party=SimpleNamespace(combat=combat, characters=[])), caster, phase)
             self.assertTrue(target.effect_state["active_effects"])
-            tick_effects(combat, target, phase)
+            tick_effects(SimpleNamespace(party=SimpleNamespace(combat=combat, characters=[])), target, phase)
             self.assertFalse(target.effect_state["active_effects"])
 
     def test_all_damage_cantrip_effects_have_typed_damage(self):

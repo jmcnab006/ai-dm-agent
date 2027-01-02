@@ -217,7 +217,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
         attack_total = args.get("hit_total")
         if type(attack_total) is not int:
             return {"status": "pending_attack", "target": unit.name}
-        hit = getattr(state, "_mechanical_checkpoints", {}).get("attack") or resolve_attack(attacker, unit.ac, attack_total, natural=args.get("natural"))
+        hit = getattr(state, "_mechanical_checkpoints", {}).get("attack") or resolve_attack(state, attacker, unit.ac, attack_total, natural=args.get("natural"))
         if hit["hit"] and type(args.get("damage")) is not int:
             return {"status": "pending_damage", "reason": "Player supplies total fire damage (including cantrip scaling)"}
         if hit["hit"] and args["damage"] < 0:
@@ -474,7 +474,7 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
     from engines.rules.action_resolution import resolve_attack, preflight_action
     if kind == "spell" and attack_required:
         preflight_action(actor)
-    attack_outcome = (getattr(state, "_mechanical_checkpoints", {}).get("attack") or resolve_attack(actor, targets[0].ac, attack_total, natural=natural)
+    attack_outcome = (getattr(state, "_mechanical_checkpoints", {}).get("attack") or resolve_attack(state, actor, targets[0].ac, attack_total, natural=natural)
                       if attack_required else None)
     if (kind == "spell" and attack_required and targets[0].is_player
             and attack_outcome["hit"]):

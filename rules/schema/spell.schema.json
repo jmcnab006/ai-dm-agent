@@ -504,14 +504,25 @@
         "event": {
           "enum": [
             "before_roll",
-            "after_roll"
+            "after_roll",
+            "turn_started",
+            "turn_ended"
           ]
         },
         "activation": {
           "const": "automatic"
         },
         "conditions": {
-          "$ref": "#/$defs/event_condition"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/event_condition"
+            },
+            {
+              "const": {
+                "always": true
+              }
+            }
+          ]
         },
         "effects": {
           "type": "array",
@@ -565,8 +576,56 @@
                     ]
                   }
                 }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "op",
+                  "damage_type"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "op": {
+                    "const": "apply_damage"
+                  },
+                  "damage_type": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "dice": {
+                    "type": "string"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "amount"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "dice"
+                    ]
+                  }
+                ]
               }
             ]
+          }
+        },
+        "usage": {
+          "type": "object",
+          "required": [
+            "limit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
         }
       },
