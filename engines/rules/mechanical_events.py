@@ -58,7 +58,7 @@ def execute_triggers(ctx: MechanicalContext, *, token: str | None = None):
             if tokens.get(key) == token:
                 continue
         start = len(ctx.events)
-        if token is not None and any(op["op"] == "saving_throw" for op in trigger["effects"]):
+        if token is not None and any(op["op"] in {"saving_throw", "dm_adjudication"} for op in trigger["effects"]):
             from engines.rules.action_engine import start_trigger_operations
             start_trigger_operations(ctx, trigger["effects"], f'{ctx.source["id"]}:{index}:{token}')
         elif token is not None and getattr(ctx.state.party, "pending", None) is not None:
@@ -139,14 +139,20 @@ def validate_trigger(trigger):
         if not 1 <= len(effects) <= 32:
             raise ValueError("Turn trigger requires operations")
         seen_save = False
+        seen_gate = False
         for op in effects:
+            if op["op"] == "dm_adjudication":
+                seen_gate = True
+                continue
+            if op.get("requires_adjudication") and (not seen_gate or op["requires_adjudication"] is not True):
+                raise ValueError("Operation requires preceding adjudication")
             if op["op"] == "saving_throw":
-                if set(op) != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or not (op["dc"] == "save_dc" or type(op["dc"]) is int and 1 <= op["dc"] <= 100):
+                if set(op) - {"requires_adjudication"} != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or not (op["dc"] == "save_dc" or type(op["dc"]) is int and 1 <= op["dc"] <= 100):
                     raise ValueError("Invalid trigger saving throw")
                 seen_save = True
                 continue
             if op["op"] == "expire_effect":
-                if set(op) != {"op", "on_save_success"} or op["on_save_success"] is not True or not seen_save:
+                if set(op) - {"requires_adjudication"} != {"op", "on_save_success"} or op["on_save_success"] is not True or not seen_save:
                     raise ValueError("Effect expiration requires a preceding save")
                 continue
             if op.get("op") != "apply_damage" or op.get("damage_type") not in DAMAGE_TYPES or set(op) - {"op", "damage_type", "amount", "dice", "half_on_success"} or ("amount" in op) == ("dice" in op):

@@ -42,21 +42,20 @@ class BehaviorStatuses(unittest.TestCase):
             spend_budget(self.combat, self.victim, "action")
         self.assertEqual(spend_budget(self.combat, self.victim, "action", declared_action="Dash")["status"], "spent")
         turn_end(self.state, self.victim)
-        event = self.combat.effect_events[-1]
-        with self.assertRaisesRegex(ValueError, "confirm"):
-            resolve_effect_event(self.state, event["id"])
-        result = resolve_effect_event(self.state, event["id"], gate_confirmed=False)
-        self.assertFalse(result["gate_met"])
+        from engines.rules.action_engine import submit_resolution
+        args = {"request_id": self.party.pending.id, "outcome": "no_effect", "summary": "Caster remains visible."}
+        result = submit_resolution(self.state, args, operation="submit_dm_adjudication")
         self.assertIn("frightened", self.victim.conditions)
-        with self.assertRaisesRegex(ValueError, "No unresolved"):
-            resolve_effect_event(self.state, event["id"], gate_confirmed=True)
-        # On a later turn the DM confirms the caster is out of sight.
+        self.assertEqual(submit_resolution(self.state, args, operation="submit_dm_adjudication"), result)
+        self.assertFalse(self.combat.effect_events)
         self.combat.round_num += 1
         turn_end(self.state, self.victim)
-        event = self.combat.effect_events[-1]
+        self.state.party = PartyState.model_validate_json(self.party.model_dump_json())
+        args = {"request_id": self.state.party.pending.id, "outcome": "success", "summary": "Caster is out of sight."}
         with patch("combat_events.random.randint", return_value=20):
-            result = resolve_effect_event(self.state, event["id"], gate_confirmed=True)
-        self.assertTrue(result["save"]["success"])
+            result = submit_resolution(self.state, args, operation="submit_dm_adjudication")
+        self.victim = self.state.party.combat.order[1]
+        self.assertFalse(self.state.party.execution_stack)
         self.assertNotIn("frightened", self.victim.conditions)
 
     def test_confusion_start_behavior_and_end_save(self):

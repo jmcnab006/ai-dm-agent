@@ -181,15 +181,29 @@ def resume_trigger_operations(state, outcome=None):
         actor = next((u for u in combat.order if u.name == inputs["actor"]), target)
         ctx = MechanicalContext(state, actor, target, values=cp["values"], event=inputs["event"], combat=combat, source=inputs["source"])
         if frame.window_id:
-            if outcome is None or outcome.id != frame.window_id:
+            if outcome is None or getattr(outcome, "id", getattr(outcome, "request_id", None)) != frame.window_id:
                 raise ValueError("Missing matching trigger saving throw result")
-            ctx.values["save_success"] = outcome.success
-            ctx.emit("saving_throw", **outcome.model_dump())
+            if hasattr(outcome, "outcome"):
+                ctx.values["adjudication_outcome"] = outcome.outcome
+                ctx.emit("dm_adjudication", **outcome.model_dump())
+            else:
+                ctx.values["save_success"] = outcome.success
+                ctx.emit("saving_throw", **outcome.model_dump())
             cp["cursor"] += 1
             frame.window_id = ""
             outcome = None
         while cp["cursor"] < len(inputs["effects"]):
             op = inputs["effects"][cp["cursor"]]
+            if op.get("requires_adjudication") and ctx.values.get("adjudication_outcome") != "success":
+                cp["cursor"] += 1
+                continue
+            if op["op"] == "dm_adjudication":
+                from engines.rules.adjudication import queue_adjudication
+                result = queue_adjudication(state, {"id": inputs["source"]["id"], "name": inputs["source"]["name"]}, actor.name, target.name, op)
+                state.party.pending.allowed_outcomes = ["success", "no_effect"]
+                frame.window_id = state.party.pending.id
+                ctx.events.append(result)
+                break
             if op["op"] == "saving_throw" and target.is_player:
                 request = D20Request(actor=target.name, kind="saving_throw", ability=op["ability"], dc=op["dc"], description=inputs["source"]["name"])
                 frame.window_id = request.id

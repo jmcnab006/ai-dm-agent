@@ -648,6 +648,9 @@
                         "const": "save_dc"
                       }
                     ]
+                  },
+                  "requires_adjudication": {
+                    "const": true
                   }
                 }
               },
@@ -664,6 +667,37 @@
                   },
                   "on_save_success": {
                     "const": true
+                  },
+                  "requires_adjudication": {
+                    "const": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "op",
+                  "category",
+                  "instruction"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "dm_adjudication"
+                  },
+                  "category": {
+                    "enum": [
+                      "discovery",
+                      "location",
+                      "social",
+                      "illusion",
+                      "world"
+                    ]
+                  },
+                  "instruction": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 800
                   }
                 }
               }

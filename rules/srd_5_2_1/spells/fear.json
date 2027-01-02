@@ -42,14 +42,34 @@
           "restrictions": [
             "forced_dash"
           ],
-          "trigger_at": "end",
-          "repeat_save": {
-            "ability": "wis",
-            "dc": "save_dc"
-          },
-          "save_gate": "line_of_sight_broken",
-          "end_on_save_success": true,
-          "dm_note": "DM confirms held items are dropped, safest Dash route, and line of sight before an end-turn save."
+          "dm_note": "DM confirms held items are dropped, safest Dash route, and line of sight before an end-turn save.",
+          "triggers": [
+            {
+              "event": "turn_ended",
+              "activation": "automatic",
+              "conditions": {
+                "always": true
+              },
+              "effects": [
+                {
+                  "op": "dm_adjudication",
+                  "category": "world",
+                  "instruction": "Confirm whether the affected creature has no line of sight to the caster at the end of its turn. Success means line of sight is absent."
+                },
+                {
+                  "op": "saving_throw",
+                  "ability": "wis",
+                  "dc": "save_dc",
+                  "requires_adjudication": true
+                },
+                {
+                  "op": "expire_effect",
+                  "on_save_success": true,
+                  "requires_adjudication": true
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -69,5 +89,5 @@
     "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
     "license": "CC-BY-4.0"
   },
-  "notes": "DM confirms target geometry; effect-event queue owns behavior and conditional saves. See docs/group2-behavior-status.md."
+  "notes": "DM confirms target geometry and line of sight; declarative turn trigger owns the conditional save."
 }

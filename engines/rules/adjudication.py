@@ -79,8 +79,10 @@ def submit_adjudication(state, *, request_id: str, outcome: str, summary: str) -
         raise ValueError("Outcome is not permitted for this adjudication")
     state.party.last_adjudication = decision
     state.party.pending = None
+    from engines.rules.action_engine import resume_trigger_operations
+    continuation = resume_trigger_operations(state, decision) if any(f.action == "trigger_operations" for f in state.party.execution_stack) else []
     state.save_party()
-    return {"status": "adjudicated", "decision": decision.model_dump(),
-            "state_changes_applied": False,
+    return {"continuation": continuation, "status": "adjudicated", "decision": decision.model_dump(),
+            "state_changes_applied": bool(continuation),
             "note": "This records a narrative decision only. Mechanical changes and discoveries "
                     "require their separate authorized tools."}
