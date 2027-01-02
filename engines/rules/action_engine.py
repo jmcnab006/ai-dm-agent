@@ -183,11 +183,12 @@ def resume_trigger_operations(state, outcome=None):
         if frame.window_id:
             if outcome is None or getattr(outcome, "id", getattr(outcome, "request_id", None)) != frame.window_id:
                 raise ValueError("Missing matching trigger saving throw result")
+            op = inputs["effects"][cp["cursor"]]
             if hasattr(outcome, "outcome"):
-                ctx.values["adjudication_outcome"] = outcome.outcome
+                ctx.values[op.get("result", "adjudication_outcome")] = outcome.outcome
                 ctx.emit("dm_adjudication", **outcome.model_dump())
             else:
-                ctx.values["save_success"] = outcome.success
+                ctx.values[op.get("result", "save_success")] = outcome.success
                 ctx.emit("saving_throw", **outcome.model_dump())
             cp["cursor"] += 1
             frame.window_id = ""

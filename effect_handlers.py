@@ -68,6 +68,9 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
     for item in effects:
         if not isinstance(item, dict) or item.get("op") not in HANDLERS:
             raise ValueError(f"Unknown effect operation: {item}")
+        if "result" in item and item["op"] in {"saving_throw", "dm_adjudication"}:
+            if not isinstance(item["result"], str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", item["result"]):
+                raise ValueError("Invalid operation result name")
         if "when" in item:
             from engines.rules.mechanical_events import validate_result_condition
             validate_result_condition(item["when"])
@@ -560,7 +563,7 @@ def apply_effect(ctx: MechanicalContext, spec: Effect):
     ctx.depth += 1
     try:
         for child in nested:
-            HANDLERS[child["op"]](ctx, child)
+            execute_effects(ctx, [child])
     finally:
         ctx.depth -= 1
     return ctx.emit("apply_effect", count=len(nested))
@@ -653,11 +656,11 @@ def saving_throw(ctx: MechanicalContext, spec: Effect):
                   "auto_fail": True, "reason": "creature_type"}
     else:
         result = resolve_save(ctx.state, ctx.target, ability, dc, player_total=total)
-    ctx.values["save_success"] = result["success"]
+    ctx.values[spec.get("result", "save_success")] = result["success"]
     ctx.emit("saving_throw", **result)
     nested = spec.get("on_success", []) if result["success"] else spec.get("on_failure", [])
     for child in nested:
-        HANDLERS[child["op"]](ctx, child)
+        execute_effects(ctx, [child])
     return result
 
 
@@ -677,7 +680,7 @@ def conditional(ctx: MechanicalContext, spec: Effect):
         raise ValueError(f"Unknown conditional test: {kind}")
     branch = spec.get("on_success", []) if passed else spec.get("on_failure", [])
     for child in branch:
-        HANDLERS[child["op"]](ctx, child)
+        execute_effects(ctx, [child])
     return ctx.emit("conditional", test=kind, passed=passed)
 
 

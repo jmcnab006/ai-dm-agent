@@ -40,7 +40,7 @@ class AdjudicationDecision(BaseModel):
 
 
 def validate_spec(spec: dict) -> None:
-    if set(spec) != {"op", "category", "instruction"}:
+    if set(spec) - {"when", "result"} != {"op", "category", "instruction"}:
         raise ValueError("dm_adjudication requires only op, category and instruction")
     if spec.get("category") not in {"discovery", "location", "social", "illusion", "world"}:
         raise ValueError("Invalid dm_adjudication category")

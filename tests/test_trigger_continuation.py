@@ -17,8 +17,8 @@ class TriggerContinuationTests(unittest.TestCase):
                 add_effect(party.combat, unit, name='Burn', source='test', rounds=1, triggers=[{
                     'event':'turn_started','activation':'automatic','conditions':{'always':True}, 'usage':{'limit':1}, 'effects':[
                         {'op':'apply_damage','amount':1,'damage_type':'fire'},
-                        {'op':'saving_throw','ability':'con','dc':12},
-                        {'op':'apply_damage','amount':8,'damage_type':'fire','when':{'field':'save_success','equals':False}}, {'op':'apply_damage','amount':8,'damage_type':'fire','scale':'half','when':{'field':'save_success','equals':True}}]}])
+                        {'op':'saving_throw','ability':'con','dc':12,'result':'burn_save'},
+                        {'op':'apply_damage','amount':8,'damage_type':'fire','when':{'field':'burn_save','equals':False}}, {'op':'apply_damage','amount':8,'damage_type':'fire','scale':'half','when':{'field':'burn_save','equals':True}}]}])
                 with action_transaction(state):
                     tick_effects(state, unit, 'start')
                 self.assertEqual(unit.hp, 17)

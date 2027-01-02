@@ -655,6 +655,10 @@
                   },
                   "when": {
                     "$ref": "#/$defs/result_condition"
+                  },
+                  "result": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$"
                   }
                 }
               },
@@ -701,6 +705,10 @@
                   },
                   "when": {
                     "$ref": "#/$defs/result_condition"
+                  },
+                  "result": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$"
                   }
                 }
               },

@@ -189,7 +189,7 @@ def validate_trigger(trigger):
             if "when" in op:
                 validate_result_condition(op["when"])
             if op["op"] == "saving_throw":
-                if set(op) - {"when"} != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or not (op["dc"] == "save_dc" or type(op["dc"]) is int and 1 <= op["dc"] <= 100):
+                if set(op) - {"when", "result"} != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or not (op["dc"] == "save_dc" or type(op["dc"]) is int and 1 <= op["dc"] <= 100):
                     raise ValueError("Invalid trigger saving throw")
                 continue
             if op["op"] == "expire_effect":
