@@ -29,7 +29,9 @@ def dispatch(ctx: MechanicalContext):
             if type(feature.get('max_uses')) is not int or 'uses_remaining' not in feature:
                 continue
             before = feature['uses_remaining']
-            feature['uses_remaining'] = feature['max_uses']
+            feature['uses_remaining'] = min(feature['max_uses'], before + 1) if (
+                ctx.event == 'short_rest_completed' and feature.get('short_rest_recovery') == 'one'
+            ) else feature['max_uses']
             results.append({'type': 'resource_restored', 'target': ctx.target.name,
                             'resource': feature.get('name', feature.get('id', 'unnamed')), 'before': before,
                             'after': feature['uses_remaining']})

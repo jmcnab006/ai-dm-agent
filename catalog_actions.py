@@ -316,6 +316,9 @@ def resolve_catalog_action(state: GameState, args: dict[str, Any]) -> dict[str, 
             not isinstance(t, str) or len(t) > 160 for t in targets):
             raise ValueError("DM-adjudicated spell accepts at most one descriptive target")
         return queue_adjudication(state, entry, actor_name, targets[0] if targets else "", effects[0])
+    if kind == "ability" and "activation" in entry:
+        from engines.rules.character_resources import activate_feature
+        return activate_feature(state, player_sheet, entry, args)
     if kind == "ability" and entry["trigger"] != "on_action" and player_sheet is not None:
         return {"status": "narrative_adjudication", "kind": kind, "id": key,
                 "actor": actor_name, "description": args.get("description", ""),

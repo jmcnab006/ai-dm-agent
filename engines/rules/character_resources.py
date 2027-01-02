@@ -179,3 +179,52 @@ def take_rest(state, *, kind, targets="all", hit_dice=None, reason=None):
             "characters": outcomes, "reason": reason,
             "events": [{"type": f"{kind}_rest_completed", "targets": [c.name for c in selected]}, *triggered],
             "note": "Untracked spell slots and class resources are player-managed; no rolls were invented."}
+
+
+def activate_feature(state, sheet, entry, args):
+    """Execute an owned, resource-backed healing feature through the effect registry."""
+    from combat_engine import roll_damage
+    from combat_events import find_unit, spend_budget, _incapacitated
+    from effect_handlers import execute_effects
+    if sheet is None or sheet.hp <= 0:
+        raise ValueError("Feature requires a living player character")
+    spec = entry["activation"]
+    owned = [f for f in sheet.features if f.get("id") == entry["id"]]
+    if len(owned) != 1:
+        raise ValueError("Character does not possess this feature")
+    feature = owned[0]
+    maximum, remaining = feature.get("max_uses"), feature.get("uses_remaining")
+    if type(maximum) is not int or type(remaining) is not int or not 0 <= remaining <= maximum:
+        raise ValueError("Feature requires a valid resource pool")
+    cost = args.get("resource_amount", 1) if spec["cost"] == "chosen" else 1
+    if type(cost) is not int or not 1 <= cost <= remaining:
+        raise ValueError("Insufficient feature resources or invalid expenditure")
+    names = args.get("targets", [sheet.name])
+    if not isinstance(names, list) or len(names) != 1 or not isinstance(names[0], str):
+        raise ValueError("Feature requires exactly one target")
+    combat = state.party.combat
+    actor = find_unit(combat, sheet.name) if combat.active else sheet
+    target = find_unit(combat, names[0]) if combat.active else _character(state, names[0])
+    if spec["target"] == "self" and target is not actor:
+        raise ValueError("Feature targets self only")
+    if target is not actor and args.get("targets_confirmed") is not True:
+        raise ValueError("DM must confirm target eligibility and reach")
+    if combat.active:
+        if actor is not combat.order[combat.turn_index] or actor.hp <= 0 or _incapacitated(actor):
+            raise ValueError("Feature requires an eligible active combatant")
+        if getattr(actor, spec["budget"] + "_used"):
+            raise ValueError("Feature action budget already spent")
+        spend_budget(combat, actor, spec["budget"])
+    healing = cost if spec["cost"] == "chosen" else roll_damage(spec["dice"]) + sheet.level
+    ctx = MechanicalContext(state, actor, target, values={"healing": healing}, combat=combat if combat.active else None)
+    execute_effects(ctx, entry["effects"])
+    feature["uses_remaining"] -= cost
+    if combat.active and target.is_player:
+        target_sheet = _character(state, target.name)
+        previous = target_sheet.hp
+        target_sheet.hp = target.hp
+        _sync_hp(state, target_sheet, previous)
+    state.save_party()
+    return {"status": "resolved", "kind": "ability", "id": entry["id"], "actor": sheet.name,
+            "target": target.name, "events": ctx.events, "resource_spent": cost,
+            "uses_remaining": feature["uses_remaining"]}

@@ -1,0 +1,17 @@
+{
+  "id": "lay_on_hands",
+  "name": "Lay on Hands",
+  "source": "SRD 5.2.1",
+  "trigger": "on_action",
+  "activation": {
+    "budget": "bonus_action",
+    "target": "creature",
+    "cost": "chosen"
+  },
+  "effects": [
+    {
+      "op": "restore_hp",
+      "amount": "healing"
+    }
+  ]
+}

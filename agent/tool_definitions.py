@@ -125,6 +125,7 @@ TOOL_DEFINITIONS = [
                     "natural": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Optional actual d20 face for natural-1/20 rules"},
                     "damage": {"type": "integer", "minimum": 0, "description": "Optional player-reported damage total; never reroll this number"},
                     "slot_level": {"type": "integer", "minimum": 1, "maximum": 9, "description": "Player-declared slot level; never deducted; supported healing formulas scale automatically"},
+                    "resource_amount": {"type": "integer", "minimum": 1, "description": "Player-declared points spent from an owned feature pool"},
                     "healing": {"type": "integer", "minimum": 0, "description": "Optional player-reported total healing for each affected target"},
                     "reactions_confirmed": {"type": "boolean", "description": "DM verified spellcasting reaction eligibility including sight/range; only required if predeclared policies match"},
                     "object_name": {"type": "string", "description": "DM-confirmed object or light position descriptor"},

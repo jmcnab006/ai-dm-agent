@@ -1,0 +1,18 @@
+{
+  "id": "second_wind",
+  "name": "Second Wind",
+  "source": "SRD 5.2.1",
+  "trigger": "on_action",
+  "activation": {
+    "budget": "bonus_action",
+    "target": "self",
+    "cost": "one",
+    "dice": "1d10"
+  },
+  "effects": [
+    {
+      "op": "restore_hp",
+      "amount": "healing"
+    }
+  ]
+}

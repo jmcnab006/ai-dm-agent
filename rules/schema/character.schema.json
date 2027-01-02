@@ -651,7 +651,9 @@
         "description": {
           "type": "string"
         },
-        "uses_max": {
+        "id": {"type": "string"},
+        "short_rest_recovery": {"enum": ["one", "all"]},
+        "max_uses": {
           "type": [
             "integer",
             "null"

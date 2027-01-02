@@ -144,6 +144,14 @@ def validate_ability(data: dict[str, Any]) -> None:
         "on_save_failed", "on_save_succeeded", "on_action", "on_reaction",
     }:
         raise ValueError(f"Unknown ability trigger: {data.get('trigger')}")
+    if "activation" in data:
+        spec = data["activation"]
+        if (not isinstance(spec, dict) or spec.get("budget") not in {"action", "bonus_action"}
+                or spec.get("target") not in {"self", "creature"} or spec.get("cost") not in {"one", "chosen"}
+                or set(spec) != ({"budget", "target", "cost", "dice"} if spec.get("cost") == "one" else {"budget", "target", "cost"})
+                or (spec.get("cost") == "one" and spec.get("dice") != "1d10")
+                or data["trigger"] != "on_action"):
+            raise ValueError("Invalid resource-backed activation")
     from effect_handlers import validate_effects
     validate_effects(data.get("effects"))
 
