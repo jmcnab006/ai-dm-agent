@@ -74,6 +74,9 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
         if "when" in item:
             from engines.rules.mechanical_events import validate_result_condition
             validate_result_condition(item["when"])
+        if item["op"] == "branch":
+            if set(item) != {"op", "when", "effects"} or not item["effects"]:
+                raise ValueError("Invalid conditional branch")
         if item["op"] == "roll_dice":
             if set(item) - {"op", "dice", "result", "when"} or not isinstance(item.get("dice"), str) or not re.fullmatch(r"[1-9]\d?d(?:[2-9]|[1-9]\d{1,2})", item["dice"]) or not isinstance(item.get("result"), str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", item["result"]):
                 raise ValueError("Invalid named dice operation")
@@ -220,6 +223,11 @@ def execute_effects(ctx: MechanicalContext, effects: list[Effect]) -> list[dict[
         if "when" not in effect or result_matches(effect["when"], ctx.values):
             HANDLERS[effect["op"]](ctx, effect)
     return ctx.events
+
+
+@handler("branch")
+def branch(ctx: MechanicalContext, spec: Effect):
+    return execute_effects(ctx, spec["effects"])
 
 
 @handler("area_sequence")

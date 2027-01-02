@@ -25,12 +25,12 @@ class PersistentEffectsTests(unittest.TestCase):
     def test_duration_and_start_end_trigger(self):
         add_effect(self.combat, self.target, name="Test Ward", source="spell", rounds=2,
                    triggers=[{"event": "turn_started", "activation": "automatic", "conditions": {"always": True}, "effects": [{"op": "apply_damage", "amount": 3, "damage_type": "fire"}]}])
-        events = turn_start(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target)
+        events = turn_start(SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[])), self.target)
         self.assertIn("effect_triggered", [e["type"] for e in events])
         self.assertEqual(self.target.hp, 15)
-        self.assertEqual(turn_end(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target), [])
-        turn_start(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target)
-        self.assertEqual([e["type"] for e in turn_end(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target)], ["effect_expired"])
+        self.assertEqual(turn_end(SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[])), self.target), [])
+        turn_start(SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[])), self.target)
+        self.assertEqual([e["type"] for e in turn_end(SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[])), self.target)], ["effect_expired"])
 
     def test_declarative_damage_usage_survives_reload(self):
         trigger = {"event": "turn_started", "activation": "automatic",
@@ -38,13 +38,13 @@ class PersistentEffectsTests(unittest.TestCase):
                    "effects": [{"op": "apply_damage", "damage_type": "fire", "amount": 3}]}
         add_effect(self.combat, self.target, name="Burn", source="test", rounds=3,
                    triggers=[trigger])
-        first = tick_effects(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target, "start")
+        first = tick_effects(SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[])), self.target, "start")
         self.assertEqual(first[0]["events"][0]["damage"], 3)
         self.assertEqual(self.target.hp, 15)
-        self.assertEqual(tick_effects(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target, "start"), [])
+        self.assertEqual(tick_effects(SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[])), self.target, "start"), [])
         saved = CombatState.model_validate(self.combat.model_dump())
         saved.round_num += 1
-        self.assertEqual(tick_effects(SimpleNamespace(party=SimpleNamespace(combat=saved, characters=[])), saved.order[1], "start"), [])
+        self.assertEqual(tick_effects(SimpleNamespace(party=PartyState(current_node="room", combat=saved, characters=[])), saved.order[1], "start"), [])
         self.assertEqual(saved.order[1].hp, 15)
 
     def test_recurring_declarative_damage_once_per_turn(self):
@@ -52,7 +52,7 @@ class PersistentEffectsTests(unittest.TestCase):
                    "conditions": {"always": True},
                    "effects": [{"op": "apply_damage", "damage_type": "fire", "amount": 3}]}
         add_effect(self.combat, self.target, name="Burn", source="test", triggers=[trigger])
-        state = SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[]))
+        state = SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[]))
         tick_effects(state, self.target, "start")
         tick_effects(state, self.target, "start")
         self.assertEqual(self.target.hp, 15)
@@ -66,7 +66,7 @@ class PersistentEffectsTests(unittest.TestCase):
         saved = CombatState.model_validate(self.combat.model_dump())
         self.assertEqual(len(saved.order[1].effect_state["active_effects"]), 1)
         begin_concentration(self.caster, "Other spell")
-        events = tick_effects(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target, "start")
+        events = tick_effects(SimpleNamespace(party=PartyState(current_node="room", combat=self.combat, characters=[])), self.target, "start")
         self.assertEqual(events[0]["reason"], "concentration_ended")
         self.assertEqual(self.target.effect_state["active_effects"], [])
 

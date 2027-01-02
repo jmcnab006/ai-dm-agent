@@ -529,246 +529,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "oneOf": [
-              {
-                "type": "object",
-                "required": [
-                  "op"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "op": {
-                    "const": "roll_modifier"
-                  },
-                  "dice": {
-                    "type": "string",
-                    "pattern": "^[+-]?[1-9]d(4|6|8|10|12|20)$"
-                  },
-                  "value": {
-                    "type": "integer",
-                    "minimum": -20,
-                    "maximum": 20
-                  }
-                },
-                "oneOf": [
-                  {
-                    "required": [
-                      "dice"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "value"
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "object",
-                "required": [
-                  "op"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "op": {
-                    "enum": [
-                      "grant_advantage",
-                      "grant_disadvantage"
-                    ]
-                  }
-                }
-              },
-              {
-                "type": "object",
-                "required": [
-                  "op",
-                  "damage_type"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "op": {
-                    "const": "apply_damage"
-                  },
-                  "damage_type": {
-                    "type": "string"
-                  },
-                  "amount": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "dice": {
-                    "type": "string"
-                  },
-                  "when": {
-                    "$ref": "#/$defs/result_condition"
-                  },
-                  "scale": {
-                    "const": "half"
-                  }
-                },
-                "oneOf": [
-                  {
-                    "required": [
-                      "amount"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "dice"
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "op",
-                  "ability",
-                  "dc"
-                ],
-                "properties": {
-                  "op": {
-                    "const": "saving_throw"
-                  },
-                  "ability": {
-                    "enum": [
-                      "str",
-                      "dex",
-                      "con",
-                      "int",
-                      "wis",
-                      "cha"
-                    ]
-                  },
-                  "dc": {
-                    "oneOf": [
-                      {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 100
-                      },
-                      {
-                        "const": "save_dc"
-                      }
-                    ]
-                  },
-                  "when": {
-                    "$ref": "#/$defs/result_condition"
-                  },
-                  "result": {
-                    "type": "string",
-                    "pattern": "^[a-z][a-z0-9_]{0,63}$"
-                  }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "op"
-                ],
-                "properties": {
-                  "op": {
-                    "const": "expire_effect"
-                  },
-                  "when": {
-                    "$ref": "#/$defs/result_condition"
-                  }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "op",
-                  "category",
-                  "instruction"
-                ],
-                "properties": {
-                  "op": {
-                    "const": "dm_adjudication"
-                  },
-                  "category": {
-                    "enum": [
-                      "discovery",
-                      "location",
-                      "social",
-                      "illusion",
-                      "world"
-                    ]
-                  },
-                  "instruction": {
-                    "type": "string",
-                    "minLength": 10,
-                    "maxLength": 800
-                  },
-                  "when": {
-                    "$ref": "#/$defs/result_condition"
-                  },
-                  "result": {
-                    "type": "string",
-                    "pattern": "^[a-z][a-z0-9_]{0,63}$"
-                  }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "op",
-                  "outcome"
-                ],
-                "properties": {
-                  "op": {
-                    "const": "turn_behavior"
-                  },
-                  "when": {
-                    "$ref": "#/$defs/result_condition"
-                  },
-                  "outcome": {
-                    "enum": [
-                      "random_movement",
-                      "no_action",
-                      "melee_attack",
-                      "free_choice"
-                    ]
-                  },
-                  "direction": {
-                    "enum": [
-                      "north",
-                      "east",
-                      "south",
-                      "west"
-                    ]
-                  }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "op",
-                  "dice",
-                  "result"
-                ],
-                "properties": {
-                  "op": {
-                    "const": "roll_dice"
-                  },
-                  "dice": {
-                    "type": "string"
-                  },
-                  "result": {
-                    "type": "string",
-                    "pattern": "^[a-z][a-z0-9_]{0,63}$"
-                  },
-                  "when": {
-                    "$ref": "#/$defs/result_condition"
-                  }
-                }
-              }
-            ]
+            "$ref": "#/$defs/trigger_operation"
           }
         },
         "usage": {
@@ -857,7 +618,8 @@
                         "expire_effect",
                         "dm_adjudication",
                         "turn_behavior",
-                        "roll_dice"
+                        "roll_dice",
+                        "branch"
                       ]
                     }
                   }
@@ -1054,6 +816,273 @@
                   "integer",
                   "string"
                 ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trigger_operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "op"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "roll_modifier"
+            },
+            "dice": {
+              "type": "string",
+              "pattern": "^[+-]?[1-9]d(4|6|8|10|12|20)$"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -20,
+              "maximum": 20
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "dice"
+              ]
+            },
+            {
+              "required": [
+                "value"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "op"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "grant_advantage",
+                "grant_disadvantage"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "op",
+            "damage_type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "apply_damage"
+            },
+            "damage_type": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dice": {
+              "type": "string"
+            },
+            "when": {
+              "$ref": "#/$defs/result_condition"
+            },
+            "scale": {
+              "const": "half"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "amount"
+              ]
+            },
+            {
+              "required": [
+                "dice"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "ability",
+            "dc"
+          ],
+          "properties": {
+            "op": {
+              "const": "saving_throw"
+            },
+            "ability": {
+              "enum": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            },
+            "dc": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                {
+                  "const": "save_dc"
+                }
+              ]
+            },
+            "when": {
+              "$ref": "#/$defs/result_condition"
+            },
+            "result": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op"
+          ],
+          "properties": {
+            "op": {
+              "const": "expire_effect"
+            },
+            "when": {
+              "$ref": "#/$defs/result_condition"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "category",
+            "instruction"
+          ],
+          "properties": {
+            "op": {
+              "const": "dm_adjudication"
+            },
+            "category": {
+              "enum": [
+                "discovery",
+                "location",
+                "social",
+                "illusion",
+                "world"
+              ]
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 800
+            },
+            "when": {
+              "$ref": "#/$defs/result_condition"
+            },
+            "result": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "outcome"
+          ],
+          "properties": {
+            "op": {
+              "const": "turn_behavior"
+            },
+            "when": {
+              "$ref": "#/$defs/result_condition"
+            },
+            "outcome": {
+              "enum": [
+                "random_movement",
+                "no_action",
+                "melee_attack",
+                "free_choice"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "north",
+                "east",
+                "south",
+                "west"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "dice",
+            "result"
+          ],
+          "properties": {
+            "op": {
+              "const": "roll_dice"
+            },
+            "dice": {
+              "type": "string"
+            },
+            "result": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "when": {
+              "$ref": "#/$defs/result_condition"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "when",
+            "effects"
+          ],
+          "properties": {
+            "op": {
+              "const": "branch"
+            },
+            "when": {
+              "$ref": "#/$defs/result_condition"
+            },
+            "effects": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/trigger_operation"
               }
             }
           }

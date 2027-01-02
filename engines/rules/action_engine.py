@@ -157,9 +157,9 @@ def submit_resolution(state, inputs, action_id=None, operation=None):
 
 
 def start_trigger_operations(ctx, effects, identity):
-    """Persist a linear operation sequence; reserve its activation at dispatch."""
+    """Persist a sequence with a serializable worklist; reserve activation at dispatch."""
     frame = ExecutionFrame(id=identity, action="trigger_operations", inputs={
-        "actor": ctx.actor.name, "target": ctx.target.name, "effects": effects,
+        "actor": ctx.actor.name, "target": ctx.target.name, "effects": __import__("copy").deepcopy(effects),
         "source": ctx.source, "event": ctx.event}, checkpoints={"cursor": 0, "values": dict(ctx.values), "events": []})
     ctx.state.party.execution_stack.append(frame)
     ctx.events.extend(resume_trigger_operations(ctx.state))
@@ -198,6 +198,10 @@ def resume_trigger_operations(state, outcome=None):
             from engines.rules.mechanical_events import result_matches
             if "when" in op and not result_matches(op["when"], ctx.values):
                 cp["cursor"] += 1
+                continue
+            if op["op"] == "branch":
+                # Replace the selected branch with its children exactly once.
+                inputs["effects"][cp["cursor"]:cp["cursor"] + 1] = op["effects"]
                 continue
             if op["op"] == "dm_adjudication":
                 from engines.rules.adjudication import queue_adjudication

@@ -58,10 +58,7 @@ def execute_triggers(ctx: MechanicalContext, *, token: str | None = None):
             if tokens.get(key) == token:
                 continue
         start = len(ctx.events)
-        if token is not None and any(op["op"] in {"saving_throw", "dm_adjudication"} for op in trigger["effects"]):
-            from engines.rules.action_engine import start_trigger_operations
-            start_trigger_operations(ctx, trigger["effects"], f'{ctx.source["id"]}:{index}:{token}')
-        elif token is not None and getattr(ctx.state.party, "pending", None) is not None:
+        if token is not None:
             from engines.rules.action_engine import start_trigger_operations
             start_trigger_operations(ctx, trigger["effects"], f'{ctx.source["id"]}:{index}:{token}')
         else:
@@ -179,7 +176,13 @@ def validate_trigger(trigger):
         validate_effects(effects)
         if not 1 <= len(effects) <= 32:
             raise ValueError("Turn trigger requires operations")
-        for op in effects:
+        def leaves(operations):
+            for op in operations:
+                if op["op"] == "branch":
+                    yield from leaves(op["effects"])
+                else:
+                    yield op
+        for op in leaves(effects):
             if op["op"] in {"roll_dice", "turn_behavior"}:
                 if op["op"] == "turn_behavior" and trigger["event"] != "turn_started":
                     raise ValueError("Invalid turn behavior operation")

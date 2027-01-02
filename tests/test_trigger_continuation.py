@@ -33,6 +33,31 @@ class TriggerContinuationTests(unittest.TestCase):
                 self.assertEqual(submit_resolution(state,args,operation='submit_check'),result)
                 self.assertEqual(state.party.combat.order[0].hp,expected)
 
+    def test_nested_branch_resume(self):
+        unit = Combatant(name='Hero', initiative=10, is_player=True, hp=18, max_hp=18, ac=12)
+        party = PartyState(current_node='hall', characters=[Character(name='Hero', class_name='Fighter', hp=18, max_hp=18, ac=12)], combat=CombatState(active=True, order=[unit]))
+        state = SimpleNamespace(party=party, save_party=Mock())
+        effects = [{'op':'roll_dice','dice':'1d2','result':'choice'},
+                   {'op':'branch','when':{'field':'choice','in':[1,2]},'effects':[
+                       {'op':'apply_damage','amount':1,'damage_type':'fire'},
+                       {'op':'branch','when':{'field':'choice','in':[1,2]},'effects':[
+                           {'op':'saving_throw','ability':'wis','dc':12,'result':'resist'},
+                           {'op':'apply_damage','amount':3,'damage_type':'fire','when':{'field':'resist','equals':False}}]}]},
+                   {'op':'apply_damage','amount':2,'damage_type':'fire'}]
+        add_effect(party.combat, unit, name='Branch', source='test', rounds=3, triggers=[{
+            'event':'turn_started','activation':'automatic','conditions':{'always':True},'effects':effects}])
+        with action_transaction(state):
+            tick_effects(state, unit, 'start')
+        self.assertEqual(unit.hp, 17)
+        self.assertEqual(effects[1]['op'], 'branch')
+        state.party = PartyState.model_validate_json(party.model_dump_json())
+        args = {'total':5,'resolution_id':state.party.pending.id}
+        result = submit_resolution(state,args,operation='submit_check')
+        self.assertEqual(state.party.combat.order[0].hp,12)
+        self.assertFalse(state.party.execution_stack)
+        self.assertEqual(submit_resolution(state,args,operation='submit_check'),result)
+        self.assertEqual(state.party.combat.order[0].hp,12)
+
     def test_trigger_schema_accepts_save_and_damage(self):
         import json
         from pathlib import Path
