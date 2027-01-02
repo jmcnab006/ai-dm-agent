@@ -59,7 +59,10 @@
                 },
                 {
                   "op": "expire_effect",
-                  "on_save_success": true
+                  "when": {
+                    "field": "save_success",
+                    "equals": true
+                  }
                 }
               ]
             }

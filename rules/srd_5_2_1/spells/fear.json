@@ -60,12 +60,25 @@
                   "op": "saving_throw",
                   "ability": "wis",
                   "dc": "save_dc",
-                  "requires_adjudication": true
+                  "when": {
+                    "field": "adjudication_outcome",
+                    "equals": "success"
+                  }
                 },
                 {
                   "op": "expire_effect",
-                  "on_save_success": true,
-                  "requires_adjudication": true
+                  "when": {
+                    "all": [
+                      {
+                        "field": "adjudication_outcome",
+                        "equals": "success"
+                      },
+                      {
+                        "field": "save_success",
+                        "equals": true
+                      }
+                    ]
+                  }
                 }
               ]
             }

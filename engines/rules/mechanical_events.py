@@ -122,6 +122,47 @@ def matches(condition, context, source):
     return condition["field"] in context and context[condition["field"]] in values
 
 
+def validate_result_condition(condition, depth=0):
+    if depth > 8 or not isinstance(condition, dict):
+        raise ValueError("Invalid result condition")
+    if set(condition) in ({"all"}, {"any"}):
+        children = next(iter(condition.values()))
+        if not isinstance(children, list) or not 1 <= len(children) <= 32:
+            raise ValueError("Invalid result condition group")
+        for child in children:
+            validate_result_condition(child, depth + 1)
+    elif set(condition) == {"not"}:
+        validate_result_condition(condition["not"], depth + 1)
+    elif set(condition) == {"field", "equals"}:
+        if condition["field"] not in {"save_success", "adjudication_outcome"}:
+            raise ValueError("Unknown mechanical result")
+        if condition["field"] == "save_success" and type(condition["equals"]) is not bool:
+            raise ValueError("Invalid save result")
+        if condition["field"] == "adjudication_outcome" and condition["equals"] not in ("success", "no_effect"):
+            raise ValueError("Invalid adjudication result")
+    else:
+        raise ValueError("Invalid result condition operator")
+
+
+def result_matches(condition, values):
+    validate_result_condition(condition)
+    def fields(c):
+        if "field" in c:
+            return {c["field"]}
+        if "not" in c:
+            return fields(c["not"])
+        return set().union(*(fields(child) for child in next(iter(c.values()))))
+    if not fields(condition) <= values.keys():
+        return False
+    if "all" in condition:
+        return all(result_matches(c, values) for c in condition["all"])
+    if "any" in condition:
+        return any(result_matches(c, values) for c in condition["any"])
+    if "not" in condition:
+        return not result_matches(condition["not"], values)
+    return condition["field"] in values and values[condition["field"]] == condition["equals"]
+
+
 def validate_trigger(trigger):
     from engines.rules.status_effects import validate_roll_modifier
     if not isinstance(trigger, dict) or set(trigger) - {"event", "activation", "conditions", "effects", "usage"} or not {"event", "activation", "conditions", "effects"} <= set(trigger):
@@ -138,32 +179,28 @@ def validate_trigger(trigger):
         validate_effects(effects)
         if not 1 <= len(effects) <= 32:
             raise ValueError("Turn trigger requires operations")
-        seen_save = False
-        seen_gate = False
         for op in effects:
             if op["op"] == "turn_behavior":
                 if trigger["event"] != "turn_started" or op != {"op": "turn_behavior", "table": "confused_d10"}:
                     raise ValueError("Invalid turn behavior operation")
                 continue
             if op["op"] == "dm_adjudication":
-                seen_gate = True
                 continue
-            if op.get("requires_adjudication") and (not seen_gate or op["requires_adjudication"] is not True):
-                raise ValueError("Operation requires preceding adjudication")
+            if "when" in op:
+                validate_result_condition(op["when"])
             if op["op"] == "saving_throw":
-                if set(op) - {"requires_adjudication"} != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or not (op["dc"] == "save_dc" or type(op["dc"]) is int and 1 <= op["dc"] <= 100):
+                if set(op) - {"when"} != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or not (op["dc"] == "save_dc" or type(op["dc"]) is int and 1 <= op["dc"] <= 100):
                     raise ValueError("Invalid trigger saving throw")
-                seen_save = True
                 continue
             if op["op"] == "expire_effect":
-                if set(op) - {"requires_adjudication"} != {"op", "on_save_success"} or op["on_save_success"] is not True or not seen_save:
+                if set(op) - {"when"} != {"op"}:
                     raise ValueError("Effect expiration requires a preceding save")
                 continue
-            if op.get("op") != "apply_damage" or op.get("damage_type") not in DAMAGE_TYPES or set(op) - {"op", "damage_type", "amount", "dice", "half_on_success"} or ("amount" in op) == ("dice" in op):
+            if op.get("op") != "apply_damage" or op.get("damage_type") not in DAMAGE_TYPES or set(op) - {"op", "damage_type", "amount", "dice", "when", "scale"} or ("amount" in op) == ("dice" in op):
                 raise ValueError("Invalid turn damage operation")
             if "amount" in op and (type(op["amount"]) is not int or op["amount"] < 0):
                 raise ValueError("Invalid turn damage amount")
-            if "half_on_success" in op and (type(op["half_on_success"]) is not bool or not seen_save):
+            if "scale" in op and op["scale"] != "half":
                 raise ValueError("Conditional damage requires a preceding save")
         return
     if "usage" in trigger or trigger["event"] not in ROLL_EVENTS or trigger["activation"] != "automatic":

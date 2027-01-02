@@ -18,7 +18,7 @@ class TriggerContinuationTests(unittest.TestCase):
                     'event':'turn_started','activation':'automatic','conditions':{'always':True}, 'usage':{'limit':1}, 'effects':[
                         {'op':'apply_damage','amount':1,'damage_type':'fire'},
                         {'op':'saving_throw','ability':'con','dc':12},
-                        {'op':'apply_damage','amount':8,'damage_type':'fire','half_on_success':True}]}])
+                        {'op':'apply_damage','amount':8,'damage_type':'fire','when':{'field':'save_success','equals':False}}, {'op':'apply_damage','amount':8,'damage_type':'fire','scale':'half','when':{'field':'save_success','equals':True}}]}])
                 with action_transaction(state):
                     tick_effects(state, unit, 'start')
                 self.assertEqual(unit.hp, 17)
@@ -41,7 +41,7 @@ class TriggerContinuationTests(unittest.TestCase):
         validator = Draft202012Validator({'$defs': schema['$defs'], '$ref': '#/$defs/mechanical_trigger'})
         validator.validate({'event':'turn_ended','activation':'automatic','conditions':{'always':True},'effects':[
             {'op':'saving_throw','ability':'con','dc':12},
-            {'op':'apply_damage','amount':8,'damage_type':'fire','half_on_success':True}]})
+            {'op':'apply_damage','amount':8,'damage_type':'fire','when':{'field':'save_success','equals':False}}, {'op':'apply_damage','amount':8,'damage_type':'fire','scale':'half','when':{'field':'save_success','equals':True}}]})
 
     def test_player_repeat_save_expires_owned_condition_after_reload(self):
         for total in (5, 20):
@@ -52,7 +52,7 @@ class TriggerContinuationTests(unittest.TestCase):
             add_effect(party.combat, unit, name='Hold', source='test', rounds=10, condition='paralyzed', triggers=[{
                 'event':'turn_ended','activation':'automatic','conditions':{'always':True},'effects':[
                     {'op':'saving_throw','ability':'wis','dc':12},
-                    {'op':'expire_effect','on_save_success':True}]}])
+                    {'op':'expire_effect','when':{'field':'save_success','equals':True}}]}])
             tick_effects(state, unit, 'end')
             state.party = PartyState.model_validate_json(party.model_dump_json())
             args = {'total':total,'resolution_id':state.party.pending.id}
@@ -60,3 +60,13 @@ class TriggerContinuationTests(unittest.TestCase):
             self.assertEqual('paralyzed' in state.party.combat.order[0].conditions, total == 5)
             self.assertEqual(submit_resolution(state,args,operation='submit_check'),result)
             self.assertFalse(state.party.execution_stack)
+
+    def test_recursive_result_conditions_fail_closed(self):
+        from engines.rules.mechanical_events import result_matches
+        condition = {'all': [{'field': 'save_success', 'equals': True},
+                             {'not': {'field': 'adjudication_outcome', 'equals': 'no_effect'}}]}
+        self.assertTrue(result_matches(condition, {'save_success': True, 'adjudication_outcome': 'success'}))
+        self.assertFalse(result_matches(condition, {'save_success': True}))
+        self.assertFalse(result_matches(condition, {'save_success': False, 'adjudication_outcome': 'success'}))
+        with self.assertRaises(ValueError):
+            result_matches({'field': 'unknown', 'equals': True}, {})

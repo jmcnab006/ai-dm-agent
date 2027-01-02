@@ -68,6 +68,9 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
     for item in effects:
         if not isinstance(item, dict) or item.get("op") not in HANDLERS:
             raise ValueError(f"Unknown effect operation: {item}")
+        if "when" in item:
+            from engines.rules.mechanical_events import validate_result_condition
+            validate_result_condition(item["when"])
         if item["op"] == "roll_modifier":
             from engines.rules.status_effects import validate_roll_modifier
             if set(item) not in ({"op", "dice"}, {"op", "value"}):
@@ -205,7 +208,9 @@ def execute_effects(ctx: MechanicalContext, effects: list[Effect]) -> list[dict[
     """Validate and execute a sequential rule graph; caller owns rollback."""
     validate_effects(effects)
     for effect in effects:
-        HANDLERS[effect["op"]](ctx, effect)
+        from engines.rules.mechanical_events import result_matches
+        if "when" not in effect or result_matches(effect["when"], ctx.values):
+            HANDLERS[effect["op"]](ctx, effect)
     return ctx.events
 
 
@@ -267,11 +272,8 @@ def modify_damage(ctx: MechanicalContext, spec: Effect):
 def apply_damage(ctx: MechanicalContext, spec: Effect):
     """Apply pre-rolled or rolled damage and defenses, synchronizing player HP."""
     amount = _amount(ctx, spec) if ("amount" in spec or "dice" in spec) else _integer(ctx.values.get("damage"), "pending damage", 0)
-    if "half_on_success" in spec:
-        if "save_success" not in ctx.values:
-            raise ValueError("Conditional damage requires a resolved save")
-        if ctx.values["save_success"]:
-            amount = amount // 2 if spec["half_on_success"] else 0
+    if spec.get("scale") == "half":
+        amount //= 2
     dtype = spec.get("damage_type")
     if "damage_type_choice" in spec:
         allowed = spec["damage_type_choice"]
@@ -924,8 +926,6 @@ def turn_behavior(ctx: MechanicalContext, spec: Effect):
 
 @handler("expire_effect")
 def expire_effect(ctx: MechanicalContext, spec: Effect):
-    if spec.get("on_save_success") and not ctx.values.get("save_success"):
-        return
     from engines.combat.persistent_effects import expire_effect_instance
     ended = expire_effect_instance(ctx.state, ctx.target, ctx.source["id"])
     if ended:

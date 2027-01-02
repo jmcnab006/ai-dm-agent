@@ -194,7 +194,8 @@ def resume_trigger_operations(state, outcome=None):
             outcome = None
         while cp["cursor"] < len(inputs["effects"]):
             op = inputs["effects"][cp["cursor"]]
-            if op.get("requires_adjudication") and ctx.values.get("adjudication_outcome") != "success":
+            from engines.rules.mechanical_events import result_matches
+            if "when" in op and not result_matches(op["when"], ctx.values):
                 cp["cursor"] += 1
                 continue
             if op["op"] == "dm_adjudication":
