@@ -77,7 +77,7 @@ def execute_triggers(ctx: MechanicalContext, *, token: str | None = None):
 
 ROLL_EVENTS = {"before_roll": {"grant_advantage", "grant_disadvantage"},
                "after_roll": {"roll_modifier"}}
-TURN_EVENTS = {"turn_started", "turn_ended"}
+TURN_EVENTS = {"turn_started", "turn_ended", "movement_completed"}
 FIELDS = {"kind", "ability", "skill"}
 
 
@@ -141,6 +141,10 @@ def validate_trigger(trigger):
         seen_save = False
         seen_gate = False
         for op in effects:
+            if op["op"] == "turn_behavior":
+                if trigger["event"] != "turn_started" or op != {"op": "turn_behavior", "table": "confused_d10"}:
+                    raise ValueError("Invalid turn behavior operation")
+                continue
             if op["op"] == "dm_adjudication":
                 seen_gate = True
                 continue

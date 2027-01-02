@@ -506,7 +506,8 @@
             "before_roll",
             "after_roll",
             "turn_started",
-            "turn_ended"
+            "turn_ended",
+            "movement_completed"
           ]
         },
         "activation": {
@@ -700,6 +701,22 @@
                     "maxLength": 800
                   }
                 }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "op",
+                  "table"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "turn_behavior"
+                  },
+                  "table": {
+                    "const": "confused_d10"
+                  }
+                }
               }
             ]
           }
@@ -772,7 +789,8 @@
               "event": {
                 "enum": [
                   "turn_started",
-                  "turn_ended"
+                  "turn_ended",
+                  "movement_completed"
                 ]
               }
             }
@@ -785,7 +803,10 @@
                     "op": {
                       "enum": [
                         "saving_throw",
-                        "apply_damage"
+                        "apply_damage",
+                        "expire_effect",
+                        "dm_adjudication",
+                        "turn_behavior"
                       ]
                     }
                   }

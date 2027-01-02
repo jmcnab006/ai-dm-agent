@@ -202,29 +202,26 @@ def direct_status(combat, caster, effect_id: str, direction: str) -> dict:
             "targets": [unit.name for unit, _ in recipients], "budget": budget,
             "note": "DM confirms safest route and distance when each target moves."}
 
-def complete_status_movement(combat, target, effect_id: str, *, confirmed: bool) -> dict:
-    """Queue a repeated save once, only after confirmed directed movement."""
-    from uuid import uuid4
+def complete_status_movement(state, target, effect_id: str, *, confirmed: bool) -> dict:
+    """Dispatch a confirmed movement obligation through persistent triggers."""
+    from engines.rules.mechanical_events import execute_triggers, MechanicalContext
+    combat = state.party.combat
     if confirmed is not True:
         raise ValueError("DM must confirm completed directed movement")
     if combat.order[combat.turn_index] is not target or combat.turn_phase == "end_turn":
         raise ValueError("Directed movement must finish during the target's active turn")
     effect = next((e for e in active_statuses(target) if e["id"] == effect_id), None)
-    if not effect or not effect.get("post_move_save") or not effect.get("direction"):
+    if not effect or not effect.get("direction") or not any(t["event"] == "movement_completed" for t in effect.get("triggers", [])):
         raise ValueError("No active directed-movement obligation and save")
     token = f"{combat.round_num}:{combat.turn_index}:{target.name.casefold()}:move"
     if effect.get("last_movement_save") == token:
-        raise ValueError("Movement save already queued for this turn")
-    save = effect["post_move_save"]
-    event = {"id": uuid4().hex, "effect_id": effect["id"], "type": "effect_save_due",
-             "effect": effect["name"], "target": target.name, "status": "pending",
-             "turn": token, "ability": save["ability"], "dc": save["dc"],
-             "amount": None, "damage_type": None, "half_on_success": False}
-    combat.effect_events.append(event)
+        raise ValueError("Movement save already resolved for this turn")
     effect["last_movement_save"] = token
     direction = effect.pop("direction")
-    return {"status": "save_due", "direction": direction, "target": target.name,
-            "event": event, "note": "The DM confirmed the directed movement; resolve the saving throw."}
+    caster = next((u for u in combat.order if u.name == effect.get("caster")), target)
+    ctx = MechanicalContext(state, caster, target, event="movement_completed", combat=combat, source=effect)
+    events = execute_triggers(ctx, token=token)
+    return {"status": "movement_completed", "direction": direction, "target": target.name, "events": events}
 
 
 def roll_advantage(state, unit, kind, ability=None, skill=None):

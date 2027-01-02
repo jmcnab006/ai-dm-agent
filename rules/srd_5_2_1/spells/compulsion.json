@@ -39,12 +39,27 @@
           "restrictions": [
             "directed_movement"
           ],
-          "post_move_save": {
-            "ability": "wis",
-            "dc": "save_dc"
-          },
-          "end_on_save_success": true,
-          "dm_note": "Caster may designate a horizontal direction as Bonus Action; DM confirms safest movement, then target repeats save."
+          "dm_note": "Caster may designate a horizontal direction as Bonus Action; DM confirms safest movement, then target repeats save.",
+          "triggers": [
+            {
+              "event": "movement_completed",
+              "activation": "automatic",
+              "conditions": {
+                "always": true
+              },
+              "effects": [
+                {
+                  "op": "saving_throw",
+                  "ability": "wis",
+                  "dc": "save_dc"
+                },
+                {
+                  "op": "expire_effect",
+                  "on_save_success": true
+                }
+              ]
+            }
+          ]
         }
       ]
     }

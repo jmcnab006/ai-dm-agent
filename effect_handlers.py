@@ -925,6 +925,13 @@ def event_disadvantage(ctx: MechanicalContext, effect: Effect):
     ctx.events.append({"op": effect["op"]})
 
 
+@handler("turn_behavior")
+def turn_behavior(ctx: MechanicalContext, spec: Effect):
+    from engines.rules.status_effects import resolve_turn_behavior
+    result = resolve_turn_behavior(ctx.target, {"behavior": spec["table"], "effect_id": ctx.source["id"], "id": ctx.source["id"]})
+    ctx.emit("turn_behavior", **result)
+
+
 @handler("expire_effect")
 def expire_effect(ctx: MechanicalContext, spec: Effect):
     if spec.get("on_save_success") and not ctx.values.get("save_success"):

@@ -61,66 +61,44 @@ class BehaviorStatuses(unittest.TestCase):
     def test_confusion_start_behavior_and_end_save(self):
         self.cast("confusion", targets_confirmed=True)
         self.combat.turn_index = 1
-        events = turn_start(self.state, self.victim)
-        self.assertEqual(events[0]["type"], "effect_behavior_due")
         with patch("engines.rules.status_effects.random.randint", side_effect=[1, 2]):
-            result = resolve_effect_event(self.state, events[0]["id"])
+            turn_start(self.state, self.victim)
+        result = self.victim.effect_state["turn_behavior"]
         self.assertEqual(result["outcome"], "random_movement")
         self.assertEqual(result["direction"], "east")
         with self.assertRaisesRegex(ValueError, "restricts"):
             spend_budget(self.combat, self.victim, "action")
-        turn_end(self.state, self.victim)
-        self.assertEqual(self.combat.effect_events[-1]["type"], "effect_save_due")
         with patch("combat_events.random.randint", return_value=20):
-            result = resolve_effect_event(self.state, self.combat.effect_events[-1]["id"])
-        self.assertTrue(result["save"]["success"])
+            turn_end(self.state, self.victim)
         self.assertEqual(self.victim.effect_state["active_effects"], [])
+        self.assertFalse(self.combat.effect_events)
 
     def test_compulsion_direction_requires_movement_then_save(self):
         self.cast("compulsion")
         instance = self.victim.effect_state["active_effects"][0]["id"]
         with self.assertRaisesRegex(ValueError, "confirm"):
-            complete_status_movement(self.combat, self.victim, instance, confirmed=False)
-        self.assertEqual(direct_status(self.combat, self.caster, instance, "north")["direction"], "north")
+            complete_status_movement(self.state, self.victim, instance, confirmed=False)
+        direct_status(self.combat, self.caster, instance, "north")
         self.combat.turn_index = 1
         turn_start(self.state, self.victim)
-        due = complete_status_movement(self.combat, self.victim, instance, confirmed=True)
-        self.assertEqual(due["event"]["type"], "effect_save_due")
-        with self.assertRaisesRegex(ValueError, "obligation"):
-            complete_status_movement(self.combat, self.victim, instance, confirmed=True)
         with patch("combat_events.random.randint", return_value=20):
-            result = resolve_effect_event(self.state, due["event"]["id"])
-        self.assertTrue(result["save"]["success"])
+            complete_status_movement(self.state, self.victim, instance, confirmed=True)
         self.assertNotIn("charmed", self.victim.conditions)
+        self.assertFalse(self.combat.effect_events)
+        with self.assertRaisesRegex(ValueError, "obligation"):
+            complete_status_movement(self.state, self.victim, instance, confirmed=True)
 
-    def test_unresolved_behavior_blocks_actions_and_movement(self):
+    def test_confusion_does_not_repeat_turn_behavior(self):
         self.cast("confusion", targets_confirmed=True)
         self.combat.turn_index = 1
-        events = turn_start(self.state, self.victim)
-        self.assertEqual(self.victim.effect_state["behavior_pending"], events[0]["id"])
-        with self.assertRaisesRegex(ValueError, "behavior event"):
-            spend_budget(self.combat, self.victim, "action")
-        with self.assertRaisesRegex(ValueError, "behavior event"):
-            spend_movement(self.combat, self.victim, 5)
-        clone = self.party.model_copy(deep=True)
-        self.assertEqual(clone.combat.order[1].effect_state["behavior_pending"], events[0]["id"])
-        with patch("engines.rules.status_effects.random.randint", return_value=4):
-            result = resolve_effect_event(self.state, events[0]["id"])
-        self.assertEqual(result["outcome"], "no_action")
-        self.assertNotIn("behavior_pending", self.victim.effect_state)
+        with patch("engines.rules.status_effects.random.randint", return_value=4) as roll:
+            turn_start(self.state, self.victim)
+            from engines.combat.persistent_effects import tick_effects
+            self.assertEqual(tick_effects(self.state, self.victim, "start"), [])
+            roll.assert_called_once()
         with self.assertRaisesRegex(ValueError, "restricts"):
             spend_budget(self.combat, self.victim, "action")
-
-    def test_confusion_does_not_double_queue_turn_behavior(self):
-        self.cast("confusion", targets_confirmed=True)
-        self.combat.turn_index = 1
-        initial = turn_start(self.state, self.victim)
-        from engines.combat.persistent_effects import tick_effects
-        repeated = tick_effects(self.state, self.victim, "start")
-        self.assertEqual(repeated, [])
-        self.assertEqual(len([e for e in self.combat.effect_events
-                              if e["type"] == "effect_behavior_due"]), 1)
-        self.assertEqual(initial[0]["status"], "pending")
+        self.assertFalse(self.combat.effect_events)
 
     def test_fear_dm_confirms_no_safe_route(self):
         self.cast("fear", targets_confirmed=True)

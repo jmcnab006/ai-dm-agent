@@ -129,7 +129,7 @@ def _combat_event(args: dict, state: GameState) -> dict:
         result = direct_status(combat, actor, args["effect_id"], args["direction"])
     elif operation == "status_movement_complete":
         from engines.rules.status_effects import complete_status_movement
-        result = complete_status_movement(combat, actor, args["effect_id"],
+        result = complete_status_movement(state, actor, args["effect_id"],
                                           confirmed=args.get("confirmed", False))
     elif operation == "escape_status":
         from engines.rules.status_effects import escape_status
