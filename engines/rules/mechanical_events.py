@@ -1,4 +1,4 @@
-"""Synchronous mechanical lifecycle dispatch; existing effect queue owns deferred work."""
+"""Synchronous mechanical lifecycle dispatch; execution frames own deferred work."""
 from engines.rules.mechanical_context import MechanicalContext
 
 

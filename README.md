@@ -550,24 +550,13 @@ reactions remain DM-confirmed; target lists are never guessed. Delayed damage
 executes through declarative persistent triggers at the target-turn boundary.
 See [Area/chain/delayed spell guide](docs/area-chain-delayed-spells.md).
 
-### Persistent triggers and unresolved effect events
+### Persistent triggers and mechanical continuation
 
-Automatic damage uses the shared effect registry and is not queued. The saved
-`combat.effect_events` queue retains repeated saving throws and turn behavior.
-Resolve these through `submit_resolution` with operation `resolve_effect_event`.
-Players report their own saving throws. See `docs/effect-event-queue.md`.
-
-### Phased combat turns and effect event resolution
-
-Combat now saves an explicit `start_turn → active_turn → end_turn` lifecycle.
-`combat_event` supports `operation="phase"` with `phase="active_turn"` or
-`phase="end_turn"`, and `operation="move"` with a positive `distance` in feet.
-Actions, Bonus Actions, and movement segments can occur in any legal order
-within the active window; off-turn reactions retain their own budget. Start-
-and end-of-turn effects generate acknowledged queue events once. `next_turn`
-waits for pending save/damage events before proceeding. See
-[`docs/effect-event-queue.md`](docs/effect-event-queue.md) for tool examples,
-turn-phase rules, and the remaining reaction/geometry limitations.
+Persistent damage, repeated saves and turn behavior execute through declarative
+triggers. Player rolls and DM decisions suspend the existing execution stack;
+use `submit_resolution` with `submit_check` or `submit_dm_adjudication` and the
+pending request ID. NPC saves are automatic. Initiative cannot advance while
+mechanical input is pending. See [persistent triggers](docs/persistent-triggers.md).
 
 ### Predeclared combat reactions
 

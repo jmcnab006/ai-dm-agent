@@ -215,7 +215,7 @@ def turn_end(state, unit: Combatant) -> list[dict]:
 def set_turn_phase(combat: CombatState, phase: str, *, state=None) -> dict:
     """Explicit, idempotent turn boundary. All actions may interleave in active_turn.
 
-    End-turn effects are queued once; pending work must be acknowledged before
+    End-turn triggers execute once; pending work must be resolved before
     the initiative scheduler can advance. Never roll player dice automatically.
     """
     if not combat.active or not combat.order:
@@ -224,8 +224,8 @@ def set_turn_phase(combat: CombatState, phase: str, *, state=None) -> dict:
         raise ValueError("Phase must be active_turn or end_turn")
     actor = _active(combat)
     previous = combat.turn_phase
-    if previous == "start_turn" and any(e.get("status") == "pending" for e in combat.effect_events):
-        raise ValueError("Resolve pending start-turn effects before the action window")
+    if state is not None and state.party.pending is not None:
+        raise ValueError("Resolve pending mechanical input before changing phase")
     if phase == previous:
         return {"status": "unchanged", "phase": phase, "actor": actor.name, "turn_events": []}
     if phase == "active_turn" and previous != "start_turn":
@@ -261,8 +261,6 @@ def spend_movement(combat: CombatState, actor: Combatant, distance: int, *, diff
     current = actor.effect_state.get("turn_behavior", {})
     if current.get("token") == actor.effect_state.get("current_turn_token") and current.get("outcome") in {"no_action", "melee_attack"}:
         raise ValueError("Confusion behavior prohibits movement this turn")
-    if actor.effect_state.get("behavior_pending"):
-        raise ValueError("Turn behavior event must be resolved before movement")
     if movement_cost > remaining and not actor.is_player:
         raise ValueError("Movement exceeds remaining speed")
     actor.effect_state["movement_remaining"] = max(0, remaining - movement_cost)

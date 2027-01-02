@@ -86,8 +86,6 @@ def has_restriction(unit, restriction: str) -> bool:
 def action_allowed(unit, kind: str, *, declared_action: str | None = None,
                    no_safe_route: bool = False) -> None:
     """NPC action budget enforcement; player turns remain on the honor system."""
-    if unit.effect_state.get("behavior_pending") and kind in {"action", "bonus_action", "reaction"}:
-        raise ValueError("Turn behavior event must be resolved before acting")
     if kind == "bonus_action" and has_restriction(unit, "no_bonus_actions"):
         raise ValueError("Status prevents Bonus Actions")
     if kind == "action" and has_restriction(unit, "forced_dash") and declared_action != "Dash" and not no_safe_route:
@@ -165,7 +163,6 @@ def resolve_turn_behavior(unit, event: dict) -> dict:
     direction = None
     if value == 1:
         direction = ("north", "east", "south", "west")[random.randint(1, 4) - 1]
-    unit.effect_state.pop("behavior_pending", None)
     unit.effect_state["turn_behavior"] = {"effect_id": event["effect_id"],
                                            "token": unit.effect_state.get("current_turn_token"),
                                            "outcome": outcome, "direction": direction}

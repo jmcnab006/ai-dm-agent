@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from catalog_actions import resolve_catalog_action
 from combat_engine import _defense_damage
-from engines.combat.persistent_effects import tick_effects, resolve_effect_event
+from engines.combat.persistent_effects import tick_effects
 from engines.narrative.exploration_clock import advance_exploration
 from state_manager import Character, Combatant, CombatState, PartyState
 from tools import execute_tool
@@ -97,7 +97,6 @@ class Group2ClockTests(unittest.TestCase):
             self.assertEqual(self.party.combat.order[0].concentration["effect"], "Hold Person")
             events = tick_effects(self.state, enemy, "end")
         self.assertTrue(events[0]["events"][0]["success"])
-        self.assertFalse(self.party.combat.effect_events)
         self.assertNotIn("paralyzed", enemy.conditions)
         self.assertEqual(enemy.effect_state.get("active_effects", []), [])
         self.assertFalse(tick_effects(self.state, enemy, "end"))

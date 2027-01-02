@@ -32,7 +32,6 @@ class TriggerContinuationTests(unittest.TestCase):
                 self.assertFalse(state.party.execution_stack)
                 self.assertEqual(submit_resolution(state,args,operation='submit_check'),result)
                 self.assertEqual(state.party.combat.order[0].hp,expected)
-                self.assertFalse(state.party.combat.effect_events)
 
     def test_trigger_schema_accepts_save_and_damage(self):
         import json
@@ -55,7 +54,6 @@ class TriggerContinuationTests(unittest.TestCase):
                     {'op':'saving_throw','ability':'wis','dc':12},
                     {'op':'expire_effect','on_save_success':True}]}])
             tick_effects(state, unit, 'end')
-            self.assertFalse(party.combat.effect_events)
             state.party = PartyState.model_validate_json(party.model_dump_json())
             args = {'total':total,'resolution_id':state.party.pending.id}
             result = submit_resolution(state,args,operation='submit_check')

@@ -45,7 +45,6 @@ class PersistentEffectsTests(unittest.TestCase):
         saved = CombatState.model_validate(self.combat.model_dump())
         saved.round_num += 1
         self.assertEqual(tick_effects(SimpleNamespace(party=SimpleNamespace(combat=saved, characters=[])), saved.order[1], "start"), [])
-        self.assertEqual(len(saved.effect_events), 0)
         self.assertEqual(saved.order[1].hp, 15)
 
     def test_recurring_declarative_damage_once_per_turn(self):
@@ -60,15 +59,6 @@ class PersistentEffectsTests(unittest.TestCase):
         self.combat.round_num += 1
         tick_effects(state, self.target, "start")
         self.assertEqual(self.target.hp, 12)
-        self.assertEqual(self.combat.effect_events, [])
-
-    def test_repeated_save_is_due_not_rolled(self):
-        add_effect(self.combat, self.target, name="Binding", source="spell", trigger_at="end",
-                   repeat_save={"ability": "wis", "dc": 14})
-        events = turn_end(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target)
-        self.assertEqual(events[0]["type"], "effect_save_due")
-        self.assertEqual(events[0]["dc"], 14)
-        self.assertEqual(self.target.conditions, [])
 
     def test_concentration_break_and_replacement(self):
         add_effect(self.combat, self.target, name="Blessed", source="spell", concentration=True,
@@ -95,9 +85,9 @@ class PersistentEffectsTests(unittest.TestCase):
         self.assertIn("Longstrider", out.getvalue())
 
     def test_invalid_inputs_are_rejected_before_mutation(self):
-        for kwargs in ({"rounds": 0}, {"trigger_at": "mid"},
+        for kwargs in ({"rounds": 0}, {"expires_at": "mid"},
                        {"triggers": [{"event": "turn_started", "activation": "automatic", "conditions": {"always": True}, "effects": [{"op": "apply_damage", "amount": -2, "damage_type": "fire"}]}]},
-                       {"repeat_save": {"ability": "str", "dc": "14"}, "trigger_at": "end"}):
+                       {"triggers": [{"event": "turn_ended", "activation": "automatic", "conditions": {"always": True}, "effects": [{"op": "saving_throw", "ability": "str", "dc": "14"}]}]}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 add_effect(self.combat, self.target, name="Bad", source="spell", **kwargs)
         self.assertFalse(self.target.effect_state.get("active_effects"))

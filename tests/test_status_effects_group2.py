@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from catalog_actions import resolve_catalog_action
 from combat_events import spend_budget, turn_start
-from engines.combat.persistent_effects import add_effect, expire_caster_effects, tick_effects, resolve_effect_event
+from engines.combat.persistent_effects import add_effect, expire_caster_effects, tick_effects
 from engines.rules.status_effects import roll_modifier, active_statuses, escape_status
 from engines.combat.event_ops import _combat_event
 from rules_catalog import load_entry
@@ -75,7 +75,6 @@ class StatusSpellTests(unittest.TestCase):
         # NPC repeat save executes automatically through the trigger.
         with patch("combat_events.random.randint", return_value=20):
             tick_effects(self.state, self.target, "end")
-        self.assertFalse(self.party.combat.effect_events)
         self.assertEqual(self.target.ac, 13)
         self.assertFalse(active_statuses(self.target))
 

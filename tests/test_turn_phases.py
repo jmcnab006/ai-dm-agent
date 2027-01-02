@@ -40,26 +40,25 @@ class TurnLifecycleTests(unittest.TestCase):
         self.assertFalse(self.enemy.reaction_used)
         self.assertEqual(result["phase"], "start_turn")
 
-    def test_end_turn_queues_once_and_blocks_advance_until_ack(self):
+    def test_end_turn_suspends_and_blocks_advance_until_roll(self):
+        from state_manager import Character
+        self.state.party.characters.append(Character(name="Mara", class_name="Fighter", hp=30, max_hp=30, ac=15))
         add_effect(self.combat, self.hero, name="Lingering fire", source="spell", rounds=2,
-                   trigger_at="end", repeat_save={"ability": "con", "dc": 15})
+                   triggers=[{"event": "turn_ended", "activation": "automatic", "conditions": {"always": True},
+                              "effects": [{"op": "saving_throw", "ability": "con", "dc": 15}]}])
         first = json.loads(execute_tool("next_turn", {}, self.state))
-        self.assertEqual(first["status"], "awaiting_effect_events")
-        self.assertEqual(first["phase"], "end_turn")
-        self.assertEqual(len(first["pending_events"]), 1)
-        event_id = first["pending_events"][0]["id"]
-        self.assertEqual(self.combat.turn_index, 0)
-        self.assertEqual(self.combat.order[0].effect_state["active_effects"][0]["rounds"], 1)
-        again = json.loads(execute_tool("next_turn", {}, self.state))
-        self.assertEqual(again["status"], "awaiting_effect_events")
-        self.assertEqual(again["pending_events"][0]["id"], event_id)
-        self.assertEqual(self.combat.order[0].effect_state["active_effects"][0]["rounds"], 1)
-        resolved = json.loads(execute_tool("resolve_effect_event", {"event_id": event_id, "player_total": 16}, self.state))
-        self.assertEqual(resolved["remaining_hp"], 30)
+        self.assertEqual(first["status"], "awaiting_resolution")
+        ident = self.state.party.pending.id
+        self.assertEqual(self.state.party.combat.turn_index, 0)
+        self.assertIn("error", json.loads(execute_tool("next_turn", {}, self.state)))
+        self.assertIn("error", json.loads(execute_tool("end_combat", {}, self.state)))
+        self.assertEqual(self.state.party.pending.id, ident)
+        self.state.party = PartyState.model_validate_json(self.state.party.model_dump_json())
+        result = json.loads(execute_tool("submit_resolution", {"operation": "submit_check", "inputs": {"resolution_id": ident, "total": 16}}, self.state))
+        self.assertNotIn("error", result)
+        self.assertFalse(self.state.party.execution_stack)
         moved = json.loads(execute_tool("next_turn", {}, self.state))
         self.assertEqual(moved["active_combatant"]["name"], "Ghoul")
-        self.assertEqual(moved["phase"], "start_turn")
-        self.assertEqual(len(self.combat.effect_events), 1)
 
     def test_explicit_phase_is_idempotent_and_saved(self):
         first = json.loads(execute_tool("combat_event", {"operation": "phase", "actor": "Mara", "phase": "active_turn"}, self.state))
@@ -85,18 +84,15 @@ class TurnLifecycleTests(unittest.TestCase):
         self.assertTrue(result["over_budget"])
         self.assertEqual(result["remaining"], 0)
 
-    def test_start_turn_due_event_blocks_advancement(self):
+    def test_start_turn_monster_save_executes_automatically(self):
         add_effect(self.combat, self.enemy, name="Ice aura", source="spell", rounds=2,
-                   trigger_at="start", repeat_save={"ability": "con", "dc": 15})
-        result = json.loads(execute_tool("next_turn", {}, self.state))
-        self.assertEqual(result["status"], "awaiting_effect_events")
-        self.assertEqual(result["phase"], "start_turn")
-        self.assertEqual(result["pending_events"][0]["target"], "Ghoul")
-        self.assertEqual(self.combat.turn_index, 1)
-        with patch("combat_events.random.randint", return_value=10):
-            json.loads(execute_tool("resolve_effect_event", {"event_id": result["pending_events"][0]["id"]}, self.state))
-        next_result = json.loads(execute_tool("next_turn", {}, self.state))
-        self.assertIn("active_combatant", next_result)
+                   triggers=[{"event": "turn_started", "activation": "automatic", "conditions": {"always": True},
+                              "effects": [{"op": "saving_throw", "ability": "con", "dc": 15}]}])
+        with patch("combat_events.random.randint", return_value=16):
+            result = json.loads(execute_tool("next_turn", {}, self.state))
+        self.assertEqual(result["active_combatant"]["name"], "Ghoul")
+        self.assertIsNone(self.state.party.pending)
+        self.assertFalse(self.state.party.execution_stack)
 
 
 if __name__ == "__main__":

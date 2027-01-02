@@ -108,12 +108,12 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
                     or item.get("ability_override") not in {None, "spellcasting"}):
                 raise ValueError("Invalid equipment modifier effect")
         if item["op"] == "start_persistent_effect":
-            allowed = {"op", "name", "source", "rounds", "expires_at", "trigger_at",
-                       "repeat_save", "concentration", "ac_bonus", "speed_bonus",
+            allowed = {"op", "name", "source", "rounds", "expires_at",
+                       "concentration", "ac_bonus", "speed_bonus",
                        "guidance", "capability", "choice_kind", "choices", "resistance",
                        "condition", "restriction", "caster_expiry", "skill_bonus",
-                       "dm_note", "ac_formula", "end_on_save_success",
-                       "triggers", "restrictions", "escape", "behavior", "save_gate", "save_at", "post_move_save"}
+                       "dm_note", "ac_formula",
+                       "triggers", "restrictions", "escape"}
             if set(item) - allowed:
                 raise ValueError("Unknown persistent effect fields")
             if item.get("choice_kind") not in {None, "skill", "resistance", "damage_type_reduction", "condition"}:
@@ -355,10 +355,6 @@ def start_persistent_effect(ctx: MechanicalContext, spec: Effect):
         name=spec["name"], source=spec.get("source", "spell"),
         caster=ctx.actor, rounds=spec.get("rounds"),
         expires_at=spec.get("expires_at", "end"),
-        trigger_at=spec.get("trigger_at"),
-        repeat_save=({**spec["repeat_save"], "dc": ctx.values["save_dc"]}
-                     if spec.get("repeat_save") and spec["repeat_save"].get("dc") == "save_dc"
-                     else spec.get("repeat_save")),
         concentration=spec.get("concentration", False),
         group_id=ctx.values.get("concentration_group_id"),
         ac_bonus=ac_delta, speed_bonus=spec.get("speed_bonus", 0),
@@ -367,15 +363,9 @@ def start_persistent_effect(ctx: MechanicalContext, spec: Effect):
         resistance=([ctx.values["effect_choice"]] if spec.get("choice_kind") == "resistance" else spec.get("resistance")),
         condition=(ctx.values.get("effect_choice") if spec.get("choice_kind") == "condition"
                    else spec.get("condition")), restriction=spec.get("restriction"),
-        end_on_save_success=spec.get("end_on_save_success", False),
         caster_expiry=spec.get("caster_expiry"), skill_bonus=spec.get("skill_bonus", 0),
         dm_note=spec.get("dm_note"), triggers=[{**t, "effects": [{**op, "dc": ctx.values["save_dc"]} if op.get("dc") == "save_dc" else op for op in t["effects"]]} for t in spec.get("triggers", [])],
         restrictions=spec.get("restrictions"),
-        behavior=spec.get("behavior"), save_gate=spec.get("save_gate"),
-        save_at=spec.get("save_at"),
-        post_move_save=({**spec["post_move_save"], "dc": ctx.values["save_dc"]}
-                        if spec.get("post_move_save") and spec["post_move_save"].get("dc") == "save_dc"
-                        else spec.get("post_move_save")),
         escape=({**spec["escape"], "dc": ctx.values["save_dc"]}
                 if spec.get("escape") and spec["escape"].get("dc") == "save_dc"
                 else spec.get("escape")),

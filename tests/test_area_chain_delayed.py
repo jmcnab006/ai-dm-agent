@@ -153,7 +153,6 @@ class SpellTargetPlanTests(unittest.TestCase):
         emitted = tick_effects(self.state, self.one, "end")
         self.assertEqual([e["type"] for e in emitted], ["effect_triggered", "effect_expired"])
         self.assertEqual(self.one.hp, 233)
-        self.assertEqual(len(self.combat.effect_events), 0)
         self.assertEqual(tick_effects(self.state, self.one, "end"), [])
 
     def test_acid_arrow_miss_splash_no_delay(self):

@@ -5,7 +5,6 @@ from unittest.mock import patch
 
 from catalog_actions import resolve_catalog_action
 from combat_events import turn_start, turn_end, spend_budget, spend_movement
-from engines.combat.persistent_effects import resolve_effect_event
 from engines.rules.status_effects import direct_status, complete_status_movement
 from state_manager import Character, PartyState, CombatState, Combatant
 
@@ -47,7 +46,6 @@ class BehaviorStatuses(unittest.TestCase):
         result = submit_resolution(self.state, args, operation="submit_dm_adjudication")
         self.assertIn("frightened", self.victim.conditions)
         self.assertEqual(submit_resolution(self.state, args, operation="submit_dm_adjudication"), result)
-        self.assertFalse(self.combat.effect_events)
         self.combat.round_num += 1
         turn_end(self.state, self.victim)
         self.state.party = PartyState.model_validate_json(self.party.model_dump_json())
@@ -71,7 +69,6 @@ class BehaviorStatuses(unittest.TestCase):
         with patch("combat_events.random.randint", return_value=20):
             turn_end(self.state, self.victim)
         self.assertEqual(self.victim.effect_state["active_effects"], [])
-        self.assertFalse(self.combat.effect_events)
 
     def test_compulsion_direction_requires_movement_then_save(self):
         self.cast("compulsion")
@@ -84,7 +81,6 @@ class BehaviorStatuses(unittest.TestCase):
         with patch("combat_events.random.randint", return_value=20):
             complete_status_movement(self.state, self.victim, instance, confirmed=True)
         self.assertNotIn("charmed", self.victim.conditions)
-        self.assertFalse(self.combat.effect_events)
         with self.assertRaisesRegex(ValueError, "obligation"):
             complete_status_movement(self.state, self.victim, instance, confirmed=True)
 
@@ -98,7 +94,6 @@ class BehaviorStatuses(unittest.TestCase):
             roll.assert_called_once()
         with self.assertRaisesRegex(ValueError, "restricts"):
             spend_budget(self.combat, self.victim, "action")
-        self.assertFalse(self.combat.effect_events)
 
     def test_fear_dm_confirms_no_safe_route(self):
         self.cast("fear", targets_confirmed=True)

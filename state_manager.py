@@ -361,8 +361,6 @@ class CombatState(BaseModel):
     round_num: int = 1
     turn_index: int = 0
     order: List[Combatant] = Field(default_factory=list)
-    # Unified restart-safe queue for delayed damage, recurring saves and effects.
-    effect_events: List[Dict[str, Any]] = Field(default_factory=list)
     # Lifecycle boundary: actions are freely interleaved within active_turn.
     turn_phase: Literal["start_turn", "active_turn", "end_turn"] = "active_turn"
     # At most one interrupted action, persisted across restarts.

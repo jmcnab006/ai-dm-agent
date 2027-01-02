@@ -1,4 +1,4 @@
-"""Persistent effects execute automatic triggers; the queue retains unresolved saves and behavior."""
+"""Persistent effects register and dispatch declarative triggers."""
 from __future__ import annotations
 
 from uuid import uuid4
@@ -8,31 +8,18 @@ from state_manager import CombatState, Combatant
 PHASES = frozenset({"start", "end"})
 
 
-def _queue(combat: CombatState) -> list[dict]:
-    return combat.effect_events
-
-
-def pending_effect_events(combat: CombatState) -> list[dict]:
-    """Expose pending events for DM review, ordered by creation."""
-    return [dict(e) for e in _queue(combat) if e["status"] == "pending"]
-
-
 def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str,
                caster: Combatant | None = None, rounds: int | None = None,
-               expires_at: str = "end", trigger_at: str | None = None,
-               repeat_save: dict | None = None,
+               expires_at: str = "end",
                concentration: bool = False, group_id: str | None = None,
                ac_bonus: int = 0, speed_bonus: int = 0,
                guidance: str | None = None, capability: str | None = None,
                choice: str | None = None, resistance: list[str] | None = None,
                condition: str | None = None, restriction: str | None = None,
-               end_on_save_success: bool = False,
                caster_expiry: str | None = None, skill_bonus: int = 0,
                dm_note: str | None = None, triggers: list[dict] | None = None,
                restrictions: list[str] | None = None, escape: dict | None = None,
-               terrain: dict | None = None, behavior: str | None = None,
-               save_gate: str | None = None, save_at: str | None = None,
-               post_move_save: dict | None = None) -> dict:
+               terrain: dict | None = None) -> dict:
     """Register an effect with explicit timings and optional repeated triggers.
 
     """
@@ -40,15 +27,8 @@ def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str
         raise ValueError("Effect name/source required")
     if rounds is not None and (type(rounds) is not int or rounds < 1):
         raise ValueError("rounds must be positive")
-    if expires_at not in PHASES or (trigger_at is not None and trigger_at not in PHASES):
+    if expires_at not in PHASES:
         raise ValueError("Invalid trigger/expiry phase")
-    if repeat_save is not None:
-        from combat_events import SAVE_ABILITIES
-        if (not isinstance(repeat_save, dict) or repeat_save.get("ability") not in SAVE_ABILITIES
-                or type(repeat_save.get("dc")) is not int or repeat_save["dc"] < 1):
-            raise ValueError("Invalid repeat saving throw")
-        if trigger_at is None:
-            raise ValueError("Repeated saves require trigger_at")
     if concentration and (caster is None or not caster.name):
         raise ValueError("Concentration requires a caster")
     if type(ac_bonus) is not int or abs(ac_bonus) > 30 or type(speed_bonus) is not int or abs(speed_bonus) > 120:
@@ -86,27 +66,6 @@ def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str
             or terrain.get("shape") != "square" or terrain.get("size_ft") != 20
             or not isinstance(terrain.get("location"), str) or not terrain["location"].strip()):
         raise ValueError("Terrain requires a confirmed 20-foot square location")
-    if behavior not in {None, "confused_d10"}:
-        raise ValueError("Unknown turn behavior table")
-    if save_gate not in {None, "line_of_sight_broken"}:
-        raise ValueError("Unknown repeated-save gate")
-    if save_at not in {None, "start", "end"}:
-        raise ValueError("Invalid repeated save timing")
-    if save_at and not repeat_save:
-        raise ValueError("save_at requires a repeat saving throw")
-    if behavior and trigger_at != "start":
-        raise ValueError("Turn behavior must trigger at start of turn")
-    if save_gate and (not repeat_save or trigger_at != "end"):
-        raise ValueError("Line-of-sight gate requires an end-turn save")
-    if post_move_save is not None:
-        from combat_events import SAVE_ABILITIES
-        if (not isinstance(post_move_save, dict) or post_move_save.get("ability") not in SAVE_ABILITIES
-                or type(post_move_save.get("dc")) is not int or post_move_save["dc"] < 1):
-            raise ValueError("Invalid post-movement save")
-        if "directed_movement" not in (restrictions or []):
-            raise ValueError("Post-movement saves require directed movement status")
-    if type(end_on_save_success) is not bool:
-        raise ValueError("end_on_save_success must be boolean")
     if condition and condition in {c.casefold() for c in target.condition_immunities}:
         return {"type": "effect_immune", "target": target.name, "effect": name}
     ident = uuid4().hex
@@ -150,15 +109,12 @@ def add_effect(combat: CombatState, target: Combatant, *, name: str, source: str
              "resistance": resistance or [], "condition": condition,
              "condition_added": condition_added, "restriction": restriction,
              "caster_expiry": caster_expiry, "skill_bonus": skill_bonus,
-             "dm_note": dm_note, "behavior": behavior, "save_gate": save_gate,
-             "save_at": save_at, "post_move_save": post_move_save,
+             "dm_note": dm_note,
              "triggers": triggers or [],
              "restrictions": restrictions or [], "escape": escape, "terrain": terrain,
              "cast_round": combat.round_num if combat.active else None,
              "cast_turn_index": combat.turn_index if combat.active else None,
-             "rounds": rounds, "expires_at": expires_at, "trigger_at": trigger_at,
-             "repeat_save": repeat_save,
-             "end_on_save_success": end_on_save_success,
+             "rounds": rounds, "expires_at": expires_at,
              "expires_at_seconds": None,
              "triggered_at": None}
     active.append(entry)
@@ -184,8 +140,6 @@ def remove_effect_stats(target: Combatant, effect: dict) -> None:
         target.speed -= current_speed
     if target.effect_state.get("turn_behavior", {}).get("effect_id") == effect.get("id"):
         target.effect_state.pop("turn_behavior", None)
-    if effect.get("behavior"):
-        target.effect_state.pop("behavior_pending", None)
     condition = effect.get("condition")
     if condition and effect.get("condition_added"):
         remaining = [e for e in target.effect_state.get("active_effects", [])
@@ -249,12 +203,7 @@ def expire_caster_turn_effects(combat: CombatState, caster: Combatant, phase: st
 
 
 def tick_effects(state, target: Combatant, phase: str) -> list[dict]:
-    """Create one durable due event per affected combatant turn/phase.
-
-    The token prevents duplicate events when turn advancement is retried. Events
-    already queued remain pending even if the source expires, unless the DM
-    explicitly dismisses them (e.g. when determining an untriggered area).
-    """
+    """Dispatch each effect once per target turn and phase."""
     if phase not in PHASES:
         raise ValueError("Invalid phase")
     combat = state.party.combat
@@ -285,23 +234,6 @@ def tick_effects(state, target: Combatant, phase: str) -> list[dict]:
             events.extend(triggered)
             if effect not in target.effect_state.get("active_effects", []):
                 continue
-            if effect.get("trigger_at") == phase and effect.get("behavior"):
-                due = {"id": uuid4().hex, "effect_id": effect["id"],
-                       "type": "effect_behavior_due", "effect": effect["name"],
-                       "target": target.name, "status": "pending", "turn": token,
-                       "behavior": effect["behavior"], "ability": None, "dc": None}
-                target.effect_state["behavior_pending"] = due["id"]
-                _queue(combat).append(due)
-                events.append(dict(due))
-            if (effect.get("save_at") or effect.get("trigger_at")) == phase and effect.get("repeat_save"):
-                save = effect["repeat_save"]
-                due = {"id": uuid4().hex, "effect_id": effect["id"], "type": "effect_save_due",
-                       "effect": effect["name"], "target": target.name, "status": "pending",
-                       "turn": token, "ability": save["ability"], "dc": save["dc"],
-                       "save_gate": effect.get("save_gate")}
-                # A single queue owns all due work. Never duplicate it in combatant state.
-                _queue(combat).append(due)
-                events.append(dict(due))
             if effect.get("expires_at") == phase and effect.get("rounds") is not None:
                 effect["rounds"] -= 1
                 if effect["rounds"] <= 0:
@@ -311,75 +243,6 @@ def tick_effects(state, target: Combatant, phase: str) -> list[dict]:
         kept.append(effect)
     target.effect_state["active_effects"] = [e for e in kept if e in target.effect_state.get("active_effects", [])]
     return events
-
-
-def resolve_effect_event(state, event_id: str, *, target_name: str | None = None,
-                         player_total: int | None = None,
-                         dismiss: bool = False, gate_confirmed: bool | None = None) -> dict:
-    """Resolve/acknowledge a pending event exactly once and persist the outcome.
-
-    Player saving throws are never rolled; monster saves use existing rules.
-    Automatic damage is executed by declarative triggers, not this queue.
-    Resolution occurs only after all inputs are validated.
-    """
-    from combat_events import find_unit, resolve_save
-    combat = state.party.combat
-    event = next((e for e in _queue(combat) if e["id"] == event_id and e["status"] == "pending"), None)
-    if event is None:
-        raise ValueError("No unresolved effect event with that ID")
-    if event["type"] not in {"effect_save_due", "effect_behavior_due"}:
-        raise ValueError("Unsupported pending event; finish legacy damage before upgrading")
-    if target_name is not None and target_name.casefold() != event["target"].casefold():
-        raise ValueError("Event target mismatch")
-    target = find_unit(combat, event["target"])
-    if type(dismiss) is not bool:
-        raise ValueError("dismiss must be a boolean")
-    if not dismiss and event.get("save_gate"):
-        if type(gate_confirmed) is not bool:
-            raise ValueError("DM must confirm whether the repeated-save gate is met")
-        if not gate_confirmed:
-            result = {"status": "resolved", "event_id": event_id, "target": target.name,
-                      "save": None, "events": [], "gate_met": False,
-                      "note": "No saving throw is available until the confirmed trigger is met"}
-            event["status"] = "resolved"
-            event["result"] = result
-            state.save_party()
-            return result
-    if not dismiss and event["type"] == "effect_behavior_due":
-        from engines.rules.status_effects import resolve_turn_behavior
-        result = resolve_turn_behavior(target, event)
-        event["status"] = "resolved"
-        event["result"] = result
-        state.save_party()
-        return result
-    if dismiss:
-        if event["type"] == "effect_behavior_due":
-            target.effect_state.pop("behavior_pending", None)
-        result = {"status": "dismissed", "event_id": event_id, "target": target.name}
-    else:
-        needs_save = event["ability"] is not None
-        if needs_save and target.is_player and type(player_total) is not int:
-            raise ValueError("Player must report a saving throw total")
-        if player_total is not None and type(player_total) is not int:
-            raise ValueError("player_total must be an integer")
-        if not needs_save and player_total is not None:
-            raise ValueError("Event does not require a saving throw")
-        save = resolve_save(state, target, event["ability"], event["dc"], player_total=player_total)
-        mechanics = []
-        if target.is_player:
-            sheet = next((c for c in state.party.characters if c.matches_name(target.name)), None)
-            if sheet:
-                sheet.hp = target.hp
-        result = {"status": "resolved", "event_id": event_id, "target": target.name,
-                  "remaining_hp": target.hp, "save": save, "events": mechanics}
-    if not dismiss and result.get("save", {}) and result["save"]["success"]:
-        effect = next((e for e in target.effect_state.get("active_effects", []) if e["id"] == event["effect_id"]), None)
-        if effect and effect.get("end_on_save_success"):
-            result["effect_ended"] = expire_effect_instance(state, target, effect["id"])
-    event["status"] = result["status"]
-    event["result"] = result
-    state.save_party()
-    return result
 
 
 def expire_effect_instance(state, target, effect_id):

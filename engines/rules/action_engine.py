@@ -119,7 +119,7 @@ def submit_resolution(state, inputs, action_id=None, operation=None):
         raise ValueError("No matching pending action")
     from tools import execute_tool
     import json
-    if operation not in {"submit_check", "submit_dm_adjudication", "resolve_reaction_window", "resolve_effect_event"}:
+    if operation not in {"submit_check", "submit_dm_adjudication", "resolve_reaction_window"}:
         raise ValueError("Unknown resolution operation")
     # Explicit event/window IDs identify a mechanical operation, not its payload.
     # A retry with the same inputs returns the recorded outcome; conflicting

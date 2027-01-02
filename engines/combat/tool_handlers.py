@@ -136,19 +136,15 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         combat = state.party.combat
         if combat.pending_reaction:
             return json.dumps({"status": "awaiting_reaction", "window": combat.pending_reaction})
+        if state.party.pending is not None:
+            return json.dumps({"status": "awaiting_resolution", "request": state.party.pending.model_dump()})
         if not combat.active or not combat.order:
             return json.dumps({"error": "Combat is not active"})
 
         from engines.rules.conjurations import sync_creatures
         from combat_events import set_turn_phase
-        from engines.combat.persistent_effects import pending_effect_events
         sync_creatures(state)
         ending = combat.order[combat.turn_index]
-        if combat.turn_phase == "start_turn" and pending_effect_events(combat):
-            state.save_party()
-            return json.dumps({"status": "awaiting_effect_events", "phase": "start_turn",
-                "active_turn": ending.name, "pending_events": pending_effect_events(combat),
-                "turn_events": []})
         # A turn has an explicit start, freely interleaved action/move window,
         # and an end boundary. Retrying next_turn cannot tick effects twice.
         if combat.turn_phase == "start_turn":
@@ -158,15 +154,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         end_events = transition["turn_events"]
         if newly_ended and not ending.is_player:
             end_events += trigger_monster_effects(state, ending, "on_turn_end")
-        outstanding = pending_effect_events(combat)
         if any(f.action == "trigger_operations" for f in state.party.execution_stack) and state.party.pending is not None:
             state.save_party()
-            return json.dumps({"status": "awaiting_player_roll", "request": state.party.pending.model_dump(), "turn_events": end_events})
-        if outstanding:
-            state.save_party()
-            return json.dumps({"status": "awaiting_effect_events", "phase": "end_turn",
-                "active_turn": ending.name, "turn_events": end_events,
-                "pending_events": outstanding})
+            return json.dumps({"status": "awaiting_resolution", "request": state.party.pending.model_dump(), "turn_events": end_events})
         for _ in range(len(combat.order)):
             combat.turn_index += 1
             if combat.turn_index >= len(combat.order):
@@ -188,15 +178,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 expire_objects(state)
                 # Resolve start-turn events before any actions, movement or a
                 # second initiative advance; no duplicate start ticks on retry.
-                start_due = pending_effect_events(combat)
                 if any(f.action == "trigger_operations" for f in state.party.execution_stack) and state.party.pending is not None:
                     state.save_party()
-                    return json.dumps({"status": "awaiting_player_roll", "request": state.party.pending.model_dump(), "turn_events": turn_events})
-                if start_due:
-                    state.save_party()
-                    return json.dumps({"status": "awaiting_effect_events", "phase": "start_turn",
-                        "round": combat.round_num, "active_turn": current.name,
-                        "turn_events": turn_events, "pending_events": start_due})
+                    return json.dumps({"status": "awaiting_resolution", "request": state.party.pending.model_dump(), "turn_events": turn_events})
                 state.save_party()
                 return json.dumps(
                     {
@@ -210,9 +194,8 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
     if name == "end_combat":
         if not state.party.combat.active:
             return json.dumps({"error": "No active combat to end"})
-        from engines.combat.persistent_effects import pending_effect_events
-        if pending_effect_events(state.party.combat):
-            return json.dumps({"error": "Resolve pending effect events before ending combat"})
+        if state.party.pending is not None:
+            return json.dumps({"error": "Resolve pending mechanical input before ending combat"})
         origin = state.party.combat.encounter_node_id or state.party.current_node
         if origin not in state.party.resolved_encounter_nodes:
             state.party.resolved_encounter_nodes.append(origin)
