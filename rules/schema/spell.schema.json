@@ -597,6 +597,9 @@
                   },
                   "dice": {
                     "type": "string"
+                  },
+                  "half_on_success": {
+                    "type": "boolean"
                   }
                 },
                 "oneOf": [
@@ -611,6 +614,35 @@
                     ]
                   }
                 ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "op",
+                  "ability",
+                  "dc"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "saving_throw"
+                  },
+                  "ability": {
+                    "enum": [
+                      "str",
+                      "dex",
+                      "con",
+                      "int",
+                      "wis",
+                      "cha"
+                    ]
+                  },
+                  "dc": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                }
               }
             ]
           }
@@ -653,14 +685,51 @@
                 }
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "after_roll"
+              }
+            }
           },
-          "else": {
+          "then": {
             "properties": {
               "effects": {
                 "items": {
                   "properties": {
                     "op": {
                       "const": "roll_modifier"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "enum": [
+                  "turn_started",
+                  "turn_ended"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "effects": {
+                "items": {
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "saving_throw",
+                        "apply_damage"
+                      ]
                     }
                   }
                 }

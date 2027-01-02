@@ -159,6 +159,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
         if newly_ended and not ending.is_player:
             end_events += trigger_monster_effects(state, ending, "on_turn_end")
         outstanding = pending_effect_events(combat)
+        if any(f.action == "trigger_operations" for f in state.party.execution_stack) and state.party.pending is not None:
+            state.save_party()
+            return json.dumps({"status": "awaiting_player_roll", "request": state.party.pending.model_dump(), "turn_events": end_events})
         if outstanding:
             state.save_party()
             return json.dumps({"status": "awaiting_effect_events", "phase": "end_turn",
@@ -186,6 +189,9 @@ def execute_tool(name: str, args: dict, state: GameState) -> str:
                 # Resolve start-turn events before any actions, movement or a
                 # second initiative advance; no duplicate start ticks on retry.
                 start_due = pending_effect_events(combat)
+                if any(f.action == "trigger_operations" for f in state.party.execution_stack) and state.party.pending is not None:
+                    state.save_party()
+                    return json.dumps({"status": "awaiting_player_roll", "request": state.party.pending.model_dump(), "turn_events": turn_events})
                 if start_due:
                     state.save_party()
                     return json.dumps({"status": "awaiting_effect_events", "phase": "start_turn",

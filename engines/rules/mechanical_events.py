@@ -58,7 +58,14 @@ def execute_triggers(ctx: MechanicalContext, *, token: str | None = None):
             if tokens.get(key) == token:
                 continue
         start = len(ctx.events)
-        execute_effects(ctx, trigger["effects"])
+        if token is not None and any(op["op"] == "saving_throw" for op in trigger["effects"]):
+            from engines.rules.action_engine import start_trigger_operations
+            start_trigger_operations(ctx, trigger["effects"], f'{ctx.source["id"]}:{index}:{token}')
+        elif token is not None and getattr(ctx.state.party, "pending", None) is not None:
+            from engines.rules.action_engine import start_trigger_operations
+            start_trigger_operations(ctx, trigger["effects"], f'{ctx.source["id"]}:{index}:{token}')
+        else:
+            execute_effects(ctx, trigger["effects"])
         if token is not None:
             counts[key] = count + 1
             tokens[key] = token
@@ -129,13 +136,21 @@ def validate_trigger(trigger):
             raise ValueError("Invalid trigger usage")
         effects = trigger["effects"]
         validate_effects(effects)
-        if len(effects) != 1:
-            raise ValueError("Turn damage requires one operation")
-        op = effects[0]
-        if op.get("op") != "apply_damage" or op.get("damage_type") not in DAMAGE_TYPES or set(op) not in ({"op", "damage_type", "amount"}, {"op", "damage_type", "dice"}):
-            raise ValueError("Invalid turn damage operation")
-        if "amount" in op and (type(op["amount"]) is not int or op["amount"] < 0):
-            raise ValueError("Invalid turn damage amount")
+        if not 1 <= len(effects) <= 32:
+            raise ValueError("Turn trigger requires operations")
+        seen_save = False
+        for op in effects:
+            if op["op"] == "saving_throw":
+                if set(op) != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or type(op["dc"]) is not int or not 1 <= op["dc"] <= 100:
+                    raise ValueError("Invalid trigger saving throw")
+                seen_save = True
+                continue
+            if op.get("op") != "apply_damage" or op.get("damage_type") not in DAMAGE_TYPES or set(op) - {"op", "damage_type", "amount", "dice", "half_on_success"} or ("amount" in op) == ("dice" in op):
+                raise ValueError("Invalid turn damage operation")
+            if "amount" in op and (type(op["amount"]) is not int or op["amount"] < 0):
+                raise ValueError("Invalid turn damage amount")
+            if "half_on_success" in op and (type(op["half_on_success"]) is not bool or not seen_save):
+                raise ValueError("Conditional damage requires a preceding save")
         return
     if "usage" in trigger or trigger["event"] not in ROLL_EVENTS or trigger["activation"] != "automatic":
         raise ValueError("Unsupported event or activation policy")

@@ -154,3 +154,59 @@ def submit_resolution(state, inputs, action_id=None, operation=None):
         if key:
             state.party.resolution_receipts[key] = {"inputs": inputs, "result": result}
         return result
+
+
+def start_trigger_operations(ctx, effects, identity):
+    """Persist a linear operation sequence; reserve its activation at dispatch."""
+    frame = ExecutionFrame(id=identity, action="trigger_operations", inputs={
+        "actor": ctx.actor.name, "target": ctx.target.name, "effects": effects,
+        "source": ctx.source, "event": ctx.event}, checkpoints={"cursor": 0, "values": dict(ctx.values), "events": []})
+    ctx.state.party.execution_stack.append(frame)
+    ctx.events.extend(resume_trigger_operations(ctx.state))
+
+
+def resume_trigger_operations(state, outcome=None):
+    """Continue reserved trigger operations in dispatch order, never replay a prefix."""
+    from engines.rules.mechanical_context import MechanicalContext
+    from engines.rules.resolution import D20Request, request_check
+    from effect_handlers import execute_effects
+    emitted = []
+    while state.party.pending is None:
+        frame = next((f for f in state.party.execution_stack if f.action == "trigger_operations"), None)
+        if frame is None:
+            break
+        cp, inputs = frame.checkpoints, frame.inputs
+        combat = state.party.combat
+        target = next(u for u in combat.order if u.name == inputs["target"])
+        actor = next((u for u in combat.order if u.name == inputs["actor"]), target)
+        ctx = MechanicalContext(state, actor, target, values=cp["values"], event=inputs["event"], combat=combat, source=inputs["source"])
+        if frame.window_id:
+            if outcome is None or outcome.id != frame.window_id:
+                raise ValueError("Missing matching trigger saving throw result")
+            ctx.values["save_success"] = outcome.success
+            ctx.emit("saving_throw", **outcome.model_dump())
+            cp["cursor"] += 1
+            frame.window_id = ""
+            outcome = None
+        while cp["cursor"] < len(inputs["effects"]):
+            op = inputs["effects"][cp["cursor"]]
+            if op["op"] == "saving_throw" and target.is_player:
+                request = D20Request(actor=target.name, kind="saving_throw", ability=op["ability"], dc=op["dc"], description=inputs["source"]["name"])
+                frame.window_id = request.id
+                ctx.events.append(request_check(state, request))
+                break
+            execute_effects(ctx, [op])
+            cp["cursor"] += 1
+        cp["values"] = ctx.values
+        cp["events"].extend(ctx.events)
+        emitted.extend(ctx.events)
+        if target.is_player:
+            sheet = next((c for c in state.party.characters if c.matches_name(target.name)), None)
+            if sheet:
+                sheet.hp = target.hp
+                sheet.concentration = target.concentration
+                sheet.pending_concentration_dc = target.pending_concentration_dc
+        if frame.window_id:
+            break
+        state.party.execution_stack.remove(frame)
+    return emitted

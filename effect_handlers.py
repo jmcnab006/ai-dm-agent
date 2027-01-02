@@ -267,6 +267,11 @@ def modify_damage(ctx: MechanicalContext, spec: Effect):
 def apply_damage(ctx: MechanicalContext, spec: Effect):
     """Apply pre-rolled or rolled damage and defenses, synchronizing player HP."""
     amount = _amount(ctx, spec) if ("amount" in spec or "dice" in spec) else _integer(ctx.values.get("damage"), "pending damage", 0)
+    if "half_on_success" in spec:
+        if "save_success" not in ctx.values:
+            raise ValueError("Conditional damage requires a resolved save")
+        if ctx.values["save_success"]:
+            amount = amount // 2 if spec["half_on_success"] else 0
     dtype = spec.get("damage_type")
     if "damage_type_choice" in spec:
         allowed = spec["damage_type_choice"]
@@ -651,6 +656,7 @@ def saving_throw(ctx: MechanicalContext, spec: Effect):
                   "auto_fail": True, "reason": "creature_type"}
     else:
         result = resolve_save(ctx.state, ctx.target, ability, dc, player_total=total)
+    ctx.values["save_success"] = result["success"]
     ctx.emit("saving_throw", **result)
     nested = spec.get("on_success", []) if result["success"] else spec.get("on_failure", [])
     for child in nested:

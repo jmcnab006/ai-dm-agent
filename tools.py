@@ -24,6 +24,8 @@ def execute_tool(name: str, args: dict, state) -> str:
 
 def _dispatch(name: str, args: dict, state) -> str:
     """Route a command to its owning engine."""
+    if any(f.action == "trigger_operations" for f in getattr(getattr(state, "party", None), "execution_stack", [])) and name not in {"submit_resolution", "submit_check"}:
+        return json.dumps({"error": "Resolve the pending mechanical operation first"})
     if name == "submit_resolution":
         from engines.rules.action_engine import submit_resolution
         try:

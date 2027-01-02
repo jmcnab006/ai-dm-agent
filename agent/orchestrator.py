@@ -66,12 +66,14 @@ class AgentOrchestrator:
             r"(?:\s+(?:natural|nat)\s*=\s*(\d+))?\s*", user_text, re.I
         )
         if match and self.state.party.pending_for(D20Request) is not None:
-            from engines.rules.resolution import submit_check
+            from engines.rules.action_engine import submit_resolution
             try:
-                result = submit_check(
-                    self.state, total=int(match.group(1)),
-                    natural=int(match.group(2)) if match.group(2) is not None else None
-                )["result"]
+                response = submit_resolution(self.state, {"total": int(match.group(1)),
+                    "natural": int(match.group(2)) if match.group(2) is not None else None,
+                    "resolution_id": self.state.party.pending_for(D20Request).id}, operation="submit_check")
+                if "error" in response:
+                    raise ValueError(response["error"])
+                result = response["result"]
             except ValueError as exc:
                 # Keep the pending request on invalid input, and avoid a model
                 # call simply to explain a malformed player roll.
@@ -81,6 +83,8 @@ class AgentOrchestrator:
                      f"{result['total']} vs DC {result['dc']} — {label}. "
                      "The result is recorded; any resulting discovery or effect "
                      "still requires adjudication.")
+            if response.get("continuation"):
+                reply += " Mechanical continuation: " + str(response["continuation"])
             messages.append({"role": "assistant", "content": reply})
             self.state.save_history(messages)
             resolved_roll = True

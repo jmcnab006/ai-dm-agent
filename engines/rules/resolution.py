@@ -178,7 +178,10 @@ def submit_check(state, *, total: int, natural: int | None = None, resolution_id
     result = resolve_d20(state, request, character, total=total, natural=natural, effect_target=unit)
     state.party.pending = None
     state.party.last_resolution = result
+    from engines.rules.action_engine import resume_trigger_operations
+    continuation = resume_trigger_operations(state, result) if any(f.action == "trigger_operations" for f in getattr(state.party, "execution_stack", [])) else []
     state.save_party()
     return {"status": "resolved", "result": result.model_dump(exclude_none=True),
+            **({"continuation": continuation} if continuation else {}),
             "event": ResolutionEvent(type="check_resolved", resolution_id=request.id,
                                      actor=character.name, result=result).model_dump(exclude_none=True)}
