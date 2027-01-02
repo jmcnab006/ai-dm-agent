@@ -109,7 +109,7 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
                 raise ValueError("Invalid equipment modifier effect")
         if item["op"] == "start_persistent_effect":
             allowed = {"op", "name", "source", "rounds", "expires_at", "trigger_at",
-                       "repeat_save", "damage", "concentration", "ac_bonus", "speed_bonus",
+                       "repeat_save", "concentration", "ac_bonus", "speed_bonus",
                        "guidance", "capability", "choice_kind", "choices", "resistance",
                        "condition", "restriction", "caster_expiry", "skill_bonus",
                        "dm_note", "ac_formula", "end_on_save_success",
@@ -354,7 +354,7 @@ def start_persistent_effect(ctx: MechanicalContext, spec: Effect):
         repeat_save=({**spec["repeat_save"], "dc": ctx.values["save_dc"]}
                      if spec.get("repeat_save") and spec["repeat_save"].get("dc") == "save_dc"
                      else spec.get("repeat_save")),
-        damage=spec.get("damage"), concentration=spec.get("concentration", False),
+        concentration=spec.get("concentration", False),
         group_id=ctx.values.get("concentration_group_id"),
         ac_bonus=ac_delta, speed_bonus=spec.get("speed_bonus", 0),
         guidance=spec.get("guidance"), capability=spec.get("capability"),

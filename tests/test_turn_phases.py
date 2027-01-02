@@ -42,7 +42,7 @@ class TurnLifecycleTests(unittest.TestCase):
 
     def test_end_turn_queues_once_and_blocks_advance_until_ack(self):
         add_effect(self.combat, self.hero, name="Lingering fire", source="spell", rounds=2,
-                   trigger_at="end", damage={"type": "fire", "amount": 5})
+                   trigger_at="end", repeat_save={"ability": "con", "dc": 15})
         first = json.loads(execute_tool("next_turn", {}, self.state))
         self.assertEqual(first["status"], "awaiting_effect_events")
         self.assertEqual(first["phase"], "end_turn")
@@ -54,8 +54,8 @@ class TurnLifecycleTests(unittest.TestCase):
         self.assertEqual(again["status"], "awaiting_effect_events")
         self.assertEqual(again["pending_events"][0]["id"], event_id)
         self.assertEqual(self.combat.order[0].effect_state["active_effects"][0]["rounds"], 1)
-        resolved = json.loads(execute_tool("resolve_effect_event", {"event_id": event_id}, self.state))
-        self.assertEqual(resolved["remaining_hp"], 25)
+        resolved = json.loads(execute_tool("resolve_effect_event", {"event_id": event_id, "player_total": 16}, self.state))
+        self.assertEqual(resolved["remaining_hp"], 30)
         moved = json.loads(execute_tool("next_turn", {}, self.state))
         self.assertEqual(moved["active_combatant"]["name"], "Ghoul")
         self.assertEqual(moved["phase"], "start_turn")
@@ -87,7 +87,7 @@ class TurnLifecycleTests(unittest.TestCase):
 
     def test_start_turn_due_event_blocks_advancement(self):
         add_effect(self.combat, self.enemy, name="Ice aura", source="spell", rounds=2,
-                   trigger_at="start", damage={"type": "cold", "amount": 4})
+                   trigger_at="start", repeat_save={"ability": "con", "dc": 15})
         result = json.loads(execute_tool("next_turn", {}, self.state))
         self.assertEqual(result["status"], "awaiting_effect_events")
         self.assertEqual(result["phase"], "start_turn")

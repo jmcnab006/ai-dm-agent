@@ -145,7 +145,7 @@ class OrchestrationTests(unittest.TestCase):
         expected = {entry['function']['name'] for entry in TOOL_DEFINITIONS}
         from tools import REACTION_TOOLS
         configured = set().union(NARRATIVE_TOOLS, RULES_TOOLS, COMBAT_TOOLS, REACTION_TOOLS)
-        self.assertEqual(configured - {"catalog_action", "modify_character", "take_rest", "item_action", "submit_check", "submit_dm_adjudication", "resolve_pending_damage", "resolve_reaction_window", "resolve_effect_event"} | {"submit_resolution"}, expected)
+        self.assertEqual(configured - {"catalog_action", "modify_character", "take_rest", "item_action", "submit_check", "submit_dm_adjudication", "resolve_reaction_window", "resolve_effect_event"} | {"submit_resolution"}, expected)
         self.assertFalse(NARRATIVE_TOOLS & RULES_TOOLS)
         self.assertFalse(NARRATIVE_TOOLS & COMBAT_TOOLS)
         self.assertFalse(RULES_TOOLS & COMBAT_TOOLS)

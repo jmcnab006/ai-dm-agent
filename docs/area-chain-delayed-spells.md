@@ -76,19 +76,9 @@ extra dice do not participate in detecting a jump.
 
 The immediate component is 4d4 acid (half on miss), scaling +1d4 per upcast
 level. A hit schedules **2d4 acid (+1d4 per upcast level)** at the **end of
-the target's next turn**. The turn tick emits `effect_damage_due`, retaining
-an event in the target's `effect_state.pending_damage` after the active timer
-expires. A follow-up call to `resolve_pending_damage` applies the stored amount
-through the normal damage/defense pipeline and removes that event exactly once:
-
-```json
-{"target": "Sailor 1", "event_id": "<id returned by the due event>"}
-```
-
-Use the persisted event ID, not a fabricated or repeated one. Damage is not
-applied merely because an event was emitted. `resolve_pending_damage` is a
-**rules action** callable by the DM agent; the pending event is restart-safe
-as long as the current combat state is saved after turn advancement.
+the target's next turn**. A one-use persistent trigger applies the stored
+amount through the shared damage handler automatically. No follow-up damage
+resolution request is required.
 
 ## Remaining limitations
 

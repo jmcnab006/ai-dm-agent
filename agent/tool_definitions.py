@@ -88,26 +88,15 @@ TOOL_DEFINITIONS = [
         "type": "function",
         "function": {
             "name": "resolve_effect_event",
-            "description": "Acknowledge exactly one due, persisted effect event. For a player save supply their declared player_total. For variable recurring damage supply reported damage. Never infer rolls, target geometry, or damage. Dismiss only after DM confirmation that the effect did not apply.",
+            "description": "Acknowledge exactly one due, persisted effect event. For a player save supply their declared player_total. Automatic persistent damage is already applied by the engine. Never infer player rolls or target geometry. Dismiss only after DM confirmation that the effect did not apply.",
             "parameters": {"type": "object", "properties": {
                 "event_id": {"type": "string"},
                 "target": {"type": "string", "description": "Optional event target verification"},
                 "player_total": {"type": "integer", "description": "Player-reported saving throw total"},
-                "damage": {"type": "integer", "minimum": 0, "description": "Player/DM-reported per-trigger damage when the catalog did not set an amount"},
                 "gate_confirmed": {"type": "boolean", "description": "DM confirms required condition (such as caster out of sight) for a repeated save"},
                 "dismiss": {"type": "boolean", "description": "DM confirmed the due effect did not apply to this target"}
             }, "required": ["event_id"], "additionalProperties": False}
         }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "resolve_pending_damage",
-            "description": "Apply one persisted due damage event (e.g. Acid Arrow at target end turn) exactly once; the pending ID is emitted by turn advancement. Do not call before it is due.",
-            "parameters": {"type": "object", "properties": {
-                "target": {"type": "string"}, "event_id": {"type": "string"}
-            }, "required": ["target", "event_id"], "additionalProperties": False}
-        },
     },
     {
         "type": "function",
@@ -492,7 +481,7 @@ TOOL_DEFINITIONS.append({"type": "function", "function": {
         "required": ["action", "inputs"], "additionalProperties": False}}})
 
 # Only consolidated lifecycle tools are exposed to the model.
-_resolution_names = ("submit_check", "submit_dm_adjudication", "resolve_pending_damage", "resolve_reaction_window", "resolve_effect_event")
+_resolution_names = ("submit_check", "submit_dm_adjudication", "resolve_reaction_window", "resolve_effect_event")
 TOOL_DEFINITIONS.append({"type": "function", "function": {
     "name": "submit_resolution", "description": "Resume a pending action by action_id with only requested inputs, or resolve a mechanical continuation using operation. Never invent player input.",
     "parameters": {"type": "object", "properties": {

@@ -6,7 +6,7 @@ All four core catalogs have JSON Schemas (`rules/schema/{spell,item,monster,char
 
 `effect_state.active_effects` stores instances with a unique ID, name, source, caster, optional turn duration, start/end timing, repeated-save request, declared delayed damage and concentration linkage. `start_persistent_effect` is a generic catalog effect operation. No spell-specific code is required.
 
-**Authority boundary:** turn triggers emit `effect_save_due` / `effect_damage_due` events; they do not roll player dice or directly apply damage. Future resolver phases must acknowledge events once, accept reported player totals, apply defenses and synchronize HP; event IDs and a durable queued-event state are required before enabling automatic recurring damage.
+**Authority boundary:** automatic persistent damage executes through declarative triggers; repeated saves remain pending until resolved.
 
 ## Concentration
 

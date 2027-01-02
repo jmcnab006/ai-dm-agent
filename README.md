@@ -546,26 +546,16 @@ scene transitions. Full coverage and limitations are in
 `catalog_action` now supports DM-confirmed area allocations (`areas`), split
 area damage (`area_damage`), Chromatic Orb attack chains with individual d8
 faces (`chain`), and Acid Arrow's one-shot delayed damage. Geometry and
-reactions remain DM-confirmed; target lists are never guessed. Deferred damage
-is persisted and applied **exactly once** using `resolve_pending_damage` after
-its target-turn trigger. See [Area/chain/delayed spell guide](docs/area-chain-delayed-spells.md)
-for precise tool payloads, accepted mechanics and limitations.
+reactions remain DM-confirmed; target lists are never guessed. Delayed damage
+executes through declarative persistent triggers at the target-turn boundary.
+See [Area/chain/delayed spell guide](docs/area-chain-delayed-spells.md).
 
-### Persisted effect-event queue (recurring and delayed effects)
+### Persistent triggers and unresolved effect events
 
-Combat now saves a single `combat.effect_events` queue with unique event IDs,
-`pending`/`resolved`/`dismissed` status, target, source effect, turn token, and
-explicit saving-throw/damage requirements. Turn progression emits due events but
-**never** invents player dice, automatically applies outstanding damage, or
-assumes a creature occupies a spell's area.
-
-The DM can resolve a due event using `resolve_effect_event` with its `event_id`,
-optional `target` verification, `player_total` (player-reported saving throw),
-`damage` (reported per-trigger damage when not preset), or `dismiss=true` when
-confirmed inapplicable. A completed event cannot be applied again. The earlier
-`resolve_pending_damage(target,event_id)` tool still works for simple Acid Arrow
-due damage and now uses this same queue. For examples and boundaries, see
-`docs/effect-event-queue.md`.
+Automatic damage uses the shared effect registry and is not queued. The saved
+`combat.effect_events` queue retains repeated saving throws and turn behavior.
+Resolve these through `submit_resolution` with operation `resolve_effect_event`.
+Players report their own saving throws. See `docs/effect-event-queue.md`.
 
 ### Phased combat turns and effect event resolution
 

@@ -24,10 +24,10 @@ class PersistentEffectsTests(unittest.TestCase):
 
     def test_duration_and_start_end_trigger(self):
         add_effect(self.combat, self.target, name="Test Ward", source="spell", rounds=2,
-                   trigger_at="start", damage={"amount": 3, "type": "fire"})
+                   triggers=[{"event": "turn_started", "activation": "automatic", "conditions": {"always": True}, "effects": [{"op": "apply_damage", "amount": 3, "damage_type": "fire"}]}])
         events = turn_start(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target)
-        self.assertIn("effect_damage_due", [e["type"] for e in events])
-        self.assertEqual(self.target.hp, 18, "Due damage is not auto-applied without adjudication")
+        self.assertIn("effect_triggered", [e["type"] for e in events])
+        self.assertEqual(self.target.hp, 15)
         self.assertEqual(turn_end(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target), [])
         turn_start(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target)
         self.assertEqual([e["type"] for e in turn_end(SimpleNamespace(party=SimpleNamespace(combat=self.combat, characters=[])), self.target)], ["effect_expired"])
@@ -96,7 +96,7 @@ class PersistentEffectsTests(unittest.TestCase):
 
     def test_invalid_inputs_are_rejected_before_mutation(self):
         for kwargs in ({"rounds": 0}, {"trigger_at": "mid"},
-                       {"damage": {"amount": -2, "type": "fire"}, "trigger_at": "start"},
+                       {"triggers": [{"event": "turn_started", "activation": "automatic", "conditions": {"always": True}, "effects": [{"op": "apply_damage", "amount": -2, "damage_type": "fire"}]}]},
                        {"repeat_save": {"ability": "str", "dc": "14"}, "trigger_at": "end"}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 add_effect(self.combat, self.target, name="Bad", source="spell", **kwargs)

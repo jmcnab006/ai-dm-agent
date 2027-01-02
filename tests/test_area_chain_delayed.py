@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from catalog_actions import resolve_catalog_action
-from engines.combat.persistent_effects import tick_effects, resolve_pending_damage
+from engines.combat.persistent_effects import tick_effects
 from rules_catalog import load_entry
 from state_manager import Combatant, Character, CombatState, PartyState
 
