@@ -149,28 +149,6 @@ def escape_status(combat, actor, effect_id: str, *, player_total: int | None = N
             "dc": spec["dc"], "success": success, "budget": budget, "removed": removed}
 
 
-def resolve_turn_behavior(unit, event: dict) -> dict:
-    """DM-roll a catalog-whitelisted behavior table once per turn.
-
-    Player attack/save rolls remain player-reported. The table roll itself is
-    not an attack or saving throw, so the DM owns the random decision.
-    """
-    if event.get("behavior") != "confused_d10":
-        raise ValueError("Unknown persisted behavior table")
-    value = random.randint(1, 10)
-    outcome = ("random_movement" if value == 1 else "no_action" if value <= 6
-               else "melee_attack" if value <= 8 else "free_choice")
-    direction = None
-    if value == 1:
-        direction = ("north", "east", "south", "west")[random.randint(1, 4) - 1]
-    unit.effect_state["turn_behavior"] = {"effect_id": event["effect_id"],
-                                           "token": unit.effect_state.get("current_turn_token"),
-                                           "outcome": outcome, "direction": direction}
-    return {"status": "resolved", "event_id": event["id"], "target": unit.name,
-            "d10": value, "outcome": outcome, "direction": direction,
-            "note": "DM confirms reachable movement and melee targets; do not invent geometry."}
-
-
 DIRECTIONS = frozenset({"north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"})
 
 def direct_status(combat, caster, effect_id: str, direction: str) -> dict:

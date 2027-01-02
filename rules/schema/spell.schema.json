@@ -709,14 +709,51 @@
                 "additionalProperties": false,
                 "required": [
                   "op",
-                  "table"
+                  "outcome"
                 ],
                 "properties": {
                   "op": {
                     "const": "turn_behavior"
                   },
-                  "table": {
-                    "const": "confused_d10"
+                  "when": {
+                    "$ref": "#/$defs/result_condition"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "random_movement",
+                      "no_action",
+                      "melee_attack",
+                      "free_choice"
+                    ]
+                  },
+                  "direction": {
+                    "enum": [
+                      "north",
+                      "east",
+                      "south",
+                      "west"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "op",
+                  "dice",
+                  "result"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "roll_dice"
+                  },
+                  "dice": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$"
                   },
                   "when": {
                     "$ref": "#/$defs/result_condition"
@@ -811,7 +848,8 @@
                         "apply_damage",
                         "expire_effect",
                         "dm_adjudication",
-                        "turn_behavior"
+                        "turn_behavior",
+                        "roll_dice"
                       ]
                     }
                   }
@@ -974,18 +1012,41 @@
           "additionalProperties": false,
           "properties": {
             "field": {
-              "enum": [
-                "save_success",
-                "adjudication_outcome"
-              ]
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
             },
             "equals": {
-              "enum": [
-                true,
-                false,
-                "success",
-                "no_effect"
+              "type": [
+                "boolean",
+                "integer",
+                "string"
               ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "field",
+            "in"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "in": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "type": [
+                  "boolean",
+                  "integer",
+                  "string"
+                ]
+              }
             }
           }
         }

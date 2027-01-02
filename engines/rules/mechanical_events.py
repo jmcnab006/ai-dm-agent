@@ -133,13 +133,13 @@ def validate_result_condition(condition, depth=0):
             validate_result_condition(child, depth + 1)
     elif set(condition) == {"not"}:
         validate_result_condition(condition["not"], depth + 1)
-    elif set(condition) == {"field", "equals"}:
-        if condition["field"] not in {"save_success", "adjudication_outcome"}:
-            raise ValueError("Unknown mechanical result")
-        if condition["field"] == "save_success" and type(condition["equals"]) is not bool:
-            raise ValueError("Invalid save result")
-        if condition["field"] == "adjudication_outcome" and condition["equals"] not in ("success", "no_effect"):
-            raise ValueError("Invalid adjudication result")
+    elif set(condition) in ({"field", "equals"}, {"field", "in"}):
+        import re
+        if not isinstance(condition["field"], str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", condition["field"]):
+            raise ValueError("Invalid mechanical result name")
+        values = condition.get("in", [condition.get("equals")])
+        if not isinstance(values, list) or not 1 <= len(values) <= 32 or any(type(v) not in (bool, int, str) for v in values):
+            raise ValueError("Invalid mechanical result values")
     else:
         raise ValueError("Invalid result condition operator")
 
@@ -160,7 +160,7 @@ def result_matches(condition, values):
         return any(result_matches(c, values) for c in condition["any"])
     if "not" in condition:
         return not result_matches(condition["not"], values)
-    return condition["field"] in values and values[condition["field"]] == condition["equals"]
+    return any(type(values[condition["field"]]) is type(v) and values[condition["field"]] == v for v in condition.get("in", [condition.get("equals")]))
 
 
 def validate_trigger(trigger):
@@ -180,8 +180,8 @@ def validate_trigger(trigger):
         if not 1 <= len(effects) <= 32:
             raise ValueError("Turn trigger requires operations")
         for op in effects:
-            if op["op"] == "turn_behavior":
-                if trigger["event"] != "turn_started" or op != {"op": "turn_behavior", "table": "confused_d10"}:
+            if op["op"] in {"roll_dice", "turn_behavior"}:
+                if op["op"] == "turn_behavior" and trigger["event"] != "turn_started":
                     raise ValueError("Invalid turn behavior operation")
                 continue
             if op["op"] == "dm_adjudication":

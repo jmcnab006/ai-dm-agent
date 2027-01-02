@@ -59,7 +59,7 @@ class BehaviorStatuses(unittest.TestCase):
     def test_confusion_start_behavior_and_end_save(self):
         self.cast("confusion", targets_confirmed=True)
         self.combat.turn_index = 1
-        with patch("engines.rules.status_effects.random.randint", side_effect=[1, 2]):
+        with patch("combat_engine.random.randint", side_effect=[1, 2]):
             turn_start(self.state, self.victim)
         result = self.victim.effect_state["turn_behavior"]
         self.assertEqual(result["outcome"], "random_movement")
@@ -87,7 +87,7 @@ class BehaviorStatuses(unittest.TestCase):
     def test_confusion_does_not_repeat_turn_behavior(self):
         self.cast("confusion", targets_confirmed=True)
         self.combat.turn_index = 1
-        with patch("engines.rules.status_effects.random.randint", return_value=4) as roll:
+        with patch("combat_engine.random.randint", return_value=4) as roll:
             turn_start(self.state, self.victim)
             from engines.combat.persistent_effects import tick_effects
             self.assertEqual(tick_effects(self.state, self.victim, "start"), [])

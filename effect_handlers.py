@@ -71,13 +71,18 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
         if "when" in item:
             from engines.rules.mechanical_events import validate_result_condition
             validate_result_condition(item["when"])
+        if item["op"] == "roll_dice":
+            if set(item) - {"op", "dice", "result", "when"} or not isinstance(item.get("dice"), str) or not re.fullmatch(r"[1-9]\d?d(?:[2-9]|[1-9]\d{1,2})", item["dice"]) or not isinstance(item.get("result"), str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", item["result"]):
+                raise ValueError("Invalid named dice operation")
+        if item["op"] == "turn_behavior":
+            if set(item) - {"op", "outcome", "direction", "when"} or item.get("outcome") not in {"random_movement", "no_action", "melee_attack", "free_choice"} or (item.get("direction") not in {"north", "east", "south", "west"} if item.get("outcome") == "random_movement" else "direction" in item):
+                raise ValueError("Invalid turn behavior")
         if item["op"] == "roll_modifier":
             from engines.rules.status_effects import validate_roll_modifier
             if set(item) not in ({"op", "dice"}, {"op", "value"}):
                 raise ValueError("Invalid roll modifier fields")
             validate_roll_modifier({"kind": "attack_roll", **{k: v for k, v in item.items() if k != "op"}})
         elif "dice" in item:
-            import re
             if not isinstance(item["dice"], str) or not re.fullmatch(r"(?:[1-9]\d?)d(?:[2-9]|[1-9]\d{1,2})(?:[+-]\d+)?", item["dice"]):
                 raise ValueError(f"Invalid damage dice: {item['dice']}")
         if item["op"] == "apply_damage" and "damage_type_choice" in item:
@@ -917,11 +922,20 @@ def event_disadvantage(ctx: MechanicalContext, effect: Effect):
     ctx.events.append({"op": effect["op"]})
 
 
+@handler("roll_dice")
+def roll_dice(ctx: MechanicalContext, spec: Effect):
+    value = roll_damage(spec["dice"])
+    ctx.values[spec["result"]] = value
+    ctx.emit("dice_rolled", result=spec["result"], dice=spec["dice"], value=value)
+
+
 @handler("turn_behavior")
 def turn_behavior(ctx: MechanicalContext, spec: Effect):
-    from engines.rules.status_effects import resolve_turn_behavior
-    result = resolve_turn_behavior(ctx.target, {"behavior": spec["table"], "effect_id": ctx.source["id"], "id": ctx.source["id"]})
-    ctx.emit("turn_behavior", **result)
+    behavior = {"effect_id": ctx.source["id"],
+                "token": ctx.target.effect_state.get("current_turn_token"),
+                "outcome": spec["outcome"], "direction": spec.get("direction")}
+    ctx.target.effect_state["turn_behavior"] = behavior
+    ctx.emit("turn_behavior", target=ctx.target.name, **behavior)
 
 
 @handler("expire_effect")

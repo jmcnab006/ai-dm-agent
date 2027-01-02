@@ -69,4 +69,7 @@ class TriggerContinuationTests(unittest.TestCase):
         self.assertFalse(result_matches(condition, {'save_success': True}))
         self.assertFalse(result_matches(condition, {'save_success': False, 'adjudication_outcome': 'success'}))
         with self.assertRaises(ValueError):
-            result_matches({'field': 'unknown', 'equals': True}, {})
+            result_matches({'field': 'invalid.name', 'equals': True}, {})
+        self.assertFalse(result_matches({'field': 'unknown', 'equals': True}, {}))
+        self.assertTrue(result_matches({'field': 'behavior_roll', 'in': [2, 3]}, {'behavior_roll': 3}))
+        self.assertFalse(result_matches({'field': 'behavior_roll', 'equals': 1}, {'behavior_roll': True}))
