@@ -38,17 +38,31 @@
           "source": "spell",
           "rounds": 10,
           "expires_at": "end",
-          "trigger_at": "end",
-          "repeat_save": {
-            "ability": "con",
-            "dc": "save_dc"
-          },
-          "end_on_save_success": true,
           "concentration": false,
           "choice_kind": "condition",
           "choices": [
             "blinded",
             "deafened"
+          ],
+          "triggers": [
+            {
+              "event": "turn_ended",
+              "activation": "automatic",
+              "conditions": {
+                "always": true
+              },
+              "effects": [
+                {
+                  "op": "saving_throw",
+                  "ability": "con",
+                  "dc": "save_dc"
+                },
+                {
+                  "op": "expire_effect",
+                  "on_save_success": true
+                }
+              ]
+            }
           ]
         }
       ]

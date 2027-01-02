@@ -95,15 +95,12 @@ class Group2ClockTests(unittest.TestCase):
             cast = self.cast("hold_person", targets=["Enemy"])
             self.assertIn("paralyzed", enemy.conditions)
             self.assertEqual(self.party.combat.order[0].concentration["effect"], "Hold Person")
-            tick_effects(self.state, enemy, "end")
-            eid = self.party.combat.effect_events[-1]["id"]
-            outcome = resolve_effect_event(self.state, eid)
-        self.assertTrue(outcome["save"]["success"])
-        self.assertEqual(outcome["effect_ended"], "Hold Person")
+            events = tick_effects(self.state, enemy, "end")
+        self.assertTrue(events[0]["events"][0]["success"])
+        self.assertFalse(self.party.combat.effect_events)
         self.assertNotIn("paralyzed", enemy.conditions)
         self.assertEqual(enemy.effect_state.get("active_effects", []), [])
-        with self.assertRaises(ValueError):
-            resolve_effect_event(self.state, eid)
+        self.assertFalse(tick_effects(self.state, enemy, "end"))
 
     def test_initial_success_creates_no_condition(self):
         enemy = self.begin_fight()
@@ -129,10 +126,8 @@ class Group2ClockTests(unittest.TestCase):
         enemy = self.begin_fight()
         with patch("combat_events.random.randint", return_value=1):
             self.cast("hold_monster", targets=["Enemy"])
-            tick_effects(self.state, enemy, "end")
-            event_id = self.party.combat.effect_events[-1]["id"]
-            result = resolve_effect_event(self.state, event_id)
-        self.assertFalse(result["save"]["success"])
+            events = tick_effects(self.state, enemy, "end")
+        self.assertFalse(events[0]["events"][0]["success"])
         self.assertIn("paralyzed", enemy.conditions)
         self.assertTrue(enemy.effect_state.get("active_effects"))
 
@@ -172,8 +167,7 @@ class Group2CombatClockRegression(unittest.TestCase):
         with patch("combat_events.random.randint", side_effect=[1, 20]):
             resolve_catalog_action(state, {"kind": "spell", "id": "hold_person", "actor": "Eryn", "targets": ["Enemy"]})
             enemy = party.combat.order[1]
-            tick_effects(SimpleNamespace(party=SimpleNamespace(combat=party.combat, characters=[])), enemy, "end")
-            resolve_effect_event(state, party.combat.effect_events[-1]["id"])
+            tick_effects(state, enemy, "end")
         self.assertIsNone(party.combat.order[0].concentration)
         self.assertIsNone(mage.concentration)
 

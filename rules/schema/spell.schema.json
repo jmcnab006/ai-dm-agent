@@ -638,9 +638,32 @@
                     ]
                   },
                   "dc": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 100
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      {
+                        "const": "save_dc"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "op",
+                  "on_save_success"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "expire_effect"
+                  },
+                  "on_save_success": {
+                    "const": true
                   }
                 }
               }

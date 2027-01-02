@@ -141,9 +141,13 @@ def validate_trigger(trigger):
         seen_save = False
         for op in effects:
             if op["op"] == "saving_throw":
-                if set(op) != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or type(op["dc"]) is not int or not 1 <= op["dc"] <= 100:
+                if set(op) != {"op", "ability", "dc"} or op["ability"] not in {"str", "dex", "con", "int", "wis", "cha"} or not (op["dc"] == "save_dc" or type(op["dc"]) is int and 1 <= op["dc"] <= 100):
                     raise ValueError("Invalid trigger saving throw")
                 seen_save = True
+                continue
+            if op["op"] == "expire_effect":
+                if set(op) != {"op", "on_save_success"} or op["on_save_success"] is not True or not seen_save:
+                    raise ValueError("Effect expiration requires a preceding save")
                 continue
             if op.get("op") != "apply_damage" or op.get("damage_type") not in DAMAGE_TYPES or set(op) - {"op", "damage_type", "amount", "dice", "half_on_success"} or ("amount" in op) == ("dice" in op):
                 raise ValueError("Invalid turn damage operation")

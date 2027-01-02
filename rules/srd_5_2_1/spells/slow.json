@@ -37,12 +37,6 @@
           "source": "spell",
           "rounds": 10,
           "concentration": true,
-          "trigger_at": "end",
-          "repeat_save": {
-            "ability": "wis",
-            "dc": "save_dc"
-          },
-          "end_on_save_success": true,
           "ac_bonus": -2,
           "restrictions": [
             "half_speed",
@@ -71,6 +65,24 @@
                 {
                   "op": "roll_modifier",
                   "value": -2
+                }
+              ]
+            },
+            {
+              "event": "turn_ended",
+              "activation": "automatic",
+              "conditions": {
+                "always": true
+              },
+              "effects": [
+                {
+                  "op": "saving_throw",
+                  "ability": "wis",
+                  "dc": "save_dc"
+                },
+                {
+                  "op": "expire_effect",
+                  "on_save_success": true
                 }
               ]
             }

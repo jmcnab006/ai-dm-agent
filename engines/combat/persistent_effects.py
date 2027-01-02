@@ -373,35 +373,43 @@ def resolve_effect_event(state, event_id: str, *, target_name: str | None = None
         result = {"status": "resolved", "event_id": event_id, "target": target.name,
                   "remaining_hp": target.hp, "save": save, "events": mechanics}
     if not dismiss and result.get("save", {}) and result["save"]["success"]:
-        for effect in list(target.effect_state.get("active_effects", [])):
-            if effect.get("id") == event["effect_id"] and effect.get("end_on_save_success"):
-                target.effect_state["active_effects"].remove(effect)
-                remove_effect_stats(target, effect)
-                result["effect_ended"] = effect["name"]
-                # End concentration when its last affected target breaks free.
-                # Preserve it when other targets still share the casting ID.
-                if effect.get("concentration"):
-                    group = effect.get("group_id")
-                    if group and not any(other.get("concentration") and other.get("group_id") == group
-                                         for unit in combat.order
-                                         for other in unit.effect_state.get("active_effects", [])):
-                        caster = next((unit for unit in combat.order
-                                       if unit.name == effect.get("caster")), None)
-                        if caster and caster.concentration and caster.concentration.get("instance_id") == group:
-                            caster.concentration = None
-                            if caster.is_player:
-                                sheet = next((c for c in state.party.characters if c.matches_name(caster.name)), None)
-                                if sheet:
-                                    sheet.concentration = None
-                if target.is_player:
-                    sheet = next((c for c in state.party.characters if c.matches_name(target.name)), None)
-                    if sheet:
-                        sheet.conditions = target.conditions.copy()
-                        sheet.ac = target.ac
-                        sheet.speed = target.speed
-                        sheet.effect_state = __import__("copy").deepcopy(target.effect_state)
-                break
+        effect = next((e for e in target.effect_state.get("active_effects", []) if e["id"] == event["effect_id"]), None)
+        if effect and effect.get("end_on_save_success"):
+            result["effect_ended"] = expire_effect_instance(state, target, effect["id"])
     event["status"] = result["status"]
     event["result"] = result
     state.save_party()
     return result
+
+
+def expire_effect_instance(state, target, effect_id):
+    combat = state.party.combat
+    for effect in list(target.effect_state.get("active_effects", [])):
+        if effect.get("id") == effect_id:
+            target.effect_state["active_effects"].remove(effect)
+            remove_effect_stats(target, effect)
+            ended = effect["name"]
+            # End concentration when its last affected target breaks free.
+            # Preserve it when other targets still share the casting ID.
+            if effect.get("concentration"):
+                group = effect.get("group_id")
+                if group and not any(other.get("concentration") and other.get("group_id") == group
+                                     for unit in combat.order
+                                     for other in unit.effect_state.get("active_effects", [])):
+                    caster = next((unit for unit in combat.order
+                                   if unit.name == effect.get("caster")), None)
+                    if caster and caster.concentration and caster.concentration.get("instance_id") == group:
+                        caster.concentration = None
+                        if caster.is_player:
+                            sheet = next((c for c in state.party.characters if c.matches_name(caster.name)), None)
+                            if sheet:
+                                sheet.concentration = None
+            if target.is_player:
+                sheet = next((c for c in state.party.characters if c.matches_name(target.name)), None)
+                if sheet:
+                    sheet.conditions = target.conditions.copy()
+                    sheet.ac = target.ac
+                    sheet.speed = target.speed
+                    sheet.effect_state = __import__("copy").deepcopy(target.effect_state)
+            return ended
+    return None

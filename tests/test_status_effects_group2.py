@@ -72,12 +72,10 @@ class StatusSpellTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "action or bonus"):
             spend_budget(self.party.combat, self.target, "action")
         self.assertEqual(self.target.ac, 11)
-        # Repeat save is a persisted event; on success restore the exact AC.
-        tick_effects(self.state, self.target, "end")
-        event_id = self.party.combat.effect_events[-1]["id"]
+        # NPC repeat save executes automatically through the trigger.
         with patch("combat_events.random.randint", return_value=20):
-            result = resolve_effect_event(self.state, event_id)
-        self.assertEqual(result["effect_ended"], "Slow")
+            tick_effects(self.state, self.target, "end")
+        self.assertFalse(self.party.combat.effect_events)
         self.assertEqual(self.target.ac, 13)
         self.assertFalse(active_statuses(self.target))
 

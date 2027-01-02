@@ -369,7 +369,7 @@ def start_persistent_effect(ctx: MechanicalContext, spec: Effect):
                    else spec.get("condition")), restriction=spec.get("restriction"),
         end_on_save_success=spec.get("end_on_save_success", False),
         caster_expiry=spec.get("caster_expiry"), skill_bonus=spec.get("skill_bonus", 0),
-        dm_note=spec.get("dm_note"), triggers=spec.get("triggers"),
+        dm_note=spec.get("dm_note"), triggers=[{**t, "effects": [{**op, "dc": ctx.values["save_dc"]} if op.get("dc") == "save_dc" else op for op in t["effects"]]} for t in spec.get("triggers", [])],
         restrictions=spec.get("restrictions"),
         behavior=spec.get("behavior"), save_gate=spec.get("save_gate"),
         save_at=spec.get("save_at"),
@@ -923,3 +923,13 @@ def event_advantage(ctx: MechanicalContext, effect: Effect):
 @handler("grant_disadvantage")
 def event_disadvantage(ctx: MechanicalContext, effect: Effect):
     ctx.events.append({"op": effect["op"]})
+
+
+@handler("expire_effect")
+def expire_effect(ctx: MechanicalContext, spec: Effect):
+    if spec.get("on_save_success") and not ctx.values.get("save_success"):
+        return
+    from engines.combat.persistent_effects import expire_effect_instance
+    ended = expire_effect_instance(ctx.state, ctx.target, ctx.source["id"])
+    if ended:
+        ctx.emit("effect_expired", effect=ended, target=ctx.target.name, reason="trigger")

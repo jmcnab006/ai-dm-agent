@@ -43,3 +43,22 @@ class TriggerContinuationTests(unittest.TestCase):
         validator.validate({'event':'turn_ended','activation':'automatic','conditions':{'always':True},'effects':[
             {'op':'saving_throw','ability':'con','dc':12},
             {'op':'apply_damage','amount':8,'damage_type':'fire','half_on_success':True}]})
+
+    def test_player_repeat_save_expires_owned_condition_after_reload(self):
+        for total in (5, 20):
+            unit = Combatant(name='Hero', initiative=10, is_player=True, hp=18, max_hp=18, ac=12)
+            party = PartyState(current_node='hall', characters=[Character(name='Hero', class_name='Fighter', hp=18, max_hp=18, ac=12)], combat=CombatState(active=True, order=[unit]))
+            state = SimpleNamespace(party=party, save_party=Mock())
+            unit = party.combat.order[0]
+            add_effect(party.combat, unit, name='Hold', source='test', rounds=10, condition='paralyzed', triggers=[{
+                'event':'turn_ended','activation':'automatic','conditions':{'always':True},'effects':[
+                    {'op':'saving_throw','ability':'wis','dc':12},
+                    {'op':'expire_effect','on_save_success':True}]}])
+            tick_effects(state, unit, 'end')
+            self.assertFalse(party.combat.effect_events)
+            state.party = PartyState.model_validate_json(party.model_dump_json())
+            args = {'total':total,'resolution_id':state.party.pending.id}
+            result = submit_resolution(state,args,operation='submit_check')
+            self.assertEqual('paralyzed' in state.party.combat.order[0].conditions, total == 5)
+            self.assertEqual(submit_resolution(state,args,operation='submit_check'),result)
+            self.assertFalse(state.party.execution_stack)
