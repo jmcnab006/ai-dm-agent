@@ -6,12 +6,13 @@
   "activation": {
     "budget": "bonus_action",
     "target": "creature",
-    "cost": "chosen"
+    "cost": "chosen",
+    "class": "Paladin"
   },
   "effects": [
     {
       "op": "restore_hp",
-      "amount": "healing"
+      "amount": "resource_spent"
     }
   ]
 }

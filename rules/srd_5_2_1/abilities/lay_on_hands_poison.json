@@ -1,0 +1,19 @@
+{
+  "id": "lay_on_hands_poison",
+  "name": "Lay on Hands: Remove Poison",
+  "source": "SRD 5.2.1",
+  "trigger": "on_action",
+  "activation": {
+    "budget": "bonus_action",
+    "target": "creature",
+    "cost": 5,
+    "pool": "lay_on_hands",
+    "class": "Paladin"
+  },
+  "effects": [
+    {
+      "op": "remove_condition",
+      "condition": "poisoned"
+    }
+  ]
+}

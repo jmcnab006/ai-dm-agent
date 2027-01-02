@@ -142,6 +142,7 @@
       "minimum": 1,
       "maximum": 20
     },
+    "class_levels": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 20}},
     "xp": {
       "type": "integer",
       "minimum": 0

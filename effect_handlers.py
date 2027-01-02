@@ -48,10 +48,10 @@ def _integer(value: Any, label: str, minimum: int | None = None) -> int:
 def _amount(ctx: MechanicalContext, effect: Effect) -> int:
     """Resolve bounded fixed, dice, or contextual amounts without expression evaluation."""
     if "dice" in effect:
-        return roll_damage(effect["dice"])
+        return roll_damage(effect["dice"]) + (_integer(ctx.values.get(effect["add"]), "amount bonus", 0) if "add" in effect else 0)
     value = effect.get("amount", 0)
     if isinstance(value, str):
-        if value not in {"damage", "last_damage", "save_dc", "healing"}:
+        if value not in {"damage", "last_damage", "save_dc", "healing", "resource_spent", "class_level"}:
             raise ValueError(f"Unsupported context value: {value}")
         value = ctx.values.get(value)
     return _integer(value, "amount", 0)
@@ -68,6 +68,8 @@ def validate_effects(effects: Any, depth: int = 0) -> None:
     for item in effects:
         if not isinstance(item, dict) or item.get("op") not in HANDLERS:
             raise ValueError(f"Unknown effect operation: {item}")
+        if "add" in item and (item["op"] != "restore_hp" or "dice" not in item or item["add"] != "class_level"):
+            raise ValueError("Invalid contextual amount bonus")
         if "result" in item and item["op"] in {"saving_throw", "dm_adjudication"}:
             if not isinstance(item["result"], str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", item["result"]):
                 raise ValueError("Invalid operation result name")

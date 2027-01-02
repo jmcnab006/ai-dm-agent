@@ -85,6 +85,7 @@ class Character(BaseModel):
     exhaustion: int = Field(default=0, ge=0, le=6)
     ac: int
     level: int = 1
+    class_levels: Dict[str, int] = Field(default_factory=dict)
     speed: int = 30
     # Only item ownership state is stored here; standard mechanics live in the catalog.
     inventory: List["InventoryItem"] = Field(default_factory=list)
@@ -174,6 +175,8 @@ class Character(BaseModel):
     @model_validator(mode="after")
     def default_full_name(self):
         """Allow existing saves without full_name and keep identifiers stable."""
+        if self.class_levels and (any(not 1 <= n <= 20 for n in self.class_levels.values()) or sum(self.class_levels.values()) != self.level):
+            raise ValueError("Class levels must sum to character level")
         self.full_name = self.full_name.strip() or self.name
         return self
 

@@ -26,7 +26,7 @@ def dispatch(ctx: MechanicalContext):
                 continue
             if ctx.event == 'short_rest_completed' and recharge != 'Short Rest':
                 continue
-            if type(feature.get('max_uses')) is not int or 'uses_remaining' not in feature:
+            if type(feature.get('max_uses')) is not int or type(feature.get('uses_remaining')) is not int or not 0 <= feature['uses_remaining'] <= feature['max_uses']:
                 continue
             before = feature['uses_remaining']
             feature['uses_remaining'] = min(feature['max_uses'], before + 1) if (

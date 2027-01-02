@@ -6,13 +6,14 @@
   "activation": {
     "budget": "bonus_action",
     "target": "self",
-    "cost": "one",
-    "dice": "1d10"
+    "cost": 1,
+    "class": "Fighter"
   },
   "effects": [
     {
       "op": "restore_hp",
-      "amount": "healing"
+      "dice": "1d10",
+      "add": "class_level"
     }
   ]
 }

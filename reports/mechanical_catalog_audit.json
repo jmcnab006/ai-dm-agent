@@ -1,7 +1,7 @@
 {
   "coverage": {
     "abilities": {
-      "effects_declared": 5
+      "effects_declared": 6
     },
     "items": {
       "reference_or_specialized_runtime": 425
@@ -28,7 +28,7 @@
     "modify_damage": 10,
     "modify_equipment": 2,
     "projectile_sequence": 3,
-    "remove_condition": 1,
+    "remove_condition": 2,
     "restore_hp": 8,
     "roll_dice": 1,
     "roll_modifier": 4,
